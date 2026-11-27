@@ -71,6 +71,36 @@ diferencias, porque en el sitio no hay un programa corriendo en su computadora d
 
 El DWG, el DXF, el PDF, el IFC y todo lo demás funcionan igual.
 
+### Instalar en la computadora (Windows, Mac y Linux)
+
+ARKITETUS también se instala, en una ventana propia, sin el navegador. Es el mismo programa del sitio, con la cuenta, y con lo
+que el sitio no tiene: las carpetas de texturas y de templates (en **Documentos\ARKITETUS**), la Ruta del Conjunto Publicador,
+la copia de seguridad en la carpeta temporal y el Render con IA con su propia clave.
+
+**Windows (10 y 11, 64 bits)**
+1. Descargue `ARKITETUS-Setup-….exe` en www.arkitetus.com.br (o en los Releases de GitHub).
+2. Haga doble clic. Si Windows muestra **"Windows protegió su PC"**, haga clic en **Más información ▸ Ejecutar de todas formas**
+   (el instalador aún no tiene firma digital).
+3. Acepte los términos, elija la carpeta (o deje la sugerida) y haga clic en **Instalar**. El acceso directo queda en el Escritorio y en el menú Inicio.
+
+**Mac (macOS 11 o más nuevo, Apple M1 a M4 o Intel)**
+1. Descargue `ARKITETUS-…-mac.dmg` y haga doble clic.
+2. Arrastre el icono de ARKITETUS a la carpeta **Aplicaciones**.
+3. Abra ARKITETUS. La primera vez, el Mac avisa que no puede verificar al desarrollador: haga clic en **OK**, abra **Ajustes del
+   Sistema ▸ Privacidad y Seguridad** y haga clic en **Abrir igualmente** (ARKITETUS aún no tiene la firma paga de Apple).
+4. Si el Mac dice que el archivo "está dañado", en la Terminal: `xattr -cr /Applications/ARKITETUS.app`, y ábralo de nuevo.
+
+**Linux (64 bits)**
+- **.deb** (Ubuntu, Mint, Debian; el más fácil): descargue `arkitetus_…_amd64.deb`, haga doble clic y luego **Instalar**
+  (o, en la Terminal, `sudo apt install ./arkitetus_*_amd64.deb`). ARKITETUS aparece en el menú de aplicaciones.
+- **AppImage** (cualquier distribución, sin instalar): descargue `ARKITETUS-….AppImage`, clic derecho ▸ Propiedades, active
+  **Permitir ejecutar como programa** y haga doble clic (en la Terminal: `chmod +x ARKITETUS-*.AppImage`). Si no abre en
+  Ubuntu 22.04 o más nuevo, falta FUSE: `sudo apt install libfuse2t64` (24.04) o `sudo apt install libfuse2` (22.04, Mint 21).
+
+El paso a paso de cada sistema está en **www.arkitetus.com.br/instalar.html**.
+
+La primera vez, entre con su cuenta (vea *La cuenta*). Cerrar la ventana con cambios sin guardar pregunta antes.
+
 ### En Mac
 
 1. Instale **Node.js** (https://nodejs.org, el instalador de macOS).
