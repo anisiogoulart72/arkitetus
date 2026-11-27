@@ -1,0 +1,20 @@
+ARKITETUS-SITE-E-GITHUB
+=======================
+
+ATENÇÃO: TUDO O QUE ESTÁ NESTA PASTA É PÚBLICO.
+Ela é a cópia do repositório público https://github.com/anisiogoulart72/arkitetus
+e o que vai para lá aparece na internet. Não coloque aqui código do programa,
+projetos de clientes, senhas ou chaves.
+
+O que tem aqui:
+  site/        o site www.arkitetus.com.br (o Cloudflare publica sozinho a cada envio ao GitHub)
+               - index.html        a página inicial
+               - confirmado.html   a página que o e-mail de confirmação do cadastro abre
+               - nova-senha.html   a página que o e-mail "Esqueci a senha" abre
+               (o endereço /admin é reservado para o painel do servidor de contas: não criar página com esse nome)
+  README.md    a página de apresentação do ARKITETUS no GitHub
+  TERMOS.md    os termos de uso
+  imagens/     as imagens do README
+
+O código do programa fica na pasta ARKITETUS, ligada ao repositório PRIVADO
+https://github.com/anisiogoulart72/arkitetus-app
