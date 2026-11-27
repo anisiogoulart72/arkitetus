@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>E-mail confirmado — ARKITETUS</title>
+<link rel="icon" href="imagens/icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --noite:#0b1622; --tinta:#0f1b26; --suave:#56687a; --borda:#e2e8ef; --grad:linear-gradient(100deg,#3fd0e0 0%,#2f8fdc 45%,#8a7dff 100%); }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px 16px; font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif; color:var(--tinta);
+    background:radial-gradient(900px 500px at 15% 0%, rgba(63,208,224,.22), transparent 60%), radial-gradient(800px 500px at 100% 100%, rgba(138,125,255,.22), transparent 60%), var(--noite); }
+  .cartao { width:440px; max-width:100%; background:#fff; border-radius:18px; padding:34px 30px 28px; box-shadow:0 30px 80px rgba(0,0,0,.45); text-align:center; }
+  .marca { display:inline-flex; align-items:center; gap:10px; font-family:"Space Grotesk",Inter,sans-serif; font-weight:700; letter-spacing:2.5px; font-size:20px; color:var(--tinta); text-decoration:none; }
+  .marca img { width:34px; height:34px; }
+  .icone { width:64px; height:64px; margin:22px auto 10px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:30px; color:#fff; background:var(--grad); }
+  .icone.erro { background:linear-gradient(100deg,#ff8a7a,#e0533f); }
+  h1 { font-family:"Space Grotesk",Inter,sans-serif; font-size:24px; margin:6px 0 8px; }
+  p { color:var(--suave); line-height:1.55; margin:8px 0; font-size:15px; }
+  .passos { text-align:left; margin:18px 0 6px; padding:14px 18px; background:#f4f8fb; border:1px solid var(--borda); border-radius:12px; font-size:14px; color:var(--tinta); }
+  .passos ol { margin:0; padding-left:20px; } .passos li { margin:4px 0; }
+  .bt { display:inline-block; margin-top:18px; padding:12px 22px; border-radius:12px; background:var(--grad); color:#fff; font-weight:600; text-decoration:none; }
+</style>
+</head>
+<body>
+<main class="cartao">
+  <a class="marca" href="/"><img src="imagens/icone.svg" alt="">ARKITETUS</a>
+  <div id="ok">
+    <div class="icone">✓</div>
+    <h1>E-mail confirmado!</h1>
+    <p>A sua conta do ARKITETUS está pronta.</p>
+    <div class="passos"><ol><li>Volte ao ARKITETUS (no site ou no programa instalado).</li><li>Na tela de entrada, digite o seu e-mail e a senha.</li><li>Clique em <b>Entrar</b>.</li></ol></div>
+  </div>
+  <div id="erro" hidden>
+    <div class="icone erro">!</div>
+    <h1>Este link não vale mais</h1>
+    <p id="erroTexto">O link venceu ou já foi usado.</p>
+    <div class="passos"><ol><li>Volte ao ARKITETUS e tente entrar com o seu e-mail e a senha.</li><li>Se ele disser que o e-mail não foi confirmado, clique em <b>Reenviar o e-mail de confirmação</b>.</li><li>Abra o e-mail novo e clique no link.</li></ol></div>
+  </div>
+  <a class="bt" href="/">Ir para www.arkitetus.com.br</a>
+</main>
+<script>
+  // o servidor manda para cá com a sessão (ou o erro) no fragmento: só mostra o resultado e tira o fragmento da barra
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get('error') || h.get('error_code')) {
+    document.getElementById('ok').hidden = true;
+    document.getElementById('erro').hidden = false;
+    if (h.get('error_code') !== 'otp_expired' && h.get('error_description')) document.getElementById('erroTexto').textContent = h.get('error_description');
+  }
+  if (location.hash) history.replaceState(null, '', location.pathname);
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Senha nova — ARKITETUS</title>
+<link rel="icon" href="imagens/icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --noite:#0b1622; --tinta:#0f1b26; --suave:#56687a; --borda:#e2e8ef; --grad:linear-gradient(100deg,#3fd0e0 0%,#2f8fdc 45%,#8a7dff 100%); }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px 16px; font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif; color:var(--tinta);
+    background:radial-gradient(900px 500px at 15% 0%, rgba(63,208,224,.22), transparent 60%), radial-gradient(800px 500px at 100% 100%, rgba(138,125,255,.22), transparent 60%), var(--noite); }
+  .cartao { width:420px; max-width:100%; background:#fff; border-radius:18px; padding:34px 30px 28px; box-shadow:0 30px 80px rgba(0,0,0,.45); }
+  .marca { display:flex; justify-content:center; align-items:center; gap:10px; font-family:"Space Grotesk",Inter,sans-serif; font-weight:700; letter-spacing:2.5px; font-size:20px; color:var(--tinta); text-decoration:none; }
+  .marca img { width:34px; height:34px; }
+  h1 { font-family:"Space Grotesk",Inter,sans-serif; font-size:24px; margin:22px 0 6px; text-align:center; }
+  p { color:var(--suave); line-height:1.55; margin:8px 0; font-size:15px; text-align:center; }
+  form { display:flex; flex-direction:column; gap:12px; margin-top:16px; }
+  label { display:flex; flex-direction:column; gap:5px; font-size:13px; color:var(--suave); }
+  input { padding:11px 12px; font-size:15px; border:1px solid var(--borda); border-radius:10px; font-family:inherit; }
+  input:focus { outline:2px solid #2f8fdc; border-color:transparent; }
+  button { margin-top:6px; padding:12px 0; border:0; border-radius:12px; background:var(--grad); color:#fff; font-weight:600; font-size:15px; cursor:pointer; font-family:inherit; }
+  button:disabled { opacity:.6; cursor:default; }
+  .msg { margin-top:14px; padding:10px 12px; border-radius:10px; font-size:14px; line-height:1.45; background:#eef6fc; border:1px solid #cfe3f3; }
+  .msg.erro { background:#fdf0ee; border-color:#f3cdc7; color:#b23a2a; }
+  .msg[hidden], form[hidden] { display:none; }
+  .volta { display:block; text-align:center; margin-top:18px; color:#2f8fdc; font-weight:600; text-decoration:none; font-size:14px; }
+</style>
+</head>
+<body>
+<main class="cartao">
+  <a class="marca" href="/"><img src="imagens/icone.svg" alt="">ARKITETUS</a>
+  <h1>Criar uma senha nova</h1>
+  <p id="sub">Digite a senha nova da sua conta do ARKITETUS.</p>
+  <form id="form" autocomplete="on">
+    <label>Senha nova (pelo menos 8 caracteres)<input id="s1" type="password" autocomplete="new-password" required minlength="8"></label>
+    <label>Repita a senha<input id="s2" type="password" autocomplete="new-password" required minlength="8"></label>
+    <button type="submit" id="gravar">Gravar a senha nova</button>
+  </form>
+  <div id="msg" class="msg" role="status" hidden></div>
+  <a class="volta" href="/">www.arkitetus.com.br</a>
+</main>
+<script>
+  const CONTAS = 'https://contas.arkitetus.com.br';
+  const h = new URLSearchParams(location.hash.slice(1));
+  const token = h.get('access_token');
+  if (location.hash) history.replaceState(null, '', location.pathname);   // o token não fica na barra nem no histórico
+  const form = document.getElementById('form'), msg = document.getElementById('msg');
+  const mostrar = (t, erro) => { msg.textContent = t; msg.hidden = false; msg.classList.toggle('erro', !!erro); };
+  if (!token) {
+    form.hidden = true;
+    document.getElementById('sub').hidden = true;
+    mostrar(h.get('error_code') === 'otp_expired' || h.get('error')
+      ? 'Este link venceu ou já foi usado. No ARKITETUS, digite o seu e-mail e clique de novo em Esqueci a senha.'
+      : 'Abra esta página pelo link do e-mail "Criar uma senha nova". No ARKITETUS, digite o seu e-mail e clique em Esqueci a senha.', true);
+  }
+  form.onsubmit = async (ev) => {
+    ev.preventDefault();
+    const s1 = document.getElementById('s1').value, s2 = document.getElementById('s2').value;
+    if (s1.length < 8) { mostrar('A senha precisa de pelo menos 8 caracteres.', true); return; }
+    if (s1 !== s2) { mostrar('As duas senhas não são iguais.', true); return; }
+    const bt = document.getElementById('gravar'); bt.disabled = true;
+    try {
+      const r = await fetch(CONTAS + '/auth/v1/user', { method: 'PUT', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + token }, body: JSON.stringify({ password: s1 }), signal: AbortSignal.timeout(10000) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) {
+        const c = d.error_code || '';
+        throw new Error(c === 'weak_password' ? 'A senha é fraca demais. Use pelo menos 8 caracteres, com letras e números.'
+          : c === 'same_password' ? 'A senha nova precisa ser diferente da anterior.'
+          : r.status === 401 || r.status === 403 ? 'O link venceu. No ARKITETUS, clique de novo em Esqueci a senha.'
+          : (d.msg || d.erro || 'O servidor de contas não respondeu. Tente de novo em alguns instantes.'));
+      }
+      form.hidden = true;
+      document.getElementById('sub').hidden = true;
+      mostrar('Senha nova gravada! Volte ao ARKITETUS e entre com o seu e-mail e a senha nova.', false);
+    } catch (e) {
+      mostrar(e.name === 'TypeError' || e.name === 'TimeoutError' ? 'Sem ligação com o servidor de contas. Confira a internet e tente de novo.' : e.message, true);
+    } finally { bt.disabled = false; }
+  };
+</script>
+</body>
+</html>
