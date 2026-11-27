@@ -1,0 +1,122 @@
+<p align="center">
+  <img src="imagens/logo.svg" alt="ARKITETUS" width="420">
+</p>
+
+<p align="center">
+  <b>Projeto arquitetônico do desenho à prancha da prefeitura — no navegador ou instalado no computador.</b><br>
+  Desenhe em planta; o ARKITETUS gera os cortes, as fachadas, o 3D, os quantitativos e a prancha.
+</p>
+
+<p align="center">
+  <a href="https://www.arkitetus.com.br"><b>www.arkitetus.com.br</b></a> ·
+  <a href="#download">Download</a> ·
+  <a href="#recursos">Recursos</a> ·
+  <a href="#perguntas-frequentes">Perguntas frequentes</a>
+</p>
+
+<p align="center">
+  <img alt="Gratuito" src="https://img.shields.io/badge/uso-gratuito-2e7d32">
+  <img alt="Windows" src="https://img.shields.io/badge/Windows-10%20%7C%2011-1f5f8b">
+  <img alt="Linux" src="https://img.shields.io/badge/Linux-AppImage%20%7C%20.deb-1f5f8b">
+  <img alt="Navegador" src="https://img.shields.io/badge/navegador-Edge%20%7C%20Chrome-1f5f8b">
+  <img alt="Situação" src="https://img.shields.io/badge/situa%C3%A7%C3%A3o-em%20breve-c0392b">
+</p>
+
+---
+
+<p align="center"><img src="imagens/planta-apresentacao.png" alt="A planta no estilo Apresentação" width="900"></p>
+
+## O que é
+
+O **ARKITETUS** é um programa brasileiro de projeto de arquitetura e engenharia, feito para quem desenha casas, sobrados e
+pequenas edificações e precisa entregar o projeto legal na prefeitura. Você desenha **uma vez**, em planta, e o programa monta
+o resto: **cortes, fachadas, 3D, quadro de áreas, quantitativos para o orçamento e as pranchas** em PDF, DWG e DXF.
+
+O jeito de trabalhar segue o **Archicad**: as mesmas ferramentas, os mesmos nomes e os mesmos passos, em português do Brasil.
+Quem vem do Archicad, do AutoCAD ou do Revit se sente em casa.
+
+- **Gratuito para usar**, com um cadastro simples (nome e e-mail verificado).
+- **No navegador**, em www.arkitetus.com.br, sem instalar nada; ou **instalado** no Windows e no Linux.
+- **Leve e rápido**: roda inteiro no seu computador; a internet só é usada para o login e para o Render com IA.
+- Unidades em **mm, cm ou m**; normas brasileiras (NBR) nas folhas, nos tijolos, nas armaduras e nos quantitativos.
+
+<p align="center"><img src="imagens/3d.png" alt="A vista 3D" width="900"></p>
+
+## Recursos
+
+### Modelagem (BIM)
+- **Paredes** retas e curvas, simples ou **compostas** (camadas com prioridade, como no Archicad), topo ligado aos pavimentos.
+- **Portas, janelas e portões**: mais de 20 tipos de fábrica e o **Editor de Portas e Janelas** (folhas, montantes, materiais, madeiras).
+- **Lajes** maciças, pré-moldadas ou contrapiso, com furos e nichos; **coberturas** com caimento, platibanda e rufo.
+- **Pilares, vigas, vigas baldrame, blocos sobre estacas e brocas**, com a armadura para o orçamento e a **divisa pelo lote**.
+- **Escadas** retas, em L, em U e **helicoidais**; **rampas** e **guarda-corpos**.
+- **Malha** de terreno, **Zonas** com área, **Lote** com frente, laterais e fundo.
+- **Operações de Elementos Sólidos**, **Grelha** estrutural, **Pavimentos** livres (até 20).
+
+### Documentação
+- **Cortes e fachadas** gerados do modelo, com os pontos quentes e os limites do Archicad.
+- **Cotas**, cotas de nível, **textos**, **rótulos**, **tramas** e **tipos de linha** como os do Archicad.
+- **Livro de Leiautes** com mestres A4, A3 e A2 (NBR), selo, carimbo e o **Conjunto Publicador** (PDF, DWG e DXF em pastas).
+- **Sobreposição Gráfica**, **layers** com combinações e o **estilo Apresentação** (pisos, sombras e móveis coloridos, vetorial).
+
+<p align="center"><img src="imagens/prancha.png" alt="A prancha com plantas, cortes e fachadas" width="900"></p>
+
+### 3D e apresentação
+- Vista **3D** com órbita, cortes 3D, Retângulo de Seleção, sombras e estilos (Realista, Padrão, Branco, Arame).
+- **Mobiliário paramétrico** (quarto, sala, jantar, banheiro, cozinha) que se estica pela planta, e **paisagismo** 2D.
+- **Render com IA**: a foto realista da vista 3D, a **planta humanizada**, o retoque por áreas e o vídeo.
+
+### Quantitativos para orçamento
+- Concreto, fôrmas, **aço (barras e estribos)**, alvenaria com **tijolos por tipo**, reboco, contrapiso, revestimentos e pintura,
+  camada por camada; planilha em **XLSX** e **CSV**.
+
+### Formatos
+| Abrir e importar | Salvar e exportar |
+|---|---|
+| ARKITETUS (.json), **DWG** e **DXF** (sem programas extras), **SketchUp (.skp)**, OBJ, STL, GLB/glTF, **IFC** | ARKITETUS, **PDF**, **DWG**, **DXF**, SVG, **IFC4 e IFC2x3** (para o Archicad e o Revit), OBJ, STL, GLB, **.skp**, XLSX |
+
+### BIM aberto (IFC)
+- **Exportar** com os tradutores **IFC4 — Archicad e Revit** (paredes, lajes, pilares e vigas que viram elementos editáveis; portas e
+  janelas nas aberturas), **IFC2x3 Coordination View 2.0** e **Reference View**.
+- **Importar** os modelos de fora (estrutura, hidráulica, elétrica, climatização, incêndio) com o **filtro por disciplina**, vê-los
+  **em cores dentro do seu projeto** e gerenciar: opacidade, posição, classes, pavimentos e o cartão com as propriedades.
+- **Classificação** dos elementos (o Gestor de Classificação) com o mapeamento para os tipos do IFC.
+
+### Línguas
+Português (Brasil), inglês e espanhol, com o manual completo nas três.
+
+## Download
+
+> **Em breve.** Os instaladores ficarão aqui, em **[Releases](../../releases)**, e em www.arkitetus.com.br.
+
+| Sistema | Arquivo | Situação |
+|---|---|---|
+| Windows 10 e 11 (64 bits) | `ARKITETUS-Setup.exe` | em breve |
+| Linux (64 bits) | `ARKITETUS.AppImage` · `arkitetus.deb` | em breve |
+| Navegador (Edge ou Chrome) | www.arkitetus.com.br | em breve |
+
+## Requisitos
+
+- **Windows** 10 ou 11, 64 bits; ou **Linux** 64 bits (Ubuntu 22.04 ou mais novo, Debian 12, Mint 21).
+- 8 GB de memória (16 GB para projetos grandes), placa de vídeo com WebGL 2.
+- Internet para o primeiro login (depois funciona alguns dias sem ela) e para o Render com IA.
+
+## Perguntas frequentes
+
+**É gratuito?** Sim. É preciso só um cadastro com nome e um e-mail verificado.
+
+**É código aberto?** Não. O ARKITETUS é gratuito para usar, mas o código não é aberto; este repositório guarda a apresentação e os
+instaladores. Veja os [termos de uso](TERMOS.md).
+
+**Abre os meus arquivos do AutoCAD e do Archicad?** Abre DWG e DXF direto, e o IFC exportado pelo Archicad e pelo Revit.
+
+**Os meus projetos vão para a internet?** Não. Os projetos ficam no seu computador. Só o Render com IA envia a imagem da vista
+(e avisa antes).
+
+## Contato
+
+Site: **[www.arkitetus.com.br](https://www.arkitetus.com.br)**
+
+---
+
+<p align="center"><sub>ARKITETUS © 2026 — todos os direitos reservados. Archicad, Revit e AutoCAD são marcas de seus respectivos donos; o ARKITETUS não tem ligação com eles.</sub></p>

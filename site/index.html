@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARKITETUS — projeto arquitetônico do desenho à prancha</title>
+<meta name="description" content="ARKITETUS: programa brasileiro e gratuito de projeto arquitetônico e BIM. Desenhe em planta e gere cortes, fachadas, 3D, quantitativos e a prancha da prefeitura. No navegador ou instalado no Windows e no Linux.">
+<meta property="og:title" content="ARKITETUS — do desenho em planta à prancha da prefeitura">
+<meta property="og:description" content="Desenhe uma vez: cortes, fachadas, 3D, quantitativos e pranchas em PDF e DWG. Gratuito. Em breve.">
+<meta property="og:image" content="https://www.arkitetus.com.br/imagens/3d.png">
+<meta name="theme-color" content="#0b1622">
+<link rel="icon" href="imagens/icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --noite:#0b1622; --noite2:#0f2133; --tinta:#0f1b26; --suave:#56687a; --claro:#eef3f8; --branco:#fff;
+    --azul:#2f8fdc; --ciano:#3fd0e0; --verm:#ff6b57; --borda:#e2e8ef;
+    --grad: linear-gradient(100deg, #3fd0e0 0%, #2f8fdc 45%, #8a7dff 100%);
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif; color:var(--tinta); background:var(--branco); line-height:1.6; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  .cx { max-width:1180px; margin:0 auto; padding:0 22px; }
+  h1, h2, h3, .marca { font-family:"Space Grotesk", Inter, sans-serif; }
+
+  /* ---- topo ---- */
+  header { position:fixed; inset:0 0 auto 0; z-index:20; transition:background .3s, box-shadow .3s; }
+  header.rolou { background:rgba(11,22,34,.82); backdrop-filter:blur(14px); box-shadow:0 1px 0 rgba(255,255,255,.07); }
+  header .cx { display:flex; align-items:center; justify-content:space-between; height:68px; }
+  .marca { display:flex; align-items:center; gap:11px; color:#fff; font-size:21px; font-weight:700; letter-spacing:2.5px; }
+  nav { display:flex; align-items:center; gap:28px; }
+  nav a { color:rgba(255,255,255,.75); font-weight:500; font-size:15px; transition:color .2s; }
+  nav a:hover { color:#fff; }
+  .bt { display:inline-flex; align-items:center; gap:9px; padding:13px 24px; border-radius:12px; font-weight:600; font-size:15.5px; transition:transform .2s, box-shadow .2s, background .2s; cursor:pointer; border:0; }
+  .bt:hover { transform:translateY(-2px); }
+  .bt.prim { background:var(--grad); color:#fff; box-shadow:0 10px 30px rgba(47,143,220,.45); }
+  .bt.vidro { background:rgba(255,255,255,.08); color:#fff; border:1px solid rgba(255,255,255,.18); backdrop-filter:blur(8px); }
+  nav .bt { padding:9px 18px; font-size:14px; }
+
+  /* ---- herói: papel de projeto ---- */
+  .heroi { position:relative; z-index:2; overflow:visible; background:radial-gradient(1200px 600px at 70% -10%, #17406a 0%, transparent 60%), radial-gradient(900px 500px at 0% 30%, #10324f 0%, transparent 60%), var(--noite); color:#fff; padding:150px 0 0; }
+  .heroi::before { content:""; position:absolute; inset:0; pointer-events:none; background-image:linear-gradient(rgba(63,208,224,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(63,208,224,.07) 1px, transparent 1px), linear-gradient(rgba(63,208,224,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(63,208,224,.035) 1px, transparent 1px); background-size:120px 120px, 120px 120px, 24px 24px, 24px 24px; mask-image:linear-gradient(to bottom, #000 40%, transparent 100%); animation:deriva 40s linear infinite; }
+  @keyframes deriva { to { background-position:120px 120px, 120px 120px, 24px 24px, 24px 24px; } }
+  .heroi .cx { position:relative; text-align:center; }
+  .selo { display:inline-flex; align-items:center; gap:9px; padding:7px 16px 7px 8px; border-radius:99px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); font-size:14px; font-weight:500; color:rgba(255,255,255,.85); }
+  .selo b { background:var(--verm); color:#fff; padding:2px 10px; border-radius:99px; font-size:12px; letter-spacing:.6px; }
+  h1 { font-size:clamp(40px, 6.4vw, 78px); line-height:1.02; margin:26px auto 22px; letter-spacing:-1.5px; max-width:980px; }
+  .grad { background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub { font-size:clamp(17px, 2vw, 21px); color:rgba(255,255,255,.72); max-width:740px; margin:0 auto 36px; }
+  .botoes { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .plataformas { margin-top:22px; font-size:14px; color:rgba(255,255,255,.55); display:flex; gap:18px; justify-content:center; flex-wrap:wrap; }
+  .plataformas span::before { content:"●"; color:var(--ciano); margin-right:7px; font-size:10px; vertical-align:2px; }
+
+  /* a janela do programa */
+  .janela { position:relative; margin:70px auto -120px; max-width:1080px; border-radius:16px; background:#1a2836; padding:0; box-shadow:0 40px 100px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.08); transform:perspective(1800px) rotateX(8deg); transform-origin:50% 100%; transition:transform .8s cubic-bezier(.2,.8,.2,1); }
+  .janela.de-frente { transform:perspective(1800px) rotateX(0); }
+  .janela .barra { display:flex; align-items:center; gap:8px; padding:12px 16px; }
+  .janela .barra i { width:12px; height:12px; border-radius:50%; background:#ff5f57; } .janela .barra i:nth-child(2) { background:#febc2e; } .janela .barra i:nth-child(3) { background:#28c840; }
+  .janela .barra span { margin-left:14px; flex:1; max-width:360px; height:26px; border-radius:8px; background:rgba(255,255,255,.07); color:rgba(255,255,255,.6); font-size:13px; display:flex; align-items:center; padding:0 12px; }
+  .janela img { display:block; width:100%; height:auto; border-radius:0 0 16px 16px; }
+  .brilho { position:absolute; inset:-40% -10% auto; height:80%; background:radial-gradient(closest-side, rgba(63,208,224,.35), transparent); filter:blur(40px); z-index:-1; }
+
+  /* ---- números ---- */
+  .numeros { padding:180px 0 40px; background:var(--claro); }
+  .numeros .grade4 { display:grid; grid-template-columns:repeat(4, 1fr); gap:20px; text-align:center; }
+  .num { font-family:"Space Grotesk", sans-serif; font-size:44px; font-weight:700; line-height:1; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .num + p { margin:8px 0 0; color:var(--suave); font-weight:500; }
+
+  section { padding:100px 0; }
+  .titulo { text-align:center; max-width:760px; margin:0 auto 56px; }
+  .titulo small { display:inline-block; font-weight:700; letter-spacing:2px; font-size:13px; color:var(--azul); text-transform:uppercase; margin-bottom:12px; }
+  h2 { font-size:clamp(30px, 4vw, 46px); line-height:1.1; margin:0 0 16px; letter-spacing:-.8px; }
+  .titulo p { color:var(--suave); font-size:18px; margin:0; }
+
+  /* ---- recursos ---- */
+  .recursos { background:var(--claro); }
+  .grade3 { display:grid; grid-template-columns:repeat(3, 1fr); gap:22px; }
+  .card { position:relative; background:#fff; border-radius:18px; padding:30px 28px; border:1px solid var(--borda); transition:transform .3s, box-shadow .3s, border-color .3s; overflow:hidden; }
+  .card::after { content:""; position:absolute; inset:0 0 auto; height:3px; background:var(--grad); transform:scaleX(0); transform-origin:left; transition:transform .4s; }
+  .card:hover { transform:translateY(-6px); box-shadow:0 24px 50px rgba(15,40,70,.12); border-color:transparent; }
+  .card:hover::after { transform:scaleX(1); }
+  .ico { width:50px; height:50px; border-radius:14px; display:grid; place-items:center; background:linear-gradient(135deg, rgba(63,208,224,.16), rgba(138,125,255,.16)); margin-bottom:18px; }
+  .ico svg { width:26px; height:26px; stroke:var(--azul); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .card h3 { margin:0 0 8px; font-size:20px; }
+  .card p { margin:0; color:var(--suave); font-size:15.5px; }
+
+  /* ---- destaques com imagem ---- */
+  .destaque { display:grid; grid-template-columns:1.15fr 1fr; gap:64px; align-items:center; }
+  .destaque.inv { grid-template-columns:1fr 1.15fr; }
+  .destaque.inv .foto { order:2; }
+  .foto { position:relative; border-radius:18px; overflow:hidden; box-shadow:0 30px 70px rgba(15,40,70,.2); border:1px solid var(--borda); }
+  .foto img { display:block; width:100%; height:auto; transition:transform 1.2s cubic-bezier(.2,.8,.2,1); }
+  .foto:hover img { transform:scale(1.04); }
+  .destaque h2 { text-align:left; }
+  .lista { list-style:none; padding:0; margin:22px 0 0; }
+  .lista li { display:flex; gap:14px; padding:10px 0; color:var(--suave); font-size:16px; }
+  .lista li::before { content:""; flex:none; width:22px; height:22px; margin-top:2px; border-radius:50%; background:var(--grad) ; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12'/%3E%3C/svg%3E"); box-shadow:inset 0 0 0 7px #fff; }
+  .lista b { color:var(--tinta); font-weight:600; }
+
+  /* ---- faixa BIM escura ---- */
+  .bim { background:radial-gradient(800px 400px at 90% 0%, #17406a, transparent 60%), var(--noite); color:#fff; }
+  .bim .titulo p, .bim .lista li { color:rgba(255,255,255,.7); }
+  .bim .lista b { color:#fff; }
+  .bim .lista li::before { box-shadow:inset 0 0 0 7px var(--noite); }
+  .disc { display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; }
+  .disc span { padding:7px 14px; border-radius:99px; font-size:14px; font-weight:600; border:1px solid rgba(255,255,255,.15); background:rgba(255,255,255,.05); }
+  .disc span::before { content:""; display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:8px; background:var(--c); }
+  .formatos { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:40px; }
+  .formatos span { padding:9px 16px; border-radius:10px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); font-weight:600; font-size:14px; letter-spacing:.5px; }
+
+  /* ---- download ---- */
+  .baixar { display:grid; grid-template-columns:repeat(3, 1fr); gap:22px; }
+  .plat { text-align:center; padding:36px 26px; border-radius:20px; background:#fff; border:1px solid var(--borda); transition:transform .3s, box-shadow .3s; }
+  .plat:hover { transform:translateY(-6px); box-shadow:0 24px 50px rgba(15,40,70,.12); }
+  .plat svg { width:46px; height:46px; fill:var(--tinta); }
+  .plat h3 { margin:14px 0 4px; font-size:22px; }
+  .plat p { margin:0 0 20px; color:var(--suave); }
+  .plat .bt { background:var(--claro); color:var(--suave); cursor:default; }
+  .plat .bt:hover { transform:none; }
+  .aviso { text-align:center; margin-top:30px; color:var(--suave); }
+
+  /* ---- chamada final ---- */
+  .final { text-align:center; background:var(--grad); color:#fff; border-radius:28px; padding:70px 30px; position:relative; overflow:hidden; }
+  .final::before { content:""; position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px); background-size:40px 40px; mask-image:radial-gradient(closest-side, #000, transparent); }
+  .final * { position:relative; }
+  .final h2 { margin-bottom:12px; }
+  .final p { opacity:.9; font-size:18px; margin:0 auto 30px; max-width:620px; }
+  .final .bt { background:#fff; color:var(--azul); }
+
+  footer { background:var(--noite); color:rgba(255,255,255,.6); padding:50px 0 40px; font-size:14px; }
+  footer .cx { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; align-items:center; }
+  footer a { color:rgba(255,255,255,.8); } footer a:hover { color:#fff; }
+
+  /* ---- aparecer ao rolar ---- */
+  .surge { opacity:0; transform:translateY(34px); transition:opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1); }
+  .surge.visto { opacity:1; transform:none; }
+  .surge.d1 { transition-delay:.1s; } .surge.d2 { transition-delay:.2s; } .surge.d3 { transition-delay:.3s; }
+  @media (prefers-reduced-motion: reduce) { .surge { opacity:1; transform:none; transition:none; } .heroi::before { animation:none; } .janela { transform:none; } }
+
+  @media (max-width: 900px) {
+    nav a:not(.bt) { display:none; }
+    .grade3, .baixar { grid-template-columns:1fr; }
+    .numeros .grade4 { grid-template-columns:repeat(2, 1fr); gap:34px; }
+    .destaque, .destaque.inv { grid-template-columns:1fr; gap:34px; }
+    .destaque.inv .foto { order:0; }
+    .janela { margin-bottom:-60px; transform:none; }
+    .numeros { padding-top:110px; }
+    section { padding:72px 0; }
+  }
+</style>
+</head>
+<body>
+<header id="topo">
+  <div class="cx">
+    <a class="marca" href="#"><img src="imagens/icone.svg" alt="" width="34" height="34">ARKITETUS</a>
+    <nav>
+      <a href="#recursos">Recursos</a><a href="#bim">BIM</a><a href="#download">Download</a>
+      <a href="https://github.com/anisiogoulart72/arkitetus">GitHub</a>
+      <a class="bt vidro" href="#download">Em breve</a>
+    </nav>
+  </div>
+</header>
+
+<div class="heroi">
+  <div class="cx">
+    <span class="selo surge"><b>EM BREVE</b> Gratuito · no navegador, no Windows e no Linux</span>
+    <h1 class="surge d1">Do desenho em planta<br>à <span class="grad">prancha da prefeitura</span></h1>
+    <p class="sub surge d2">Desenhe uma vez. O ARKITETUS gera os cortes, as fachadas, o 3D, os quantitativos para o orçamento e as pranchas em PDF e DWG — com o jeito de trabalhar do Archicad, em português.</p>
+    <div class="botoes surge d3">
+      <a class="bt prim" href="#download">Quero usar o ARKITETUS
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="bt vidro" href="#recursos">Conhecer os recursos</a>
+    </div>
+    <div class="plataformas surge d3"><span>Navegador</span><span>Windows</span><span>Linux</span><span>DWG · PDF · IFC</span></div>
+    <div class="janela surge" id="janela">
+      <div class="brilho"></div>
+      <div class="barra"><i></i><i></i><i></i><span>www.arkitetus.com.br</span></div>
+      <img src="imagens/3d.png" alt="A vista 3D do ARKITETUS" width="1600" height="900">
+    </div>
+  </div>
+</div>
+
+<div class="numeros">
+  <div class="cx grade4">
+    <div class="surge"><div class="num" data-ate="40">0</div><p>ferramentas</p></div>
+    <div class="surge d1"><div class="num" data-ate="20" data-mais="+">0</div><p>tipos de portas e janelas</p></div>
+    <div class="surge d2"><div class="num" data-ate="3">0</div><p>línguas</p></div>
+    <div class="surge d3"><div class="num">R$ 0</div><p>para usar</p></div>
+  </div>
+</div>
+
+<section class="recursos" id="recursos">
+  <div class="cx">
+    <div class="titulo surge"><small>Recursos</small><h2>Tudo o que o projeto legal pede</h2><p>As mesmas ferramentas, os mesmos nomes e os mesmos passos do Archicad, com as normas brasileiras.</p></div>
+    <div class="grade3">
+      <div class="card surge"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-7h6v7"/></svg></div><h3>Modelagem BIM</h3><p>Paredes simples e compostas, lajes, coberturas, escadas helicoidais, rampas, pilares, vigas, baldrames, blocos e brocas.</p></div>
+      <div class="card surge d1"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h18"/><path d="M6 12V6h12v6"/><path d="M6 18h12"/></svg></div><h3>Cortes e fachadas</h3><p>Gerados do modelo e sempre iguais à planta. Mudou a parede, mudou o corte.</p></div>
+      <div class="card surge d2"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M14 14h7M14 17h7M14 4v16"/></svg></div><h3>Pranchas prontas</h3><p>Livro de Leiautes com mestres NBR, selo, quadro de áreas e publicação em PDF, DWG e DXF.</p></div>
+      <div class="card surge"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div><h3>Quantitativos</h3><p>Concreto, aço, fôrmas, tijolos, reboco, contrapiso e pintura, camada por camada, em XLSX.</p></div>
+      <div class="card surge d1"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg></div><h3>3D e Render com IA</h3><p>Vista 3D rápida, cortes 3D e a foto realista ou a planta humanizada com inteligência artificial.</p></div>
+      <div class="card surge d2"><div class="ico"><svg viewBox="0 0 24 24"><path d="M7 7h10l-3-3M17 17H7l3 3"/></svg></div><h3>DWG, IFC e SketchUp</h3><p>Abre e salva DWG e DXF sem programas extras, troca IFC com o Archicad e o Revit, abre .skp.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="cx destaque">
+    <div class="foto surge"><img src="imagens/planta-apresentacao.png" alt="A planta no estilo Apresentação" loading="lazy"></div>
+    <div class="surge d1">
+      <small style="font-weight:700;letter-spacing:2px;font-size:13px;color:var(--azul)">PLANTA</small>
+      <h2>Técnica para a prefeitura, bonita para o cliente</h2>
+      <ul class="lista">
+        <li><span><b>Estilo Apresentação</b>: pisos pelo ambiente, sombras e móveis coloridos, vetorial no PDF.</span></li>
+        <li><span><b>Mobiliário paramétrico</b> que se estica pela planta: cozinha, banheiro, quarto e sala.</span></li>
+        <li><span><b>Paisagismo</b>: árvores, palmeiras, pessoas e carros, na planta e nas fachadas.</span></li>
+        <li><span><b>Lote</b> com as divisas, e o bloco de fundação que encosta sozinho na divisa.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="bim" id="bim">
+  <div class="cx destaque inv">
+    <div class="foto surge"><img src="imagens/prancha.png" alt="A prancha com plantas, cortes e fachadas" loading="lazy"></div>
+    <div class="surge d1">
+      <small style="font-weight:700;letter-spacing:2px;font-size:13px;color:var(--ciano)">BIM ABERTO</small>
+      <h2>Converse com o Archicad e o Revit</h2>
+      <ul class="lista">
+        <li><span><b>IFC para o Archicad e o Revit</b>: paredes, lajes, pilares e vigas chegam editáveis; portas e janelas nas aberturas.</span></li>
+        <li><span><b>Importe os projetos complementares</b> em IFC, filtre por disciplina e veja tudo em cores dentro do seu.</span></li>
+        <li><span><b>Classificação</b> dos elementos, com o mapeamento para os tipos do IFC.</span></li>
+      </ul>
+      <div class="disc">
+        <span style="--c:#c0392b">Estrutura</span><span style="--c:#1f77b4">Hidráulica</span><span style="--c:#e6b800">Elétrica</span><span style="--c:#17becf">Climatização</span><span style="--c:#ff7f0e">Incêndio</span>
+      </div>
+    </div>
+  </div>
+  <div class="cx formatos surge"><span>DWG</span><span>DXF</span><span>PDF</span><span>IFC4</span><span>IFC2x3</span><span>SKP</span><span>OBJ</span><span>GLB</span><span>XLSX</span><span>SVG</span></div>
+</section>
+
+<section id="download">
+  <div class="cx">
+    <div class="titulo surge"><small>Download</small><h2>Gratuito. Em breve.</h2><p>É só um cadastro simples, com nome e e-mail verificado. Os instaladores e a versão no navegador estão chegando.</p></div>
+    <div class="baixar">
+      <div class="plat surge"><svg viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg><h3>Windows</h3><p>Windows 10 e 11, 64 bits</p><span class="bt">Em breve</span></div>
+      <div class="plat surge d1"><svg viewBox="0 0 24 24"><path d="M12 2c-2.2 0-3.6 1.9-3.6 4.6 0 1.2.3 2 .3 2.6 0 .8-1.6 2.5-2.4 4.2-.9 1.8-1 3.6-.2 4.3.6.5 1.4.2 2-.2.3.9 1 1.8 2 2.3-1 .3-1.5.9-1.2 1.4.5.7 2.4.5 3.1-.1.7.6 2.6.8 3.1.1.3-.5-.2-1.1-1.2-1.4 1-.5 1.7-1.4 2-2.3.6.4 1.4.7 2 .2.8-.7.7-2.5-.2-4.3-.8-1.7-2.4-3.4-2.4-4.2 0-.6.3-1.4.3-2.6C15.6 3.9 14.2 2 12 2z"/></svg><h3>Linux</h3><p>AppImage e .deb, 64 bits</p><span class="bt">Em breve</span></div>
+      <div class="plat surge d2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20" fill="none" stroke="currentColor" stroke-width="2"/></svg><h3>Navegador</h3><p>Edge ou Chrome, sem instalar</p><span class="bt">Em breve</span></div>
+    </div>
+    <p class="aviso">Os seus projetos ficam no seu computador. A internet é usada só para o login e para o Render com IA.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="cx">
+    <div class="final surge">
+      <h2>Projete mais rápido. Entregue com confiança.</h2>
+      <p>O ARKITETUS nasceu para o engenheiro e o arquiteto brasileiro que precisam aprovar o projeto na prefeitura sem complicação.</p>
+      <a class="bt" href="https://github.com/anisiogoulart72/arkitetus">Acompanhar no GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="cx">
+    <div><span class="marca" style="font-size:18px"><img src="imagens/icone.svg" alt="" width="26" height="26">ARKITETUS</span><br>© 2026 — todos os direitos reservados.</div>
+    <div><a href="https://github.com/anisiogoulart72/arkitetus/blob/main/TERMOS.md">Termos de uso</a> · <a href="https://github.com/anisiogoulart72/arkitetus">GitHub</a></div>
+    <div style="max-width:420px"><small>Archicad, Revit e AutoCAD são marcas de seus respectivos donos; o ARKITETUS não tem ligação com eles.</small></div>
+  </div>
+</footer>
+
+<script>
+  // o topo ganha fundo ao rolar; os blocos surgem ao entrar na tela; a janela endireita; os números contam
+  const topo = document.getElementById('topo');
+  const rolar = () => topo.classList.toggle('rolou', scrollY > 30);
+  addEventListener('scroll', rolar, { passive: true }); rolar();
+  const contar = (el) => { const ate = +el.dataset.ate, t0 = performance.now(); const passo = (t) => { const k = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(ate * (1 - Math.pow(1 - k, 3))) + (k === 1 ? (el.dataset.mais || '') : ''); if (k < 1) requestAnimationFrame(passo); }; requestAnimationFrame(passo); };
+  const obs = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('visto');
+    e.target.querySelectorAll?.('[data-ate]').forEach(contar);
+    if (e.target.id === 'janela') setTimeout(() => e.target.classList.add('de-frente'), 300);
+    obs.unobserve(e.target);
+  }), { threshold: 0.15 });
+  document.querySelectorAll('.surge').forEach((el) => obs.observe(el));
+</script>
+</body>
+</html>
