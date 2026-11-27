@@ -121,6 +121,8 @@
   .plat .bt:hover { transform:none; }
   .plat .bt.usar { background:var(--grad); color:#fff; cursor:pointer; box-shadow:0 10px 30px rgba(47,143,220,.35); }
   .plat .bt.usar:hover { transform:translateY(-2px); }
+  .plat .nota { display:block; margin-top:14px; font-size:12.5px; color:var(--suave); line-height:1.45; }
+  .plat .nota-link { display:block; margin-top:12px; font-size:13.5px; color:var(--azul); font-weight:500; }
   .aviso { text-align:center; margin-top:30px; color:var(--suave); }
 
   /* ---- chamada final ---- */
@@ -167,7 +169,7 @@
 
 <div class="heroi">
   <div class="cx">
-    <span class="selo surge"><b>NOVO</b> Gratuito · já no navegador; Windows e Linux em breve</span>
+    <span class="selo surge"><b>NOVO</b> Gratuito · no navegador, no Windows e no Linux</span>
     <h1 class="surge d1">Do desenho em planta<br>à <span class="grad">prancha da prefeitura</span></h1>
     <p class="sub surge d2">Desenhe uma vez. O ARKITETUS gera os cortes, as fachadas, o 3D, os quantitativos para o orçamento e as pranchas em PDF e DWG — com o jeito de trabalhar do Archicad, em português.</p>
     <div class="botoes surge d3">
@@ -244,10 +246,10 @@
 
 <section id="download">
   <div class="cx">
-    <div class="titulo surge"><small>Download</small><h2>Gratuito. Já no navegador.</h2><p>É só um cadastro simples, com nome e e-mail verificado. Use agora no navegador; os instaladores para Windows e Linux estão chegando.</p></div>
+    <div class="titulo surge"><small>Download</small><h2>Gratuito. Escolha como usar.</h2><p>É só um cadastro simples, com nome e e-mail verificado. No navegador, sem instalar, ou instalado no Windows e no Linux.</p></div>
     <div class="baixar">
-      <div class="plat surge"><svg viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg><h3>Windows</h3><p>Windows 10 e 11, 64 bits</p><span class="bt">Em breve</span></div>
-      <div class="plat surge d1"><svg viewBox="0 0 24 24"><path d="M12 2c-2.2 0-3.6 1.9-3.6 4.6 0 1.2.3 2 .3 2.6 0 .8-1.6 2.5-2.4 4.2-.9 1.8-1 3.6-.2 4.3.6.5 1.4.2 2-.2.3.9 1 1.8 2 2.3-1 .3-1.5.9-1.2 1.4.5.7 2.4.5 3.1-.1.7.6 2.6.8 3.1.1.3-.5-.2-1.1-1.2-1.4 1-.5 1.7-1.4 2-2.3.6.4 1.4.7 2 .2.8-.7.7-2.5-.2-4.3-.8-1.7-2.4-3.4-2.4-4.2 0-.6.3-1.4.3-2.6C15.6 3.9 14.2 2 12 2z"/></svg><h3>Linux</h3><p>AppImage e .deb, 64 bits</p><span class="bt">Em breve</span></div>
+      <div class="plat surge"><svg viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg><h3>Windows</h3><p>Windows 10 e 11, 64 bits</p><a class="bt usar" href="https://github.com/anisiogoulart72/arkitetus/releases/download/v1.0.0/ARKITETUS-Setup-1.0.0.exe">Baixar (.exe)</a><small class="nota">O Windows pode avisar que o arquivo não é assinado: clique em <b>Mais informações ▸ Executar assim mesmo</b>.</small></div>
+      <div class="plat surge d1"><svg viewBox="0 0 24 24"><path d="M12 2c-2.2 0-3.6 1.9-3.6 4.6 0 1.2.3 2 .3 2.6 0 .8-1.6 2.5-2.4 4.2-.9 1.8-1 3.6-.2 4.3.6.5 1.4.2 2-.2.3.9 1 1.8 2 2.3-1 .3-1.5.9-1.2 1.4.5.7 2.4.5 3.1-.1.7.6 2.6.8 3.1.1.3-.5-.2-1.1-1.2-1.4 1-.5 1.7-1.4 2-2.3.6.4 1.4.7 2 .2.8-.7.7-2.5-.2-4.3-.8-1.7-2.4-3.4-2.4-4.2 0-.6.3-1.4.3-2.6C15.6 3.9 14.2 2 12 2z"/></svg><h3>Linux</h3><p>AppImage e .deb, 64 bits</p><a class="bt usar" href="https://github.com/anisiogoulart72/arkitetus/releases/download/v1.0.0/ARKITETUS-1.0.0.AppImage">Baixar AppImage</a><a class="nota-link" href="https://github.com/anisiogoulart72/arkitetus/releases/download/v1.0.0/arkitetus_1.0.0_amd64.deb">ou o .deb (Ubuntu, Debian, Mint)</a></div>
       <div class="plat surge d2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20" fill="none" stroke="currentColor" stroke-width="2"/></svg><h3>Navegador</h3><p>Edge ou Chrome, sem instalar</p><a class="bt usar" href="/app/">Abrir agora</a></div>
     </div>
     <p class="aviso">Os seus projetos ficam no seu computador. A internet é usada só para o login e para o Render com IA.</p>

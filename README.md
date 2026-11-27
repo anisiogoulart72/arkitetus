@@ -87,12 +87,12 @@ Português (Brasil), inglês e espanhol, com o manual completo nas três.
 
 ## Download
 
-> **No navegador, já:** [www.arkitetus.com.br/app](https://www.arkitetus.com.br/app/). Os instaladores ficarão aqui, em **[Releases](../../releases)**.
+> **No navegador:** [www.arkitetus.com.br/app](https://www.arkitetus.com.br/app/). **Instaladores:** em **[Releases](../../releases/latest)**.
 
 | Sistema | Arquivo | Situação |
 |---|---|---|
-| Windows 10 e 11 (64 bits) | `ARKITETUS-Setup.exe` | em breve |
-| Linux (64 bits) | `ARKITETUS.AppImage` · `arkitetus.deb` | em breve |
+| Windows 10 e 11 (64 bits) | [`ARKITETUS-Setup-1.0.0.exe`](https://github.com/anisiogoulart72/arkitetus/releases/download/v1.0.0/ARKITETUS-Setup-1.0.0.exe) | **1.0.0** |
+| Linux (64 bits) | [`AppImage`](https://github.com/anisiogoulart72/arkitetus/releases/download/v1.0.0/ARKITETUS-1.0.0.AppImage) · [`.deb`](https://github.com/anisiogoulart72/arkitetus/releases/download/v1.0.0/arkitetus_1.0.0_amd64.deb) | **1.0.0** |
 | Navegador (Edge ou Chrome) | [www.arkitetus.com.br/app](https://www.arkitetus.com.br/app/) | **no ar** |
 
 ## Requisitos
