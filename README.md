@@ -17,6 +17,7 @@
 <p align="center">
   <img alt="Gratuito" src="https://img.shields.io/badge/uso-gratuito-2e7d32">
   <img alt="Windows" src="https://img.shields.io/badge/Windows-10%20%7C%2011-1f5f8b">
+  <img alt="Mac" src="https://img.shields.io/badge/Mac-.dmg-1f5f8b">
   <img alt="Linux" src="https://img.shields.io/badge/Linux-AppImage%20%7C%20.deb-1f5f8b">
   <img alt="Navegador" src="https://img.shields.io/badge/navegador-Edge%20%7C%20Chrome-1f5f8b">
   <img alt="Situação" src="https://img.shields.io/badge/navegador-no%20ar-2e7d32">
@@ -87,17 +88,18 @@ Português (Brasil), inglês e espanhol, com o manual completo nas três.
 
 ## Download
 
-> **No navegador:** [www.arkitetus.com.br/app](https://www.arkitetus.com.br/app/). **Instaladores:** em **[Releases](../../releases/latest)**.
+> **No navegador:** [www.arkitetus.com.br/app](https://www.arkitetus.com.br/app/). **Instaladores:** em **[Releases](../../releases/latest)**. Como instalar, passo a passo: **[www.arkitetus.com.br/instalar.html](https://www.arkitetus.com.br/instalar.html)**.
 
-| Sistema | Arquivo | Situação |
+| Sistema | Arquivo (na [versão mais nova](../../releases/latest)) | Como instalar |
 |---|---|---|
-| Windows 10 e 11 (64 bits) | [`ARKITETUS-Setup-1.0.0.exe`](https://github.com/anisiogoulart72/arkitetus/releases/download/v1.0.0/ARKITETUS-Setup-1.0.0.exe) | **1.0.0** |
-| Linux (64 bits) | [`AppImage`](https://github.com/anisiogoulart72/arkitetus/releases/download/v1.0.0/ARKITETUS-1.0.0.AppImage) · [`.deb`](https://github.com/anisiogoulart72/arkitetus/releases/download/v1.0.0/arkitetus_1.0.0_amd64.deb) | **1.0.0** |
-| Navegador (Edge ou Chrome) | [www.arkitetus.com.br/app](https://www.arkitetus.com.br/app/) | **no ar** |
+| Windows 10 e 11 (64 bits) | `ARKITETUS-Setup-….exe` | [passo a passo](https://www.arkitetus.com.br/instalar.html#windows) |
+| Mac (Apple M1 a M4 e Intel, macOS 11 ou mais novo) | `ARKITETUS-…-mac.dmg` | [passo a passo](https://www.arkitetus.com.br/instalar.html#mac) |
+| Linux (64 bits) | `arkitetus_…_amd64.deb` (Ubuntu, Mint, Debian) ou `ARKITETUS-….AppImage` | [passo a passo](https://www.arkitetus.com.br/instalar.html#linux) |
+| Navegador (Edge ou Chrome) | [www.arkitetus.com.br/app](https://www.arkitetus.com.br/app/) | sem instalar |
 
 ## Requisitos
 
-- **Windows** 10 ou 11, 64 bits; ou **Linux** 64 bits (Ubuntu 22.04 ou mais novo, Debian 12, Mint 21).
+- **Windows** 10 ou 11, 64 bits; **Mac** com macOS 11 ou mais novo (Apple ou Intel); ou **Linux** 64 bits (Ubuntu 22.04 ou mais novo, Debian 12, Mint 21).
 - 8 GB de memória (16 GB para projetos grandes), placa de vídeo com WebGL 2.
 - Internet para o primeiro login (depois funciona alguns dias sem ela) e para o Render com IA.
 
