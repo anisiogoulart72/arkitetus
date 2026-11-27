@@ -1,0 +1,1 @@
+import{gerarVista as t,registrarPadroesPat as i,registrarEsquadriasDaBiblioteca as g}from"./nucleo.mjs";self.onmessage=({data:a})=>{const{id:e,modelo:s,spec:o}=a;try{i(s?.padroesPat),g(s?.blocos2d),self.postMessage({id:e,res:t(s,o)})}catch(r){self.postMessage({id:e,erro:String(r?.message??r)})}};

@@ -1,0 +1,1985 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARKITETUS</title>
+<style>
+  :root {
+    --bg:#ececeb; --painel:#fff; --borda:#d5d5d0; --tinta:#141412; --sutil:#6d6d66;
+    --acento:#1f5f8b; --papel:#fff; --hachura:#dcdcda; --grade:#eeeeec; --alerta:#c0392b;
+    --cruz:rgba(40,40,38,.72);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:#161619; --painel:#1f1f23; --borda:#33333a; --tinta:#e9e9e5; --sutil:#9b9b95;
+      --acento:#6db3e2; --papel:#232329; --hachura:#3a3a42; --grade:#2a2a31; --alerta:#e8705e;
+      --cruz:rgba(225,225,220,.78);
+    }
+  }
+  /* o tema escolhido no menu Tela: "escuro" vale mesmo com o sistema claro */
+  :root[data-theme="dark"] {
+    --bg:#161619; --painel:#1f1f23; --borda:#33333a; --tinta:#e9e9e5; --sutil:#9b9b95;
+    --acento:#6db3e2; --papel:#232329; --hachura:#3a3a42; --grade:#2a2a31; --alerta:#e8705e;
+    --cruz:rgba(225,225,220,.78);
+  }
+  * { box-sizing:border-box; }
+  /* OBRIGATORIO: sem isto, qualquer regra com `display` vence o atributo `hidden`
+     da folha do navegador. Foi assim que o painel cinza (display:flex) ficou por
+     cima do canvas e o desenho virou uma tela morta. */
+  [hidden] { display:none !important; }
+  html, body { height:100%; }
+  body { margin:0; background:var(--bg); color:var(--tinta);
+         font:13px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;
+         display:flex; flex-direction:column; overflow:hidden; }
+
+  header { display:flex; align-items:center; gap:7px; flex-wrap:wrap;
+           padding:8px 12px; background:var(--painel); border-bottom:1px solid var(--borda); }
+  .marca { font-weight:700; letter-spacing:.06em; font-size:14px; }
+  .marca span { color:var(--acento); }
+  header button { padding:5px 9px; }
+  .arquivo { color:var(--sutil); font-size:12px; max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .arquivo.alterado { color:var(--tinta); font-weight:600; }
+  .sep { width:1px; height:22px; background:var(--borda); }
+  button, select, input { font:inherit; color:var(--tinta); }
+  button { padding:5px 10px; border:1px solid var(--borda); background:var(--bg);
+           border-radius:6px; cursor:pointer; white-space:nowrap; }
+  button:hover { border-color:var(--acento); }
+  button:disabled { opacity:.45; cursor:default; border-color:var(--borda); }
+  button.on { background:var(--acento); color:#fff; border-color:var(--acento); }
+  input, select { padding:4px 6px; border:1px solid var(--borda); border-radius:5px;
+                  background:var(--painel); }
+  input[type=color] { padding:1px 2px; height:28px; cursor:pointer; }
+  label.inl { display:flex; align-items:center; gap:5px; color:var(--sutil); white-space:nowrap; }
+  kbd { font:600 10px/1 ui-monospace,Consolas,monospace; padding:2px 4px; margin-left:4px;
+        border:1px solid var(--borda); border-radius:3px; color:var(--sutil); background:var(--painel); }
+  button.on kbd { color:#fff; border-color:rgba(255,255,255,.55); background:transparent; }
+  button.on.inativo { opacity:.5; }
+  select.curto { width:auto; padding:4px 2px; }
+
+  /* menu suspenso do topo (osnap) */
+  .menu { position:relative; }
+  .menu > summary { list-style:none; padding:5px 10px; border:1px solid var(--borda); background:var(--bg);
+                    border-radius:6px; cursor:pointer; user-select:none; }
+  .menu > summary::-webkit-details-marker { display:none; }
+  .menu[open] > summary { border-color:var(--acento); }
+  .menu-corpo { position:absolute; top:calc(100% + 6px); left:0; z-index:30; width:250px; padding:10px 12px;
+                background:var(--painel); border:1px solid var(--borda); border-radius:8px;
+                box-shadow:0 6px 22px rgba(0,0,0,.16); }
+  .menu-corpo.menu-form { display:grid; grid-template-columns:1fr; gap:4px; width:220px; }
+  .menu-corpo.menu-form label { font-size:12px; color:var(--sutil); margin-top:4px; }
+  .menu-corpo.menu-form select { width:100%; }
+  #menuTela .menu-corpo, #menuGrade .menu-corpo { left:auto; right:0; }
+
+  /* janela flutuante das layers */
+  .flutuante { position:fixed; top:64px; left:calc(50% - 250px); width:500px; max-width:calc(100vw - 24px);
+               max-height:calc(100vh - 110px); display:flex; flex-direction:column; z-index:25;
+               background:var(--painel); border:1px solid var(--borda); border-radius:10px;
+               box-shadow:0 12px 40px rgba(0,0,0,.28); }
+  .flut-topo { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:7px 10px 7px 14px;
+               border-bottom:1px solid var(--borda); cursor:move; user-select:none; touch-action:none; }
+  .flut-topo button { padding:2px 8px; }
+  .flut-corpo { padding:8px 14px 14px; overflow-y:auto; }
+  .flut-corpo h5 { margin:12px 0 6px; font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--sutil); font-weight:600; }
+  .flut-corpo .lin { display:flex; gap:6px; align-items:center; margin-bottom:6px; }
+  .flut-corpo .lin select, .flut-corpo .lin input[type=text] { flex:1; min-width:0; }
+  .flut-corpo .dica { margin-top:8px; }
+  table.layers { width:100%; border-collapse:collapse; }
+  /* quantitativos: números à direita, total em negrito */
+  table.quant { width:100%; border-collapse:collapse; font-size:12px; margin-bottom:2px; }
+  .quant-rolo { max-width:100%; overflow-x:auto; }
+  .quant-rolo table.quant { width:auto; min-width:100%; }
+  .quant-rolo table.quant th, .quant-rolo table.quant td { white-space:nowrap; }
+  table.quant th { font-size:11px; font-weight:600; color:var(--sutil); text-align:left; padding:3px 6px; border-bottom:1px solid var(--borda); }
+  table.quant td { padding:3px 6px; border-top:1px solid var(--borda); }
+  table.quant .n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  table.quant tfoot td { font-weight:600; border-top:2px solid var(--borda); }
+  table.layers th { font-size:11px; font-weight:600; color:var(--sutil); text-align:left; padding:2px 4px; }
+  table.layers td { padding:2px 4px; border-top:1px solid var(--borda); }
+  table.layers td.c, table.layers th.c { text-align:center; width:48px; }
+  /* janela das Informações do Projeto */
+  table.info { width:100%; border-collapse:collapse; }
+  table.info th { font-size:11px; font-weight:600; color:var(--sutil); text-align:left; padding:2px 4px; }
+  table.info td { padding:1px 2px; border-top:1px solid var(--borda); }
+  table.info td:first-child { width:42%; }
+  table.info input { width:100%; border-color:transparent; background:transparent; }
+  table.info input:focus { border-color:var(--acento); background:var(--painel); }
+  table.info tr.ativo td { background:rgba(31,111,209,.10); }
+  .info-botoes { display:flex; gap:6px; align-items:center; padding:8px 14px; border-top:1px solid var(--borda); }
+  table.layers td.n { color:var(--sutil); text-align:right; width:40px; font-variant-numeric:tabular-nums; }
+  table.layers input[type=text] { width:100%; }
+  table.layers tr.oculta input[type=text] { color:var(--sutil); }
+  table.layers button { padding:1px 7px; }
+  table.niveis tr.ativo td { background:color-mix(in srgb, var(--acento) 12%, transparent); }
+  table.niveis td:nth-child(2) { width:110px; } table.niveis td:nth-child(3) { width:90px; }
+  /* o nome não encolhe quando entram os botões Ir, Referência e ✕ (09/10: "Tér" no lugar de "Térreo");
+     a janela cresce para caber a tabela, até a largura da tela */
+  table.niveis td:first-child input[type=text] { min-width:140px; }
+  table.niveis td button { white-space:nowrap; }
+  #janelaNiveis { width:640px; left:calc(50% - 320px); }
+  /* (10/11) RENDERIZAR COM IA: à esquerda o pedido em cartões, à direita o palco (a imagem, o Comparar) e a galeria por perspectiva */
+  #janelaIA { width:min(1180px, calc(100vw - 24px)); left:max(12px, calc(50% - 590px)); top:52px; max-height:calc(100vh - 64px);
+              /* (20/11, pedido dele) a janela se redimensiona pelo canto, e o miolo acompanha; Tela cheia ocupa o navegador inteiro */
+              height:min(calc(80vh + 42px), 822px); resize:both; overflow:hidden; min-width:560px; min-height:380px; max-width:100vw; }
+  #janelaIA .flut-corpo { padding:0; overflow:hidden; display:flex; flex:1 1 auto; min-height:0; }
+  #janelaIA .ia-app { height:auto; }
+  #janelaIA.ia-cheia { left:0 !important; top:0 !important; width:100vw !important; height:100vh !important; max-width:none; max-height:none; border-radius:0; resize:none; }
+  #iaTopo .ia-topo-bts { display:flex; gap:4px; }
+  .ia-app { display:grid; grid-template-columns:330px 1fr; flex:1 1 auto; min-height:0; height:min(80vh, 780px); width:100%; }
+  @media (max-width:820px) { .ia-app { grid-template-columns:1fr; height:auto; overflow:auto; } }
+  .ia-lado { overflow:auto; padding:12px; border-right:1px solid var(--borda); background:color-mix(in srgb, var(--painel) 92%, var(--tinta) 8%); display:flex; flex-direction:column; gap:10px; }
+  .ia-servico { display:flex; align-items:center; gap:8px; font-size:12px; color:var(--sutil); }
+  .ia-servico-nome { flex:1; min-width:0; font-weight:600; color:var(--tinta); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .ia-ponto { width:9px; height:9px; border-radius:50%; flex:none; background:#9b9b95; }
+  .ia-ponto.ok { background:#2e9d5b; } .ia-ponto.teste { background:#3b82c4; } .ia-ponto.aviso { background:#d99a1e; } .ia-ponto.fora { background:#c0392b; }
+  .ia-cartao { background:var(--painel); border:1px solid var(--borda); border-radius:10px; padding:10px 12px; display:flex; flex-direction:column; gap:8px; }
+  .ia-cartao h6 { margin:0; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--sutil); display:flex; justify-content:space-between; }
+  .ia-cartao h6 b { color:var(--acento); letter-spacing:0; }
+  .ia-cartao h6.ia-sub { margin-top:4px; }
+  .ia-cartao label { display:flex; flex-direction:column; gap:4px; font-size:12px; }
+  .ia-cartao textarea { width:100%; resize:vertical; font:inherit; font-size:12px; box-sizing:border-box; border:1px solid var(--borda); border-radius:6px; padding:6px 8px; background:var(--painel); color:var(--tinta); }
+  .ia-estilos { display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; }
+  #janelaIA .ia-estilos button.on, #janelaIA .ia-segmento button:not(.on), #janelaIA .ia-estilos button { background:none; }
+  .ia-estilos button { display:flex; flex-direction:column; align-items:stretch; gap:4px; padding:3px; border:2px solid transparent; border-radius:9px; background:none; cursor:pointer; }
+  .ia-estilos button.on { border-color:var(--acento); }
+  .ia-estilos button:hover .ia-amostra { filter:brightness(1.06); }
+  .ia-amostra { display:block; height:42px; border-radius:6px; box-shadow:inset 0 0 0 1px rgba(0,0,0,.08); }
+  .ia-est-nome { font-size:11px; line-height:1.15; text-align:center; color:var(--tinta); }
+  .ia-link { align-self:flex-start; background:none; border:none; padding:0; color:var(--acento); font-size:12px; cursor:pointer; text-decoration:underline; }
+  .ia-chave-liga { flex-direction:row !important; align-items:center; gap:8px !important; cursor:pointer; position:relative; }
+  .ia-chave-liga input { position:absolute; opacity:0; width:1px; height:1px; }
+  .ia-trilho { flex:none; width:32px; height:18px; border-radius:9px; background:var(--borda); position:relative; transition:background .15s; }
+  .ia-trilho::after { content:""; position:absolute; top:2px; left:2px; width:14px; height:14px; border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.3); transition:left .15s; }
+  .ia-chave-liga input:checked + .ia-trilho { background:var(--acento); }
+  .ia-chave-liga input:checked + .ia-trilho::after { left:16px; }
+  .ia-chave-liga input:focus-visible + .ia-trilho { outline:2px solid var(--acento); outline-offset:2px; }
+  .ia-fixo { padding:6px 8px; border-radius:7px; background:color-mix(in srgb, var(--acento) 8%, transparent); }
+  .ia-soltar small { color:var(--sutil); }
+  .ia-ref { display:flex; gap:8px; align-items:flex-start; }
+  .ia-ref img { width:96px; height:auto; flex:none; border-radius:6px; border:1px solid var(--borda); }
+  .ia-ref > div { display:flex; flex-direction:column; align-items:flex-start; gap:3px; min-width:0; font-size:12px; }
+  .ia-ref b { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .ia-alerta { margin:0; font-size:12px; color:var(--tinta); background:color-mix(in srgb, #f2a600 16%, var(--painel)); border:1px solid color-mix(in srgb, #f2a600 45%, var(--borda)); border-radius:8px; padding:6px 10px; }
+  .ia-segmento { display:grid; grid-template-columns:repeat(4, 1fr); border:1px solid var(--borda); border-radius:8px; overflow:hidden; }
+  .ia-segmento button { border:none; border-radius:0; background:none; padding:6px 0; font-weight:600; cursor:pointer; color:var(--tinta); }
+  .ia-segmento button + button { border-left:1px solid var(--borda); }
+  .ia-segmento button.on { background:var(--acento); color:#fff; }
+  /* (11/11) as luzes acesas: fichas que ligam e desligam; o Ampliar: a faixa embaixo da barra do palco */
+  .ia-seg-res { grid-template-columns:repeat(3, 1fr); }
+  .ia-luzes { display:flex; flex-wrap:wrap; gap:5px; }
+  .ia-luzes button { border:1px solid var(--borda); border-radius:999px; background:none; padding:4px 10px; font-size:12px; cursor:pointer; color:var(--tinta); }
+  .ia-luzes button.on { background:color-mix(in srgb, #f2b200 22%, var(--painel)); border-color:#d99a1e; font-weight:600; }
+  .ia-luzes button.on::before { content:'●'; color:#f2b200; margin-right:5px; }
+  .ia-dica-luz { margin-top:4px; }
+  /* (13/11) o VÍDEO: o painel embaixo da barra, o vídeo no palco e a miniatura com o ▶ */
+  .ia-video { flex:none; display:flex; flex-direction:column; gap:6px; padding:8px 10px; border:1px solid var(--borda); border-radius:10px; background:var(--painel); }
+  .ia-v-linha { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  .ia-v-rot { font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--sutil); font-weight:600; }
+  .ia-v-campo { display:flex; flex-direction:column; gap:2px; font-size:12px; flex:1 1 200px; }
+  .ia-video input[type=text] { width:100%; }
+  .ia-video .ia-segmento small, #iaModCartao .ia-segmento small { font-weight:400; opacity:.75; }
+  .ia-palco > video { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#000; }
+  .ia-mini-video { position:relative; flex:none; display:inline-block; }
+  .ia-mini-video i { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:28px; height:28px; border-radius:50%; background:rgba(0,0,0,.6); color:#fff; font-style:normal; font-size:13px; display:flex; align-items:center; justify-content:center; pointer-events:none; }
+  .ia-ampliar { flex:none; display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:8px 10px; border:1px solid var(--borda); border-radius:10px; background:var(--painel); }
+  .ia-ampliar button { border:1px solid var(--borda); border-radius:8px; background:none; padding:6px 12px; font-weight:600; cursor:pointer; color:var(--tinta); }
+  .ia-ampliar button:not(:disabled):hover { border-color:var(--acento); }
+  .ia-ampliar button small { font-weight:400; color:var(--sutil); margin-left:4px; }
+  .ia-aviso { display:flex; gap:8px; align-items:flex-start; font-size:12px; padding:8px 10px; border-radius:8px; background:color-mix(in srgb, #d99a1e 14%, var(--painel)); border:1px solid color-mix(in srgb, #d99a1e 45%, var(--borda)); }
+  .ia-gerar { display:flex; align-items:center; justify-content:center; gap:8px; padding:11px 14px; border:none; border-radius:10px; font-size:15px; font-weight:700; color:#fff; cursor:pointer;
+              background:linear-gradient(135deg, #2b6cb0 0%, #6b46c1 100%); box-shadow:0 4px 14px rgba(75,70,180,.35); transition:transform .1s, box-shadow .1s, filter .1s; }
+  .ia-gerar:hover:not([disabled]) { filter:brightness(1.08); box-shadow:0 6px 18px rgba(75,70,180,.45); }
+  .ia-gerar:active:not([disabled]) { transform:translateY(1px); }
+  .ia-gerar[disabled] { opacity:.65; cursor:wait; }
+  .ia-seg2 { grid-template-columns:1fr 1fr; }
+  .ia-seg2 button { font-weight:600; font-size:12px; padding:7px 4px; }
+  .ia-soltar { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; text-align:center; min-height:84px; padding:10px; border:2px dashed var(--borda); border-radius:9px; cursor:pointer; font-size:12px; color:var(--sutil); }
+  .ia-soltar b { color:var(--acento); font-size:13px; }
+  .ia-soltar img { max-width:100%; max-height:120px; border-radius:6px; }
+  .ia-soltar:hover, .ia-soltar.ia-sobre, .ia-palco.ia-sobre { border-color:var(--acento); background:color-mix(in srgb, var(--acento) 8%, transparent); }
+  .ia-soltar:focus-visible { outline:2px solid var(--acento); outline-offset:2px; }
+  .ia-mascara { position:absolute; cursor:crosshair; touch-action:none; }
+  .ia-retoque { flex:none; display:flex; flex-direction:column; gap:8px; padding:10px 12px; border:1px solid color-mix(in srgb, #e22e2e 40%, var(--borda)); border-radius:10px; background:color-mix(in srgb, #e22e2e 5%, var(--painel)); }
+  .ia-retoque textarea { width:100%; box-sizing:border-box; resize:vertical; font:inherit; font-size:13px; border:1px solid var(--borda); border-radius:6px; padding:6px 8px; background:var(--painel); color:var(--tinta); }
+  .ia-ret-linha { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .ia-seg3 { grid-template-columns:repeat(4, auto); }
+  .ia-seg3 button { padding:5px 12px; font-size:12px; }
+  .ia-tam { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--sutil); }
+  .ia-tam input { width:110px; accent-color:#e22e2e; }
+  .ia-cores { display:flex; gap:6px; }
+  .ia-cor { width:24px; height:24px; border-radius:50%; border:2px solid var(--painel); background:var(--cor); box-shadow:0 0 0 1px var(--borda); cursor:pointer; padding:0; position:relative; }
+  .ia-cor.on { box-shadow:0 0 0 2px var(--cor); transform:scale(1.12); }
+  .ia-cor.tem::after { content:''; position:absolute; right:-3px; top:-3px; width:8px; height:8px; border-radius:50%; background:var(--tinta); border:1px solid var(--painel); }
+  .ia-cor-lista { display:flex; flex-direction:column; gap:5px; }
+  .ia-cor-linha { display:grid; grid-template-columns:12px 64px 1fr; align-items:center; gap:8px; font-size:12px; color:var(--sutil); }
+  .ia-cor-linha i { width:12px; height:12px; border-radius:50%; background:var(--cor); }
+  .ia-cor-linha.on span { color:var(--tinta); font-weight:600; }
+  .ia-cor-linha input { min-width:0; font:inherit; font-size:13px; border:1px solid var(--borda); border-left:3px solid var(--cor); border-radius:6px; padding:5px 8px; background:var(--painel); color:var(--tinta); }
+  .ia-gerar-p { padding:8px 14px; font-size:14px; flex:1; }
+  .ia-pe { position:sticky; bottom:-12px; margin:auto -12px -12px; padding:10px 12px 12px; display:flex; flex-direction:column; gap:8px; background:color-mix(in srgb, var(--painel) 92%, var(--tinta) 8%); border-top:1px solid var(--borda); }
+  .ia-custo, .ia-nota { margin:0; font-size:11px; color:var(--sutil); line-height:1.35; }
+  .ia-erro { margin:0; font-size:12px; color:#b3261e; background:color-mix(in srgb, #b3261e 10%, var(--painel)); border:1px solid color-mix(in srgb, #b3261e 35%, var(--borda)); border-radius:8px; padding:8px 10px; }
+  .ia-linha { display:flex; gap:6px; } .ia-linha button { flex:1; }
+  .ia-icone { display:inline-flex; align-items:center; gap:6px; background:none; border:1px solid var(--borda); border-radius:7px; padding:4px 9px; font-size:12px; cursor:pointer; color:var(--tinta); }
+  .ia-icone:hover { border-color:var(--acento); color:var(--acento); }
+  #janelaIA .ia-icone.on { background:var(--acento); border-color:var(--acento); color:#fff; }
+  .ia-servico .ia-icone span { display:none; }
+  .ia-palco-area { display:flex; flex-direction:column; min-width:0; min-height:0; padding:12px; gap:10px; }
+  .ia-barra { display:flex; align-items:center; gap:10px; min-height:30px; }
+  .ia-titulo { flex:1; min-width:0; font-size:12px; color:var(--sutil); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .ia-titulo b { color:var(--tinta); font-size:13px; }
+  .ia-acoes { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px; }
+  .ia-palco { position:relative; flex:1 1 auto; min-height:220px; border-radius:12px; overflow:hidden; display:flex; align-items:center; justify-content:center;
+              background:repeating-conic-gradient(color-mix(in srgb, var(--borda) 40%, transparent) 0 25%, transparent 0 50%) 0 0 / 22px 22px, color-mix(in srgb, var(--painel) 85%, var(--tinta) 15%); }
+  .ia-palco > img, .ia-antes img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+  .ia-antes { position:absolute; inset:0; }
+  .ia-divisa { position:absolute; top:0; bottom:0; width:2px; margin-left:-1px; background:#fff; box-shadow:0 0 6px rgba(0,0,0,.5); pointer-events:none; }
+  .ia-divisa-barra { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize; }
+  .ia-marca { position:absolute; top:10px; font-size:11px; font-weight:700; color:#fff; background:rgba(0,0,0,.55); padding:3px 8px; border-radius:999px; pointer-events:none; }
+  .ia-marca-a { left:10px; } .ia-marca-d { right:10px; }
+  .ia-vazio { display:flex; flex-direction:column; align-items:center; gap:8px; color:var(--sutil); text-align:center; padding:20px; }
+  .ia-vazio svg { opacity:.55; }
+  .ia-vazio b { color:var(--tinta); font-size:14px; }
+  .ia-espera { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+               background:color-mix(in srgb, var(--painel) 70%, transparent); backdrop-filter:blur(3px); font-size:13px; }
+  .ia-espera span { color:var(--sutil); font-variant-numeric:tabular-nums; }
+  .ia-giro { width:38px; height:38px; border-radius:50%; border:4px solid color-mix(in srgb, var(--acento) 25%, transparent); border-top-color:var(--acento); animation:ia-gira .9s linear infinite; }
+  @keyframes ia-gira { to { transform:rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .ia-giro { animation-duration:3s; } }
+  .ia-galeria[hidden] { display:none; }
+  .ia-galeria { flex:none; max-height:150px; overflow:auto; display:flex; flex-direction:column; gap:6px; }
+  .ia-grupo h6 { margin:0 0 4px; font-size:11px; letter-spacing:.04em; text-transform:uppercase; color:var(--sutil); }
+  .ia-miniaturas { display:flex; gap:8px; overflow-x:auto; padding-bottom:2px; }
+  .ia-miniaturas img { flex:none; width:132px; height:80px; object-fit:cover; border-radius:8px; border:2px solid transparent; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,.15); transition:transform .1s; }
+  .ia-miniaturas img:hover { transform:translateY(-1px); }
+  .ia-miniaturas img.on { border-color:var(--acento); }
+  .ia-marca-nome { margin-left:6px; font-weight:800; letter-spacing:.12em; font-size:12px; background:linear-gradient(135deg, #2b6cb0 0%, #6b46c1 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lateral button.primario { background:var(--acento); color:#fff; border-color:var(--acento); font-weight:600; }
+  .padroes { display:grid; grid-template-columns:auto 1fr auto 1fr; gap:5px 8px; align-items:center; color:var(--sutil); font-size:12px; }
+
+  main { flex:1; display:flex; min-height:0; }
+  .lateral { flex-shrink:0; background:var(--painel); padding:12px; overflow-y:auto; }
+  #ferramentas { width:218px; border-right:1px solid var(--borda); overflow-x:hidden; }
+  #painel { width:290px; border-left:1px solid var(--borda); }
+  /* (09/11) a coluna da direita: o NAVEGADOR (Mapa de Projeto, Livro de Leiautes) em cima do painel, como as paletas
+     empilhadas do Archicad; o desenho não perde largura */
+  .col-direita { display:flex; flex-direction:column; flex-shrink:0; min-height:0; border-left:1px solid var(--borda); background:var(--painel); width:290px; position:relative; }
+  .col-direita #painel { flex:1; min-height:0; border-left:0; width:auto; }
+  /* (01/11) a LARGURA da coluna do Navegador: arrastar a borda esquerda */
+  .col-alca { position:absolute; left:-3px; top:0; bottom:0; width:6px; cursor:ew-resize; z-index:3; }
+  .col-alca:hover, .col-alca.arrastando { background:rgba(31,111,209,.25); }
+  /* (01/11) o selecionado só se edita pela Infobox e pela janela Definições, não no painel */
+  #painel.sel-nas-definicoes #secSelecao:not(:has(#props .acao-tela)) { display:none; }
+  /* (01/11) só os comandos que USAM O DESENHO (furar, tirar furo, editar um degrau, lados do telhado) ficam
+     no painel com o selecionado; na janela Definições eles somem (o desenho fica travado enquanto ela está aberta) */
+  #painel.sel-nas-definicoes #secSelecao > h3 { display:none; }
+  #painel.sel-nas-definicoes #props > :not(.acao-tela) { display:none; }
+  #defCorpo #props .acao-tela { display:none; }
+  .navegador { display:flex; flex-direction:column; height:240px; min-height:0; flex-shrink:0; border-bottom:1px solid var(--borda); position:relative; font-size:12.5px; }
+  .navegador[hidden] { display:none; }
+  .navegador.recolhido { height:auto !important; }
+  .navegador.recolhido > :not(.nav-topo) { display:none; }
+  .nav-topo { display:flex; align-items:center; gap:4px; padding:4px 6px 4px 4px; border-bottom:1px solid var(--borda); background:rgba(0,0,0,.04); }
+  .nav-titulo { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--sutil); font-weight:600; flex:1; }
+  .nav-recolher { border:0; background:transparent; padding:0 4px; font-size:11px; color:var(--sutil); }
+  .nav-abas { display:flex; gap:2px; }
+  .nav-abas button { display:inline-flex; padding:3px 5px; background:transparent; border:1px solid transparent; }
+  .nav-abas button.on { background:rgba(31,111,209,.15); border-color:rgba(31,111,209,.4); }
+  .nav-abas svg, .nav-arvore svg { width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.3; stroke-linejoin:round; stroke-linecap:round; flex-shrink:0; }
+  .nav-abas .rot { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .nav-nome { padding:3px 8px; font-weight:600; font-size:12px; border-bottom:1px solid var(--borda); }
+  .nav-arvore { list-style:none; margin:0; padding:2px 0; overflow:auto; flex:1; min-height:0; outline:none; }
+  .nav-arvore li { display:flex; align-items:center; gap:4px; padding:2px 6px 2px 4px; white-space:nowrap; cursor:default; user-select:none; }
+  .nav-arvore li:hover { background:rgba(31,111,209,.07); }
+  .nav-arvore li.sel { background:rgba(31,111,209,.20); }
+  .nav-arvore li.ativo .rot { font-weight:600; color:var(--acento); }
+  .nav-arvore .seta { width:12px; text-align:center; font-size:10px; color:var(--sutil); cursor:pointer; flex-shrink:0; }
+  .nav-arvore .rot { overflow:hidden; text-overflow:ellipsis; }
+  .nav-arvore .nav-mais { margin-left:6px; padding:0 5px; font-size:11px; line-height:15px; min-width:0; border-radius:3px; flex-shrink:0; }
+  .nav-arvore li:not(:hover):not(.sel) .nav-mais { opacity:.55; }
+  .nav-arvore li.padrao .rot { font-weight:600; text-decoration:underline; text-underline-offset:2px; }
+  .nav-arvore li.solta { background:rgba(31,111,209,.28); outline:1px solid var(--acento); outline-offset:-1px; }
+  .nav-arvore li.solta-antes { box-shadow:inset 0 2px 0 var(--acento); }
+  .nav-arvore li.solta-depois { box-shadow:inset 0 -2px 0 var(--acento); }
+  .menu-nav { position:fixed; z-index:40; display:flex; flex-direction:column; min-width:220px; padding:4px 0; background:var(--painel); border:1px solid var(--borda); border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,.25); }
+  .menu-nav[hidden] { display:none; }
+  .menu-nav button { text-align:left; border:0; border-radius:0; background:none; padding:5px 14px; font-size:13px; }
+  .menu-nav button:hover { background:rgba(31,111,209,.14); }
+  .nav-props { display:flex; flex-direction:column; gap:4px; padding:4px 6px 6px; border-top:1px solid var(--borda); flex-shrink:0; font-size:12px; }
+  .nav-props[hidden] { display:none; }
+  .nav-props .np-tit { font-weight:600; color:var(--sutil); font-size:11px; }
+  .nav-props .np-linha { display:flex; gap:4px; }
+  .nav-props .np-linha input { flex:1; min-width:0; font-size:12px; padding:2px 4px; }
+  .nav-props .np-linha input.np-id { flex:0 0 44px; }
+  .nav-props select { font-size:12px; padding:1px 3px; width:100%; }
+  .nav-props button { padding:2px 8px; font-size:12px; }
+  .janela-leiaute label { display:block; margin-top:6px; }
+  .janela-leiaute label.chk { display:flex; align-items:center; gap:6px; }
+  .janela-leiaute label input[type=text], .janela-leiaute label select, .janela-leiaute > .flut-corpo > details input#ldIdValor { width:100%; box-sizing:border-box; }
+  .janela-leiaute table input { width:100%; box-sizing:border-box; }
+  .janela-leiaute table.def-rev { width:100%; }
+  .janela-leiaute .linha-bt select { flex:1; min-width:0; }
+  .def-sec { border:1px solid var(--borda); border-radius:6px; margin-top:8px; }
+  .def-sec > summary { padding:4px 8px; font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.03em; background:rgba(120,125,130,.14); cursor:pointer; user-select:none; }
+  .def-sec-corpo { padding:4px 10px 10px; }
+  .def-linha { display:flex; gap:16px; flex-wrap:wrap; }
+  .def-margens { display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; }
+  .def-duas { display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start; }
+  .def-previa { margin:2px 0 0; padding:3px 6px; border:1px solid var(--borda); border-radius:4px; font-size:12px; line-height:1.35; }
+  .def-pontos { display:grid; grid-template-columns:repeat(3, 18px); gap:5px; }
+  .def-pontos button { width:18px; height:18px; min-width:0; padding:0; border-radius:50%; }
+  .def-pontos button.on { background:var(--acento); border-color:var(--acento); }
+  .nav-rodape { display:flex; flex-wrap:wrap; gap:4px; padding:4px 6px; border-top:1px solid var(--borda); }
+  .nav-rodape select { font-size:12px; padding:1px 3px; max-width:130px; }
+  .nav-rodape [hidden], .nav-rodape[hidden] { display:none; }
+  .nav-arvore .marca { width:14px; text-align:center; cursor:pointer; flex-shrink:0; color:var(--acento); }
+  .nav-arvore .nav-renomear { flex:1; min-width:60px; font-size:12px; padding:0 3px; }
+  .nav-arvore .vazio { color:var(--sutil); font-style:italic; white-space:normal; }
+  .nav-rodape button { padding:2px 5px; font-size:12px; }
+  .nav-alca { position:absolute; left:0; right:0; bottom:-3px; height:6px; cursor:ns-resize; z-index:2; }
+  .lateral h3 { margin:0 0 8px; font-size:11px; text-transform:uppercase; letter-spacing:.08em;
+                color:var(--sutil); font-weight:600; }
+  .lateral h4 { margin:12px 0 6px; font-size:12.5px; color:var(--tinta); }
+  .lateral h5 { margin:14px 0 6px; font-size:11px; text-transform:uppercase; letter-spacing:.05em;
+                color:var(--sutil); font-weight:600; }
+  .lateral section { margin-bottom:16px; }
+  #ferramentas h3 { margin-top:14px; }
+  #ferramentas h3:first-child { margin-top:0; }
+  .ferr { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:5px; }
+  .ferr button { min-width:0; overflow:hidden; }
+  .ferr .f-nome { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+  /* (09/11) a INTERFACE no jeito do Archicad: a faixa dos menus, a barra fina com ícones, a fileira da edição e os
+     grupos da caixa de ferramentas com a faixa de título (que abre e fecha) */
+  .menubar { display:flex; align-items:center; gap:10px; padding:0 10px; height:28px; background:var(--painel); border-bottom:1px solid var(--borda); flex-shrink:0; }
+  .menubar .marca { font-size:12.5px; }
+  .menus { display:flex; align-items:stretch; height:100%; }
+  .menus > button { border:0; border-radius:0; background:transparent; padding:0 10px; font-size:13px; height:100%; color:var(--tinta); }
+  .menus > button:hover, .menus > button.aberto { background:rgba(31,111,209,.13); }
+  .menubar .arquivo { margin-left:auto; }
+  .menu-drop { position:fixed; z-index:1000; min-width:250px; background:var(--painel); border:1px solid var(--borda); box-shadow:0 6px 18px rgba(0,0,0,.18); padding:4px 0; border-radius:3px; }
+  .menu-drop button { display:grid; grid-template-columns:20px minmax(0,1fr) auto 14px; align-items:center; gap:6px; width:100%; text-align:left; border:0; border-radius:0; background:transparent; padding:4px 10px 4px 6px; font-size:13px; color:var(--tinta); }
+  .menu-drop button:hover, .menu-drop button.sub-aberto { background:rgba(31,111,209,.15); }
+  .menu-drop button:disabled { opacity:.45; }
+  .menu-drop .tecla { color:var(--sutil); font-size:12px; padding-left:18px; }
+  .menu-drop .marcado { text-align:center; font-size:12px; }
+  .menu-drop .sub { color:var(--sutil); text-align:right; }
+  .menu-drop hr { border:0; border-top:1px solid var(--borda); margin:4px 8px; }
+  header { padding:4px 10px !important; gap:5px !important; }
+  header .bt-ico { display:inline-flex; align-items:center; justify-content:center; padding:4px 6px; }
+  header .bt-ico svg, .barra-edicao .f-ico { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  header .bt-ico .rot { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .barra-edicao { display:flex; flex-wrap:wrap; align-items:center; gap:2px; padding:3px 10px; background:var(--painel); border-bottom:1px solid var(--borda); flex-shrink:0; }
+  .barra-edicao[hidden] { display:none; }
+  .barra-edicao button { display:inline-flex; align-items:center; gap:5px; padding:3px 8px; font-size:12.5px; background:transparent; border:1px solid transparent; }
+  .barra-edicao button:hover { border-color:var(--borda); background:rgba(31,111,209,.07); }
+  .barra-edicao button.on { background:var(--destaque, #1f5f8b); color:#fff; }
+  .barra-edicao .f-ico { display:inline-block; }
+  .barra-edicao kbd { opacity:.55; font-size:10.5px; }
+  /* a INFOBOX (09/11, etapa 3): os ajustes principais do selecionado ou da ferramenta, numa linha só (altura fixa: o desenho não pula) */
+  .infobox { display:flex; align-items:center; gap:10px; height:32px; box-sizing:border-box; padding:0 10px; background:var(--painel); border-bottom:1px solid var(--borda); flex-shrink:0; overflow:hidden; white-space:nowrap; font-size:12px; }
+  .infobox[hidden] { display:none; }
+  .ib-icone { display:inline-flex; cursor:default; }
+  .ib-icone svg { width:20px; height:20px; display:block; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  .ib-nome { font-weight:600; color:var(--tinta); min-width:84px; }
+  .ib-campos { display:flex; align-items:center; gap:12px; flex:0 1 auto; min-width:0; overflow:hidden; }
+  .ib-campo { display:inline-flex; align-items:center; gap:4px; color:var(--sutil); max-width:260px; }
+  .ib-campo > span { overflow:hidden; text-overflow:ellipsis; }
+  .ib-campo input[type=text] { width:62px; padding:2px 5px; font-size:12px; }
+  .ib-campo select { max-width:150px; padding:1px 3px; font-size:12px; }
+  .ib-campo input[type=color] { width:34px; height:22px; padding:1px; }
+  .ib-vazio { color:var(--sutil); font-style:italic; }
+  .ib-rapida { flex-shrink:0; width:26px; height:24px; padding:0; display:inline-flex; align-items:center; justify-content:center; }
+  .ib-rapida[hidden] { display:none; }
+  .ib-rapida svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round; }
+  .infobox .ib-def { margin-left:4px; padding:2px 10px; font-size:12px; flex-shrink:0; }
+  .fundo-modal { position:fixed; inset:0; z-index:24; background:rgba(0,0,0,.16); }
+  .fundo-modal[hidden] { display:none; }
+  .janela-def { width:460px; left:calc(50% - 230px); top:72px; }
+  .janela-def .flut-corpo { padding:10px 16px 14px; flex:1 1 auto; min-height:0; overflow-y:auto; }
+  .janela-def > .flut-topo, .janela-def > .info-botoes { flex-shrink:0; }
+  #defCorpo #secSelecao > h3 { display:none; }
+  /* (01/11) as seções da janela Definições, como no Archicad: a faixa cinza com a setinha abre e fecha */
+  .def-secao { margin:0 -16px 3px; }
+  .def-cab { display:flex; align-items:center; gap:7px; width:100%; border:0; border-radius:0; background:rgba(0,0,0,.08); padding:5px 12px;
+             font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--tinta); text-align:left; cursor:pointer; }
+  .def-cab:hover { background:rgba(0,0,0,.13); }
+  .def-cab .seta { display:inline-block; width:10px; font-size:10px; transition:transform .12s; }
+  .def-secao.fechada .def-cab .seta { transform:rotate(-90deg); }
+  .def-cont { padding:8px 16px 6px; }
+  .def-secao.fechada .def-cont { display:none; }
+  .def-titulo-oculto { display:none !important; }
+  .janela-def .flut-corpo > section { margin-bottom:0; }
+  /* a janela das HACHURAS .pat (09/11, etapa 6) */
+  .janela-pat { width:520px; left:calc(50% - 260px); top:80px; }
+  .pat-lista { display:flex; flex-direction:column; gap:4px; max-height:46vh; overflow-y:auto; }
+  .pat-item { display:flex; align-items:center; gap:10px; padding:3px 4px; border-bottom:1px solid var(--borda); }
+  .pat-amostra svg { display:block; border:1px solid var(--borda); background:#fff; }
+  .pat-nome { flex:1; min-width:0; font-size:12px; }
+  .janela-pat select { font-size:12px; }
+  /* (13/11) os TIPOS DE LINHA: o botão com a amostra, a lista que abre dele e a janela Linhas (como a do Archicad) */
+  .sel-oculto { display:none !important; }
+  .bt-linha { display:flex; flex-direction:column; align-items:flex-start; gap:1px; width:100%; min-width:120px; padding:3px 18px 3px 6px; position:relative; text-align:left; font-size:12px; color:var(--texto); background:var(--campo, #fff); }
+  .bt-linha .amostra-linha { display:block; color:var(--texto); max-width:100%; }
+  .bt-linha-nome { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+  .bt-linha-seta { position:absolute; right:5px; top:50%; transform:translateY(-50%); font-size:10px; color:var(--sutil); }
+  .ib-campo .bt-linha { min-width:150px; padding-top:1px; padding-bottom:1px; }
+  .pop-linhas { position:fixed; z-index:2000; width:320px; display:flex; flex-direction:column; background:var(--painel, #fff); color:var(--texto); border:1px solid var(--borda); border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,.25); padding:6px; }
+  .pop-linhas input { width:100%; margin-bottom:6px; }
+  .pop-linhas-lista { overflow-y:auto; flex:1 1 auto; min-height:0; }
+  .pop-linha { display:flex; align-items:center; gap:8px; padding:3px 6px; cursor:pointer; font-size:12px; border-radius:3px; }
+  .pop-linha:hover { background:var(--realce, rgba(31,95,139,.12)); }
+  .pop-linha.on { background:#1f5f8b; color:#fff; }
+  .pop-linha.on .amostra-linha { color:#fff; }
+  .pop-linha .amostra-linha { flex:none; color:var(--texto); }
+  .pop-linhas-pe { border-top:1px solid var(--borda); margin-top:6px; padding-top:6px; display:flex; justify-content:flex-end; }
+  .janela-linhas { width:1040px; left:calc(50% - 520px); top:60px; display:flex; flex-direction:column; max-height:calc(100vh - 80px); }
+  #janelaLinhas[hidden] { display:none; }
+  .ln-corpo { display:flex; gap:12px; padding:10px 14px; min-height:0; flex:1 1 auto; overflow:hidden; }
+  .ln-esq { width:400px; flex:none; display:flex; flex-direction:column; min-height:0; }
+  .ln-esq > input { width:100%; margin-bottom:6px; }
+  .ln-cab { display:grid; grid-template-columns:128px 1fr 80px; font-size:11.5px; border-bottom:1px solid var(--borda); padding:2px 4px; }
+  .ln-cab span[data-lnord] { cursor:pointer; user-select:none; }
+  .ln-cab span.on { font-weight:600; }
+  .ln-lista { overflow-y:auto; flex:1 1 auto; min-height:180px; max-height:52vh; border:1px solid var(--borda); }
+  .ln-item { display:grid; grid-template-columns:128px 1fr 80px; align-items:center; padding:2px 4px; font-size:12px; cursor:pointer; }
+  .ln-item:hover { background:var(--realce, rgba(31,95,139,.12)); }
+  .ln-item.on { background:#1f5f8b; color:#fff; }
+  .ln-item .amostra-linha { display:block; color:var(--texto); }
+  .ln-item.on .amostra-linha { color:#fff; }
+  .ln-bts { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
+  .ln-dir { flex:1 1 auto; min-width:0; overflow-y:auto; }
+  .ln-dir > label { display:block; font-size:12px; }
+  .ln-dir > label input { width:100%; }
+  #lnSvg { display:block; width:100%; height:auto; border:1px solid var(--borda); background:#fff; touch-action:none; }
+  #lnSvg .ln-fundo { fill:#fff; }
+  #lnSvg .ln-traco { stroke:#111; stroke-width:1.4; fill:none; }
+  #lnSvg .ln-regua { stroke:#555; stroke-width:1; }
+  #lnSvg .ln-num { font-size:10px; fill:#333; font-family:sans-serif; }
+  #lnSvg .ln-band { cursor:ew-resize; }
+  #lnSvg .ln-band line { stroke:#111; stroke-width:1; }
+  #lnSvg .ln-band.preta rect { fill:#111; stroke:#111; }
+  #lnSvg .ln-band.branca rect { fill:#fff; stroke:#111; }
+  #lnSvg .ln-band.on line { stroke:#1f5f8b; stroke-width:1.6; }
+  #lnSvg .ln-band.on.preta rect { fill:#1f5f8b; stroke:#1f5f8b; }
+  #lnSvg .ln-band.on.branca rect { stroke:#1f5f8b; }
+  #lnSvg .ln-band rect.ln-pega { fill:transparent !important; stroke:none !important; }
+  .ln-campos { display:grid; grid-template-columns:auto 110px auto 1fr; gap:6px 8px; align-items:center; margin-top:10px; font-size:12px; }
+  .ln-linha { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-top:8px; font-size:12px; }
+  .ln-escala { margin-top:12px; display:flex; flex-direction:column; gap:4px; font-size:12px; }
+  .ln-nova { margin-top:8px; padding:8px; border:1px solid var(--borda); border-radius:6px; background:var(--fundo2, rgba(0,0,0,.03)); font-size:12px; }
+  .ln-nova label { display:block; }
+  .ln-nova input[type=text] { width:100%; }
+  .ln-pe { display:flex; justify-content:flex-end; gap:8px; padding:10px 14px; border-top:1px solid var(--borda); }
+  /* a janela COMPOSTOS (09/11, etapa 5) */
+  /* (02/11) o Gestor da Biblioteca e o Salvar Seleção como */
+  .janela-bib { width:1080px; left:calc(50% - 540px); top:56px; }
+  #janelaBiblioteca[hidden] { display:none; }
+  .janela-bib > .flut-corpo { padding:0; overflow:hidden; display:flex; flex-direction:column; min-height:0; flex:1 1 auto; }
+  .bib-abas { display:flex; gap:2px; padding:10px 14px 0; border-bottom:1px solid var(--borda); flex:none; }
+  .bib-abas button { border:1px solid transparent; border-bottom:0; border-radius:6px 6px 0 0; background:transparent; color:var(--sutil); padding:6px 14px; margin-bottom:-1px; font-size:12.5px; }
+  .bib-abas button:hover { color:var(--tinta); border-color:transparent; }
+  .bib-abas button.on { background:var(--painel); color:var(--tinta); font-weight:600; border-color:var(--borda); border-bottom:1px solid var(--painel); }
+  .bib-intro { margin:14px 16px 8px; color:var(--sutil); font-size:12.5px; }
+  .bib-libs { margin:0 16px; border:1px solid var(--borda); border-radius:8px; overflow:hidden; }
+  .bib-lib { display:grid; grid-template-columns:26px minmax(0,1fr) 120px 74px 74px; gap:10px; align-items:center; width:100%; text-align:left; background:transparent; border:0; border-bottom:1px solid var(--borda); border-radius:0; padding:11px 14px; }
+  .bib-lib:last-child { border-bottom:0; }
+  .bib-lib.on { background:color-mix(in srgb, var(--acento) 11%, transparent); color:inherit; }
+  .bib-lib .bib-ic { width:22px; height:22px; }
+  .bib-tit { margin:18px 16px 6px; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--sutil); font-weight:600; }
+  .bib-passos { margin:0 16px 16px; padding:0; list-style:none; counter-reset:passo; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+  .bib-passos li { counter-increment:passo; position:relative; padding:10px 12px 10px 42px; border:1px solid var(--borda); border-radius:8px; font-size:12.5px; line-height:1.4; }
+  .bib-passos li::before { content:counter(passo); position:absolute; left:11px; top:10px; width:22px; height:22px; border-radius:50%; background:var(--acento); color:#fff; font-weight:600; font-size:12px; display:flex; align-items:center; justify-content:center; }
+  .bib-grade { display:grid; grid-template-columns:206px minmax(0,1fr) 278px; flex:1 1 auto; height:min(510px, calc(100vh - 322px)); min-height:240px; }
+  .bib-arvore { padding:10px; border-right:1px solid var(--borda); overflow:auto; display:flex; flex-direction:column; gap:2px; min-height:0; }
+  .bib-arvore input { width:100%; box-sizing:border-box; flex:none; }
+  .bib-arvore input[type=search] { margin-bottom:8px; }
+  .bib-no { display:flex; align-items:center; gap:7px; width:100%; flex:none; text-align:left; background:transparent; border:0; border-radius:5px; padding:5px 7px 5px 22px; font-size:12.5px; }
+  .bib-no.raiz { padding-left:7px; font-weight:600; }
+  .bib-no span { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .bib-no i { font-style:normal; font-size:11px; color:var(--sutil); font-weight:400; }
+  .bib-no:hover { background:rgba(127,127,127,.12); }
+  .bib-no.on { background:color-mix(in srgb, var(--acento) 15%, transparent); color:inherit; }
+  .bib-ic { flex:none; width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.2; stroke-linejoin:round; stroke-linecap:round; opacity:.75; }
+  .bib-nova { flex:none; margin-top:6px; background:transparent; border:1px dashed var(--borda); color:var(--sutil); font-size:12px; padding:4px 8px; }
+  .bib-meio { display:flex; flex-direction:column; min-width:0; min-height:0; }
+  .bib-barra { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px 8px; flex:none; }
+  .bib-barra .cp-filtro { margin:0; }
+  .bib-alterna { display:inline-flex; flex:none; border:1px solid var(--borda); border-radius:6px; overflow:hidden; }
+  .bib-alterna button { border:0; border-radius:0; padding:2px 9px; font-size:11.5px; background:var(--painel); }
+  .bib-alterna button.on { background:var(--acento); color:#fff; }
+  .bib-lista { flex:1 1 auto; min-height:0; overflow:auto; padding:0 12px 12px; }
+  .bib-pasta { font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--sutil); padding:8px 2px 5px; font-weight:600; }
+  .bib-lista.icones .bib-itens { display:grid; grid-template-columns:repeat(auto-fill,minmax(122px,1fr)); gap:8px; }
+  .bib-item { text-align:left; background:var(--painel); border:1px solid var(--borda); border-radius:8px; padding:0; color:inherit; overflow:hidden; }
+  .bib-item:hover { border-color:var(--acento); }
+  .bib-item.on, .bib-item.on:hover { background:color-mix(in srgb, var(--acento) 10%, var(--painel)); border-color:var(--acento); box-shadow:0 0 0 1px var(--acento); color:inherit; }
+  .bib-fig { display:block; background:#f7f7f4; }
+  .bib-fig svg { display:block; width:100%; height:100%; }
+  .bib-lista.icones .bib-fig { height:82px; padding:5px; box-sizing:border-box; border-bottom:1px solid var(--borda); }
+  .bib-txt { display:block; min-width:0; }
+  .bib-txt b { display:block; font-size:12.5px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .bib-lib .bib-txt b { font-size:13px; }
+  .bib-txt small { display:block; color:var(--sutil); font-size:11px; font-weight:400; line-height:1.35; }
+  .bib-lista.icones .bib-txt { padding:6px 8px 7px; }
+  .bib-lista.icones .bib-col { display:none; }
+  .bib-lista.icones .bib-item { position:relative; }
+  .bib-uso { font-size:11px; color:var(--sutil); }
+  .bib-uso.tem { color:var(--acento); font-weight:600; }
+  .bib-lista.icones .bib-uso { position:absolute; top:5px; right:6px; color:#555; }
+  .bib-lista.icones .bib-uso:not(.tem) { display:none; }
+  .bib-lista.icones .bib-uso.tem { color:#1f5f8b; background:#fff; border-radius:8px; padding:0 5px; border:1px solid #cfd8df; }
+  .bib-lista.lista .bib-item { display:grid; grid-template-columns:48px minmax(0,1fr) 150px 34px; gap:10px; align-items:center; width:100%; border-radius:0; border-width:0 0 1px; padding:4px 6px; }
+  .bib-lista.lista .bib-item.on { box-shadow:none; border-color:var(--borda); }
+  .bib-lista.lista .bib-fig { height:36px; border:1px solid var(--borda); border-radius:4px; }
+  .bib-col { font-size:11.5px; color:var(--sutil); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .bib-vazio { max-width:520px; margin:26px auto; text-align:center; }
+  .bib-vazio b { font-size:14px; }
+  .bib-vazio p { margin:6px 0 12px; color:var(--sutil); font-size:12.5px; }
+  .bib-vazio .bib-passos { display:block; margin:0; text-align:left; }
+  .bib-vazio .bib-passos li { margin-bottom:8px; }
+  .bib-info { border-left:1px solid var(--borda); padding:12px; overflow:auto; min-height:0; }
+  .bib-info .bl { display:block; margin-bottom:8px; font-size:12px; color:var(--sutil); }
+  .bib-info .bl input, .bib-info .bl select { display:block; width:100%; box-sizing:border-box; margin-top:3px; color:var(--tinta); }
+  .bib-prev { position:relative; height:126px; background:#f7f7f4; border:1px solid var(--borda); border-radius:8px; margin-bottom:10px; padding:8px; box-sizing:border-box; }
+  .bib-prev > svg { display:block; width:100%; height:100%; }
+  .bib-prev .bib-alterna { position:absolute; right:7px; bottom:7px; }
+  .bib-dados { display:grid; grid-template-columns:auto minmax(0,1fr); gap:3px 10px; margin:0 0 10px; font-size:12px; }
+  .bib-dados dt { color:var(--sutil); }
+  .bib-dados dd { margin:0; text-align:right; }
+  .bib-como { margin:0 0 10px; padding:8px 10px; border-left:3px solid var(--acento); background:color-mix(in srgb, var(--acento) 8%, transparent); border-radius:0 6px 6px 0; font-size:12px; line-height:1.4; }
+  .bib-acoes { position:sticky; bottom:-12px; margin:0 -12px -12px; padding:8px 12px 12px; background:var(--painel); border-top:1px solid var(--borda); display:flex; flex-direction:column; gap:6px; }
+  .bib-acoes button { width:100%; }
+  /* (18/11) a barra de ferramentas e o rodapé: os botões do mesmo tamanho, com ícone, alinhados */
+  .bib-comandos { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 18px; padding:8px 14px; border-bottom:1px solid var(--borda); background:color-mix(in srgb, var(--borda) 18%, var(--painel)); flex:none; }
+  .bib-comandos button, .bib-rodape button { display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 11px; font-size:12px; border-radius:6px; white-space:nowrap; line-height:1; }
+  .bib-comandos .bt-ic { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:1.3; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+  .bib-do-item { padding-left:14px; border-left:1px solid var(--borda); }
+  .bib-do-item button:disabled { opacity:.45; }
+  .bib-rodape { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 14px; border-top:1px solid var(--borda); flex:none; }
+  .bib-rodape .bib-grupo { flex:none; }
+  .bib-rodape #bibOk { margin-left:8px; min-width:84px; justify-content:center; }
+  .bib-lib .bib-txt small { white-space:normal; }
+  .bib-lib .bib-col { white-space:nowrap; }
+  .bib-grupo { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  .bib-grupo[hidden] { display:none; }
+  .bib-rot { font-size:11px; color:var(--sutil); margin-right:2px; }
+  .bib-perigo:hover:not(:disabled) { border-color:var(--alerta); color:var(--alerta); }
+  .bib-comandos button:disabled { opacity:.45; cursor:default; }
+  .bib-estado { flex:1 1 auto; min-width:0; font-size:11.5px; color:var(--sutil); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  /* (02/11) as janelas Sobre e Sair, no centro da tela, e a tela de programa encerrado */
+  .fundo-aviso { position:fixed; inset:0; z-index:70; background:rgba(0,0,0,.35); }
+  .janela-aviso { position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); z-index:71; width:440px; max-width:calc(100vw - 32px); max-height:calc(100vh - 32px); overflow:auto; box-sizing:border-box; padding:22px 24px 18px; background:var(--painel); color:var(--tinta); border:1px solid var(--borda); border-radius:10px; box-shadow:0 16px 48px rgba(0,0,0,.35); }
+  .fundo-aviso[hidden], .janela-aviso[hidden], .tela-encerrado[hidden] { display:none; }
+  .janela-sobre h2, .tela-encerrado h2 { margin:0; font-size:28px; font-weight:700; letter-spacing:.01em; }
+  .janela-sobre h2 span, .tela-encerrado h2 span { color:var(--acento); }
+  .sobre-oque { margin:6px 0 16px; color:var(--sutil); font-size:13px; line-height:1.45; }
+  .sobre-dados { display:grid; grid-template-columns:auto minmax(0,1fr); gap:8px 16px; margin:0; padding:14px 0; border-top:1px solid var(--borda); border-bottom:1px solid var(--borda); font-size:13px; }
+  .sobre-dados dt { color:var(--sutil); }
+  .sobre-dados dd { margin:0; line-height:1.4; overflow-wrap:anywhere; }
+  .sobre-dados a { color:var(--acento); }
+  .sair-texto { margin:0 0 6px; font-size:14px; font-weight:600; line-height:1.4; overflow-wrap:anywhere; }
+  .aviso-botoes { display:flex; justify-content:flex-end; gap:8px; margin-top:16px; }
+  .tela-encerrado { position:fixed; inset:0; z-index:200; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; background:var(--bg); color:var(--tinta); text-align:center; padding:16px; }
+  .tela-encerrado p { margin:6px 0 0; font-size:14px; }
+  /* (27/11) a tela da conta, por cima de tudo */
+  .tela-conta { position:fixed; inset:0; z-index:210; display:flex; align-items:center; justify-content:center; padding:16px; box-sizing:border-box; overflow:auto;
+    background:radial-gradient(1200px 600px at 20% 0%, rgba(31,95,139,.25), transparent 60%), radial-gradient(900px 500px at 100% 100%, rgba(255,138,122,.15), transparent 60%), var(--bg); color:var(--tinta); }
+  .tela-conta[hidden], .conta-form[hidden], .conta-msg[hidden], .conta-link[hidden] { display:none; }
+  .conta-reenviar { display:block; margin:8px auto 0; }
+  .conta-cartao { width:380px; max-width:100%; box-sizing:border-box; padding:28px 28px 20px; background:var(--painel); border:1px solid var(--borda); border-radius:14px; box-shadow:0 20px 60px rgba(0,0,0,.25); }
+  .conta-cartao h2 { margin:0; font-size:30px; font-weight:700; letter-spacing:.01em; text-align:center; }
+  .conta-cartao h2 span { color:var(--acento); }
+  .conta-sub { margin:6px 0 18px; text-align:center; color:var(--sutil); font-size:13px; line-height:1.45; }
+  .conta-abas { display:flex; gap:0; margin-bottom:14px; border:1px solid var(--borda); border-radius:8px; overflow:hidden; }
+  .conta-abas button { flex:1 1 0; border:0; border-radius:0; padding:8px 0; background:transparent; }
+  .conta-abas button.on { background:var(--acento); color:#fff; }
+  .conta-form { display:flex; flex-direction:column; gap:10px; }
+  .conta-form label:not(.chk) { display:flex; flex-direction:column; gap:4px; font-size:12.5px; color:var(--sutil); }
+  .conta-form input[type=email], .conta-form input[type=password], .conta-form input[type=text] { width:100%; box-sizing:border-box; padding:8px 10px; font-size:14px; }
+  .conta-form .chk { font-size:12.5px; }
+  .conta-form a { color:var(--acento); }
+  .conta-principal { margin-top:4px; padding:9px 0; font-size:14px; font-weight:600; justify-content:center; }
+  .conta-link { align-self:center; border:0; background:none; color:var(--acento); font-size:12.5px; padding:2px 4px; cursor:pointer; }
+  .conta-link:hover { text-decoration:underline; }
+  .conta-msg { margin:12px 0 0; padding:9px 11px; border-radius:8px; font-size:13px; line-height:1.4; background:rgba(31,95,139,.1); border:1px solid rgba(31,95,139,.3); }
+  .conta-msg.erro { background:rgba(192,57,43,.1); border-color:rgba(192,57,43,.4); color:var(--alerta, #c0392b); }
+  .conta-nota { margin:14px 0 0; font-size:11.5px; color:var(--sutil); text-align:center; line-height:1.4; }
+  .fundo-modal.fundo-acima { z-index:55; }
+  .janela-def.com-editor { width:min(940px, calc(100vw - 32px)); left:max(16px, calc(50% - 470px)); }
+  .def-abas { padding:8px 16px 0; margin-bottom:0; }
+  #defEditor[hidden], #defCorpo[hidden], #defAbas[hidden], #defAplicar[hidden] { display:none; }
+  .def-editor .ee-corpo { padding:6px 0 0; }
+  .def-aplicar { display:flex; gap:14px; align-items:center; flex-wrap:wrap; padding-bottom:8px; border-bottom:1px solid var(--borda); }
+  .piso-lista { display:flex; flex-direction:column; gap:8px; margin-top:8px; max-height:320px; overflow:auto; }
+  .piso-lista label { display:flex; gap:8px; align-items:flex-start; }
+  .janela-acima { z-index:56 !important; }
+  .cortar-lista { display:flex; flex-direction:column; gap:6px; margin-top:8px; max-height:260px; overflow:auto; }
+  .janela-editor-esq { width:min(940px, calc(100vw - 32px)); left:max(16px, calc(50% - 470px)); top:60px; max-height:calc(100vh - 80px); display:flex; flex-direction:column; }
+  .janela-editor-esq[hidden] { display:none; }
+  .ee-corpo { display:flex; gap:14px; padding:10px 12px; min-height:0; overflow:auto; flex-wrap:wrap; }
+  .ee-desenho { flex:1 1 380px; min-width:0; }
+  .ee-elev { position:relative; height:min(440px, calc(100vh - 260px)); min-height:240px; background:var(--papel); border:1px solid var(--borda); border-radius:4px; }
+  #eeSvg { position:absolute; inset:0; width:100%; height:100%; touch-action:none; cursor:pointer; }
+  #eeSvg rect, #eeSvg line { vector-effect:non-scaling-stroke; }
+  .cfg-marco { fill:#c9ccd0; stroke:#333; stroke-width:1.2; }
+  .cfg-vao { fill:#fff; stroke:#333; stroke-width:1; }
+  .cfg-perfil { fill:#dfe1e4; stroke:#333; stroke-width:1; }
+  .cfg-divisor { fill:#c9ccd0; stroke:#333; stroke-width:1; }
+  .cfg-parte { fill:#e6d3bb; stroke:#333; stroke-width:1; }
+  .cfg-parte.cfg-vidro { fill:#cfe7f2; }
+  .cfg-parte.cfg-vazio { fill:#fff; stroke-dasharray:5 4; }
+  .cfg-regua { stroke:#333; stroke-width:.7; pointer-events:none; }
+  .cfg-sob { fill:rgba(255,200,60,.28); stroke:#b98a00; stroke-width:1.4; }
+  .cfg-sel { fill:rgba(255,190,40,.38); stroke:#1f5f8b; stroke-width:2.6; }
+  .cfg-tracejada { stroke:#555; stroke-width:.8; stroke-dasharray:6 4; pointer-events:none; }
+  .ee-paleta { position:absolute; display:flex; gap:2px; padding:3px; background:var(--painel); border:1px solid var(--borda); border-radius:5px; box-shadow:0 2px 6px rgba(0,0,0,.25); }
+  .ee-paleta[hidden] { display:none; }
+  .ee-paleta button { width:36px; height:26px; padding:0; display:flex; align-items:center; justify-content:center; }
+  .ee-lado { flex:1 1 320px; min-width:0; }
+  .ee-lado label:not(.chk) { display:block; margin-bottom:8px; }
+  .ee-lado label:not(.chk) input, .ee-lado label:not(.chk) select { display:block; width:100%; box-sizing:border-box; margin-top:3px; }
+  .ee-abas { display:flex; gap:2px; margin-bottom:10px; flex-wrap:wrap; }
+  .ee-abas button { flex:1 1 auto; font-size:12px; }
+  .ee-abas button.on { background:var(--acento); color:#fff; }
+  [data-eepagina][hidden] { display:none; }
+  .ee-prev3d { height:150px; margin-top:8px; border:1px solid var(--borda); border-radius:4px; background:var(--papel); }
+  #eePrev3d { width:100%; height:100%; display:block; }
+  .janela-salvar { width:480px; left:calc(50% - 240px); top:110px; z-index:45; }
+  .janela-salvar label:not(.chk) { display:block; margin-bottom:8px; }
+  .janela-salvar label:not(.chk) select, .janela-salvar label:not(.chk) input { display:block; width:100%; box-sizing:border-box; margin-top:3px; }
+  /* (26/11) o IFC: a importação com o filtro, os modelos de fora, o cartão do elemento; o Gestor de Classificação */
+  .janela-ifc { width:620px; left:calc(50% - 310px); top:70px; z-index:46; max-height:calc(100vh - 100px); display:flex; flex-direction:column; }
+  .janela-ifc .flut-corpo { overflow:auto; flex:1 1 auto; min-height:0; }
+  .janela-ifc-mod { width:640px; left:auto; right:16px; top:96px; }
+  #janelaIfcExp, #janelaClas { z-index:48; }
+  .ifc-tab td { text-align:left; vertical-align:middle; } .ifc-tab td:first-child { width:22px; } .ifc-tab td:nth-child(3) { text-align:right; width:36px; }
+  .janela-ifc-el { width:380px; right:24px; left:auto; top:90px; z-index:44; max-height:calc(100vh - 140px); display:flex; flex-direction:column; }
+  .janela-ifc-el .flut-corpo { overflow:auto; flex:1 1 auto; min-height:0; }
+  .ifc-discs { display:flex; flex-wrap:wrap; gap:4px 14px; margin:4px 0 6px; }
+  .ifc-disc { display:inline-flex; align-items:center; gap:5px; }
+  .ifc-cor { display:inline-block; width:12px; height:12px; border-radius:3px; border:1px solid rgba(0,0,0,.25); margin-right:5px; vertical-align:-1px; }
+  .ifc-corIn { width:22px; height:18px; padding:0; border:0; background:none; }
+  .ifc-tab { max-height:220px; overflow:auto; border:1px solid var(--borda, #ccc); border-radius:4px; }
+  .ifc-tab table { width:100%; } .ifc-tab td { padding:2px 6px; } .ifc-tab small, .ifc-props small { opacity:.65; }
+  .ifc-tab select { font-size:12px; padding:1px 2px; }
+  .ifc-espera { padding:24px 0; text-align:center; font-weight:600; }
+  .ifc-gestor { display:grid; grid-template-columns:230px minmax(0, 1fr); gap:12px; }
+  .ifc-lista { display:flex; flex-direction:column; gap:4px; }
+  .ifc-lista .sob-item { display:flex; flex-direction:column; align-items:flex-start; text-align:left; }
+  .ifc-lista .sob-item small { opacity:.7; }
+  .ifc-def label:not(.chk) { display:block; margin-bottom:6px; }
+  .ifc-def label:not(.chk) input:not([type=checkbox]):not([type=color]), .ifc-def label:not(.chk) select { display:block; width:100%; box-sizing:border-box; }
+  .ifc-props th { text-align:left; font-weight:600; padding-right:8px; white-space:nowrap; vertical-align:top; }
+  .ifc-props td { word-break:break-word; }
+  .ifc-pset { margin:4px 0; } .ifc-pset summary { cursor:pointer; font-weight:600; }
+  .janela-ifc-el h4 { margin:0 0 6px; display:flex; align-items:center; }
+  .janela-clas { width:820px; left:calc(50% - 410px); top:70px; z-index:46; max-height:calc(100vh - 100px); display:flex; flex-direction:column; }
+  .janela-clas .flut-corpo { overflow:hidden; flex:1 1 auto; min-height:0; display:flex; }
+  .clas-gestor { display:grid; grid-template-columns:minmax(0, 1.15fr) minmax(0, 1fr); gap:12px; width:100%; min-height:0; }
+  .clas-arvore { display:flex; flex-direction:column; min-height:0; gap:6px; }
+  .clas-lista { overflow:auto; flex:1 1 auto; min-height:220px; max-height:calc(100vh - 290px); border:1px solid var(--borda, #ccc); border-radius:4px; }
+  .clas-sis { font-weight:700; padding:4px 6px; background:rgba(0,0,0,.05); position:sticky; top:0; }
+  .clas-item { display:flex; gap:6px; align-items:baseline; width:100%; text-align:left; border:0; background:none; padding:3px 6px; cursor:pointer; }
+  .clas-item small { margin-left:auto; opacity:.6; } .clas-item.pai small { color:#1f5f8b; opacity:1; }
+  .clas-item.on { background:#dbe9f6; color:#14324a; }
+  .clas-def label:not(.chk) { display:block; margin-bottom:6px; }
+  .clas-def label:not(.chk) input, .clas-def label:not(.chk) select { display:block; width:100%; box-sizing:border-box; }
+  .janela-cp { width:920px; left:calc(50% - 460px); top:64px; }
+  /* (01/11) a janela Compostos no jeito da Sobreposição Gráfica */
+  .cp-grade { display:grid; grid-template-columns:285px minmax(0,1fr); gap:12px; align-items:start; }
+  .cp-esq { margin-bottom:0; }
+  .cp-filtro { display:flex; gap:3px; margin-bottom:7px; flex-wrap:wrap; }
+  .cp-filtro button { padding:2px 9px; font-size:12px; border-radius:12px; }
+  .cp-filtro button.on { background:#1f5f8b; border-color:#1f5f8b; color:#fff; font-weight:600; }
+  #cpLista.cp-lista { max-height:430px; }
+  .cp-item { align-items:flex-start; gap:9px; padding:7px 9px; }
+  .cp-item-txt { display:flex; flex-direction:column; gap:1px; flex:1; min-width:0; white-space:normal !important; overflow:visible !important; }
+  .cp-item-txt b { font-size:13px; font-weight:600; }
+  .cp-item.on .cp-item-txt b { color:var(--acento, #1f6fd1); }
+  .cp-item-txt small { font-size:11.5px; color:var(--sutil); font-weight:400; line-height:1.3; }
+  .cp-item-txt .cp-info { font-size:11px; opacity:.85; }
+  .cp-item > .cp-tira { display:flex; flex:none !important; width:30px; height:30px; margin-top:2px; border:1px solid rgba(0,0,0,.35); border-radius:3px; overflow:hidden; }
+  .cp-tira i { display:block; border-right:1px solid rgba(0,0,0,.25); }
+  .cp-tira i:last-child { border-right:0; }
+  .cp-vazio { padding:6px 8px; margin:0; }
+  .cp-dir .sob-caixa h6 .cp-total { margin-left:auto; text-transform:none; letter-spacing:0; font-size:12.5px; color:var(--tinta); font-weight:400; }
+  .cp-usos { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:4px 0 6px; font-size:12.5px; color:var(--sutil); }
+  .cp-usos > span { margin-right:4px; }
+  .cp-chip { display:inline-flex !important; align-items:center; gap:5px; margin:0 !important; padding:3px 10px 3px 7px; border:1px solid var(--borda); border-radius:14px; cursor:pointer; color:var(--tinta) !important; }
+  .cp-chip:has(input:checked) { background:rgba(31,111,209,.12); border-color:rgba(31,111,209,.45); }
+  .cp-noprojeto { margin:2px 0 0; font-size:12px; color:var(--sutil); }
+  .cp-corte { display:flex; height:76px; max-width:540px; border:1.5px solid #333; overflow:hidden; margin:2px 0 3px; background:#fff; }
+  .cp-corte.deitado { flex-direction:column; height:auto; }
+  .cp-faixa { position:relative; flex:none; border-right:1px solid #333; overflow:hidden; }
+  .cp-corte.deitado .cp-faixa { border-right:0; border-bottom:1px solid #333; }
+  .cp-faixa:last-child { border:0; }
+  .cp-faixa svg { display:block; }
+  .cp-faixa b { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); font-size:11px; background:rgba(255,255,255,.88); color:#222; border-radius:8px; padding:0 6px; }
+  .cp-lados { display:flex; justify-content:space-between; max-width:540px; font-size:11px; color:var(--sutil); margin-bottom:8px; }
+  .cp-tab { width:100%; border-collapse:collapse; font-size:12.5px; }
+  .cp-tab th { text-align:left; font-weight:600; color:var(--sutil); padding:3px 4px; border-bottom:1px solid var(--borda); font-size:11.5px; }
+  .cp-tab td { padding:3px 4px; border-bottom:1px solid var(--borda); }
+  .cp-tab tbody tr:hover { background:rgba(31,111,209,.05); }
+  .cp-tab .cp-num { width:18px; color:var(--sutil); text-align:center; }
+  .cp-tab input[type=text] { width:100%; box-sizing:border-box; font-size:12.5px; }
+  .cp-tab td:nth-child(3) input { width:70px; }
+  .cp-trama { display:flex; align-items:center; gap:5px; }
+  .cp-trama svg { flex:none; border:1px solid var(--borda); border-radius:2px; }
+  .cp-tab select { font-size:12px; max-width:140px; }
+  .cp-tab select[data-k="pri"] { max-width:165px; }
+  .cp-tab td:nth-child(2) input { min-width:120px; }
+  .janela-cp { width:1000px; left:calc(50% - 500px); }
+  .cp-tab input[type=color] { width:36px; height:24px; padding:1px; }
+  .cp-bts { white-space:nowrap; }
+  .cp-bts button { padding:1px 6px; }
+  #ferramentas h3.grupo-ferr { display:flex; align-items:center; gap:5px; cursor:pointer; user-select:none; background:rgba(0,0,0,.05); margin:10px -12px 6px; padding:4px 12px; font-size:11px; }
+  #ferramentas h3.grupo-ferr .seta { display:inline-block; transition:transform .12s; font-size:10px; }
+  #ferramentas h3.grupo-ferr.fechado .seta { transform:rotate(-90deg); }
+  #ferramentas .ferr.fechado { display:none; }
+  #ferramentas.recolhida h3.grupo-ferr { font-size:0; padding:0; background:none; margin:8px 2px 7px; }
+  #ferramentas.recolhida h3.grupo-ferr .seta { display:none; }
+  #ferramentas.recolhida .ferr.fechado { display:grid; }
+  /* (04/11) as janelas da Sobreposição Gráfica e dos Acabamentos: caixas numeradas, listas, campos em bloco */
+  .flut-corpo label.bl { display:block; margin:0 0 7px; color:var(--sutil); font-size:12px; }
+  .flut-corpo label.bl input:not([type=color]), .flut-corpo label.bl select { display:block; width:100%; margin-top:2px; box-sizing:border-box; }
+  .flut-corpo label.bl input[type=color] { display:block; width:64px; height:28px; padding:1px; margin-top:2px; }
+  .sob-estado { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:7px 10px; margin-bottom:10px;
+    background:rgba(31,111,209,.07); border:1px solid rgba(31,111,209,.25); border-radius:7px; font-size:12.5px; }
+  .sob-estado .linha-bt { margin:0; }
+  .sob-grade { display:grid; grid-template-columns:230px minmax(0,1fr); gap:10px; }
+  .sob-caixa { border:1px solid var(--borda); border-radius:8px; padding:9px 10px; margin-bottom:10px; background:var(--painel); }
+  .sob-caixa h6 { display:flex; align-items:center; gap:7px; margin:0 0 8px; font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--sutil); }
+  .sob-caixa h6 i { font-style:normal; display:inline-grid; place-items:center; width:18px; height:18px; border-radius:50%; background:var(--destaque, #1f5f8b); color:#fff; font-size:11px; letter-spacing:0; }
+  .sob-caixa h6 select { flex:1; min-width:0; text-transform:none; letter-spacing:0; }
+  .sob-caixa h6 .linha-bt { margin:0; text-transform:none; letter-spacing:0; }
+  .sob-lista { border:1px solid var(--borda); border-radius:6px; max-height:220px; overflow:auto; margin-bottom:6px; }
+  .sob-item { display:flex; align-items:center; gap:7px; width:100%; text-align:left; border:0; border-radius:0; border-bottom:1px solid var(--borda); padding:6px 8px; background:transparent; }
+  .sob-item:last-child { border-bottom:0; }
+  .sob-item.on { background:rgba(31,111,209,.14); font-weight:600; color:var(--tinta, #111); }
+  .sob-caixa h6 button, .sob-caixa h6 select { font-weight:400; font-size:12.5px; }
+  .sob-item > span:not(.sob-amostra) { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .sob-selo { font-size:10.5px; padding:1px 6px; border-radius:9px; background:var(--destaque, #1f5f8b); color:#fff; font-weight:600; }
+  .sob-regra-linha { display:flex; gap:5px; align-items:center; padding:4px 6px; border-bottom:1px solid var(--borda); }
+  .sob-regra-linha:last-child { border-bottom:0; }
+  .sob-regra-linha.on { background:rgba(31,111,209,.10); }
+  .sob-regra-linha .sob-nome { flex:1; min-width:0; text-align:left; border:0; background:transparent; padding:2px 4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .sob-amostra { flex:none; width:16px; height:16px; border:2px solid #9a9a9a; border-radius:3px; box-sizing:border-box; display:inline-grid; place-items:center; font-size:12px; line-height:1; }
+  .sob-oculta { border-color:#999; color:#777; }
+  .sob-add { display:flex; gap:5px; } .sob-add select { flex:1; min-width:0; }
+  .sob-duas { display:grid; grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr); gap:10px; }
+  .sob-bloco { border-left:3px solid rgba(31,111,209,.35); padding-left:9px; }
+  .sob-efeitos { display:grid; grid-template-columns:150px minmax(0,1fr) 64px; gap:6px 10px; align-items:center; }
+  .sob-cor { width:64px; height:28px; padding:1px; }
+  .sob-ajuda { margin-top:2px; } .sob-ajuda summary { cursor:pointer; font-size:12.5px; color:var(--sutil); }
+  .ac-grade { display:grid; grid-template-columns:230px minmax(0,1fr); gap:10px; }
+  .ac-esq .ac-sel { display:none; }
+  .ac-itens { max-height:360px; }
+  .ac-uso { margin:0 0 8px; font-size:12.5px; color:var(--sutil); }
+  .ac-campos { display:grid; grid-template-columns:1fr 1fr; gap:0 12px; }
+  .ac-rodape { padding:2px 2px 8px; }
+  /* (04/11) a barra das ferramentas recolhe para a esquerda: só os ícones (o nome e a tecla no balão do mouse) */
+  #ferramentas .f-ico { display:none; width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  #ferramentas .f-topo { display:flex; justify-content:flex-end; margin:-4px -4px 2px 0; }
+  #ferramentas .f-topo + h3 { margin-top:0; }
+  /* (19/11) a setinha de recolher é um desenho, centrado no botão (o caractere ‹ ficava baixo e de lado) */
+  #ferramentas .f-recolher, #barraSketch .sk-recolher { display:flex; align-items:center; justify-content:center; width:26px; height:22px; padding:0; min-width:0; line-height:0; font-size:0; }
+  .seta-rec { display:block; width:12px; height:12px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+  #ferramentas.recolhida .seta-rec, #barraSketch.recolhida .seta-rec { transform:scaleX(-1); }
+  #ferramentas.recolhida { width:58px; padding:8px 6px; }
+  #ferramentas.recolhida .f-topo { justify-content:center; margin:0 0 6px; }
+  #ferramentas.recolhida h3 { font-size:0; height:0; margin:8px 2px 7px; border-top:1px solid var(--borda); }
+  #ferramentas.recolhida .ferr { grid-template-columns:1fr; gap:4px; }
+  #ferramentas.recolhida .f-nome, #ferramentas.recolhida .ferr kbd { display:none; }
+  #ferramentas.recolhida .f-ico { display:block; margin:0 auto; }
+  #ferramentas.recolhida .ferr button { justify-content:center; padding:6px 0; }
+  .ferr button { text-align:left; display:flex; justify-content:space-between; align-items:center;
+                 padding:5px 6px; font-size:12.5px; }
+  .lateral label:not(.inl):not(.chk) { display:block; margin-bottom:7px; color:var(--sutil); font-size:12px; }
+  .lateral label:not(.inl):not(.chk) input, .lateral label:not(.inl):not(.chk) select,
+  .lateral label:not(.inl):not(.chk) textarea { width:100%; margin-top:2px; }
+  .lateral textarea { font:inherit; color:var(--tinta); padding:4px 6px; border:1px solid var(--borda); border-radius:5px; background:var(--painel); resize:vertical; }
+  .chk { display:flex; align-items:flex-start; gap:6px; margin-bottom:4px; color:var(--sutil); font-size:12px; }
+  .chk input { margin-top:2px; }
+  .dica { color:var(--sutil); font-size:12px; margin:0; }
+  label.desligado { opacity:.55; } label.desligado input { cursor:not-allowed; }
+  p.rot { margin:6px 0 3px; color:var(--sutil); font-size:12px; }
+  .linha-bt { display:flex; gap:6px; flex-wrap:wrap; margin:2px 0 8px; }
+  .linha-bt button { flex:1; font-size:12px; padding:5px 6px; }
+  .linha-bt button.destaque { font-size:14px; padding:10px; font-weight:600; }
+  .lista-templates { display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:6px; margin:4px 0 10px; max-height:260px; overflow:auto; }
+  .lista-templates button { text-align:left; padding:8px 10px; font-size:13px; }
+  /* dois campos lado a lado alinhados pela base: se o titulo de um quebra em duas linhas, as caixas
+     continuam na mesma altura */
+  .dupla { display:grid; grid-template-columns:1fr 1fr; gap:8px; align-items:end; }
+  /* o quadradinho do ponto de referencia (pilar e viga), como no Archicad: a borda e a
+     secao da peca e os nove pontos sao onde ela vem presa ao cursor */
+  .refgrade { display:flex; align-items:center; gap:10px; margin:2px 0 10px; }
+  .refgrade .cx { display:grid; grid-template-columns:repeat(3,12px); grid-template-rows:repeat(3,12px);
+    gap:5px; padding:5px; border:1.5px solid var(--tinta); background:var(--bg); }
+  .refgrade .cx button { width:12px; height:12px; min-width:0; padding:0; border-radius:50%;
+    border:1px solid var(--borda); background:var(--painel); cursor:pointer; }
+  .refgrade .cx button:hover:not(:disabled) { border-color:var(--acento); }
+  .refgrade .cx button.on { background:var(--acento); border-color:var(--acento); box-shadow:0 0 0 2px rgba(31,95,139,.25); }
+  .refgrade .cx button:disabled { opacity:.25; cursor:default; }
+  .refgrade .qual { font-size:11px; color:var(--sutil); line-height:1.35; }
+  .grupo { border-left:2px solid var(--borda); padding-left:9px; margin-top:4px; }
+  #secSelecao { padding-bottom:12px; border-bottom:1px solid var(--borda); }
+  /* a paletinha da aresta (o pet palette do Archicad): aparece ao pegar o meio de um lado */
+  .paleta-giro { position:fixed; z-index:60; width:420px; max-width:calc(100vw - 16px); padding:6px 8px 8px; background:var(--painel); border:1px solid var(--borda); border-radius:8px; box-shadow:0 8px 24px rgba(0,0,0,.25); }
+  .paleta-giro[hidden] { display:none; }
+  .lista-furos { display:flex; flex-direction:column; gap:4px; margin:6px 0 4px; }
+  .janela-baldrame { width:440px; max-width:calc(100vw - 16px); }
+  .janela-baldrame .flut-corpo { max-height:calc(100vh - 160px); overflow:auto; }
+  .lista-furos .lf-linha { border:1px solid var(--borda); border-radius:6px; padding:3px 6px 5px; }
+  .lista-furos .lf-linha:hover { border-color:#e08a1e; box-shadow:inset 0 0 0 1px #e08a1e; }
+  .lista-furos .lf-cab { display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--tinta); }
+  .lista-furos .lf-cab span { flex:1 1 auto; min-width:0; color:var(--sutil); }
+  .lista-furos .lf-tira { padding:0 6px; height:20px; line-height:18px; font-size:11px; }
+  .lista-furos .lf-campos { display:flex; flex-wrap:wrap; align-items:center; gap:4px; margin-top:3px; }
+  .lista-furos .lf-campos select { flex:0 1 auto; min-width:0; width:auto; }
+  .lista-furos .lf-campos input { width:64px; flex:0 0 64px; }
+  .lista-furos .lf-un { font-size:11px; color:var(--sutil); }
+  .paleta-giro .pg-tit { font-size:11px; font-weight:600; color:var(--sutil); text-transform:uppercase; letter-spacing:.03em; margin:4px 0; }
+  .paleta-giro .pg-ops { display:grid; grid-template-columns:repeat(3, 1fr); gap:4px; }
+  .paleta-giro .pg-ops button { display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:3px; padding:5px 4px; font-size:11px; line-height:1.25; text-align:center; min-width:0; white-space:normal; overflow-wrap:anywhere; height:auto; color:var(--tinta); }
+  .paleta-giro .pg-ops button span { display:block; width:100%; }
+  .paleta-giro .pg-tirar { display:flex; gap:4px; flex-wrap:wrap; }
+  .paleta-giro .pg-tirar button { font-size:11.5px; padding:2px 8px; }
+  .paleta-giro button.on { border-color:var(--acento); box-shadow:inset 0 0 0 1px var(--acento); background:rgba(31,111,209,.12); color:var(--tinta); font-weight:600; }
+  #paletaAresta { position:fixed; z-index:60; display:flex; gap:3px; padding:4px;
+    background:var(--painel); border:1px solid var(--borda); border-radius:7px; box-shadow:0 3px 10px rgba(0,0,0,.18); }
+  #paletaAresta button { width:30px; height:28px; padding:0; display:grid; place-items:center; }
+  #paletaAresta button.on { background:var(--acento); color:#fff; border-color:var(--acento); }
+  #paletaAresta button[disabled] { opacity:.35; }
+  #paletaAresta button[hidden] { display:none; }
+  #janelaBorda label { display:block; margin-bottom:8px; } #janelaBorda select { width:100%; }
+  .borda-lado { display:flex; gap:6px; align-items:center; margin-bottom:4px; }
+  .borda-lado span { flex:0 0 96px; font-size:12px; }
+  .borda-lado select { flex:1; min-width:0; }
+  .borda-lado { flex-wrap:wrap; }
+  .borda-lado .calha-lado { flex:1 1 100%; margin-left:102px; }
+  #paletaAresta svg { width:18px; height:14px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  .faixa-ac { display:flex; gap:4px; align-items:center; margin:3px 0; }
+  .faixa-ac select { flex:1 1 auto; min-width:0; }
+  .faixa-ac input { width:52px; flex:0 0 auto; text-align:right; }
+  .faixa-ac button { flex:0 0 auto; padding:2px 6px; }
+  #secProjeto { border-top:1px solid var(--borda); padding-top:10px; }
+  #secProjeto > summary { cursor:pointer; font-size:11px; text-transform:uppercase; letter-spacing:.08em;
+                          color:var(--sutil); font-weight:600; margin-bottom:8px; }
+  /* editor de trama */
+  .trama-topo { display:flex; gap:8px; align-items:center; margin-bottom:6px; }
+  .trama-topo select { flex:1; min-width:0; }
+  .amostra { flex-shrink:0; border:1px solid var(--borda); border-radius:4px; }
+  .cores { display:flex; flex-wrap:wrap; gap:4px; margin:2px 0 8px; }
+  .cores .cor { width:21px; height:21px; padding:0; border-radius:4px; border:1px solid var(--borda); }
+  .cores .cor.on { outline:2px solid var(--acento); outline-offset:1px; }
+
+  .palco { flex:1; display:flex; flex-direction:column; min-width:0; }
+  .barra-abas { display:flex; align-items:center; gap:10px; padding:8px 12px; background:var(--painel);
+                border-bottom:1px solid var(--borda); }
+  #abas { display:flex; gap:6px; overflow-x:auto; flex:1; min-width:0; }
+  #vistaPlanta { flex-shrink:0; font-size:12px; }
+  #abas button { font-size:12px; }
+  .area { flex:1; position:relative; min-height:0; overflow:hidden; }
+  #tela { position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; outline:none; cursor:none; }
+  /* (10/11) a camada de cima: o cursor, os pontos quentes, a prévia e o osnap; o mouse passa por ela */
+  #telaSobre { position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none; }
+  /* cada um na sua camada da placa de vídeo: o que muda num não faz repintar o outro (nem a página em volta) */
+  #tela, #telaSobre { will-change:transform; }
+  #telaSobre[hidden] { display:none; }
+  /* a vista 3D: o mesmo lugar do desenho, com o cursor de agarrar */
+  #tela3d { position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; outline:none; cursor:grab; }
+  #tela3d[hidden] { display:none; }
+  #tela3d.arrastando { cursor:grabbing; }
+  .barra-3d { position:absolute; left:50%; bottom:12px; transform:translateX(-50%); display:flex; align-items:center; gap:2px; padding:4px 6px; width:max-content; max-width:calc(100% - 24px); flex-wrap:wrap; justify-content:center;
+    background:color-mix(in srgb, var(--painel) 90%, transparent); border:1px solid var(--borda); border-radius:8px; box-shadow:0 2px 10px rgba(0,0,0,.18); z-index:6; }
+  .barra-3d[hidden], #gizmo3D[hidden], #pivo3D[hidden] { display:none; }
+  .barra-3d button { padding:3px 8px; font-size:12px; border:0; background:transparent; border-radius:5px; cursor:pointer; color:var(--tinta); }
+  .barra-3d button:hover { background:var(--grade); }
+  .barra-3d button.on { background:var(--acento); color:#fff; }
+  .barra-3d select { font-size:12px; padding:2px 4px; }
+  .barra-3d .sep { width:1px; height:18px; background:var(--borda); margin:0 4px; }
+  #gizmo3D { position:absolute; right:10px; bottom:10px; z-index:6; line-height:0; touch-action:none; }
+  #gizmo3D svg { overflow:visible; }
+  #gizmo3D polygon { fill:#e9eef4; stroke:#5a6675; stroke-width:1; cursor:pointer; }
+  #gizmo3D polygon:hover { fill:#bcd6f0; }
+  #gizmo3D text { font:600 8px system-ui, sans-serif; fill:#2b3440; pointer-events:none; }
+  #tela3dEdicao { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:5; }
+  #popSuperficie { position:fixed; z-index:60; width:320px; padding:10px 12px; background:var(--painel); border:1px solid var(--borda); border-radius:6px; box-shadow:0 4px 16px rgba(0,0,0,.25); }
+  #popSuperficie h5 { margin:0 0 8px; }
+  .sup-linha { display:flex; gap:6px; align-items:flex-end; margin-bottom:6px; }
+  .sup-linha label { flex:1; min-width:0; margin:0; }
+  .sup-linha select { width:100%; box-sizing:border-box; }
+  .sup-linha input[type=color] { width:30px; height:26px; padding:0; flex-shrink:0; }
+  .paleta-3d-malha{position:fixed;z-index:70;display:flex;gap:2px;padding:3px;background:var(--papel,#fff);border:1px solid #9aa0a6;border-radius:5px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.paleta-3d-malha[hidden]{display:none}
+.paleta-3d-malha button{font-size:12px;padding:3px 7px}
+.fav-malhas{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:4px 0}
+.fav-malha{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px;font-size:10.5px;line-height:1.15;white-space:normal;height:auto}
+.fav-malha svg{width:48px;height:36px}
+.mh-tabela{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;max-height:200px;overflow:auto}
+.mh-ponto{display:flex;align-items:center;gap:4px;margin:0}.mh-ponto span{width:22px;font-size:11px;text-align:right;opacity:.7}.mh-ponto input{flex:1;min-width:0}
+.janela-solidos{position:fixed;top:130px;right:330px;width:300px;z-index:60}
+.sol-linha{display:flex;gap:4px;margin-top:4px}.sol-linha button:first-child{flex:1}
+.sol-tipos{display:flex;flex-direction:column;gap:3px}.sol-tipos button{text-align:left}.sol-tipos button.on{background:#1b6ec2;color:#fff;border-color:#1b6ec2}
+.sol-ligacao{display:flex;gap:6px;align-items:center;justify-content:space-between;font-size:12px;padding:2px 0}
+.ib-transfer{width:26px;height:24px;padding:3px;margin-right:2px;border:1px solid var(--borda,#c9ccd1);border-radius:4px;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.ib-transfer svg{width:16px;height:16px;fill:currentColor}
+.ib-transfer:hover{background:rgba(30,110,220,.1)}
+.ib-transfer.on{background:#1b6ec2;color:#fff;border-color:#1b6ec2}
+canvas.cur-captar,#cv.cur-captar{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%231b6ec2' stroke='%23fff' d='M20.7 3.3a3 3 0 0 0-4.2 0l-2.6 2.6-1.1-1.1-2.1 2.1 1.4 1.4-7.5 7.5A3 3 0 0 0 4 18l-1.5 3.5L6 20a3 3 0 0 0 2.2-.6l7.5-7.5 1.4 1.4 2.1-2.1-1.1-1.1 2.6-2.6a3 3 0 0 0 0-4.2z'/%3E%3C/svg%3E") 2 22,crosshair!important}
+canvas.cur-aplicar,#cv.cur-aplicar{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%23c2571b' stroke='%23fff' d='M18.5 2 22 5.5l-1.4 1.4-1-1-2 2 2.2 2.2-1.4 1.4-1-1-8 8H6.5l-3 3-1-1 3-3v-3.4l8-8-1-1 1.4-1.4 2.2 2.2 2-2-1-1z'/%3E%3C/svg%3E") 2 22,crosshair!important}
+.ib-superficie { flex-shrink:0; height:24px; padding:0 8px; font-size:12px; }
+  #gizmo3D circle { cursor:pointer; stroke:#fff; stroke-width:1.5; }
+  #pivo3D { position:absolute; width:14px; height:14px; margin:-7px 0 0 -7px; border:2px solid #fff; border-radius:50%; box-shadow:0 0 0 1.5px #1f5f8b, 0 0 6px rgba(0,0,0,.4); pointer-events:none; z-index:6; }
+  /* (02/11) os Cortes 3D: as abas nos quatro lados, que viram lixeira durante o arrasto */
+  #abasCorte3D { position:absolute; inset:0; pointer-events:none; z-index:6; }
+  #abasCorte3D[hidden], #barraCorte3D[hidden], #chip3D[hidden], #giroPlano3D[hidden], .menu-plano[hidden] { display:none; }
+  #abasCorte3D button { position:absolute; pointer-events:auto; padding:0; min-width:0; background:#e68a2e; border:1px solid #b5661a; border-radius:3px; cursor:grab; touch-action:none; }
+  #abasCorte3D button:hover { background:#f2a24f; }
+  #abasCorte3D [data-lado=esq] { left:0; top:calc(50% - 26px); width:13px; height:52px; }
+  #abasCorte3D [data-lado=dir] { right:0; top:calc(50% - 26px); width:13px; height:52px; }
+  #abasCorte3D [data-lado=cima] { top:0; left:calc(50% - 26px); width:52px; height:13px; }
+  #abasCorte3D [data-lado=baixo] { bottom:0; left:calc(50% - 26px); width:52px; height:13px; }
+  /* durante o arrasto as abas viram latas de lixo: maiores, com o desenho da lata */
+  #abasCorte3D.lixo button { background:#b8341e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5'/%3E%3C/svg%3E") center/22px 22px no-repeat; border-color:#7d2212; box-shadow:0 2px 8px rgba(0,0,0,.3); }
+  #abasCorte3D.lixo button:hover { background-color:#dc4326; }
+  #abasCorte3D.lixo [data-lado=esq], #abasCorte3D.lixo [data-lado=dir] { width:36px; height:64px; top:calc(50% - 32px); }
+  #abasCorte3D.lixo [data-lado=cima], #abasCorte3D.lixo [data-lado=baixo] { width:64px; height:36px; left:calc(50% - 32px); }
+  #tela3d.sobre-plano { cursor:move; }
+  #barraCorte3D, #chip3D, #giroPlano3D { position:absolute; top:52px; left:50%; transform:translateX(-50%); z-index:7; display:flex; gap:6px; align-items:center; padding:5px 8px; background:var(--painel); border:1px solid var(--borda); border-radius:8px; box-shadow:0 3px 10px rgba(0,0,0,.2); font-size:12.5px; }
+  #chip3D { top:auto; bottom:14px; }
+  #giroPlano3D { top:54px; } #giroPlano3D label { display:flex; gap:6px; align-items:center; margin:0; } #giroPlano3D input { width:60px; }
+  .menu-plano { position:fixed; z-index:60; display:flex; flex-direction:column; min-width:230px; background:var(--painel); border:1px solid var(--borda); border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,.25); padding:4px; }
+  .menu-plano button { border:0; background:transparent; text-align:left; padding:5px 10px; font-size:12.5px; border-radius:4px; }
+  .menu-plano button:hover { background:rgba(31,111,209,.12); }
+  .menu-plano button[hidden] { display:none; }
+  #tela3dMedida { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  #tela3dMedida[hidden] { display:none; }
+  /* o SKETCH (31/10): a tela da modelagem livre, com a marca da inferência por cima e a barra das ferramentas */
+  #telaSketch { position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; outline:none; cursor:crosshair; }
+  #telaSketchSobre { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  #telaSketch[hidden], #telaSketchSobre[hidden], #barraSketch[hidden] { display:none; }
+  #barraSketch { position:absolute; left:10px; top:64px; display:flex; flex-direction:column; gap:3px; background:var(--painel);
+    border:1px solid var(--borda, #ccc); border-radius:8px; padding:5px; box-shadow:0 2px 8px rgba(0,0,0,.12); z-index:5; }
+  #barraSketch button { display:flex; justify-content:space-between; gap:10px; min-width:118px; font-size:12px; padding:4px 8px; }
+  #barraSketch button kbd { opacity:.6; font-size:11px; }
+  #barraSketch button.on { background:var(--destaque, #1f5f8b); color:#fff; }
+  /* (03/11) a barra recolhe para a esquerda: só os ícones (o nome e a tecla no balão do mouse); aberta, só os nomes */
+  #barraSketch .sk-ico { display:none; width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  #barraSketch .sk-recolher { align-self:flex-end; }
+  #barraSketch.recolhida button { min-width:0; padding:5px; justify-content:center; }
+  #barraSketch.recolhida .sk-ico { display:block; }
+  #barraSketch.recolhida .sk-nome, #barraSketch.recolhida kbd { display:none; }
+  #barraSketch.recolhida .sk-recolher { align-self:stretch; width:auto; padding:0; }
+  .sk-cores { display:flex; flex-wrap:wrap; gap:4px; margin:4px 0; }
+  .sk-cores button { width:24px; height:24px; padding:0; border:1px solid #888; border-radius:4px; }
+  .sk-cores button.on { outline:2px solid var(--destaque, #1f5f8b); outline-offset:1px; }
+  .sk-defs { display:flex; flex-direction:column; gap:3px; }
+  .sk-defs div { display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:12px; }
+  .persp { display:flex; gap:4px; align-items:center; margin-bottom:4px; }
+  .persp input { flex:1; min-width:0; }
+  #cartaoRecuperar { position:absolute; left:50%; top:58px; transform:translateX(-50%); z-index:30; width:min(440px, calc(100% - 32px));
+                     display:flex; flex-direction:column; gap:6px; padding:12px 14px; border-radius:8px; background:var(--painel);
+                     border:1px solid var(--acento); box-shadow:0 4px 18px rgba(0,0,0,.18); font-size:13px; line-height:1.5; }
+  #cartaoRecuperar[hidden] { display:none; }
+  #cartaoRecuperar b { color:var(--tinta); font-size:14px; }
+  .barra-guias { position:absolute; right:12px; top:10px; display:flex; gap:2px; padding:2px; border-radius:6px;
+                 background:var(--painel); border:1px solid var(--borda); box-shadow:0 1px 5px rgba(0,0,0,.08); }
+  .barra-guias button { padding:2px 8px; font-size:12px; }
+  .barra-guias button.on { color:#c4621c; border-color:#e8894a; }
+  .aba-guia { position:absolute; background:rgba(232,137,74,.55); border-radius:3px; }
+  .aba-guia:hover { background:#e8894a; }
+  .aba-guia.vertical { left:0; top:calc(50% - 22px); width:7px; height:44px; cursor:ew-resize; }
+  .aba-guia.horizontal { top:0; left:calc(60% - 22px); height:7px; width:44px; cursor:ns-resize; }
+  #instrucao { position:absolute; left:12px; top:10px; max-width:calc(100% - 230px);
+               padding:6px 11px; border-radius:6px; background:var(--painel);
+               border:1px solid var(--borda); box-shadow:0 1px 5px rgba(0,0,0,.08);
+               pointer-events:none; font-size:12.5px; }
+  #entrada { position:absolute; display:flex; align-items:center; gap:6px; padding:5px 8px;
+             background:var(--acento); color:#fff; border-radius:6px;
+             box-shadow:0 3px 12px rgba(0,0,0,.28); font-size:12px; z-index:3; }
+  #entrada input { width:90px; border:0; border-radius:4px; padding:3px 6px;
+                   font:600 13px system-ui,sans-serif; color:#111; background:#fff; }
+  #entrada input#entradaAng { width:58px; }
+  #entrada .ang { opacity:.85; margin-left:4px; }
+  #editorTexto { position:absolute; z-index:3; min-width:180px; min-height:30px; padding:4px 7px; resize:both;
+                 font:13px/1.35 system-ui,sans-serif; color:var(--tinta); background:var(--painel);
+                 border:2px solid var(--acento); border-radius:5px; box-shadow:0 3px 12px rgba(0,0,0,.25); }
+  table.areas { width:100%; border-collapse:collapse; font-size:12px; }
+  table.areas td { padding:2px 3px; border-top:1px solid var(--borda); }
+  table.areas td:last-child { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  table.areas tr.total td { font-weight:600; border-top:2px solid var(--borda); }
+  #painelGerado { position:absolute; inset:0; overflow:auto; background:#8a8a8a;
+                  display:flex; align-items:center; justify-content:center; padding:18px; z-index:4; }
+  #painelGerado svg { background:#fff; box-shadow:0 3px 18px rgba(0,0,0,.4); max-height:100%; }
+  .vazio { color:#fff; font-size:13px; }
+  #abas button.aba-prancha { border-style:dashed; }
+  #abas button.aba-folha { font-style:italic; }
+  #abas button.aba-detalhe { border-radius:12px; }
+  #abas button#btPranchaNova { color:var(--sutil); }
+  /* impressão: só a folha, no tamanho dela — daí sai o PDF */
+  #impressao { display:none; }
+  body.imprimindo > *:not(#impressao) { display:none !important; }
+  body.imprimindo #impressao { display:block; }
+  @media print {
+    body > *:not(#impressao) { display:none !important; }
+    #impressao { display:block; }
+    #impressao svg { width:100%; height:auto; }
+  }
+
+  footer { display:flex; gap:16px; align-items:center; flex-wrap:nowrap; white-space:nowrap; overflow:hidden;
+           padding:6px 14px; background:var(--painel); border-top:1px solid var(--borda);
+           color:var(--sutil); font-size:12px; }
+  footer b { color:var(--tinta); font-variant-numeric:tabular-nums; }
+  .rodape-ferr { display:flex; gap:0; align-items:center; }
+  #retZoom { position:fixed; z-index:9; border:1px dashed var(--acento); background:rgba(31,95,139,.10); pointer-events:none; }
+  #retZoom[hidden] { display:none; }
+  #btZoomJanela.on { background:var(--acento); color:#fff; }
+  .rodape-grupo { display:flex; gap:4px; align-items:center; padding:0 8px; border-left:1px solid var(--borda); }
+  .rodape-rot { font-size:12px; color:var(--sutil); white-space:nowrap; }
+  .cores-tela { display:flex; gap:4px; align-items:center; flex-wrap:wrap; }
+  .cores-tela button { width:22px; height:22px; padding:0; border-radius:4px; }
+  .cores-tela input[type=color] { width:36px; height:24px; padding:0 2px; }
+  .rodape-ferr button, .rodape-ferr select { padding:0 8px; font-size:12px; height:22px; line-height:20px; box-sizing:border-box; }
+  .rodape-ferr select { -webkit-appearance:menulist; }
+  .rodape-ferr select { max-width:190px; }
+
+  #aviso { position:fixed; left:50%; bottom:54px; transform:translateX(-50%) translateY(14px);
+           background:var(--alerta); color:#fff; padding:8px 14px; border-radius:7px;
+           opacity:0; pointer-events:none; transition:.18s; font-size:12.5px; z-index:10; }
+  #aviso.info { background:var(--acento); }
+  #aviso.vis { opacity:1; transform:translateX(-50%) translateY(0); }
+
+  @media (max-width:1100px) {
+    #ferramentas { width:190px; } #painel { width:250px; } .col-direita { width:250px; }
+    .ferr { grid-template-columns:1fr; }
+  }
+  .ti-prev canvas { width: 100%; height: auto; border: 1px solid var(--borda, #ccc); border-radius: 4px; display: block; margin: 6px 0; }
+  /* (26/11) a janela das Tramas de imagem no desenho da de Acabamentos */
+  .ti-lista .sob-item { display:flex; align-items:center; gap:8px; }
+  .ti-mini { width:26px; height:26px; flex:0 0 26px; border:1px solid var(--borda, #ccc); border-radius:3px; }
+  .ti-grupo { font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--sutil); padding:6px 6px 2px; }
+  .ti-bts { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:6px; }
+  .ti-bts button { width:100%; }
+  .ti-tam { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:12px; align-items:start; }
+  .ti-prev small { font-size:11px; color:var(--sutil); }
+  .ti-tam > div, .ti-tam .dupla > label { min-width:0; }
+  .ti-tam input[type=text] { width:100%; box-sizing:border-box; min-width:0; }
+  .ti-lista { max-height:420px; }
+  #janelaTramasImg .ti-galeria { grid-template-columns: repeat(5, 1fr); }
+  .ti-galeria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; max-height: 220px; overflow: auto; margin: 4px 0; }
+  .ti-item { display: flex; flex-direction: column; align-items: stretch; padding: 3px; gap: 2px; }
+  .ti-item img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 3px; }
+  .ti-item span { font-size: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<div id="menuBar" class="menubar">
+  <div class="marca">ARKI<span>TETUS</span></div>
+  <nav id="menus" class="menus" role="menubar" aria-label="Menus"></nav>
+  <span id="nomeArquivo" class="arquivo">projeto sem arquivo</span>
+</div>
+<header>
+  <button id="btNovo" class="bt-ico" title="Novo projeto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v4h4"/></svg><span class="rot">Novo</span></button>
+  <button id="btAbrir" class="bt-ico" title="Abrir — abre um projeto (ou um .skp, .dxf, .dwg); o Salvar passa a gravar nele"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z M3 11h18"/></svg><span class="rot">Abrir</span></button>
+  <button id="btSalvar" class="bt-ico" title="Salvar (Ctrl+S) — grava em cima do arquivo do projeto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h13l3 3v13H4z M8 4v5h8V4 M7 20v-6h10v6"/></svg><span class="rot">Salvar</span></button>
+  <button id="btSalvarComo" class="bt-ico" title="Salvar como (Ctrl+Shift+S) — escolhe outro arquivo, que passa a ser o do projeto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h11l3 3v6 M4 4v16h8 M8 4v5h7V4 M15 21l6-6-2-2-6 6v2z"/></svg><span class="rot">Salvar como</span></button>
+  <input type="file" id="arquivo" accept=".json,.dxf,.dwg,.skp,.ifc" hidden>
+  <div class="sep"></div>
+  <button id="btDesfazer" title="Ctrl+Z">↶</button>
+  <button id="btRefazer" title="Ctrl+Shift+Z">↷</button>
+  <div class="sep"></div>
+  <select id="unidade" title="unidade das medidas"><option value="cm">cm</option><option value="m">m</option><option value="mm">mm</option></select>
+  <div class="sep"></div>
+  <select id="nivelSel" title="Pavimento em que se desenha — PageUp sobe, PageDown desce"></select>
+  <button id="btNiveis" title="Criar, renomear e apagar pavimentos; cota e altura de cada um">Pavimentos</button>
+  <div class="sep"></div>
+  <button id="btLayers" title="Layers e combinações de layers: o que aparece e o que pode ser selecionado">Layers</button>
+  <select id="combLayers" title="Combinação de layers"></select>
+  <div class="sep"></div>
+  <button id="btOrto" class="on" title="teclas O ou F8">Ortogonal</button>
+  <button id="btPolar" class="on" title="tecla F10 — com o ortogonal desligado, a linha gruda nos múltiplos deste ângulo">Polar</button>
+  <select id="polarInc" class="curto" title="passo do polar"><option value="5">5°</option><option value="10">10°</option><option value="15">15°</option><option value="30">30°</option><option value="45">45°</option><option value="90">90°</option></select>
+  <button id="btGuias" class="on" title="tecla G — linhas guia: a ponta de outra parede projeta um tracejado e a parede termina no alinhamento exato">Guias</button>
+  <button id="btCortes3D" title="Cortes 3D: mostra as abas dos Planos de Corte; ligado, o 3D aparece cortado">Cortes 3D</button>
+  <details class="menu" id="menuOsnap">
+    <summary title="pontos que atraem o cursor">Osnap ▾</summary>
+    <div class="menu-corpo">
+      <label class="chk"><input type="checkbox" id="snap-endpoint" checked> Endpoint — pontas e cantos</label>
+      <label class="chk"><input type="checkbox" id="snap-midpoint" checked> Midpoint — meio</label>
+      <label class="chk"><input type="checkbox" id="snap-centro" checked> Centro — círculo, elipse e arco</label>
+      <label class="chk"><input type="checkbox" id="snap-perpendicular" checked> Perpendicular</label>
+      <label class="chk"><input type="checkbox" id="snap-nearest" checked> Nearest — sobre a linha</label>
+    </div>
+  </details>
+  <details class="menu" id="menuGrade">
+    <summary title="Grade e marca da origem (0,0)" aria-label="Grade">▦ ▾</summary>
+    <div class="menu-corpo">
+      <label class="chk"><input type="checkbox" id="telaGrade" checked> Linhas de grade (1 m)</label>
+      <label class="chk"><input type="checkbox" id="telaOrigem" checked> Marca da origem (0,0) na planta</label>
+    </div>
+  </details>
+  <details class="menu" id="menuTela">
+    <summary title="Idioma e tema de cores (claro, escuro ou o do sistema)" aria-label="Tela">◐ ▾</summary>
+    <div class="menu-corpo menu-form">
+      <label>Idioma · Language</label>
+      <select id="telaIdioma" data-sem-traducao>
+        <option value="pt">Português</option>
+        <option value="en">English</option>
+        <option value="es">Español</option>
+      </select>
+      <label>Tema (botões, painéis, rodapé e menus)</label>
+      <select id="telaTema">
+        <option value="sistema">Igual ao do sistema</option>
+        <option value="claro">Claro</option>
+        <option value="escuro">Escuro</option>
+      </select>
+      <label>Fundo da área de desenho (planta, cortes e vistas)</label>
+      <div class="cores-tela">
+        <button type="button" data-cor-tela="#ffffff" style="background:#ffffff" title="branco"></button>
+        <button type="button" data-cor-tela="#f1efe8" style="background:#f1efe8" title="cinza claro"></button>
+        <button type="button" data-cor-tela="#232329" style="background:#232329" title="grafite"></button>
+        <button type="button" data-cor-tela="#212830" style="background:#212830" title="azul-escuro (como o AutoCAD)"></button>
+        <button type="button" data-cor-tela="#000000" style="background:#000000" title="preto"></button>
+        <input type="color" id="telaCorFundo" value="#ffffff" title="qualquer cor">
+      </div>
+    </div>
+  </details>
+  <div class="sep"></div>
+  <button id="btAjustar" hidden title="Enquadrar (F) — agora no menu Visualização">Ajustar</button>
+  <button id="btSVG" hidden>Exportar SVG</button>
+</header>
+<div id="barraEdicao" class="barra-edicao" role="toolbar" aria-label="Edição">
+  <button data-ferr="mover"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg><span class="f-nome">Mover</span> <kbd>M</kbd></button>
+  <button data-ferr="copiar" title="Copia a seleção: ponto base e destino; cada clique deixa mais uma cópia"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12"/><path d="M16 8V4H4v12h4"/></svg><span class="f-nome">Copiar</span> <kbd>V</kbd></button>
+  <button data-ferr="girar" title="Gira a seleção em torno de um centro; o ângulo pode ser digitado"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.1-5 M19 4v4h-4"/></svg><span class="f-nome">Rotacionar</span> <kbd>R</kbd></button>
+  <button data-ferr="espelhar" title="Espelha a seleção em torno de um eixo de dois pontos"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18" stroke-dasharray="2 2"/><path d="M9 6L3 18h6zM15 6l6 12h-6z"/></svg><span class="f-nome">Espelhar</span> <kbd>L</kbd></button>
+  <button data-ferr="fillet" title="Estende ou apara duas paredes até formarem um canto"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-8a8 8 0 0 1 8-8h8"/></svg><span class="f-nome">Fillet</span> <kbd>F</kbd></button>
+  <button data-ferr="trim" title="Remove o trecho clicado até as paredes que o atravessam"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8 8.5L20 16M8 15.5L20 8"/></svg><span class="f-nome">Trim</span> <kbd>T</kbd></button>
+  <button data-ferr="extend" title="Estende a ponta clicada até a parede que estiver na frente"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h11"/><path d="M14 12h5" stroke-dasharray="2 2"/><path d="M21 5v14"/></svg><span class="f-nome">Extend</span> <kbd>X</kbd></button>
+  <button data-ferr="dividir" title="Parte a parede ou a laje em dois pedaços por uma linha-guia ou uma linha 2D que a atravessa"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="8"/><path d="M12 3v18" stroke-dasharray="2 2"/></svg><span class="f-nome">Dividir</span> <kbd>⇧D</kbd></button>
+  <button data-ferr="offset" title="Paralela a uma distância: parede ou desenho 2D, do lado do cursor"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15L13 4M9 20L19 9M10 11l3 3"/></svg><span class="f-nome">Offset</span> <kbd>⇧O</kbd></button>
+  <button data-ferr="stretch" title="Estica por janela: as pontas dentro da janela andam; janela grossa pega também os pavimentos de cima"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="9" height="10" stroke-dasharray="2 2"/><path d="M12 12h9M18 9l3 3-3 3"/></svg><span class="f-nome">Stretch</span> <kbd>⇧S</kbd></button>
+</div>
+<div id="infobox" class="infobox" role="toolbar" aria-label="Infobox">
+  <span id="ibIcone" class="ib-icone" title="duplo clique: as Definições"></span><span id="ibNome" class="ib-nome">Infobox</span>
+  <button type="button" id="ibCaptar" class="ib-transfer" title="Captar Parâmetros (Alt + clique): pega tudo o que define um elemento, reconhece o que ele é e já aciona o comando dele"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 3.3a3 3 0 0 0-4.2 0l-2.6 2.6-1.1-1.1-2.1 2.1 1.4 1.4-7.5 7.5A3 3 0 0 0 4 18l-1.5 3.5L6 20a3 3 0 0 0 2.2-.6l7.5-7.5 1.4 1.4 2.1-2.1-1.1-1.1 2.6-2.6a3 3 0 0 0 0-4.2z"/></svg></button>
+  <button type="button" id="ibAplicar" class="ib-transfer" title="Aplicar Parâmetros (Ctrl + Alt + clique): capte antes, com o conta-gotas; depois, clique em quantos quiser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.5 2 22 5.5l-1.4 1.4-1-1-2 2 2.2 2.2-1.4 1.4-1-1-8 8H6.5l-3 3-1-1 3-3v-3.4l8-8-1-1 1.4-1.4 2.2 2.2 2-2-1-1zM9.2 12.6l1.4 1.4 1-1-1.4-1.4zm2.8-2.8 1.4 1.4 1-1L13 8.8z"/></svg></button>
+  <button type="button" id="ibSelRapida" class="ib-rapida on" aria-pressed="true" title="Seleção rápida: Use a Barra de Espaço para ativar/desativar temporariamente" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v8a7 7 0 0 0 14 0V4h-4v8a3 3 0 0 1-6 0V4z"/><path d="M5 8h4M15 8h4"/></svg></button>
+  <button type="button" id="ibSuperficie" class="ib-superficie" title="Sobreposição de Superfícies: o material de cada face do elemento" hidden>Superfície ▾</button>
+  <div id="ibCampos" class="ib-campos"></div>
+  <button type="button" id="ibDefinicoes" class="ib-def" title="todas as definições do selecionado (ou da ferramenta) numa janela, com OK e Cancelar — como no Archicad">⚙ Definições…</button>
+</div>
+
+<main>
+  <nav id="ferramentas" class="lateral">
+    <div class="f-topo"><button type="button" id="ferrRecolher" class="f-recolher" title="Recolher a barra (só os ícones)" aria-label="Recolher a barra (só os ícones)"><svg class="seta-rec" viewBox="0 0 12 12" aria-hidden="true"><path d="M8 2L4 6l4 4"/></svg></button></div>
+    <div class="ferr" data-grupo="sel">
+      <button data-ferr="retsel" title="Retângulo de Seleção: marca uma área; F5 mostra só ela em 3D, Ctrl+A seleciona o que está dentro"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" stroke-dasharray="3 2"/></svg><span class="f-nome">Ret. Seleção</span> <kbd>⇧X</kbd></button>
+    </div>
+    <h3 class="grupo-ferr" data-grupo="mod"><span class="seta">▾</span><span class="nome-grupo">Modelagem</span></h3>
+    <div class="ferr" data-grupo="mod">
+      <button data-ferr="parede" class="on"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="8"/><path d="M7 8l-4 5M12 8l-6 8M17 8l-6 8M21 9l-5 7"/></svg><span class="f-nome">Parede</span> <kbd>P</kbd></button>
+      <button data-ferr="abertura"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 20V5M6 5a15 15 0 0 1 13 15"/></svg><span class="f-nome">Esquadria</span> <kbd>E</kbd></button>
+      <button data-ferr="malha" title="Malha: a superfície definida pelas cotas dos seus pontos (o terreno, a calçada, a rua). Clique os cantos do contorno; depois selecione e clique num ponto para mudar a cota"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 15 9 8l11 1 2 7-9 5z"/><path d="M9 8l-2 10M15 8.5l-2 12.5M3 12l18 1M5 18l16-3"/></svg><span class="f-nome">Malha</span><kbd>⇧Y</kbd></button>
+      <button data-ferr="laje" title="Contorne a laje (ou use o contorno das paredes): piso ou forro do pavimento"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-5 9 5-9 5z M3 10v3l9 5 9-5v-3"/></svg><span class="f-nome">Laje</span> <kbd>J</kbd></button>
+      <button data-ferr="telhado" title="Contorne o perímetro, marque os lados com beiral, digite o beiral e o número de águas"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13l10-8 10 8M5 11v9h14v-9"/></svg><span class="f-nome">Telhado</span> <kbd>K</kbd></button>
+      <button data-ferr="pilar" title="Pilar de concreto: seção retangular, quadrada ou circular, do piso ao teto do pavimento"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="18"/><path d="M8 7h8M8 17h8"/></svg><span class="f-nome">Pilar</span> <kbd>⇧I</kbd></button>
+      <button data-ferr="viga" title="Viga de concreto: duas pontas, presa ao teto ou ao piso do pavimento"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="6"/><path d="M5 13v7M19 13v7"/></svg><span class="f-nome">Viga</span> <kbd>⇧V</kbd></button>
+      <button data-ferr="escada" title="Escada reta, em L ou em U, pela fórmula de Blondel: dois cliques, a origem e o rumo do primeiro lance"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h4v-4h4v-4h4V8h4V4"/></svg><span class="f-nome">Escada</span> <kbd>U</kbd></button>
+      <button data-ferr="rampa" title="Rampa reta, em L ou em U, pela inclinação (NBR 9050: até 8,33 %): dois cliques, a origem e o rumo — curva, desvio, patamares e guarda-corpo como na escada"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18L3 9z"/></svg><span class="f-nome">Rampa</span> <kbd>⇧U</kbd></button>
+      <button data-ferr="guardacorpo" title="Guarda-corpo livre: desenhe o caminho ponto a ponto (curve e crie vértices pelos grips) ou ponha no contorno de uma laje"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M5 7v12M10 7v12M14 7v12M19 7v12M3 19h18"/></svg><span class="f-nome">Guarda-corpo</span> <kbd>⇧H</kbd></button>
+      <button data-ferr="zona" title="Clique dentro de um cômodo fechado por paredes: cria a zona com nome e área"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z" stroke-dasharray="3 2"/><path d="M9 15l3-7 3 7M10.3 12.5h3.4"/></svg><span class="f-nome">Zona</span> <kbd>Z</kbd></button>
+      <button data-ferr="bloco" title="Objeto: coloca um item da biblioteca (2D ou 3D). Os itens se guardam em Arquivo ▸ Bibliotecas e Objetos"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 10h16M10 10v10"/></svg><span class="f-nome">Objeto</span> <kbd>⇧B</kbd></button>
+    </div>
+    <h3 class="grupo-ferr" data-grupo="vis"><span class="seta">▾</span><span class="nome-grupo">Ponto de Vista</span></h3>
+    <div class="ferr" data-grupo="vis">
+      <button data-ferr="corte"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20" stroke-dasharray="3 2"/><path d="M12 4h7M17 2l2 2-2 2M12 20h7M17 18l2 2-2 2"/></svg><span class="f-nome">Corte</span> <kbd>C</kbd></button>
+      <button data-ferr="elevacao" title="Elevação: um ponto de vista novo, como no Archicad — clique as duas pontas da linha e depois do lado para onde ela olha (o cursor Olho)"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16"/><path d="M8 13h8l-4 6z"/><path d="M12 8v5"/></svg><span class="f-nome">Elevação</span> <kbd>⇧F</kbd></button>
+      <button data-ferr="detalhe" title="Detalhe: a região de uma planta, corte ou fachada ampliada numa escala própria (1:10, 1:5...), com aba para cotar e documentar; acompanha o projeto"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L21 21"/></svg><span class="f-nome">Detalhe</span> <kbd>⇧W</kbd></button>
+      <button data-ferr="perspectiva" title="Posiciona uma câmera na planta: clique onde fica o observador e depois para onde ele olha; abre a vista 3D"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="13" height="10" rx="1"/><path d="M16 11l5-3v10l-5-3"/></svg><span class="f-nome">Perspectiva</span> <kbd>⇧K</kbd></button>
+    </div>
+    <h3 class="grupo-ferr" data-grupo="des"><span class="seta">▾</span><span class="nome-grupo">Desenho 2D</span></h3>
+    <div class="ferr" data-grupo="des">
+      <button data-ferr="linha" title="Segmento solto; continua encadeando até Enter"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5"/><circle cx="5" cy="19" r="1.6"/><circle cx="19" cy="5" r="1.6"/></svg><span class="f-nome">Linha</span> <kbd>⇧L</kbd></button>
+      <button data-ferr="polilinha" title="Vários trechos ligados; Enter encerra, clique no primeiro ponto fecha"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l5-9 6 6 7-11"/></svg><span class="f-nome">Polilinha</span> <kbd>⇧P</kbd></button>
+      <button data-ferr="retangulo" title="Dois cantos opostos; sai como polilinha fechada"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12"/></svg><span class="f-nome">Retângulo</span> <kbd>⇧R</kbd></button>
+      <button data-ferr="circulo" title="Centro e raio — o raio pode ser digitado"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg><span class="f-nome">Círculo</span> <kbd>⇧C</kbd></button>
+      <button data-ferr="elipse" title="Centro, ponta de um eixo e largura do outro"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="5.5"/></svg><span class="f-nome">Elipse</span> <kbd>⇧E</kbd></button>
+      <button data-ferr="arco" title="Início, fim e um ponto por onde o arco passa"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a9 9 0 0 1 16 0"/></svg><span class="f-nome">Arco</span> <kbd>⇧A</kbd></button>
+      <button data-ferr="trama" title="Hachura ou cor dentro de um retângulo, polilinha fechada, círculo ou elipse"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="M4 12l8-8M4 20L20 4M12 20l8-8"/></svg><span class="f-nome">Trama</span> <kbd>H</kbd></button>
+      <button data-ferr="figura" title="Imagem: JPG, PNG, WEBP, GIF, BMP ou SVG de qualquer pasta, na planta, no corte, na fachada e na prancha — recortar, mover, copiar, girar, escalar"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="9" cy="10" r="1.8"/><path d="M3 17l6-5 4 3 3-2 5 4"/></svg><span class="f-nome">Imagem</span> <kbd>⇧G</kbd></button>
+    </div>
+    <h3 class="grupo-ferr" data-grupo="doc"><span class="seta">▾</span><span class="nome-grupo">Documentação</span></h3>
+    <div class="ferr" data-grupo="doc">
+      <button data-ferr="cota" title="Clique numa parede para cotá-la inteira, ou clique os cantos. A direção sai da parede"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v12M20 6v12M4 12h16M7 9l-3 3 3 3M17 9l3 3-3 3"/></svg><span class="f-nome">Cota</span> <kbd>D</kbd></button>
+      <button data-ferr="cotanivel" title="Cota de nível: na planta, clique na laje, parede ou cobertura (o topo dele, desde o 0 do térreo); no corte e na fachada, o triângulo que acompanha o elemento"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16h18M12 16l-4-6h8z M12 4v6"/></svg><span class="f-nome">Nível</span> <kbd>⇧Q</kbd></button>
+      <button data-ferr="texto" title="Clique onde o texto começa e digite; Enter confirma, Shift+Enter muda de linha"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg><span class="f-nome">Texto</span> <kbd>⇧T</kbd></button>
+      <button data-ferr="rotulo" title="Clique no elemento e depois onde fica o texto: mostra o ID do elemento com uma seta"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l7-7"/><rect x="11" y="5" width="10" height="7" rx="1"/></svg><span class="f-nome">Rótulo</span> <kbd>⇧N</kbd></button>
+      <button data-ferr="grelha" title="Grelha: a linha de eixo com um marcador (a bola) em cada ponta. Clique as duas pontas; o nome sai na sequência (1, 2, 3 ou A, B, C)"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3.2"/><circle cx="19" cy="12" r="3.2"/><path d="M8.2 12h7.6" stroke-dasharray="3 1.5"/></svg><span class="f-nome">Grelha</span><kbd>⇧E</kbd></button>
+      <button data-ferr="medir" title="Mede a distância entre dois pontos (com o osnap; Alt mede sem ele). Na vista 3D, o botão Medir do painel"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v8H3z M7 8v3M11 8v4M15 8v3M19 8v4"/></svg><span class="f-nome">Medir</span> <kbd>⇧M</kbd></button>
+      <button data-ferr="lote" title="Lote: o limite do terreno, por perímetro (clique os cantos) ou por retângulo. Fica tracejado só na tela (não sai na impressão); é por ele que os blocos de divisa entram sozinhos"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v13H4z" stroke-dasharray="4 2 1 2"/><path d="M8 10h8v5H8z"/></svg><span class="f-nome">Lote</span></button>
+    </div>
+  </nav>
+
+  <div class="palco">
+    <div class="barra-abas">
+      <div id="abas"></div>
+      <select id="vistaPlanta" title="Como a planta mostra o pavimento: planta baixa (paredes cortadas; o telhado acima, tracejado) ou cobertura (vista de cima; o que está debaixo do telhado, tracejado)">
+        <option value="auto">Vista automática</option><option value="baixa">Planta baixa</option><option value="cobertura">Cobertura</option>
+      </select>
+    </div>
+    <div class="area">
+      <canvas id="tela" tabindex="0"></canvas>
+      <canvas id="telaSobre" aria-hidden="true"></canvas>
+      <canvas id="tela3d" tabindex="0" hidden></canvas>
+      <canvas id="tela3dMedida" hidden></canvas>
+      <canvas id="tela3dEdicao" hidden></canvas>
+      <div id="pivo3D" hidden></div>
+      <div id="gizmo3D" hidden title="clique numa face para ir à vista dela; arraste para orbitar"><svg viewBox="-50 -50 100 100" width="100" height="100" aria-label="cubo de vistas"></svg></div>
+      <div id="barra3D" class="barra-3d" hidden>
+        <button type="button" data-v3="iso" title="Vista isométrica">Iso</button><button type="button" data-v3="topo" title="Vista de topo">Topo</button><button type="button" data-v3="frente" title="Vista de frente">Frente</button><button type="button" data-v3="direita" title="Vista da direita">Direita</button><button type="button" data-v3="fundo" title="Vista de fundo">Fundo</button><button type="button" data-v3="esquerda" title="Vista da esquerda">Esquerda</button>
+        <span class="sep"></span><button type="button" id="b3Mover" title="com um elemento selecionado no 3D: arraste para mover (M)">Mover</button><button type="button" id="b3Paralela" title="alterna entre a perspectiva e a projeção paralela">Perspectiva</button><button type="button" id="b3Enquadrar" title="enquadra o modelo inteiro (F)">Enquadrar</button>
+        <span class="sep"></span><select id="v3EstiloBarra" title="Estilo da vista"><option value="realista">Realista</option><option value="padrao">Padrão</option><option value="maquete">Maquete</option><option value="arame">Arame</option></select>
+      </div>
+      <div id="abasCorte3D" hidden title="arraste uma aba para criar um Plano de Corte; botão direito: o menu">
+        <button type="button" data-lado="esq" title="Plano de Corte: arraste para dentro"></button><button type="button" data-lado="dir" title="Plano de Corte: arraste para dentro"></button>
+        <button type="button" data-lado="cima" title="Plano de Corte: arraste para dentro"></button><button type="button" data-lado="baixo" title="Plano de Corte: arraste para dentro"></button>
+      </div>
+      <div id="barraCorte3D" hidden><button type="button" id="corte3DFinalizar" class="on">Finalizar</button><button type="button" id="corte3DCancelar">Cancelar</button></div>
+      <div id="chip3D" hidden><span id="chip3DNome"></span><button type="button" id="chip3DTudo">Mostrar Tudo em 3D</button></div>
+      <div id="giroPlano3D" hidden><label>Rotacionar Plano de Corte (°)<input id="giroPlanoValor" type="text" inputmode="decimal"></label><button type="button" id="giroPlanoOk" class="on">OK</button></div>
+      <canvas id="telaSketch" tabindex="0" hidden></canvas>
+      <canvas id="telaSketchSobre" hidden></canvas>
+      <div id="barraSketch" hidden>
+        <button type="button" id="skRecolher" class="sk-recolher" title="Recolher a barra (só os ícones)" aria-label="Recolher a barra (só os ícones)"><svg class="seta-rec" viewBox="0 0 12 12" aria-hidden="true"><path d="M8 2L4 6l4 4"/></svg></button>
+        <button type="button" data-sk="selecionar" title="Selecionar (Espaço)"><svg class="sk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l12 8-5.5 1.3L9.5 18z"/></svg><span class="sk-nome">Selecionar</span> <kbd>Espaço</kbd></button>
+        <button type="button" data-sk="linha" title="Linha (L)"><svg class="sk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5"/><circle cx="5" cy="19" r="1.6"/><circle cx="19" cy="5" r="1.6"/></svg><span class="sk-nome">Linha</span> <kbd>L</kbd></button>
+        <button type="button" data-sk="retangulo" title="Retângulo (R)"><svg class="sk-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12"/></svg><span class="sk-nome">Retângulo</span> <kbd>R</kbd></button>
+        <button type="button" data-sk="circulo" title="Círculo (C)"><svg class="sk-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg><span class="sk-nome">Círculo</span> <kbd>C</kbd></button>
+        <button type="button" data-sk="pushpull" title="Push/Pull (P)"><svg class="sk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15h14v5H4z M11 13V3 M8 6l3-3 3 3"/></svg><span class="sk-nome">Push/Pull</span> <kbd>P</kbd></button>
+        <button type="button" data-sk="borracha" title="Borracha (E)"><svg class="sk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15l8-8 6 6-6 6H8z M9 10l6 6 M14 19h7"/></svg><span class="sk-nome">Borracha</span> <kbd>E</kbd></button>
+        <button type="button" data-sk="mover" title="Mover (M)"><svg class="sk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg><span class="sk-nome">Mover</span> <kbd>M</kbd></button>
+        <button type="button" data-sk="rotacionar" title="Rotacionar (Q)"><svg class="sk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.1-5 M19 4v4h-4"/></svg><span class="sk-nome">Rotacionar</span> <kbd>Q</kbd></button>
+        <button type="button" data-sk="balde" title="Balde (B)"><svg class="sk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11l6-6 7 7-6 6z M8 8l9 4 M19 15c0 1.8 1.6 2.6 1.6 3.8a1.6 1.6 0 0 1-3.2 0c0-1.2 1.6-2 1.6-3.8"/></svg><span class="sk-nome">Balde</span> <kbd>B</kbd></button>
+        <button type="button" data-sk="medir" title="Fita métrica (T)"><svg class="sk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v8H3z M7 8v3M11 8v4M15 8v3M19 8v4"/></svg><span class="sk-nome">Fita métrica</span> <kbd>T</kbd></button>
+        <button type="button" data-sk="chanfro" title="Chanfro (J)"><svg class="sk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V13l9-9h7"/><path d="M4 4h5M4 4v5" stroke-dasharray="1.5 2"/></svg><span class="sk-nome">Chanfro</span> <kbd>J</kbd></button>
+        <button type="button" data-sk="filete" title="Filete (K)"><svg class="sk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-8a8 8 0 0 1 8-8h8"/></svg><span class="sk-nome">Filete</span> <kbd>K</kbd></button>
+        <button type="button" data-sk="sweep" title="Siga-me (sweep) (S)"><svg class="sk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18c5 0 6-12 14-12"/><ellipse cx="5" cy="18" rx="2" ry="3.2"/></svg><span class="sk-nome">Siga-me</span> <kbd>S</kbd></button>
+        <button type="button" data-sk="orbita" title="Órbita (O)"><svg class="sk-ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="4"/><path d="M18 6.5l2.5 1.5-2 2"/><circle cx="12" cy="12" r="1.5"/></svg><span class="sk-nome">Órbita</span> <kbd>O</kbd></button>
+        <button type="button" data-sk="mao" title="Mão (H)"><svg class="sk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12 M11 11V5a1.5 1.5 0 0 1 3 0v7 M14 11V7a1.5 1.5 0 0 1 3 0v7a6 6 0 0 1-6 6h-.5a6 6 0 0 1-5-2.8L4 14a1.5 1.5 0 0 1 2.6-1.5L8 14.5"/></svg><span class="sk-nome">Mão</span> <kbd>H</kbd></button>
+        <button type="button" data-sk="enquadrar" title="Enquadrar (F)"><svg class="sk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span class="sk-nome">Enquadrar</span> <kbd>F</kbd></button>
+      </div>
+      <div id="cartaoRecuperar" hidden>
+        <b>Projeto não salvo encontrado</b>
+        <span id="cartaoRecuperarTxt">O ARKITETUS foi fechado com um projeto que não estava salvo (queda de energia, travamento ou fechado sem salvar). Quer recuperá-lo?</span>
+        <div class="linha-bt"><button type="button" id="btRecuperarSim">Recuperar o projeto</button><button type="button" id="btRecuperarNao">Descartar</button></div>
+      </div>
+      <div id="instrucao" hidden></div>
+      <div id="barraGuias" class="barra-guias">
+        <button type="button" id="btGuiaNova" title="Linha-guia: clique numa face, eixo ou lado para criar uma guia alinhada a ele (ou arraste das abas nas bordas do desenho); clique numa guia para apagá-la">┄ Linha-guia</button>
+        <button type="button" id="btGuiasVer" title="Mostrar ou ocultar as linhas-guia (ocultas, elas não atraem o cursor)">👁</button>
+        <button type="button" id="btGuiasApagar" title="Apagar todas as linhas-guia desta vista">✕</button>
+      </div>
+      <div id="abaGuiaV" class="aba-guia vertical" title="Arraste para dentro do desenho: linha-guia vertical (perto de uma face ou lado, ela se alinha a ele)"></div>
+      <div id="abaGuiaH" class="aba-guia horizontal" title="Arraste para dentro do desenho: linha-guia horizontal (perto de uma face ou lado, ela se alinha a ele)"></div>
+      <div id="entrada" hidden><span id="entradaRot">comprimento</span><input id="entradaVal" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"><span id="entradaUni">cm</span><span class="ang" id="entradaRotAng">ângulo</span><input id="entradaAng" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="mouse"><span id="entradaUniAng">°</span></div>
+      <textarea id="editorTexto" hidden spellcheck="false" rows="1" placeholder="digite o texto"></textarea>
+      <div id="painelGerado" hidden></div>
+    </div>
+  </div>
+
+  <div id="colDireita" class="col-direita">
+  <div id="colAlca" class="col-alca" title="arraste para mudar a largura do Navegador"></div>
+  <section id="navegador" class="navegador" aria-label="Navegador">
+    <div class="nav-topo">
+      <button type="button" id="navRecolher" class="nav-recolher" title="Recolher o Navegador">▾</button>
+      <span class="nav-titulo">Navegador</span>
+      <span class="nav-abas" role="tablist">
+        <button type="button" data-nav="projeto" title="Mapa de Projeto"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8l6-5 6 5v6H2z"/></svg><span class="rot">Mapa de Projeto</span></button>
+        <button type="button" data-nav="vistas" title="Mapa de Vistas"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8s2.5-5 7-5 7 5 7 5-2.5 5-7 5-7-5-7-5z M8 6a2 2 0 1 0 .01 0z"/></svg><span class="rot">Mapa de Vistas</span></button>
+        <button type="button" data-nav="leiautes" title="Livro de Leiautes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h10v14H3z M6 1v14"/></svg><span class="rot">Livro de Leiautes</span></button>
+        <button type="button" data-nav="publicador" title="Conjunto Publicador"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6V1h8v5 M2 6h12v6h-2 M4 12H2 M4 9h8v6H4z"/></svg><span class="rot">Conjunto Publicador</span></button>
+      </span>
+    </div>
+    <div id="navNome" class="nav-nome">Mapa de Projeto</div>
+    <ul id="navArvore" class="nav-arvore" role="tree" tabindex="0" aria-label="Navegador"></ul>
+    <div id="navRodape" class="nav-rodape">
+      <button type="button" id="navNovaPrancha" data-rodape="leiautes" hidden title="Novo Leiaute: uma prancha nova, com o mestre padrão">＋ Prancha</button>
+      <button type="button" id="navNovoMestre" data-rodape="leiautes" hidden title="Novo Leiaute Mestre: a folha do selo, que as pranchas usam">＋ Mestre</button>
+      <button type="button" id="navNovaPasta" data-rodape="leiautes" hidden title="Novo Subconjunto: uma pasta para organizar as pranchas">＋ Pasta</button>
+      <button type="button" id="navDefinicoes" data-rodape="leiautes" hidden title="Definições do item selecionado">⚙</button>
+      <button type="button" id="navSalvarVista" data-rodape="vistas" hidden title="guarda a vista aberta (a planta do pavimento, o corte, a fachada, o detalhe, a folha ou a câmera do 3D) com a escala e a combinação de layers dela">＋ Salvar vista</button>
+      <button type="button" id="navPorNaPrancha" data-rodape="vistas" hidden title="põe a vista salva selecionada na prancha aberta (com o nome, a escala e as layers dela)">Pôr na prancha</button>
+      <button type="button" id="navPubNovo" data-rodape="publicador" hidden title="um conjunto novo, com todas as pranchas">＋ Conjunto</button>
+      <select id="navPubFormato" data-rodape="publicador" hidden title="o formato do conjunto selecionado"></select>
+      <button type="button" id="navPubProps" data-rodape="publicador" hidden title="Propriedades a Publicar: o formato, a pasta (Percurso) e como os arquivos são gravados">⚙</button>
+      <button type="button" id="navPublicar" data-rodape="publicador" class="on" hidden title="gera os arquivos do conjunto selecionado (vão para a pasta de downloads)">Publicar</button>
+      <button type="button" id="navRenomear" data-rodape="vistas publicador" hidden title="Renomear (F2)">Renomear</button>
+      <button type="button" id="navApagarItem" data-rodape="vistas publicador leiautes" hidden title="Apagar (Del)">✕</button>
+    </div>
+    <div id="navProps" class="nav-props" hidden></div>
+    <div id="navAlca" class="nav-alca" title="arraste para mudar a altura do Navegador"></div>
+  </section>
+  <aside id="painel" class="lateral">
+    <section id="secSelecao" hidden>
+      <h3>Selecionado</h3>
+      <div id="props"></div>
+    </section>
+
+    <section id="secFerramenta">
+      <h3 id="tituloFerramenta">Ferramenta</h3>
+      <div data-painel="retsel">
+        <label>Pisos<select id="rsMetodo"><option value="todos">Todos os Pisos (contorno grosso)</option><option value="piso">Piso Único (contorno fino)</option></select></label>
+        <label>Geometria<select id="rsGeo"><option value="retangulo">Retângulo — dois cliques</option><option value="rodado">Retângulo rodado — três cliques</option></select></label>
+        <p class="dica">Marque a área na planta. <b>F5</b> mostra só ela em 3D, recortada no contorno. <b>Ctrl+A</b> seleciona o que tem parte dentro dela. <b>Esc</b> remove o Retângulo de Seleção (ou duplo clique fora dele, com esta ferramenta).</p>
+      </div>
+      <div data-painel="grelha">
+        <label>Nome personalizado<input id="ngrNome" type="text" placeholder="automático"></label>
+        <label>Designação automática<select id="ngrEstilo"><option value="numeros">1, 2, 3...</option><option value="letras">A, B, C...</option><option value="minusculas">a, b, c...</option><option value="romanos">I, II, III...</option></select></label>
+        <div class="dupla"><label>Prefixo<input id="ngrPrefixo" type="text"></label><label>Sufixo<input id="ngrSufixo" type="text"></label></div>
+        <div class="dupla"><label>Tamanho da bola (mm)<input id="ngrDiam" type="text" inputmode="decimal"></label><label>Tamanho do texto (mm)<input id="ngrTexto" type="text" inputmode="decimal"></label></div>
+        <label>Linha de Grelha<select id="ngrLinha"><option value="segmentada">Segmentada</option><option value="completa">Completa</option><option value="escondida">Escondida</option></select></label>
+        <label>Escalonar: o trecho que acompanha o marcador (mm)<input id="ngrEsc" type="text" inputmode="decimal"></label>
+        <label>Cor<input id="ngrCor" type="color"></label>
+        <label class="chk"><input type="checkbox" id="ngrMarcA"> Marcador na primeira ponta</label>
+        <label class="chk"><input type="checkbox" id="ngrMarcB"> Marcador na segunda ponta</label>
+        <label class="chk"><input type="checkbox" id="ngr3D"> Visualizar em Vista 3D (só a linha)</label>
+        <p class="dica">Próximo marcador: <b id="ngrProximo">1</b>. Clique as <b>duas pontas</b> da linha. Depois, selecione a grelha e arraste os <b>pontos quentes</b> para acomodar as bolas.</p>
+      </div>
+      <div data-painel="elevacao">
+        <label>Limite horizontal<select id="elevNovaLim"><option value="infinito">Infinito</option><option value="limitado">Limitado</option></select></label>
+        <label>Tamanho do marcador (mm)<input id="elevNovaSinal" type="text" inputmode="decimal"></label>
+        <p class="dica">Clique as <b>duas pontas</b> da linha e depois do <b>lado</b> para onde a elevação olha (o cursor Olho). No limite <b>Limitado</b>, esse clique também marca a linha limite. A elevação aparece em <b>Elevações</b>, no Navegador.</p>
+      </div>
+      <div data-painel="parede">
+        <label>Estrutura das paredes novas<select id="compostoNovo" title="básica (uma trama) ou um composto (as camadas da janela Opções ▸ Compostos)"></select></label>
+        <label>Espessura das paredes novas (<span class="uni">cm</span>)<input id="espPadrao" type="text" inputmode="decimal"></label>
+        <label>Linha de referência<select id="refParede"><option value="eixo">Eixo</option><option value="externa">Face externa</option><option value="interna">Face interna</option></select></label>
+        <div class="linha-bt"><button type="button" id="btInverterRef" title="troca o lado em que a parede cresce">⇄ Inverter lado <kbd>I</kbd></button></div>
+        <p id="refDica" class="dica"></p>
+      </div>
+      <div data-painel="abertura">
+        <label>Esquadria a inserir<select id="familia"></select></label>
+        <label class="chk"><input type="checkbox" id="seloNovas"> Mostrar o selo (nome e largura x altura)</label>
+        <label>O cursor segura a esquadria pelo<select id="ancoraEsquadria"><option value="centro">Centro</option><option value="esquerdo">Canto esquerdo (ou de baixo)</option><option value="direito">Canto direito (ou de cima)</option></select></label>
+      </div>
+      <div data-painel="bloco">
+        <label>Objeto<select id="bkLista"></select></label>
+        <div class="dupla"><label>Escala<input id="bkEscala" type="text" inputmode="decimal" value="1"></label>
+          <label>Ângulo (°)<input id="bkAngulo" type="text" inputmode="decimal" value="0"></label></div>
+        <label class="chk"><input type="checkbox" id="bkEspelho"> Espelhar</label>
+        <div id="bkParam" hidden></div>
+        <div class="linha-bt"><button type="button" id="bkGestor" title="os itens da biblioteca: importar, renomear, organizar em pastas, apagar">Gestor da Biblioteca…</button></div>
+        <p class="dica">Clique na planta para colocar. Para criar um item: selecione os elementos e use <b>Arquivo ▸ Bibliotecas e Objetos ▸ Salvar Seleção como</b>.</p>
+      </div>
+      <div data-painel="linha polilinha retangulo circulo elipse arco">
+        <div class="dupla"><label>Tipo de Linha
+          <select id="traco2d" data-linhas="1"><option value="continuo">Linha Contínua</option></select></label>
+          <label>Cor<input id="cor2d" type="color" value="#111111"></label></div>
+        <div class="linha-bt"><button type="button" id="cor2dPadrao" title="usa a tinta do tema (preto no claro, branco no escuro)">Cor do tema</button></div>
+      </div>
+      <div data-painel="telhado">
+        <label>Telha<select id="telhaNova"></select></label>
+        <div class="dupla"><label>Inclinação (%)<input id="incTelhado" type="text" inputmode="decimal"></label>
+        <label>Espessura (<span class="uni">cm</span>)<input id="espTelhado" type="text" inputmode="decimal"></label></div>
+        <label>Estrutura<select id="compostoTelhado" title="básica (uma trama) ou composta (as camadas da janela Compostos; a primeira fica em cima)"></select></label>
+        <div class="linha-bt"><button type="button" id="btTelhadoParedes" title="usa o contorno por fora das paredes deste pavimento (ou do de baixo)">Perímetro = contorno das paredes</button></div>
+        <p class="dica">Com o cursor dentro de um ambiente fechado, a <b>barra de espaço</b> pega o contorno pronto. Ou: <b>1</b> contorne o perímetro · <b>2</b> clique nos lados com beiral e botão direito · <b>3</b> digite o beiral · <b>4</b> digite 1, 2 ou 4 águas · <b>5</b> em 1 ou 2 águas, o mouse escolhe o caimento. Depois, no painel do telhado: forma, oitões, apoio, platibanda.</p>
+      </div>
+      <div data-painel="malha">
+        <label>Método de geometria<select id="nmGeo"><option value="poligono">Poligonal</option><option value="retangulo">Retangular</option><option value="rodado">Retangular Rotacionada</option><option value="regular">Malha Regular Inclinada</option></select></label>
+        <div class="dupla"><label>Altura (<span class="uni">cm</span>)<input id="nmAltura" type="text" inputmode="decimal" title="o quanto a malha desce abaixo do Plano de Referência"></label><label>Afastamento (<span class="uni">cm</span>)<input id="nmDesloc" type="text" inputmode="decimal" title="a altura do Plano de Referência, medida do piso"></label></div>
+        <label>Método de construção<select id="nmMetodo"><option value="superficie">Apenas Superfície</option><option value="limite">Superfície com Limite</option><option value="borda">Borda Sólida</option></select></label>
+        <label>Aparência 3D<select id="nmAparencia"><option value="acentuadas">Todas as Arestas Acentuadas</option><option value="usuario">Acentuação Definida pelo Usuário</option><option value="suaves">Todas as Arestas Suaves</option></select></label>
+        <label title="o que aparece das arestas de dentro da superfície, na planta e no 3D">Curvas<select id="nmCurvas"><option value="todas">Mostrar Todas as Cumeeiras</option><option value="usuario">Mostrar Cumeeiras Definidas pelo Usuário</option><option value="nenhuma">Esconder as Cumeeiras (só o contorno)</option></select></label>
+        <h5>Sobreposição de Superfícies</h5>
+        <label>Superfície de cima<select id="nmSupA"></select></label>
+        <label>Superfície dos lados<select id="nmSupB"></select></label>
+        <label>Superfície de baixo<select id="nmSupC"></select></label>
+        <h5>Favoritos</h5>
+        <div id="nmFavoritos" class="fav-malhas"></div>
+        <p class="dica">Clique os <b>cantos</b> do contorno. Depois, selecione a malha e clique num <b>ponto</b>: <b>Elevar</b> muda a cota dele. Com a malha selecionada e esta ferramenta, desenhe dentro dela para adicionar pontos ou criar um buraco.</p>
+      </div>
+      <div data-painel="lote">
+        <label>Como desenhar<select id="modoLote"><option value="poligono">Perímetro — clique os cantos</option><option value="retangulo">Retângulo — dois cantos ou X e Y</option></select></label>
+        <p class="dica">O lote é o limite do terreno: fica tracejado só na tela (não sai na prancha, no PDF, no SVG nem no DXF). O lado mais baixo da planta nasce como a frente; o painel do lote selecionado troca. Os blocos sobre estacas que passariam da linha entram como bloco de divisa sozinhos. Um levantamento em DWG: selecione a polilinha e use Modelagem ▸ Converter Polilinha em Lote.</p>
+      </div>
+      <div data-painel="laje">
+        <div class="dupla"><label>Espessura (<span class="uni">cm</span>)<input id="espLaje" type="text" inputmode="decimal"></label>
+        <label>Posição<select id="posLaje"><option value="piso">Piso</option><option value="forro">Forro (teto)</option></select></label></div>
+        <label>Estrutura<select id="compostoLaje" title="básica (uma trama) ou composta (as camadas da janela Compostos; a primeira fica em cima)"></select></label>
+        <label>Como desenhar<select id="modoLaje"><option value="poligono">Polígono — clique os cantos</option><option value="retangulo">Retângulo — dois cantos ou X e Y</option></select></label>
+        <div class="linha-bt"><button type="button" id="btLajeParedes" hidden>Laje no contorno das paredes</button>
+        <button type="button" id="btLajeAmbiente" title="o próximo clique dentro de um ambiente fechado (ou de um retângulo, círculo, elipse ou polilinha fechada) vira laje">Laje no ambiente clicado</button></div>
+        <p class="dica">Clique os cantos da laje; clique no primeiro canto (ou botão direito) para fechar. Ou leve o cursor para dentro de um ambiente fechado e aperte a <b>barra de espaço</b>: a laje sai pronta. <b>Piso</b>: o topo fica na cota do piso do pavimento. <b>Forro</b>: no teto.</p>
+      </div>
+      <div data-painel="texto">
+        <div class="dupla"><label>Altura do texto (mm)<input id="alturaTexto" type="text" inputmode="decimal" value="2,5"></label>
+        <label>Alinhamento<select id="alinhaTexto"><option value="esquerda">à esquerda</option><option value="centro">centro</option><option value="direita">à direita</option></select></label></div>
+        <p class="dica">Altura impressa, em mm: sai do mesmo tamanho em qualquer escala. <b>Enter</b> confirma, <b>Shift+Enter</b> muda de linha, <b>Esc</b> desiste. Duplo clique num texto edita.</p>
+      </div>
+      <div data-painel="zona">
+        <label>Como marcar a zona<select id="modoZona">
+          <option value="auto">Automática — clique dentro do ambiente</option>
+          <option value="retangulo">Retângulo — dois cantos</option>
+          <option value="poligono">Polígono — clique os cantos</option>
+        </select></label>
+        <label>Cor das zonas novas<input id="corZona" type="color" value="#efe3c2"></label>
+        <p class="dica"><b>Automática</b>: clique dentro de cada cômodo — ou dentro de um retângulo, círculo, elipse ou polilinha fechada (área permeável, jardim). A <b>barra de espaço</b> faz o mesmo no ponto do cursor. <b>Retângulo</b> e <b>Polígono</b>: desenhe a zona onde quiser — serve para separar a cozinha da sala num ambiente integrado; ela é aparada pelas paredes em volta e continua acompanhando elas. A zona nasce com um nome genérico — selecione para renomear e girar o carimbo.</p>
+      </div>
+      <div data-painel="fillet">
+        <div class="dupla"><label>Canto<select id="filletModo"><option value="boleado">Boleado (curva)</option><option value="chanfro">Chanfro (reta)</option></select></label>
+        <label><span id="filletRot">Raio</span> (<span class="uni">cm</span>)<input id="filletValor" type="text" inputmode="decimal"></label></div>
+        <label class="chk"><input type="checkbox" id="filletTodos"> Polilinha e retângulo: todos os cantos num clique</label>
+        <p class="dica">Clique as duas paredes (ou as duas linhas), no trecho que deve ficar. <b>Raio 0</b> fecha o canto vivo. Nas paredes, o boleado cria uma <b>parede curva</b> entre elas e o raio é medido no <b>eixo</b>. Com duas paredes, duas linhas ou uma polilinha <b>já selecionadas</b>, a tecla <b>F</b> abre a janela Bolear/Chanfrar.</p>
+      </div>
+      <div data-painel="espelhar"><label class="chk"><input type="checkbox" id="manterOriginal" checked> Manter o original no lugar</label></div>
+      <div id="opcoesDinamicas"></div>
+      <p id="semOpcoes" class="dica">Esta ferramenta não tem ajustes. Sem comando ativo (<b>Esc</b>), clique num objeto para ver e mudar as propriedades dele.</p>
+    </section>
+
+    <details id="secProjeto">
+      <summary>Projeto</summary>
+      <div class="linha-bt"><button type="button" id="btManual" title="o manual do programa, com os tutoriais, na língua escolhida (abre numa aba nova)">Manual ↗</button></div>
+      <div class="linha-bt"><button type="button" id="btUnidades" title="unidades de trabalho (desenho e digitação) e unidades das cotas: m, cm ou mm e as casas decimais">Unidades…</button></div>
+      <div class="linha-bt"><button type="button" id="btInfoProjeto" title="proprietário, lote, áreas… — os campos que os textos mostram com #Nome do campo">Informações do Projeto…</button></div>
+      <div class="linha-bt"><button type="button" id="btAcabamentos" title="pintura, textura, cerâmica, pedra: a biblioteca do projeto">Acabamentos…</button><button type="button" id="btTramasImg" title="as imagens que se repetem: tramas de paredes, lajes e coberturas e texturas 3D dos acabamentos">Tramas de imagem…</button></div>
+      <label title="o programa grava uma cópia do projeto não salvo na pasta temporária do Windows; se ele fechar de repente (queda de energia, travamento), ao abrir de novo oferece recuperar">Cópia de segurança<select id="selBackup">
+        <option value="0">desligada</option><option value="5">a cada 5 min</option><option value="10" selected>a cada 10 min</option>
+        <option value="15">a cada 15 min</option><option value="20">a cada 20 min</option><option value="30">a cada 30 min</option></select></label>
+      <div class="linha-bt"><button type="button" id="btQuantitativos" title="alvenaria, reboco, acabamentos, concreto, esquadrias e áreas — com CSV e tabela na prancha">Quantitativos…</button></div>
+      <p class="rot" style="margin:10px 0 4px">Mobiliário do SKETCH</p>
+      <label class="chk" title="o que foi modelado na aba SKETCH, visto de cima, na planta (e na prancha, no PDF, no DXF)"><input type="checkbox" id="prjMobPlanta" checked> Mostrar na planta</label>
+      <label class="chk" title="nos cortes e nas fachadas (e nas pranchas)"><input type="checkbox" id="prjMobVistas" checked> Mostrar nos cortes e vistas</label>
+      <label class="chk" title="na aba 3D (e nas imagens e no pacote para IA)"><input type="checkbox" id="prjMob3d" checked> Mostrar no 3D</label>
+    </details>
+  </aside>
+  </div>
+</main>
+<div id="menuPlano3D" class="menu-plano" role="menu" hidden>
+  <button type="button" data-plano="1" data-acao="girar">Rotacionar Plano de Corte</button>
+  <button type="button" data-plano="1" data-acao="reverter">Reverter a Direção do Plano de Corte</button>
+  <button type="button" data-plano="1" data-acao="apagar">Apagar Plano de Corte</button>
+  <button type="button" data-acao="personalizado">Criar Plano de Corte Personalizado</button>
+  <button type="button" data-acao="mostrar">Mostrar Planos de Corte</button>
+  <button type="button" data-acao="todos">Apagar Todos os Planos de Corte</button>
+</div>
+
+<div id="retZoom" hidden></div>
+<footer>
+  <span>paredes <b id="contPar">0</b></span>
+  <span>esquadrias <b id="contAb">0</b></span>
+  <span>cortes <b id="contCorte">0</b></span>
+  <span>snap <b id="snapTxt">—</b></span>
+  <span>cursor <b id="coordTxt">0,000 ; 0,000 m</b></span>
+  <!-- a BARRA DE FERRAMENTAS DE BAIXO (como a do Archicad): o estado e, logo depois da posição do cursor,
+       grupos compactos (.rodape-grupo), separados por um traço. As próximas ferramentas entram como grupos aqui -->
+  <span class="rodape-ferr">
+    <span class="rodape-grupo" id="grupoZoom">
+    <button id="btZoomReduzir" type="button" title="Reduzir (tecla −)" aria-label="Reduzir">−</button>
+    <button id="btZoomAmpliar" type="button" title="Ampliar (tecla +)" aria-label="Ampliar">+</button>
+    <button id="btZoomJanela" type="button" title="Zoom por Janela: arraste um retângulo em volta do que quer ver">Janela</button>
+    <button id="btZoomAjustar" type="button" title="Ajustar na Janela: mostra o desenho inteiro na tela (ou dois cliques no botão do meio do mouse)">Ajustar</button>
+    <button id="btZoomAnterior" type="button" title="Zoom Anterior" aria-label="Zoom Anterior" disabled>‹</button>
+    <button id="btZoomSeguinte" type="button" title="Zoom Seguinte" aria-label="Zoom Seguinte" disabled>›</button>
+    </span>
+    <span class="rodape-grupo">
+    <button id="btSobrep" title="Sobreposição Gráfica: regras que mudam só o desenho (esconder, trama, cor das linhas), agrupadas em combinações">Sobreposição</button>
+    <select id="combSobrep" title="Combinação de sobreposição gráfica da tela"></select>
+    </span>
+    <span class="rodape-grupo">
+    <button id="btRastreio" title="Rastreamento e Referência: outro pavimento aparece tingido por baixo do ativo, como no Archicad">Rastreamento</button>
+    </span>
+    <span class="rodape-grupo" id="grupoEscala">
+    <span id="rotEscala" class="rodape-rot">Escala da planta</span>
+    <select id="escVista" title="Na planta muda a escala da planta; nos cortes e fachadas, a dos cortes e fachadas. Tramas “no papel” e os textos e tiques das cotas saem do mesmo tamanho impresso em qualquer escala."></select>
+    </span>
+  </span>
+</footer>
+
+<div id="janelaIA" class="flutuante" hidden>
+  <div id="iaTopo" class="flut-topo"><b>Renderizar com IA <span class="ia-marca-nome">ARKITETUS</span></b><span class="ia-topo-bts"><button id="btCheiaIA" type="button" title="Tela cheia (duplo clique na barra também)" aria-label="Tela cheia">⛶</button><button id="btFecharIA" type="button" title="Fechar">✕</button></span></div>
+  <div id="iaCorpo" class="flut-corpo"></div>
+</div>
+
+<div id="janelaNiveis" class="flutuante" hidden>
+  <div id="niveisTopo" class="flut-topo"><b>Pavimentos</b><button id="btFecharNiveis" type="button" title="Fechar">✕</button></div>
+  <div id="niveisCorpo" class="flut-corpo"></div>
+</div>
+
+<div id="paletaGiro" class="paleta-giro" role="dialog" hidden></div>
+<div id="paletaAresta" hidden>
+  <button type="button" data-modo="editar" title="Editar pelo grip (o de sempre: esticar a ponta, mover o canto...)" hidden>
+    <svg viewBox="0 0 18 14"><rect x="1.5" y="4.5" width="5" height="5"/><path d="M8 7h8"/><path d="M13 4l3 3-3 3"/></svg></button>
+  <button type="button" data-modo="levar" title="Mover o elemento inteiro — um toque no Ctrl copia (+); Esc desiste da cópia" hidden>
+    <svg viewBox="0 0 18 14"><path d="M9 1v12M2 7h14"/><path d="M7 3l2-2 2 2M7 11l2 2 2-2M4 5L2 7l2 2M14 5l2 2-2 2"/></svg></button>
+  <button type="button" data-modo="mover" title="Mover a aresta (leva os dois cantos)">
+    <svg viewBox="0 0 18 14"><path d="M1 10h16"/><path d="M9 10V3"/><path d="M6 6l3-3 3 3"/></svg></button>
+  <button type="button" data-modo="vertice" title="Inserir um vértice: a aresta vira duas">
+    <svg viewBox="0 0 18 14"><path d="M1 11l8-7 8 7"/><circle cx="9" cy="4" r="1.6" fill="currentColor"/></svg></button>
+  <button type="button" data-modo="curva" title="Curvar a aresta (arco pelas duas pontas e pelo ponto)">
+    <svg viewBox="0 0 18 14"><path d="M1 11Q9 1 17 11"/><circle cx="9" cy="4.1" r="1.6" fill="currentColor"/></svg></button>
+  <button type="button" data-modo="esticar" title="Esticar ou encurtar a pisada: o número de degraus de cada trecho fica" hidden>
+    <svg viewBox="0 0 18 14"><path d="M1 7h16"/><path d="M4 4L1 7l3 3"/><path d="M14 4l3 3-3 3"/><path d="M7 3v8M11 3v8"/></svg></button>
+  <button type="button" data-modo="redistribuir" title="Manter a pisada de Blondel: os degraus passam de um trecho para o outro" hidden>
+    <svg viewBox="0 0 18 14"><path d="M1 3h5M1 7h5M1 11h5"/><path d="M12 3h5M12 7h5M12 11h5"/><path d="M7.5 7h3"/><path d="M9 5.5l1.5 1.5L9 8.5"/></svg></button>
+  <button type="button" data-acao="elevar" title="Elevar Ponto da Malha: abre a janela com a cota deste ponto" hidden>
+    <svg viewBox="0 0 18 14"><path d="M1 12h11l4-4H5z"/><path d="M13 7V1"/><path d="M11 3l2-2 2 2"/></svg></button>
+  <button type="button" data-acao="furar" title="Furar: leve o cursor para dentro de um círculo, retângulo, elipse ou polilinha fechada e clique (ou aperte Espaço)">
+    <svg viewBox="0 0 18 14"><rect x="1.5" y="1.5" width="15" height="11" rx="1"/><circle cx="9" cy="7" r="3" fill="currentColor" stroke="none"/></svg></button>
+  <button type="button" data-acao="borda" title="Acabamento desta face da laje (a borda): pintura, textura, pedra...">
+    <svg viewBox="0 0 18 14"><path d="M2 5l5-3h9l-5 3z"/><path d="M2 5v5h9V5"/><path d="M11 10l5-3V2"/><rect x="3.5" y="6.3" width="6" height="2.4" fill="currentColor" stroke="none"/></svg></button>
+</div>
+
+<div id="janelaBorda" class="flutuante" style="width:380px;left:calc(50% - 190px)" hidden>
+  <div id="bordaTopo" class="flut-topo"><b>Acabamento da borda da laje</b><button id="btFecharBorda" type="button" title="Cancelar">✕</button></div>
+  <div class="flut-corpo">
+    <label>Acabamento da face<select id="bordaAcab"></select></label>
+    <label>Aplicar a<select id="bordaAlcance"><option value="aresta">Aresta clicada</option><option value="todas">Todas as arestas da laje</option></select></label>
+    <p class="dica"><b>Automático</b> é o acabamento da parede externa logo abaixo da borda (a pintura ou a textura da fachada) — assim a espessura da laje não aparece como uma faixa de concreto em volta da casa.</p>
+    <div class="linha-bt"><button type="button" id="bordaCancelar">Cancelar</button><button type="button" id="bordaOk">OK</button></div>
+  </div>
+</div>
+
+<div id="janelaAcab" class="flutuante" style="width:760px;left:calc(50% - 380px)" hidden>
+  <div id="acabTopo" class="flut-topo"><b>Acabamentos e tramas de imagem</b><button id="btFecharAcab" type="button" title="Fechar">✕</button></div>
+  <div id="acabAbas" class="ee-abas def-abas"><button type="button" data-acaba="acab" class="on">Acabamentos</button><button type="button" data-acaba="ti">Tramas de imagem</button></div>
+  <div id="acabCorpo" class="flut-corpo"></div>
+  <div id="tramasImgCorpo" class="flut-corpo" hidden></div>
+</div>
+
+<div id="janelaQuant" class="flutuante" style="width:780px;left:calc(50% - 390px)" hidden>
+  <div id="quantTopo" class="flut-topo"><b>Quantitativos</b><button id="btFecharQuant" type="button" title="Fechar">✕</button></div>
+  <div id="quantCorpo" class="flut-corpo"></div>
+</div>
+
+<div id="janelaUnidades" class="flutuante" style="width:360px;left:calc(50% - 180px)" hidden>
+  <div id="unidadesTopo" class="flut-topo"><b>Unidades do projeto</b><button id="btFecharUnidades" type="button" title="Fechar">✕</button></div>
+  <div id="unidadesCorpo" class="flut-corpo"></div>
+</div>
+<div id="janelaTemplate" class="flutuante" style="width:480px;left:calc(50% - 240px)" hidden>
+  <div id="templateTopo" class="flut-topo"><b id="templateTitulo">Novo projeto</b><button id="btFecharTemplate" type="button" title="Fechar">✕</button></div>
+  <div id="templateCorpo" class="flut-corpo"></div>
+</div>
+
+<div id="janelaRastreio" class="flutuante" style="width:300px;left:calc(50% - 150px)" hidden>
+  <div id="rastreioTopo" class="flut-topo"><b>Rastreamento e Referência</b><button id="btFecharRastreio" type="button" title="Fechar">✕</button></div>
+  <div id="rastreioCorpo" class="flut-corpo"></div>
+</div>
+
+<div id="janelaSobrep" class="flutuante" style="width:820px;left:calc(50% - 410px)" hidden>
+  <div id="sobrepTopo" class="flut-topo"><b>Sobreposição Gráfica</b><button id="btFecharSobrep" type="button" title="Fechar">✕</button></div>
+  <div id="sobrepCorpo" class="flut-corpo"></div>
+</div>
+
+<div id="janelaLayers" class="flutuante" hidden>
+  <div id="layersTopo" class="flut-topo"><b>Layers</b><button id="btFecharLayers" type="button" title="Fechar">✕</button></div>
+  <div id="layersCorpo" class="flut-corpo"></div>
+</div>
+
+<div id="janelaFillet" class="flutuante" style="width:300px;left:calc(50% - 150px)" hidden>
+  <div id="filletTopo" class="flut-topo"><b>Bolear / Chanfrar</b><button id="btFecharFillet" type="button" title="Cancelar">✕</button></div>
+  <div class="flut-corpo">
+    <label class="chk"><input type="radio" name="fModo" id="fBoleado"> Boleado</label>
+    <label class="chk"><input type="radio" name="fModo" id="fChanfro"> Chanfro</label>
+    <label><span id="fRotulo">Raio</span> (<span class="uni">cm</span>)<input id="fValor" type="text" inputmode="decimal"></label>
+    <label class="chk"><input type="checkbox" id="fTodos"> Aplicar a todos os cantos</label>
+    <p id="fDica" class="dica"></p>
+    <div class="linha-bt"><button type="button" id="fCancelar">Cancelar</button><button type="button" id="fOk">OK</button></div>
+  </div>
+</div>
+
+<div id="janelaBlocos" class="flutuante" style="width:560px;left:calc(50% - 280px)" hidden>
+  <div id="blocosTopo" class="flut-topo"><b>Biblioteca de blocos</b><button id="btFecharBlocos" type="button" title="Fechar">✕</button></div>
+  <div id="blocosCorpo" class="flut-corpo"></div>
+  <div class="info-botoes">
+    <button type="button" id="blocosTodos" title="marca (ou desmarca) todos os blocos da lista">Marcar todos</button>
+    <button type="button" id="blocosNaoUsados" title="marca os que não estão inseridos em nenhum lugar do projeto">Marcar os não usados</button>
+    <button type="button" id="blocosApagar">Apagar os marcados</button>
+    <button type="button" id="blocosFechar">Fechar</button>
+  </div>
+</div>
+
+<div id="janelaDXF" class="flutuante" style="width:380px;left:calc(50% - 190px)" hidden>
+  <div id="dxfTopo" class="flut-topo"><b>Importar DXF</b><button id="btFecharDXF" type="button" title="Cancelar">✕</button></div>
+  <div class="flut-corpo">
+    <p id="dxfResumo" class="dica"></p>
+    <label>Tamanho<select id="dxfEscala">
+      <option value="1">1:1 — o tamanho do arquivo</option>
+      <option value="0">Ajustar à folha</option>
+      <option value="0.5">Metade (1:2)</option>
+      <option value="2">O dobro (2:1)</option>
+    </select></label>
+    <label>Onde<select id="dxfOnde">
+      <option value="arquivo">Nas coordenadas do arquivo</option>
+      <option value="canto">No canto de baixo, à direita</option>
+      <option value="centro">No centro da folha</option>
+    </select></label>
+    <label class="chk"><input type="checkbox" id="dxfExplodir" checked> Explodir: cada linha e cada texto vira um desenho que se edita</label>
+    <label class="chk"><input type="checkbox" id="dxfLayers" checked> Trazer as layers do arquivo</label>
+    <label class="chk"><input type="checkbox" id="dxfBiblioteca"> Guardar também na biblioteca de blocos</label>
+    <p id="dxfDica" class="dica"></p>
+    <div class="linha-bt"><button type="button" id="dxfCancelar">Cancelar</button><button type="button" id="dxfOk">Importar</button></div>
+  </div>
+</div>
+
+<div id="janelaPat" class="flutuante janela-pat" role="dialog" hidden>
+  <div id="patTopo" class="flut-topo"><b>Hachuras do AutoCAD (.pat)</b><button id="patFechar" type="button" title="Fechar">✕</button></div>
+  <div id="patCorpo" class="flut-corpo"></div>
+  <div class="info-botoes"><button type="button" id="patImportar" title="lê um arquivo .pat do AutoCAD">⇲ Importar .pat…</button>
+    <select id="patUnidade" title="a unidade do arquivo"><option value="auto">unidade automática</option><option value="mm">em mm (acadiso.pat)</option><option value="pol">em polegadas (acad.pat)</option></select>
+    <button type="button" id="patExportar" title="grava os padrões do projeto num .pat">⇱ Exportar .pat</button><span style="flex:1"></span><button type="button" id="patFechar2" class="on">Fechar</button>
+    <input type="file" id="patArquivo" accept=".pat,text/plain" hidden></div>
+</div>
+<div id="janelaLinhas" class="flutuante janela-linhas" role="dialog" hidden>
+  <div id="lnTopo" class="flut-topo"><b>Linhas</b><button id="lnFechar" type="button" title="Fechar">✕</button></div>
+  <div class="ln-corpo">
+    <div class="ln-esq">
+      <input type="search" id="lnBusca" placeholder="Procurar Linhas">
+      <div class="ln-cab"><span></span><span data-lnord="nome">Nome</span><span data-lnord="tipo">Tipo</span></div>
+      <div id="lnLista" class="ln-lista"></div>
+      <div class="ln-bts"><button type="button" id="lnNovo" title="uma linha nova: tracejada ou símbolo">Novo…</button>
+        <button type="button" id="lnDuplicar" title="uma cópia da linha escolhida">Duplicar</button>
+        <button type="button" id="lnRenomear" title="escreva o nome novo no campo Nome">Renomear</button>
+        <button type="button" id="lnApagar" title="os desenhos com esta linha passam à Linha Contínua">Apagar</button></div>
+      <div id="lnNovaCaixa" class="ln-nova" hidden>
+        <b>Nova Linha</b>
+        <label>Nome<input type="text" id="lnNovoNome"></label>
+        <label class="chk"><input type="radio" name="lnNovoTipo" id="lnNovoTracejada" checked> Tracejada</label>
+        <label class="chk"><input type="radio" name="lnNovoTipo" id="lnNovoSimbolo"> Símbolo (desenhada com linhas, arcos e círculos)</label>
+        <div class="linha-bt"><button type="button" id="lnNovoCancelar">Cancelar</button><button type="button" id="lnNovoOk" class="on">OK</button></div>
+      </div>
+    </div>
+    <div class="ln-dir">
+      <label>Nome:<input type="text" id="lnNome"></label>
+      <h5>Editar Tipo Selecionado</h5>
+      <p id="lnSolida" class="dica">As linhas contínuas não são editáveis.</p>
+      <div id="lnEdicao">
+        <svg id="lnSvg" viewBox="0 0 600 150" preserveAspectRatio="xMinYMin meet"></svg>
+        <p class="dica">Bandeira preta: o fim do traço. Bandeira branca: o fim do intervalo. Arraste as bandeiras na horizontal ou digite os valores.</p>
+        <div id="lnPares" class="ln-linha"><button type="button" id="lnParAnt" title="o traço anterior">◀</button><span id="lnParRot"></span><button type="button" id="lnParProx" title="o próximo traço">▶</button>
+          <button type="button" id="lnParMais" title="mais um traço e um intervalo depois deste">+ Traço</button><button type="button" id="lnParMenos" title="tira este traço e o intervalo dele">− Traço</button></div>
+        <div class="ln-campos"><span id="lnTracoRot">Traço:</span><input type="text" id="lnTraco" inputmode="decimal"><span id="lnUnid1">mm</span><span></span>
+          <span id="lnIntervRot">Interv.:</span><input type="text" id="lnInterv" inputmode="decimal"><span id="lnUnid2">mm</span><span></span></div>
+        <div id="lnPadrao" class="ln-linha"><button type="button" id="lnCopiar" title="leva o desenho da linha para colar (Ctrl+V) na planta e editar">Copiar do Padrão</button>
+          <button type="button" id="lnColar" title="o que foi copiado (Ctrl+C) do desenho vira o símbolo da linha">Colar no Padrão</button>
+          <span class="dica">Copie e cole linhas, polilinhas, arcos e círculos entre o padrão e a planta.</span></div>
+        <div class="ln-escala">
+          <label class="chk"><input type="radio" name="lnEscala" id="lnEscModelo"> Redimensionar à planta (Tamanho Modelo)</label>
+          <label class="chk"><input type="radio" name="lnEscala" id="lnEscPapel"> Escala independente (Tamanho Papel)</label>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ln-pe"><button type="button" id="lnCancelar">Cancelar</button><button type="button" id="lnOk" class="on">OK</button></div>
+</div>
+<div id="janelaBiblioteca" class="flutuante janela-bib" role="dialog" hidden>
+  <div id="bibTopo" class="flut-topo"><b>Gestor da Biblioteca</b><button id="bibFechar" type="button" title="Fechar (Esc)">✕</button></div>
+  <!-- (18/11, pedido dele: "mais profissional") uma barra de ferramentas só: adicionar à esquerda, o item escolhido à direita -->
+  <div class="bib-comandos">
+    <div class="bib-grupo">
+      <button type="button" id="bibImportar" title="DXF, DWG, OBJ, STL, GLB, glTF ou SKP"><svg class="bt-ic" viewBox="0 0 16 16"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 11.5v2h11v-2"/></svg><span>Importar arquivo…</span></button>
+      <button type="button" id="bkImportar" title="lê um DXF ou DWG e guarda os blocos dele na biblioteca"><svg class="bt-ic" viewBox="0 0 16 16"><path d="M2.5 2.5h11v11h-11zM2.5 7h11M7 2.5v11"/></svg><span>Blocos de DXF/DWG…</span></button>
+      <button type="button" id="bkCriar" title="os elementos selecionados viram um Objeto da biblioteca"><svg class="bt-ic" viewBox="0 0 16 16"><path d="M2.5 5V2.5H5M11 2.5h2.5V5M13.5 11v2.5H11M5 13.5H2.5V11M6 8h4M8 6v4"/></svg><span>Salvar Seleção como Objeto…</span></button>
+      <button type="button" id="bibNovaEsq" title="um tipo novo, calculado pelas medidas"><svg class="bt-ic" viewBox="0 0 16 16"><path d="M4 14V2.5h8V14M2.5 14h11M9.5 8.5v.5"/></svg><span>Nova Porta ou Janela…</span></button>
+    </div>
+    <div id="bibComandoItem" class="bib-grupo bib-do-item">
+      <button type="button" id="bibDuplicar" title="uma cópia, com outro nome, na Biblioteca Interna"><svg class="bt-ic" viewBox="0 0 16 16"><path d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/></svg><span>Duplicar</span></button>
+      <button type="button" id="bibExportarItem" title="grava só este item num arquivo"><svg class="bt-ic" viewBox="0 0 16 16"><path d="M8 10V2M4.5 5.5 8 2l3.5 3.5M2.5 11.5v2h11v-2"/></svg><span>Exportar</span></button>
+      <button type="button" id="bkApagar" class="bib-perigo" title="apaga o item escolhido, e também o que já foi colocado no projeto"><svg class="bt-ic" viewBox="0 0 16 16"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 9h5.8l.6-9"/></svg><span>Apagar</span></button>
+    </div>
+  </div>
+  <div id="bibCorpo" class="flut-corpo"></div>
+  <div class="bib-rodape">
+    <div id="bibEstado" class="bib-estado"></div>
+    <div class="bib-grupo">
+      <button type="button" id="bkExportarBib" title="salva a biblioteca num arquivo, para levar a outro computador">Exportar biblioteca…</button>
+      <button type="button" id="bkImportarBib" title="lê uma biblioteca exportada de outro computador">Importar biblioteca…</button>
+      <button type="button" id="bkLimpar" title="ver, limpar e apagar os blocos sem uso">Limpar biblioteca…</button>
+      <button type="button" id="bibOk" class="on">Fechar</button>
+    </div>
+  </div>
+</div>
+<div id="fundoAvisoTopo" class="fundo-aviso" hidden></div>
+<div id="janelaSobre" class="janela-aviso janela-sobre" role="dialog" aria-modal="true" aria-labelledby="sobreNome" hidden>
+  <h2 id="sobreNome">ARKI<span>TETUS</span> 1.0</h2>
+  <p class="sobre-oque">Projeto arquitetônico: planta, cortes, elevações, 3D, quantitativos e as pranchas para a prefeitura.</p>
+  <dl class="sobre-dados">
+    <dt>Criado em</dt><dd>11 de setembro de 2026</dd>
+    <dt>Criador</dt><dd><b>Anisio Goulart</b><br>Engenheiro Civil</dd>
+    <dt>Fone</dt><dd><a href="tel:+5517981338273">17 98133-8273</a></dd>
+    <dt>E-mail</dt><dd><a href="mailto:anisio.goulart@hotmail.com">anisio.goulart@hotmail.com</a></dd>
+  </dl>
+  <div class="aviso-botoes"><button type="button" id="sobreOk" class="on">OK</button></div>
+</div>
+<div id="janelaSair" class="janela-aviso" role="alertdialog" aria-modal="true" aria-labelledby="sairTexto" hidden>
+  <p id="sairTexto" class="sair-texto"></p>
+  <p class="dica">Se não salvar, as mudanças feitas desde o último Salvar serão perdidas.</p>
+  <div class="aviso-botoes"><button type="button" id="sairNaoSalvar" style="margin-right:auto">Não Salvar</button><button type="button" id="sairCancelar">Cancelar</button><button type="button" id="sairSalvar" class="on">Salvar</button></div>
+</div>
+<!-- (27/11) A CONTA: no site e na versão instalada, o programa pede a conta (cadastro gratuito, e-mail confirmado) -->
+<div id="telaConta" class="tela-conta" role="dialog" aria-modal="true" aria-labelledby="contaTitulo" hidden>
+  <div class="conta-cartao">
+    <h2 id="contaTitulo">ARKI<span>TETUS</span></h2>
+    <p class="conta-sub">Projeto arquitetônico do desenho à prancha. Gratuito, com um cadastro simples.</p>
+    <div class="conta-abas" role="tablist"><button type="button" id="contaAbaEntrar" class="on" role="tab">Entrar</button><button type="button" id="contaAbaCriar" role="tab">Criar conta</button></div>
+    <form id="contaFormEntrar" class="conta-form" autocomplete="on">
+      <label>E-mail<input id="contaEmail" type="email" autocomplete="username" required></label>
+      <label>Senha<input id="contaSenha" type="password" autocomplete="current-password" required></label>
+      <button type="submit" id="contaEntrar" class="on conta-principal">Entrar</button>
+      <button type="button" id="contaEsqueci" class="conta-link">Esqueci a senha</button>
+    </form>
+    <form id="contaFormCriar" class="conta-form" autocomplete="on" hidden>
+      <label>Nome<input id="contaNome" type="text" autocomplete="name" required></label>
+      <label>E-mail<input id="contaEmailNovo" type="email" autocomplete="email" required></label>
+      <label>Senha (pelo menos 8 caracteres)<input id="contaSenhaNova" type="password" autocomplete="new-password" required></label>
+      <label>Repita a senha<input id="contaSenhaNova2" type="password" autocomplete="new-password" required></label>
+      <label class="chk"><input type="checkbox" id="contaTermos"> Li e aceito os <a href="https://github.com/anisiogoulart72/arkitetus/blob/main/TERMOS.md" target="_blank" rel="noopener">termos de uso</a></label>
+      <button type="submit" id="contaCriar" class="on conta-principal">Criar conta</button>
+    </form>
+    <p id="contaMsg" class="conta-msg" role="status" hidden></p>
+    <button type="button" id="contaReenviar" class="conta-link conta-reenviar" hidden>Reenviar o e-mail de confirmação</button>
+    <p class="conta-nota">Os seus projetos ficam no seu computador. A conta serve só para o acesso ao programa.</p>
+  </div>
+</div>
+<div id="janelaConta" class="janela-aviso" role="dialog" aria-modal="true" aria-labelledby="contaJanelaTitulo" hidden>
+  <p id="contaJanelaTitulo" class="sair-texto">Minha conta</p>
+  <dl class="sobre-dados" id="contaDados"></dl>
+  <p class="dica">A licença se renova sozinha quando há internet. Sem internet, o programa continua abrindo até a data acima.</p>
+  <div class="aviso-botoes"><button type="button" id="contaApagar" class="bib-perigo">Apagar minha conta</button><button type="button" id="contaSair" style="margin-right:auto">Sair da conta</button><button type="button" id="contaOk" class="on">OK</button></div>
+</div>
+<div id="telaEncerrado" class="tela-encerrado" hidden><h2>ARKI<span>TETUS</span></h2><p><b>O programa foi encerrado.</b></p><p>Você já pode fechar esta janela do navegador.</p></div>
+<div id="popSuperficie" hidden></div>
+<div id="fundoBaldrame" class="fundo-modal fundo-acima" hidden></div>
+<div id="janelaBaldrame" class="flutuante janela-salvar janela-acima janela-baldrame" role="dialog" aria-modal="true" hidden>
+  <div id="baldrameTopo" class="flut-topo"><b>Vigas Baldrame</b><button id="baldrameFechar" type="button" title="Cancelar (Esc)">✕</button></div>
+  <div class="flut-corpo" id="baldrameCorpo"></div>
+  <div class="info-botoes" style="justify-content:flex-end"><button type="button" id="baldrameCancelar">Cancelar</button><button type="button" id="baldrameUma">Desenhar uma a uma</button><button type="button" id="baldrameTodas" class="on">Criar sob as paredes</button></div>
+</div>
+<div id="fundoPisoSketch" class="fundo-modal fundo-acima" hidden></div>
+<div id="janelaPisoSketch" class="flutuante janela-salvar janela-acima" role="dialog" aria-modal="true" hidden>
+  <div id="pisoSketchTopo" class="flut-topo"><b>SKETCH — em que pavimento?</b><button id="pisoSketchFechar" type="button" title="Cancelar (Esc)">✕</button></div>
+  <div class="flut-corpo">
+    <p class="dica">A planta deste pavimento fica no chão, e o mobiliário que você desenhar fica guardado nele.</p>
+    <div id="pisoSketchLista" class="piso-lista"></div>
+  </div>
+  <div class="info-botoes" style="justify-content:flex-end"><button type="button" id="pisoSketchCancelar">Cancelar</button><button type="button" id="pisoSketchOk" class="on">Abrir o SKETCH</button></div>
+</div>
+<div id="fundoCortar" class="fundo-modal fundo-acima" hidden></div>
+<div id="janelaSolidos" class="flutuante janela-solidos" role="dialog" aria-label="Operações de Elementos Sólidos" hidden>
+  <div id="solTopo" class="flut-topo"><b>Operações de Elementos Sólidos</b><button id="solFechar" type="button" title="Fechar">✕</button></div>
+  <div class="flut-corpo">
+    <div class="sol-linha"><button type="button" id="solObterAlvos">Obter Elementos do Alvo</button><button type="button" id="solSelAlvos" title="Selecionar Alvos Armazenados">⇱</button></div>
+    <p class="dica" id="solAlvos">nenhum</p>
+    <div class="sol-linha"><button type="button" id="solObterOperadores">Obter Elementos do Operador</button><button type="button" id="solSelOperadores" title="Selecionar Operadores Armazenados">⇱</button></div>
+    <p class="dica" id="solOperadores">nenhum</p>
+    <h5>Escolha uma operação</h5>
+    <div id="solTipos" class="sol-tipos">
+      <button type="button" data-tipo="subtracao">Subtração</button>
+      <button type="button" data-tipo="subtracaoCima">Subtração com Extrusão para Cima</button>
+      <button type="button" data-tipo="subtracaoBaixo">Subtração com Extrusão para Baixo</button>
+      <button type="button" data-tipo="intersecao">Interseção</button>
+      <button type="button" data-tipo="adicao">Adição</button>
+    </div>
+    <div class="info-botoes" style="justify-content:flex-end"><button type="button" id="solExecutar" class="on">Executar</button></div>
+    <h5>Manter Operações</h5>
+    <div id="solLigacoes"></div>
+  </div>
+</div>
+<div id="fundoCotaMalha" class="fundo-modal fundo-acima" hidden></div>
+<div id="janelaCotaMalha" class="flutuante janela-salvar janela-acima" role="dialog" aria-modal="true" aria-label="Altura do Ponto da Malha" hidden>
+  <div class="flut-topo"><b>Altura do Ponto da Malha</b><button id="cmFechar" type="button" title="Cancelar (Esc)">✕</button></div>
+  <div class="flut-corpo">
+    <label>Cota (<span id="cmRotuloUn">cm</span>)<input id="cmValor" type="text" inputmode="decimal"></label>
+    <label>Medida a partir de<select id="cmRef"><option value="plano">Plano de Referência da malha</option><option value="projeto">Zero do Projeto</option></select></label>
+    <label class="chk"><input type="checkbox" id="cmTodos"> Aplicar a Todos: todos os pontos da malha na mesma cota</label>
+    <p class="dica">A cota de um ponto não muda a dos vizinhos.</p>
+  </div>
+  <div class="info-botoes" style="justify-content:space-between"><button type="button" id="cmRemover">Apagar o ponto</button><span><button type="button" id="cmCancelar">Cancelar</button> <button type="button" id="cmOk" class="on">OK</button></span></div>
+</div>
+<div id="fundoNovosPontos" class="fundo-modal fundo-acima" hidden></div>
+<div id="janelaNovosPontos" class="flutuante janela-salvar janela-acima" role="dialog" aria-modal="true" aria-label="Novos Pontos da Malha" hidden>
+  <div class="flut-topo"><b>Novos Pontos da Malha</b><button id="npFechar" type="button" title="Cancelar (Esc)">✕</button></div>
+  <div class="flut-corpo">
+    <label class="chk"><input type="radio" name="npAcao" id="npAdicionar" checked> Adic. Novos Pontos</label>
+    <label class="chk"><input type="radio" name="npAcao" id="npBuraco"> Criar Buraco</label>
+    <label>Superfície<select id="npAdapta"><option value="sem">Sem Sup. de Adaptação</option><option value="usuario">Adaptar às Arestas do Usuário</option><option value="todas">Adaptar a todas as Arestas</option></select></label>
+    <label>Cota, sem adaptação (<span id="npRotuloUn">cm</span>)<input id="npCota" type="text" inputmode="decimal"></label>
+    <p class="dica"><b>Sem adaptação</b>: os pontos ficam na cota acima. <b>Adaptar</b>: os pontos ficam em cima da superfície atual; em <b>todas as Arestas</b>, ela não muda nada.</p>
+  </div>
+  <div class="info-botoes" style="justify-content:flex-end"><button type="button" id="npCancelar">Cancelar</button><button type="button" id="npOk" class="on">OK</button></div>
+</div>
+<div id="fundoMalhaRegular" class="fundo-modal fundo-acima" hidden></div>
+<div id="janelaMalhaRegular" class="flutuante janela-salvar janela-acima" role="dialog" aria-modal="true" aria-label="Malha Regular Inclinada" hidden>
+  <div class="flut-topo"><b>Malha Regular Inclinada</b><button id="rgFechar" type="button" title="Cancelar (Esc)">✕</button></div>
+  <div class="flut-corpo">
+    <h5>Divisões</h5>
+    <div class="dupla"><label>No primeiro lado<input id="rgNx" type="text" inputmode="numeric"></label><label>No segundo lado<input id="rgNy" type="text" inputmode="numeric"></label></div>
+    <h5>Elevação do Canto da Malha (<span class="rg-un">cm</span>)</h5>
+    <div class="dupla"><label>Canto 1<input id="rgZ1" type="text" inputmode="decimal"></label><label>Canto 2<input id="rgZ2" type="text" inputmode="decimal"></label></div>
+    <div class="dupla"><label>Canto 4<input id="rgZ3" type="text" inputmode="decimal"></label><label>Canto 3 (calculado)<b id="rgZ4">0</b></label></div>
+    <p class="dica">Os cantos seguem a ordem dos cliques. O quarto sai do plano dos outros três.</p>
+  </div>
+  <div class="info-botoes" style="justify-content:flex-end"><button type="button" id="rgCancelar">Cancelar</button><button type="button" id="rgOk" class="on">OK</button></div>
+</div>
+<div id="paleta3DMalha" class="paleta-3d-malha" hidden>
+  <button type="button" id="p3mMover" title="Mover o ponto na planta">Mover</button>
+  <button type="button" id="p3mElevar" title="Elevar Ponto da Malha: mova o mouse e clique, ou digite a cota">Elevar Z</button>
+  <button type="button" id="p3mJanela" title="Abre a janela Altura do Ponto da Malha">Cota…</button>
+</div>
+<div id="janelaCortar" class="flutuante janela-salvar janela-acima" role="dialog" aria-modal="true" hidden>
+  <div id="cortarTopo" class="flut-topo"><b>Cortar Elementos pela Cobertura</b><button id="cortarFechar" type="button" title="Cancelar (Esc)">✕</button></div>
+  <div class="flut-corpo">
+    <p class="dica">Os elementos selecionados vão até os telhados marcados: a parede sobe ou é cortada, o pilar e a viga são cortados, e todos acompanham se o telhado mudar. O telhado pode estar em outro piso.</p>
+    <div id="cortarLista" class="cortar-lista"></div>
+  </div>
+  <div class="info-botoes" style="justify-content:flex-end"><button type="button" id="cortarCancelar">Cancelar</button><button type="button" id="cortarOk" class="on">Cortar</button></div>
+</div>
+<div id="fundoEditorEsq" class="fundo-modal fundo-acima" hidden></div>
+<div id="janelaEditorEsq" class="flutuante janela-editor-esq janela-acima" role="dialog" aria-modal="true" hidden>
+  <div id="eeTopo" class="flut-topo"><b>Editor de Portas e Janelas</b><button id="eeFechar" type="button" title="Cancelar (Esc)">✕</button></div>
+  <div id="eeCorpo" class="ee-corpo">
+    <div class="ee-desenho">
+      <div id="eeElev" class="ee-elev">
+        <svg id="eeSvg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"></svg>
+        <div id="eePaleta" class="ee-paleta" hidden>
+          <button type="button" id="eeDivV" title="Dividir na vertical (lado a lado)"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" fill="none" stroke="currentColor"/><path d="M8 2V14" stroke="currentColor" stroke-width="2"/></svg></button>
+          <button type="button" id="eeDivH" title="Dividir na horizontal (uma sobre a outra)"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" fill="none" stroke="currentColor"/><path d="M2 8H14" stroke="currentColor" stroke-width="2"/></svg></button>
+          <button type="button" id="eeJuntar" title="Juntar: desfaz a divisão desta parte"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" fill="none" stroke="currentColor"/></svg></button>
+        </div>
+      </div>
+      <p class="dica">Clique numa parte do desenho e use a paletinha para dividir. Arraste um montante para ajustar. O marco e o caixilho mantêm a medida em qualquer vão.</p>
+    </div>
+    <div class="ee-lado">
+      <div class="ee-abas">
+        <button type="button" data-eepag="geral">Porta/Janela e Abertura</button>
+        <button type="button" data-eepag="batente">Batente e Caixilho</button>
+        <button type="button" data-eepag="grelha">Tipo de Caixilho</button>
+      </div>
+      <div data-eepagina="geral">
+        <label class="bl">Nome<input id="eeNome" type="text" maxlength="60"></label>
+        <div class="dupla"><label>Categoria<select id="eeCategoria"><option value="porta">Porta</option><option value="janela">Janela</option></select></label><label>Tipo de Abertura<select id="eeAbertura"></select></label></div>
+        <div class="dupla"><label><span id="eeLarguraRot">Largura</span><input id="eeLargura" type="text" inputmode="decimal"></label><label><span id="eeAlturaRot">Altura</span><input id="eeAltura" type="text" inputmode="decimal"></label></div>
+        <div class="dupla"><label><span id="eePeitorilRot">Peitoril</span><input id="eePeitoril" type="text" inputmode="decimal"></label><label>Folhas<input id="eeFolhas" type="number" min="1" max="6" step="1"></label></div>
+        <label id="eeAbertura3dCampo"><span id="eeAbertura3dRot">Ângulo da Abertura no 3D (°)</span><input id="eeAbertura3d" type="number" min="0" max="180" step="5" value="0"></label>
+      </div>
+      <div data-eepagina="batente" hidden>
+        <div class="dupla"><label><span id="eeMarcoRot">Largura do Batente (Marco)</span><input id="eeMarco" type="text" inputmode="decimal"></label><label><span id="eeProfRot">Profundidade do Batente</span><input id="eeProf" type="text" inputmode="decimal"></label></div>
+        <div class="dupla"><label><span id="eePerfilRot">Largura do Caixilho</span><input id="eePerfil" type="text" inputmode="decimal"></label><label><span id="eeDivisorRot">Largura do Montante</span><input id="eeDivisor" type="text" inputmode="decimal"></label></div>
+        <label>Material do Batente<select id="eeMatTipo"></select></label>
+        <p class="dica">Estas medidas não mudam quando a esquadria é colocada num vão maior ou menor: só as partes crescem ou encolhem.</p>
+      </div>
+      <div data-eepagina="grelha" hidden>
+        <label class="chk"><input id="eeUniformes" type="checkbox"> Caixilhos Uniformes (todas as folhas iguais)</label>
+        <p id="eeSemParte" class="dica">Clique numa folha ou numa parte no desenho.</p>
+        <div id="eeComParte" hidden>
+          <div class="dupla"><label>Preenchimento<select id="eePreench"></select></label><label>Material<select id="eeMaterial"></select></label></div>
+          <div class="dupla"><label>Modo de abrir<select id="eeAbre"></select></label><label>Ângulo no 3D (°)<input id="eeParteAng" type="number" min="0" max="180" step="5" value="0"></label></div>
+          <div class="dupla"><label><span id="eeParteLRot">Largura da parte</span><input id="eeParteL" type="text" inputmode="decimal"></label><label><span id="eeParteARot">Altura da parte</span><input id="eeParteA" type="text" inputmode="decimal"></label></div>
+          <label>Dividir em<input id="eeQuantas" type="number" min="2" max="12" step="1" value="2"></label>
+        </div>
+        <h5>Grelha</h5>
+        <div class="dupla"><label>Colunas<input id="eeColunas" type="number" min="1" max="12" step="1" value="2"></label><label>Linhas<input id="eeLinhas" type="number" min="1" max="12" step="1" value="2"></label></div>
+        <div class="linha-bt"><button type="button" id="eeGrelha" title="troca as divisões desta parte por colunas e linhas iguais">Aplicar a grelha</button></div>
+      </div>
+      <div class="ee-prev3d"><svg id="eePrev3d" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"></svg></div>
+    </div>
+  </div>
+  <div class="info-botoes" style="justify-content:flex-end"><button type="button" id="eeCancelar">Cancelar</button><button type="button" id="eeSalvar">Salvar tipo</button><button type="button" id="eeColocar" class="on">Salvar e colocar</button></div>
+</div>
+<div id="fundoSalvarObj" class="fundo-modal" hidden></div>
+<div id="janelaSalvarObj" class="flutuante janela-salvar" role="dialog" aria-modal="true" hidden>
+  <div id="sobjTopo" class="flut-topo"><b id="sobjTitulo">Salvar Objeto</b><button id="sobjFechar" type="button" title="Cancelar (Esc)">✕</button></div>
+  <div class="flut-corpo">
+    <label class="bl">Nome<input id="sobjNome" type="text"></label>
+    <div class="dupla"><label>Pasta<select id="sobjPasta"></select></label><label>Nova Pasta<input id="sobjNovaPasta" type="text" placeholder="(opcional)"></label></div>
+    <label id="sobjPlanoRot">Plano da parede hospedeira<select id="sobjPlano"><option value="deitada">Horizontal — desenhada deitada no plano XY (recomendado)</option><option value="empe">Vertical — desenhada de pé</option></select></label>
+    <label class="chk"><input id="sobjComputador" type="checkbox"> Também guardar neste computador (aparece nos próximos projetos)</label>
+    <p class="dica" id="sobjDica"></p>
+  </div>
+  <div class="info-botoes" style="justify-content:flex-end"><button type="button" id="sobjCancelar">Cancelar</button><button type="button" id="sobjOk" class="on">Salvar</button></div>
+</div>
+<div id="janelaImportar" class="flutuante janela-salvar" role="dialog" hidden>
+  <div id="impTopo" class="flut-topo"><b>Importar</b><button id="impFechar" type="button" title="Cancelar (Esc)">✕</button></div>
+  <div class="flut-corpo"><p id="impArquivo" class="dica"></p><div id="impOpcoes"></div></div>
+  <div class="info-botoes" style="justify-content:flex-end"><button type="button" id="impCancelar">Cancelar</button><button type="button" id="impOk" class="on">Importar</button></div>
+</div>
+<div id="janelaIfcExp" class="flutuante janela-salvar" role="dialog" hidden>
+  <div id="ifcExpTopo" class="flut-topo"><b>Salvar como IFC</b><button id="ifcExpFechar" type="button" title="Cancelar (Esc)">✕</button></div>
+  <div id="ifcExpCorpo" class="flut-corpo"></div>
+  <div class="info-botoes" style="justify-content:flex-end"><button type="button" id="ifcExpCancelar">Cancelar</button><button type="button" id="ifcExpOk" class="on">Salvar</button></div>
+</div>
+<div id="janelaIfcImp" class="flutuante janela-ifc" role="dialog" hidden>
+  <div id="ifcImpTopo" class="flut-topo"><b>Importar Modelo IFC</b><button id="ifcImpFechar" type="button" title="Cancelar (Esc)">✕</button></div>
+  <div id="ifcImpCorpo" class="flut-corpo"></div>
+  <div class="info-botoes" style="justify-content:flex-end"><button type="button" id="ifcImpCancelar">Cancelar</button><button type="button" id="ifcImpOk" class="on">Importar</button></div>
+</div>
+<div id="janelaIfcModelos" class="flutuante janela-ifc janela-ifc-mod" role="dialog" hidden>
+  <div id="ifcModTopo" class="flut-topo"><b>Modelos IFC no Projeto</b><button id="ifcModFechar" type="button" title="Fechar (Esc)">✕</button></div>
+  <div id="ifcModCorpo" class="flut-corpo"></div>
+  <div class="info-botoes" style="justify-content:flex-end"><button type="button" id="ifcModOk" class="on">Fechar</button></div>
+</div>
+<div id="janelaIfcEl" class="flutuante janela-ifc-el" role="dialog" hidden>
+  <div id="ifcElTopo" class="flut-topo"><b>Elemento IFC</b><button id="ifcElFechar" type="button" title="Fechar (Esc)">✕</button></div>
+  <div id="ifcElCorpo" class="flut-corpo"></div>
+</div>
+<div id="janelaClas" class="flutuante janela-clas" role="dialog" hidden>
+  <div id="clasTopo" class="flut-topo"><b>Gestor de Classificação</b><button id="clasFechar" type="button" title="Cancelar (Esc)">✕</button></div>
+  <div id="clasCorpo" class="flut-corpo"></div>
+  <div class="info-botoes" style="justify-content:flex-end"><button type="button" id="clasCancelar">Cancelar</button><button type="button" id="clasOk" class="on">OK</button></div>
+</div>
+<div id="janelaCompostos" class="flutuante janela-cp" role="dialog" hidden>
+  <div id="cpTopo" class="flut-topo"><b>Compostos</b><button id="cpFechar" type="button" title="Cancelar (Esc)">✕</button></div>
+  <div id="cpCorpo" class="flut-corpo"></div>
+  <div class="info-botoes" style="justify-content:flex-end"><button type="button" id="cpCancelar">Cancelar</button><button type="button" id="cpOk" class="on">OK</button></div>
+</div>
+<div id="fundoDefinicoes" class="fundo-modal" hidden></div>
+<div id="janelaDefinicoes" class="flutuante janela-def" role="dialog" aria-modal="true" hidden>
+  <div id="defTopo" class="flut-topo"><b id="defTitulo">Definições</b><button id="defFechar" type="button" title="Cancelar (Esc)">✕</button></div>
+  <div id="defAbas" class="ee-abas def-abas" hidden><button type="button" data-defaba="props" class="on">Definições</button><button type="button" data-defaba="editor">Editor de Porta/Janela</button></div>
+  <div id="defCorpo" class="flut-corpo lateral"></div>
+  <div id="defEditor" class="flut-corpo def-editor" hidden>
+    <div id="defAplicar" class="def-aplicar" hidden><span>Aplicar a:</span><label class="chk"><input id="eeAplicarSo" type="radio" name="eeAplicar" checked> Só esta esquadria</label><label class="chk"><input id="eeAplicarTodas" type="radio" name="eeAplicar"> <span id="eeAplicarTodasRot"></span></label></div>
+  </div>
+  <div class="info-botoes"><span id="defNota" class="dica" style="flex:1;margin:0"></span><button type="button" id="defCancelar">Cancelar</button><button type="button" id="defOk" class="on">OK</button></div>
+</div>
+<div id="menuNav" class="menu-nav" role="menu" hidden></div>
+<div id="janelaPub" class="flutuante janela-leiaute" style="width:440px;left:calc(50% - 220px)" hidden>
+  <div id="pubTopo" class="flut-topo"><b>Propriedades de Conjunto Publicador</b><button id="btFecharPub" type="button" title="Cancelar">✕</button></div>
+  <div id="pubCorpo" class="flut-corpo"></div>
+  <div class="info-botoes" style="justify-content:flex-end"><button type="button" id="pubCancelar">Cancelar</button><button type="button" id="pubOk" class="on">OK</button></div>
+</div>
+<div id="janelaLeiaute" class="flutuante janela-leiaute" style="width:520px;left:calc(50% - 260px)" hidden>
+  <div id="leiauteTopo" class="flut-topo"><b id="leiauteTitulo">Definições de Leiaute</b><button id="btFecharLeiaute" type="button" title="Cancelar">✕</button></div>
+  <div id="leiauteCorpo" class="flut-corpo"></div>
+  <div class="info-botoes" style="justify-content:flex-end"><button type="button" id="leiauteCancelar">Cancelar</button><button type="button" id="leiauteOk" class="on">OK</button></div>
+</div>
+<div id="janelaInfo" class="flutuante" style="width:600px;left:calc(50% - 300px)" hidden>
+  <div id="infoTopo" class="flut-topo"><b>Informações do Projeto</b><button id="btFecharInfo" type="button" title="Cancelar">✕</button></div>
+  <div id="infoCorpo" class="flut-corpo"></div>
+  <div class="info-botoes">
+    <button type="button" id="infoAdicionar" title="um campo novo, com o nome que você quiser">Adicionar</button>
+    <button type="button" id="infoRemover" title="apaga o campo da linha escolhida" disabled>Remover</button>
+    <span style="flex:1"></span>
+    <button type="button" id="infoImportar" title="traz os valores de um .xml (Informações do Projeto do Archicad, ou exportado de outro projeto)">⇲ Importar .xml</button>
+    <button type="button" id="infoExportar" title="grava estes campos num .xml, para outro projeto ou para o Archicad">⇱ Exportar .xml</button>
+  </div>
+  <div class="info-botoes" style="justify-content:flex-end;border-top:0;padding-top:0">
+    <button type="button" id="infoCancelar">Cancelar</button><button type="button" id="infoOk" class="on">OK</button>
+  </div>
+</div>
+
+<div id="aviso"></div>
+<input id="arquivoDXF" type="file" accept=".dxf,.dwg,text/plain" hidden>
+<input id="arquivoImportar" type="file" accept=".dxf,.dwg,.ifc,.obj,.stl,.glb,.gltf,.skp" hidden>
+<input id="arquivoBib" type="file" accept=".json,application/json" hidden>
+<input id="arquivoXML" type="file" accept=".xml,text/xml,application/xml" hidden>
+<div id="impressao"></div>
+<style id="estiloPagina"></style>
+<script>globalThis.ARKITETUS_WEB = true; globalThis.ARKITETUS_CONTAS = {"url":"https://contas.arkitetus.com.br","chave":"-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA0bPgM5qZrF/svwbLnLKZE85XMctJeYj/5311fGnne24=\n-----END PUBLIC KEY-----"};</script>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>
