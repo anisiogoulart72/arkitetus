@@ -1,0 +1,1 @@
+import{converterAqui as t}from"./dwg.mjs";self.onmessage=async({data:{id:s,funcao:a,bytes:o}})=>{try{const{dados:e,perdidos:r}=await t(a,o);self.postMessage({id:s,dados:e,perdidos:r},[e.buffer])}catch(e){self.postMessage({id:s,erro:e?.message??String(e)})}};

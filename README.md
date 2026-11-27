@@ -19,7 +19,7 @@
   <img alt="Windows" src="https://img.shields.io/badge/Windows-10%20%7C%2011-1f5f8b">
   <img alt="Linux" src="https://img.shields.io/badge/Linux-AppImage%20%7C%20.deb-1f5f8b">
   <img alt="Navegador" src="https://img.shields.io/badge/navegador-Edge%20%7C%20Chrome-1f5f8b">
-  <img alt="Situação" src="https://img.shields.io/badge/situa%C3%A7%C3%A3o-em%20breve-c0392b">
+  <img alt="Situação" src="https://img.shields.io/badge/navegador-no%20ar-2e7d32">
 </p>
 
 ---
@@ -87,13 +87,13 @@ Português (Brasil), inglês e espanhol, com o manual completo nas três.
 
 ## Download
 
-> **Em breve.** Os instaladores ficarão aqui, em **[Releases](../../releases)**, e em www.arkitetus.com.br.
+> **No navegador, já:** [www.arkitetus.com.br/app](https://www.arkitetus.com.br/app/). Os instaladores ficarão aqui, em **[Releases](../../releases)**.
 
 | Sistema | Arquivo | Situação |
 |---|---|---|
 | Windows 10 e 11 (64 bits) | `ARKITETUS-Setup.exe` | em breve |
 | Linux (64 bits) | `ARKITETUS.AppImage` · `arkitetus.deb` | em breve |
-| Navegador (Edge ou Chrome) | www.arkitetus.com.br | em breve |
+| Navegador (Edge ou Chrome) | [www.arkitetus.com.br/app](https://www.arkitetus.com.br/app/) | **no ar** |
 
 ## Requisitos
 
