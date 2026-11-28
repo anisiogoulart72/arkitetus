@@ -12,15 +12,16 @@
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg:#161619; --painel:#1f1f23; --borda:#33333a; --tinta:#e9e9e5; --sutil:#9b9b95;
-      --acento:#6db3e2; --papel:#232329; --hachura:#3a3a42; --grade:#2a2a31; --alerta:#e8705e;
+      --bg:#2a313c; --painel:#333b47; --borda:#4a5463; --tinta:#dfe3e9; --sutil:#a0a5ad;
+      --acento:#3ea6ff; --papel:#2e3440; --hachura:#4a5566; --grade:#3b4453; --alerta:#f2645f;
       --cruz:rgba(225,225,220,.78);
     }
   }
-  /* o tema escolhido no menu Tela: "escuro" vale mesmo com o sistema claro */
+  /* o tema escolhido no menu Tela: "escuro" vale mesmo com o sistema claro. (28/11, pedido dele) os tons do escuro são
+     os do "Studio Dark" do OpenCAD Studio: cinza-azulado, menos fechado que o de antes */
   :root[data-theme="dark"] {
-    --bg:#161619; --painel:#1f1f23; --borda:#33333a; --tinta:#e9e9e5; --sutil:#9b9b95;
-    --acento:#6db3e2; --papel:#232329; --hachura:#3a3a42; --grade:#2a2a31; --alerta:#e8705e;
+    --bg:#2a313c; --painel:#333b47; --borda:#4a5463; --tinta:#dfe3e9; --sutil:#a0a5ad;
+    --acento:#3ea6ff; --papel:#2e3440; --hachura:#4a5566; --grade:#3b4453; --alerta:#f2645f;
     --cruz:rgba(225,225,220,.78);
   }
   * { box-sizing:border-box; }
@@ -577,6 +578,10 @@
   .sobre-dados dt { color:var(--sutil); }
   .sobre-dados dd { margin:0; line-height:1.4; overflow-wrap:anywhere; }
   .sobre-dados a { color:var(--acento); }
+  .sobre-doar { margin:14px 0 0; display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
+  .sobre-doar-bt { display:inline-flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px; font-weight:600; font-size:13px; text-decoration:none; color:#fff; background:linear-gradient(100deg,#e0533f,#d6336c); }
+  .sobre-doar-bt:hover { filter:brightness(1.08); }
+  .sobre-doar small { color:var(--sutil); font-size:12px; line-height:1.4; }
   .sair-texto { margin:0 0 6px; font-size:14px; font-weight:600; line-height:1.4; overflow-wrap:anywhere; }
   .aviso-botoes { display:flex; justify-content:flex-end; gap:8px; margin-top:16px; }
   .tela-encerrado { position:fixed; inset:0; z-index:200; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; background:var(--bg); color:var(--tinta); text-align:center; padding:16px; }
@@ -585,6 +590,11 @@
   .tela-conta { position:fixed; inset:0; z-index:210; display:flex; align-items:center; justify-content:center; padding:16px; box-sizing:border-box; overflow:auto;
     background:radial-gradient(1200px 600px at 20% 0%, rgba(31,95,139,.25), transparent 60%), radial-gradient(900px 500px at 100% 100%, rgba(255,138,122,.15), transparent 60%), var(--bg); color:var(--tinta); }
   .tela-conta[hidden], .conta-form[hidden], .conta-msg[hidden], .conta-link[hidden] { display:none; }
+  /* (28/11) a capa: até o programa conferir a licença, a tela da conta fica por cima só com o logotipo (sem o programa piscar atrás) */
+  html.conta-pendente #telaConta, html.conta-pendente #telaConta[hidden] { display:flex !important; }
+  html.conta-pendente #telaConta .conta-cartao > :not(h2):not(.conta-sub) { display:none !important; }
+  html.conta-pendente #telaConta .conta-cartao { box-shadow:none; border-color:transparent; background:transparent; }
+  html.conta-pendente body > :not(#telaConta) { visibility:hidden; }   /* o que vem antes dela no HTML também não pinta */
   .conta-reenviar { display:block; margin:8px auto 0; }
   .conta-cartao { width:380px; max-width:100%; box-sizing:border-box; padding:28px 28px 20px; background:var(--painel); border:1px solid var(--borda); border-radius:14px; box-shadow:0 20px 60px rgba(0,0,0,.25); }
   .conta-cartao h2 { margin:0; font-size:30px; font-weight:700; letter-spacing:.01em; text-align:center; }
@@ -1073,6 +1083,7 @@ canvas.cur-aplicar,#cv.cur-aplicar{cursor:url("data:image/svg+xml,%3Csvg xmlns='
   .ti-item img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 3px; }
   .ti-item span { font-size: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 </style>
+<script>globalThis.ARKITETUS_WEB = true; globalThis.ARKITETUS_CONTAS = {"url":"https://contas.arkitetus.com.br","chave":"-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA0bPgM5qZrF/svwbLnLKZE85XMctJeYj/5311fGnne24=\n-----END PUBLIC KEY-----"}; document.documentElement.classList.add('conta-pendente');</script>
 </head>
 <body>
 
@@ -1710,9 +1721,11 @@ canvas.cur-aplicar,#cv.cur-aplicar{cursor:url("data:image/svg+xml,%3Csvg xmlns='
   <dl class="sobre-dados">
     <dt>Criado em</dt><dd>11 de setembro de 2026</dd>
     <dt>Criador</dt><dd><b>Anisio Goulart</b><br>Engenheiro Civil</dd>
-    <dt>Fone</dt><dd><a href="tel:+5517981338273">17 98133-8273</a></dd>
-    <dt>E-mail</dt><dd><a href="mailto:anisio.goulart@hotmail.com">anisio.goulart@hotmail.com</a></dd>
+    <dt>E-mail</dt><dd><a href="mailto:contato@arkitetus.com.br">contato@arkitetus.com.br</a></dd>
+    <dt>Site</dt><dd><a href="https://www.arkitetus.com.br" target="_blank" rel="noopener">www.arkitetus.com.br</a></dd>
   </dl>
+  <div class="sobre-doar"><a id="sobreDoar" class="sobre-doar-bt" href="https://www.arkitetus.com.br/doar" target="_blank" rel="noopener">♥ Apoiar o ARKITETUS</a>
+    <small>O ARKITETUS é gratuito. Se ele ajuda no seu trabalho, uma doação mantém o desenvolvimento.</small></div>
   <div class="aviso-botoes"><button type="button" id="sobreOk" class="on">OK</button></div>
 </div>
 <div id="janelaSair" class="janela-aviso" role="alertdialog" aria-modal="true" aria-labelledby="sairTexto" hidden>
@@ -1737,7 +1750,7 @@ canvas.cur-aplicar,#cv.cur-aplicar{cursor:url("data:image/svg+xml,%3Csvg xmlns='
       <label>E-mail<input id="contaEmailNovo" type="email" autocomplete="email" required></label>
       <label>Senha (pelo menos 8 caracteres)<input id="contaSenhaNova" type="password" autocomplete="new-password" required></label>
       <label>Repita a senha<input id="contaSenhaNova2" type="password" autocomplete="new-password" required></label>
-      <label class="chk"><input type="checkbox" id="contaTermos"> Li e aceito os <a href="https://github.com/anisiogoulart72/arkitetus/blob/main/TERMOS.md" target="_blank" rel="noopener">termos de uso</a></label>
+      <label class="chk"><input type="checkbox" id="contaTermos"> Li e aceito os <a href="https://www.arkitetus.com.br/termos" target="_blank" rel="noopener">termos de uso</a></label>
       <button type="submit" id="contaCriar" class="on conta-principal">Criar conta</button>
     </form>
     <p id="contaMsg" class="conta-msg" role="status" hidden></p>
@@ -1979,7 +1992,6 @@ canvas.cur-aplicar,#cv.cur-aplicar{cursor:url("data:image/svg+xml,%3Csvg xmlns='
 <input id="arquivoXML" type="file" accept=".xml,text/xml,application/xml" hidden>
 <div id="impressao"></div>
 <style id="estiloPagina"></style>
-<script>globalThis.ARKITETUS_WEB = true; globalThis.ARKITETUS_CONTAS = {"url":"https://contas.arkitetus.com.br","chave":"-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA0bPgM5qZrF/svwbLnLKZE85XMctJeYj/5311fGnne24=\n-----END PUBLIC KEY-----"};</script>
 <script type="module" src="./app.mjs"></script>
 </body>
 </html>

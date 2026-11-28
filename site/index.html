@@ -135,7 +135,6 @@
   .final .bt { background:#fff; color:var(--azul); }
 
   footer { background:var(--noite); color:rgba(255,255,255,.6); padding:50px 0 40px; font-size:14px; }
-  footer .cx { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; align-items:center; }
   footer a { color:rgba(255,255,255,.8); } footer a:hover { color:#fff; }
 
   /* ---- aparecer ao rolar ---- */
@@ -154,6 +153,31 @@
     .numeros { padding-top:110px; }
     section { padding:72px 0; }
   }
+  /* (28/11) galeria, perguntas, apoio e rodapé */
+  .galeria { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .galeria button { position:relative; padding:0; border:1px solid var(--borda); border-radius:14px; overflow:hidden; cursor:zoom-in; background:#fff; aspect-ratio:16/10; }
+  .galeria img { width:100%; height:100%; object-fit:cover; object-position:center; display:block; transition:transform .4s; }
+  .galeria button:hover img { transform:scale(1.04); }
+  .galeria span { position:absolute; left:0; right:0; bottom:0; padding:22px 12px 9px; color:#fff; font-size:13.5px; font-weight:600; text-align:left; background:linear-gradient(transparent, rgba(11,22,34,.82)); }
+  .ampliada { position:fixed; inset:0; z-index:50; background:rgba(5,10,16,.88); display:flex; align-items:center; justify-content:center; padding:30px; cursor:zoom-out; }
+  .ampliada[hidden] { display:none; }
+  .ampliada img { max-width:100%; max-height:100%; border-radius:10px; box-shadow:0 30px 80px rgba(0,0,0,.6); }
+  .ampliada button { position:absolute; top:18px; right:22px; width:42px; height:42px; border-radius:50%; border:0; background:rgba(255,255,255,.14); color:#fff; font-size:20px; cursor:pointer; }
+  .faq { max-width:860px; margin:0 auto; }
+  .faq details { background:#fff; border:1px solid var(--borda); border-radius:14px; padding:4px 22px; margin:10px 0; }
+  .faq summary { cursor:pointer; font-weight:600; padding:14px 0; list-style:none; position:relative; padding-right:28px; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq summary::after { content:"+"; position:absolute; right:0; top:10px; font-size:22px; color:var(--azul); }
+  .faq details[open] summary::after { content:"−"; }
+  .faq p { margin:0 0 16px; color:var(--suave); }
+  .faq a { color:var(--azul); }
+  .apoio { max-width:860px; margin:34px auto 0; display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; padding:26px 30px; border-radius:20px; background:#fff; border:1px solid var(--borda); box-shadow:0 10px 40px rgba(15,27,38,.06); }
+  .apoio h3 { margin:0 0 4px; font-size:21px; } .apoio p { margin:0; color:var(--suave); max-width:520px; }
+  .rodape { display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:28px; }
+  .rodape h4 { color:#fff; font-size:14px; margin:0 0 12px; letter-spacing:.5px; }
+  .rodape a { display:block; margin:7px 0; }
+  .rodape-fim { border-top:1px solid rgba(255,255,255,.1); margin-top:32px !important; padding-top:20px !important; font-size:12.5px; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  @media (max-width:900px) { .galeria { grid-template-columns:repeat(2,1fr); } .rodape { grid-template-columns:1fr 1fr; } }
 </style>
 </head>
 <body>
@@ -161,8 +185,7 @@
   <div class="cx">
     <a class="marca" href="#"><img src="imagens/icone.svg" alt="" width="34" height="34">ARKITETUS</a>
     <nav>
-      <a href="#recursos">Recursos</a><a href="#bim">BIM</a><a href="#download">Download</a>
-      <a href="https://github.com/anisiogoulart72/arkitetus">GitHub</a>
+      <a href="/recursos">Recursos</a><a href="#galeria">Galeria</a><a href="#download">Download</a><a href="/app/manual.html">Manual</a><a href="/doar">Apoiar</a>
       <a class="bt vidro" href="/app/">Abrir o ARKITETUS</a>
     </nav>
   </div>
@@ -245,6 +268,23 @@
   <div class="cx formatos surge"><span>DWG</span><span>DXF</span><span>PDF</span><span>IFC4</span><span>IFC2x3</span><span>SKP</span><span>OBJ</span><span>GLB</span><span>XLSX</span><span>SVG</span></div>
 </section>
 
+<section id="galeria">
+  <div class="cx">
+    <div class="titulo surge"><small>Galeria</small><h2>Veja o ARKITETUS em ação</h2><p>Um projeto real, do começo ao fim: planta, apresentação, corte, fachada, 3D e a prancha.</p></div>
+    <div class="galeria surge d1">
+      <button type="button" data-foto="/imagens/planta.jpg"><img src="/imagens/planta.jpg" alt="" loading="lazy"><span>Planta técnica</span></button>
+      <button type="button" data-foto="/imagens/planta-apresentacao.png"><img src="/imagens/planta-apresentacao.png" alt="" loading="lazy"><span>Planta no estilo Apresentação</span></button>
+      <button type="button" data-foto="/imagens/corte.jpg"><img src="/imagens/corte.jpg" alt="" loading="lazy"><span>Corte gerado do modelo</span></button>
+      <button type="button" data-foto="/imagens/fachada.jpg"><img src="/imagens/fachada.jpg" alt="" loading="lazy"><span>Fachada</span></button>
+      <button type="button" data-foto="/imagens/3d.png"><img src="/imagens/3d.png" alt="" loading="lazy"><span>Vista 3D</span></button>
+      <button type="button" data-foto="/imagens/prancha.png"><img src="/imagens/prancha.png" alt="" loading="lazy"><span>A prancha da prefeitura</span></button>
+      <button type="button" data-foto="/imagens/tema-escuro.jpg"><img src="/imagens/tema-escuro.jpg" alt="" loading="lazy"><span>Tema escuro</span></button>
+      <button type="button" data-foto="/imagens/tema-escuro-3d.jpg"><img src="/imagens/tema-escuro-3d.jpg" alt="" loading="lazy"><span>3D no tema escuro</span></button>
+    </div>
+  </div>
+</section>
+<div id="ampliada" class="ampliada" hidden><img alt=""><button type="button" aria-label="Fechar">✕</button></div>
+
 <section id="download">
   <div class="cx">
     <div class="titulo surge"><small>Download</small><h2>Gratuito. Escolha como usar.</h2><p>É só um cadastro simples, com nome e e-mail verificado. No navegador, sem instalar, ou instalado no Windows, no Mac e no Linux. <a href="/instalar.html" style="color:var(--azul);font-weight:600">Como instalar</a></p></div>
@@ -255,6 +295,25 @@
       <div class="plat surge d3"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20" fill="none" stroke="currentColor" stroke-width="2"/></svg><h3>Navegador</h3><p>Edge ou Chrome, sem instalar</p><a class="bt usar" href="/app/">Abrir agora</a></div>
     </div>
     <p class="aviso">Os seus projetos ficam no seu computador. A internet é usada só para o login e para o Render com IA.</p>
+  </div>
+</section>
+
+<section id="perguntas" style="padding-top:0">
+  <div class="cx">
+    <div class="titulo surge"><small>Perguntas frequentes</small><h2>Ficou alguma dúvida?</h2></div>
+    <div class="faq surge d1">
+      <details><summary>O ARKITETUS é gratuito mesmo?</summary><p>Sim. Basta um cadastro com nome e e-mail verificado. Se ele ajudar no seu trabalho, você pode <a href="/doar">apoiar o projeto</a>, mas não é obrigatório.</p></details>
+      <details><summary>Preciso instalar alguma coisa?</summary><p>Não. Ele roda no navegador (Edge ou Chrome) em <a href="/app/">www.arkitetus.com.br/app</a>. Se preferir, há instaladores para Windows, Mac e Linux, com o mesmo programa e a mesma conta. <a href="/instalar">Como instalar</a>.</p></details>
+      <details><summary>Funciona sem internet?</summary><p>Sim. Depois de entrar com a sua conta, o programa abre até 14 dias sem internet. A internet só é usada para a entrada, a renovação da licença e o Render com IA.</p></details>
+      <details><summary>Os meus projetos vão para a internet?</summary><p>Não. Os projetos ficam no seu computador, nos arquivos que você salvar. Só o Render com IA envia a imagem da vista ao serviço de IA, e o programa avisa antes.</p></details>
+      <details><summary>Abre arquivos do AutoCAD, do Archicad e do Revit?</summary><p>Abre e salva DWG e DXF direto, e importa o IFC exportado pelo Archicad e pelo Revit, com o filtro por disciplina (estrutura, hidráulica, elétrica). Também lê SketchUp (.skp), OBJ e GLB.</p></details>
+      <details><summary>Serve para o projeto legal da prefeitura?</summary><p>Esse é o objetivo dele: plantas, cortes, fachadas, quadro de áreas e as pranchas com o selo, em PDF vetorial e DWG. Confira sempre as exigências da sua prefeitura.</p></details>
+      <details><summary>Quem faz o ARKITETUS?</summary><p>O ARKITETUS é desenvolvido no Brasil por Anisio Goulart, engenheiro civil. Sugestões e defeitos: <a href="mailto:contato@arkitetus.com.br">contato@arkitetus.com.br</a>.</p></details>
+    </div>
+    <div class="apoio surge">
+      <div><h3>♥ Gostou do ARKITETUS?</h3><p>Ele é gratuito e feito por uma pessoa. Uma doação pelo PIX ajuda a manter os servidores e a criar as próximas ferramentas.</p></div>
+      <a class="bt prim" href="/doar">Apoiar o ARKITETUS</a>
+    </div>
   </div>
 </section>
 
@@ -269,11 +328,14 @@
 </section>
 
 <footer>
-  <div class="cx">
-    <div><span class="marca" style="font-size:18px"><img src="imagens/icone.svg" alt="" width="26" height="26">ARKITETUS</span><br>© 2026 — todos os direitos reservados.</div>
-    <div><a href="https://github.com/anisiogoulart72/arkitetus/blob/main/TERMOS.md">Termos de uso</a> · <a href="https://github.com/anisiogoulart72/arkitetus">GitHub</a></div>
-    <div style="max-width:420px"><small>Archicad, Revit e AutoCAD são marcas de seus respectivos donos; o ARKITETUS não tem ligação com eles.</small></div>
+  <div class="cx rodape">
+    <div><span class="marca" style="font-size:18px"><img src="imagens/icone.svg" alt="" width="26" height="26">ARKITETUS</span>
+      <p style="margin:12px 0 0;max-width:300px">Projeto arquitetônico do desenho em planta à prancha da prefeitura. Gratuito, brasileiro, no navegador, no Windows, no Mac e no Linux.</p></div>
+    <div><h4>PROGRAMA</h4><a href="/app/">Abrir no navegador</a><a href="#download">Download</a><a href="/instalar">Como instalar</a><a href="/recursos">Recursos</a><a href="/novidades">Novidades</a><a href="/app/manual.html">Manual</a></div>
+    <div><h4>PROJETO</h4><a href="/doar">Apoiar o ARKITETUS</a><a href="mailto:contato@arkitetus.com.br">contato@arkitetus.com.br</a><a href="https://github.com/anisiogoulart72/arkitetus">GitHub</a></div>
+    <div><h4>LEGAL</h4><a href="/termos">Termos de uso</a><a href="/privacidade">Privacidade (LGPD)</a></div>
   </div>
+  <div class="cx rodape-fim"><span>ARKITETUS © 2026 — todos os direitos reservados.</span><span>Archicad, Revit e AutoCAD são marcas de seus respectivos donos; o ARKITETUS não tem ligação com eles.</span></div>
 </footer>
 
 <script>
@@ -296,6 +358,11 @@
     const acha = { exe: /\.exe$/, dmg: /\.dmg$/, deb: /\.deb$/, appimage: /\.AppImage$/ };
     for (const b of document.querySelectorAll('[data-arquivo]')) { const a = d.assets.find((x) => acha[b.dataset.arquivo].test(x.name)); if (a) { b.href = a.browser_download_url; b.title = a.name + ' (' + d.tag_name + ', ' + Math.round(a.size / 1e6) + ' MB)'; } }
   }).catch(() => {});
+  // (28/11) a galeria: clique amplia a imagem
+  const amp = document.getElementById('ampliada');
+  document.querySelectorAll('[data-foto]').forEach((b) => b.addEventListener('click', () => { amp.querySelector('img').src = b.dataset.foto; amp.hidden = false; }));
+  amp?.addEventListener('click', () => { amp.hidden = true; });
+  addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && amp) amp.hidden = true; });
 </script>
 </body>
 </html>

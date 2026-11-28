@@ -595,7 +595,7 @@ A strip at the top of the drawing area always says what the next step is.
 | Top bar | **3D Cutaway** | planes that cut the model in the 3D view | *3D Cutaway* |
 | File | **Exit** | closes the program; with unsaved changes, it asks first | *Exiting the program* |
 | Help | **My account…** | (on the website and in the installed version) the name, the e-mail, the license validity and Sign out | *The account (free sign-up)* |
-| Help | **About ARKITETUS** | the version, creation date and credits | *Exiting the program* |
+| Help | **About ARKITETUS** | the version, creation date, credits, the contact (contato@arkitetus.com.br) and the **Support ARKITETUS** button (donation, on www.arkitetus.com.br/doar) | *Exiting the program* |
 | Arrow Infobox | **Quick Selection** (or **Edit ▸ Quick Selection**) | on: a click on any part selects; off: only the outline; **Space** + click inverts it | *Quick Selection* |
 | File | **Import…** | DXF, DWG, OBJ, STL, GLB, glTF and SKP in one place | *Import* |
 | File | **Libraries and Objects ▸ Save Selection as ▸ Object, Door, Window** | saves the selection in the library | *Libraries and Objects* |

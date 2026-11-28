@@ -605,7 +605,7 @@ Una franja arriba del área de dibujo siempre dice cuál es el próximo paso.
 | Barra superior | **Cortes 3D** | planos que recortan el modelo en la vista 3D | *Cortes 3D* |
 | Archivo | **Salir** | cierra el programa; con cambios sin guardar, pregunta antes | *Salir del programa* |
 | Ayuda | **Mi cuenta…** | (en el sitio y en la versión instalada) el nombre, el correo, la validez de la licencia y Cerrar sesión | *La cuenta (registro gratuito)* |
-| Ayuda | **Acerca de ARKITETUS** | la versión, la fecha de creación y los créditos | *Salir del programa* |
+| Ayuda | **Acerca de ARKITETUS** | la versión, la fecha de creación, los créditos, el contacto (contato@arkitetus.com.br) y el botón **Apoyar a ARKITETUS** (donación, en www.arkitetus.com.br/doar) | *Salir del programa* |
 | Infobox de la Flecha | **Selección Rápida** (o **Edición ▸ Selección Rápida**) | activada: el clic en cualquier parte selecciona; desactivada: solo el contorno; **Espacio** + clic la invierte | *Selección Rápida* |
 | Archivo | **Importar…** | DXF, DWG, OBJ, STL, GLB, glTF y SKP en un solo lugar | *Importar* |
 | Archivo | **Bibliotecas y Objetos ▸ Guardar Selección como ▸ Objeto, Puerta, Ventana** | guarda la selección en la biblioteca | *Bibliotecas y Objetos* |

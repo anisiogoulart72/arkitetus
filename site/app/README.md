@@ -597,7 +597,7 @@ Uma faixa no alto da área de desenho diz sempre qual é o próximo passo.
 | Barra de cima | **Cortes 3D** | planos que recortam o modelo na vista 3D | *Cortes 3D* |
 | Arquivo | **Sair** | encerra o programa; com mudanças não salvas, pergunta antes | *Sair do programa* |
 | Ajuda | **Minha conta…** | (no site e na versão instalada) o nome, o e-mail, a validade da licença e Sair da conta | *A conta (cadastro gratuito)* |
-| Ajuda | **Sobre o ARKITETUS** | a versão, a data de criação e os créditos | *Sair do programa* |
+| Ajuda | **Sobre o ARKITETUS** | a versão, a data de criação, os créditos, o contato (contato@arkitetus.com.br) e o botão **Apoiar o ARKITETUS** (doação, na página www.arkitetus.com.br/doar) | *Sair do programa* |
 | Infobox da Seta | **Seleção Rápida** (ou **Edição ▸ Seleção Rápida**) | ligada: o clique em qualquer parte seleciona; desligada: só o contorno; **Espaço** + clique inverte | *Seleção Rápida* |
 | Arquivo | **Importar…** | DXF, DWG, OBJ, STL, GLB, glTF e SKP num lugar só | *Importar* |
 | Arquivo | **Bibliotecas e Objetos ▸ Salvar Seleção como ▸ Objeto, Porta, Janela** | guarda a seleção na biblioteca | *Bibliotecas e Objetos* |

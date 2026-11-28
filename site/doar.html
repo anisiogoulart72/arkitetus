@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apoiar o ARKITETUS</title>
+<meta name="description" content="Doe para o ARKITETUS pelo PIX e ajude a manter o programa gratuito.">
+<link rel="icon" href="/imagens/icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+<header><div class="cx"><a class="marca" href="/"><img src="/imagens/icone.svg" alt="">ARKITETUS</a><nav><a href="/recursos">Recursos</a><a href="/#galeria">Galeria</a><a href="/#download">Download</a><a href="/app/manual.html">Manual</a><a href="/doar" class="aqui">Apoiar</a><a class="bt pequeno" href="/app/">Abrir o ARKITETUS</a></nav></div></header>
+<div class="topo"><small>APOIAR</small><h1>Apoie o ARKITETUS</h1><p>Um programa brasileiro, gratuito e em evolução constante. Se ele ajuda no seu trabalho, considere uma doação.</p></div>
+<main>
+<div class="caixa texto">
+  <h2>Por que apoiar</h2>
+  <p>O ARKITETUS é gratuito e feito no Brasil por um engenheiro, para engenheiros e arquitetos. A sua doação paga os servidores, o domínio e as horas de desenvolvimento de cada ferramenta nova. Qualquer valor ajuda, e doar é opcional: o programa continua gratuito para todos.</p>
+</div>
+<div class="caixa" id="pix">
+  <h2>Doar pelo PIX</h2>
+  <div class="pix">
+    <div class="qr" id="pixQr">O código QR do PIX aparece aqui em breve.</div>
+    <div>
+      <p class="sub" style="margin-bottom:6px">Abra o app do seu banco, escolha <b>PIX ▸ Ler QR code</b> ou <b>PIX Copia e Cola</b> e digite o valor que quiser.</p>
+      <div id="pixDados"><p><b>Em breve.</b> A chave PIX está sendo cadastrada.</p></div>
+      <div class="dica"><b>Doe com segurança:</b> antes de confirmar, confira no app do seu banco o nome do favorecido: <b id="pixNome">—</b>. O ARKITETUS <b>nunca</b> pede senha, dados de cartão ou códigos por e-mail, telefone ou mensagem. A única página oficial de doação é <b>www.arkitetus.com.br/doar</b>.</div>
+    </div>
+  </div>
+</div>
+<div class="caixa texto">
+  <h2>Outras formas de apoiar</h2>
+  <ul class="lista">
+    <li>Use o ARKITETUS nos seus projetos e <b>indique para colegas</b>.</li>
+    <li>Conte o que falta, o que poderia ser melhor e os defeitos que encontrar: <a href="mailto:contato@arkitetus.com.br">contato@arkitetus.com.br</a>.</li>
+    <li>Dê uma estrela no <a href="https://github.com/anisiogoulart72/arkitetus">GitHub</a>.</li>
+  </ul>
+</div>
+</main>
+<footer><div class="cx">
+  <div class="rodape">
+    <div><span class="marca" style="font-size:18px"><img src="/imagens/icone.svg" alt="" style="width:26px;height:26px">ARKITETUS</span>
+      <p style="margin:12px 0 0;max-width:300px">Projeto arquitetônico do desenho em planta à prancha da prefeitura. Gratuito, brasileiro, no navegador, no Windows, no Mac e no Linux.</p></div>
+    <div><h4>PROGRAMA</h4><a href="/app/">Abrir no navegador</a><a href="/#download">Download</a><a href="/instalar">Como instalar</a><a href="/recursos">Recursos</a><a href="/novidades">Novidades</a><a href="/app/manual.html">Manual</a></div>
+    <div><h4>PROJETO</h4><a href="/doar">Apoiar o ARKITETUS</a><a href="mailto:contato@arkitetus.com.br">contato@arkitetus.com.br</a><a href="https://github.com/anisiogoulart72/arkitetus">GitHub</a></div>
+    <div><h4>LEGAL</h4><a href="/termos">Termos de uso</a><a href="/privacidade">Privacidade (LGPD)</a></div>
+  </div>
+  <div class="rodape-fim"><span>ARKITETUS © 2026 — todos os direitos reservados.</span><span>Archicad, Revit e AutoCAD são marcas de seus respectivos donos; o ARKITETUS não tem ligação com eles.</span></div>
+</div></footer>
+<script>
+  // os dados do PIX (públicos: a chave aleatória e o nome do favorecido, que aparecem no banco de quem doa). Vazio: "em breve".
+  const PIX = { chave: '', copiaECola: '', favorecido: '', qr: '' };
+  if (PIX.chave || PIX.copiaECola) {
+    const dados = document.getElementById('pixDados');
+    const linha = (rotulo, valor) => '<p style="margin:10px 0 2px"><b>' + rotulo + '</b></p><div class="chave"><code>' + valor + '</code><button class="bt pequeno claro" type="button" data-copiar="' + valor.replace(/"/g, '&quot;') + '">Copiar</button></div>';
+    dados.innerHTML = (PIX.copiaECola ? linha('PIX Copia e Cola', PIX.copiaECola) : '') + (PIX.chave ? linha('Chave PIX', PIX.chave) : '');
+    document.getElementById('pixNome').textContent = PIX.favorecido || '—';
+    if (PIX.qr) document.getElementById('pixQr').innerHTML = '<img src="' + PIX.qr + '" alt="QR code do PIX">';
+    dados.addEventListener('click', async (ev) => {
+      const b = ev.target.closest('[data-copiar]'); if (!b) return;
+      try { await navigator.clipboard.writeText(b.dataset.copiar); b.textContent = 'Copiado!'; setTimeout(() => { b.textContent = 'Copiar'; }, 1800); } catch {}
+    });
+  }
+</script>
+</body>
+</html>
