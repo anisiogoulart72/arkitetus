@@ -53,14 +53,15 @@
   const PIX = {
     chave: '42909643-cc29-42ee-865e-d838ffebf803',
     copiaECola: '00020101021126580014BR.GOV.BCB.PIX013642909643-cc29-42ee-865e-d838ffebf8035204000053039865802BR5921anisiofernandogoulart6008SAOPAULO61080132305062070503***63048DA3',
-    favorecido: 'ANISIO FERNANDO GOULART D (InfinitePay)',
+    favorecido: 'ANISIO FERNANDO GOULART DE FARIA',
+    instituicao: 'InfinitePay',
     qr: '/imagens/pix-qr.svg',
   };
   if (PIX.chave || PIX.copiaECola) {
     const dados = document.getElementById('pixDados');
     const linha = (rotulo, valor) => '<p style="margin:10px 0 2px"><b>' + rotulo + '</b></p><div class="chave"><code>' + valor + '</code><button class="bt pequeno claro" type="button" data-copiar="' + valor.replace(/"/g, '&quot;') + '">Copiar</button></div>';
     dados.innerHTML = (PIX.copiaECola ? linha('PIX Copia e Cola', PIX.copiaECola) : '') + (PIX.chave ? linha('Chave PIX', PIX.chave) : '');
-    document.getElementById('pixNome').textContent = PIX.favorecido || '—';
+    document.getElementById('pixNome').textContent = (PIX.favorecido || '—') + (PIX.instituicao ? ', na instituição ' + PIX.instituicao : '');
     if (PIX.qr) document.getElementById('pixQr').innerHTML = '<img src="' + PIX.qr + '" alt="QR code do PIX">';
     dados.addEventListener('click', async (ev) => {
       const b = ev.target.closest('[data-copiar]'); if (!b) return;
