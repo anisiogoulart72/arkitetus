@@ -50,7 +50,12 @@
 </div></footer>
 <script>
   // os dados do PIX (públicos: a chave aleatória e o nome do favorecido, que aparecem no banco de quem doa). Vazio: "em breve".
-  const PIX = { chave: '', copiaECola: '', favorecido: '', qr: '' };
+  const PIX = {
+    chave: '42909643-cc29-42ee-865e-d838ffebf803',
+    copiaECola: '00020101021126580014BR.GOV.BCB.PIX013642909643-cc29-42ee-865e-d838ffebf8035204000053039865802BR5921anisiofernandogoulart6008SAOPAULO61080132305062070503***63048DA3',
+    favorecido: 'ANISIO FERNANDO GOULART D (InfinitePay)',
+    qr: '/imagens/pix-qr.svg',
+  };
   if (PIX.chave || PIX.copiaECola) {
     const dados = document.getElementById('pixDados');
     const linha = (rotulo, valor) => '<p style="margin:10px 0 2px"><b>' + rotulo + '</b></p><div class="chave"><code>' + valor + '</code><button class="bt pequeno claro" type="button" data-copiar="' + valor.replace(/"/g, '&quot;') + '">Copiar</button></div>';
