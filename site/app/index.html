@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ARKITETUS</title>
+<link rel="icon" href="icone.svg" type="image/svg+xml">
 <style>
   :root {
     --bg:#ececeb; --painel:#fff; --borda:#d5d5d0; --tinta:#141412; --sutil:#6d6d66;
@@ -38,6 +39,8 @@
            padding:8px 12px; background:var(--painel); border-bottom:1px solid var(--borda); }
   .marca { font-weight:700; letter-spacing:.06em; font-size:14px; }
   .marca span { color:var(--acento); }
+  .marca img { display:inline-block; vertical-align:-4px; margin-right:7px; }   /* (12/12) a marca nova: o A em volume (icone.svg) */
+  .logo-a { display:block; margin:0 auto 10px; }
   header button { padding:5px 9px; }
   .arquivo { color:var(--sutil); font-size:12px; max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .arquivo.alterado { color:var(--tinta); font-weight:600; }
@@ -95,6 +98,41 @@
   table.quant td { padding:3px 6px; border-top:1px solid var(--borda); }
   table.quant .n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
   table.quant tfoot td { font-weight:600; border-top:2px solid var(--borda); }
+  /* (12/12) o painel dos quantitativos: os cartões, as barras e os itens por etapa */
+  #janelaQuant { resize:both; overflow:hidden; min-width:560px; min-height:44px; }
+  #janelaQuant .flut-corpo { flex:1 1 auto; min-height:0; }
+  #janelaQuant.q-cheia { left:0 !important; top:0 !important; width:100vw !important; height:100vh !important; max-width:none; max-height:none; border-radius:0; resize:none; }
+  #janelaQuant.q-recolhida { width:320px !important; height:auto !important; min-width:0; top:auto !important; bottom:54px; left:232px !important; right:auto; resize:none; }
+  #janelaQuant.q-recolhida .flut-corpo, #janelaQuant.q-recolhida #btCheiaQuant { display:none; }
+  .q-topo-bts, .q-saidas { display:flex; gap:4px; flex-wrap:wrap; align-items:center; }
+  .q-barra-topo { display:flex; gap:12px; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; margin-bottom:10px; }
+  .q-barra-topo label { min-width:200px; display:flex; align-items:center; gap:8px; }
+  .q-saidas button { padding:5px 10px; }
+  .q-abas { display:flex; gap:2px; align-items:center; flex-wrap:wrap; border-bottom:1px solid var(--borda); margin-bottom:14px; }
+  .q-abas button { border:0; border-bottom:2px solid transparent; border-radius:0; background:none; padding:7px 14px; color:var(--sutil); font-weight:600; }
+  .q-abas button.on { color:var(--tinta); border-bottom-color:var(--acento); background:none; }
+  .q-abas .chk { margin:0 0 0 auto; font-size:12px; }
+  .q-cartoes { display:grid; grid-template-columns:repeat(auto-fit, minmax(128px, 1fr)); gap:10px; margin-bottom:18px; }
+  .q-cartao { border:1px solid var(--borda); border-radius:8px; padding:10px 12px; background:var(--bg); min-width:0; }
+  .q-cartao span { display:block; font-size:11.5px; color:var(--sutil); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .q-cartao b { display:block; font-size:21px; line-height:1.3; font-weight:650; white-space:nowrap; }
+  .q-cartao small { font-size:12px; font-weight:400; color:var(--sutil); }
+  .q-grafs { display:grid; grid-template-columns:repeat(auto-fit, minmax(400px, 1fr)); gap:16px 32px; margin-bottom:8px; }
+  .q-graf h6 { margin:0 0 6px; font-size:13px; font-weight:600; color:var(--tinta); text-transform:none; letter-spacing:0; display:flex; justify-content:space-between; border-bottom:1px solid var(--borda); padding-bottom:4px; }
+  .q-graf h6 small { color:var(--sutil); font-weight:400; font-size:11.5px; }
+  .q-barra { display:grid; grid-template-columns:172px 1fr; gap:8px; align-items:center; height:23px; font-size:12px; border-radius:4px; }
+  .q-barra:hover { background:var(--bg); }
+  .q-nome { text-align:right; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .q-trilho { display:flex; align-items:center; gap:6px; padding-right:58px; border-left:1px solid var(--borda); height:100%; }
+  .q-trilho i { display:block; height:13px; background:var(--acento); border-radius:0 4px 4px 0; min-width:2px; flex:0 0 auto; }
+  .q-trilho b { font-weight:500; margin-right:-58px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .q-fichas { display:flex; gap:6px; flex-wrap:wrap; margin:4px 0 10px; }
+  .q-fichas button { border-radius:99px; padding:3px 12px; font-size:12px; }
+  table.q-itens td:first-child { color:var(--sutil); font-variant-numeric:tabular-nums; width:56px; }
+  table.q-itens td:nth-child(3) { width:110px; } table.q-itens td:last-child { width:66px; color:var(--sutil); }
+  table.q-itens tr.q-etapa td { font-weight:650; background:var(--bg); color:var(--tinta); }
+  table.q-itens tr.q-clica { cursor:pointer; }
+  table.q-itens tr.q-clica:hover td, table.q-itens tr.q-clica:focus td { background:color-mix(in srgb, var(--acento) 14%, transparent); }
   table.layers th { font-size:11px; font-weight:600; color:var(--sutil); text-align:left; padding:2px 4px; }
   table.layers td { padding:2px 4px; border-top:1px solid var(--borda); }
   table.layers td.c, table.layers th.c { text-align:center; width:48px; }
@@ -112,12 +150,16 @@
   table.layers tr.oculta input[type=text] { color:var(--sutil); }
   table.layers button { padding:1px 7px; }
   table.niveis tr.ativo td { background:color-mix(in srgb, var(--acento) 12%, transparent); }
-  table.niveis td:nth-child(2) { width:110px; } table.niveis td:nth-child(3) { width:90px; }
+  table.niveis td:nth-child(3) { width:100px; } table.niveis td:nth-child(4) { width:100px; }
   /* o nome não encolhe quando entram os botões Ir, Referência e ✕ (09/10: "Tér" no lugar de "Térreo");
      a janela cresce para caber a tabela, até a largura da tela */
   table.niveis td:first-child input[type=text] { min-width:140px; }
+  table.niveis td:nth-child(2) input[type=text] { min-width:150px; }
   table.niveis td button { white-space:nowrap; }
   #janelaNiveis { width:640px; left:calc(50% - 320px); }
+  table.niveis td.num { cursor:pointer; text-align:center; width:34px; color:var(--sutil); }
+  table.niveis tr.sel td { background:color-mix(in srgb, var(--acento) 24%, transparent); }
+  table.niveis tr.ativo td.num { font-weight:700; color:var(--tinta); }
   /* (10/11) RENDERIZAR COM IA: à esquerda o pedido em cartões, à direita o palco (a imagem, o Comparar) e a galeria por perspectiva */
   #janelaIA { width:min(1180px, calc(100vw - 24px)); left:max(12px, calc(50% - 590px)); top:52px; max-height:calc(100vh - 64px);
               /* (20/11, pedido dele) a janela se redimensiona pelo canto, e o miolo acompanha; Tela cheia ocupa o navegador inteiro */
@@ -125,7 +167,7 @@
   #janelaIA .flut-corpo { padding:0; overflow:hidden; display:flex; flex:1 1 auto; min-height:0; }
   #janelaIA .ia-app { height:auto; }
   #janelaIA.ia-cheia { left:0 !important; top:0 !important; width:100vw !important; height:100vh !important; max-width:none; max-height:none; border-radius:0; resize:none; }
-  #iaTopo .ia-topo-bts { display:flex; gap:4px; }
+  #iaTopo .ia-topo-bts, #perfisTopo .ia-topo-bts { display:flex; gap:4px; }
   .ia-app { display:grid; grid-template-columns:330px 1fr; flex:1 1 auto; min-height:0; height:min(80vh, 780px); width:100%; }
   @media (max-width:820px) { .ia-app { grid-template-columns:1fr; height:auto; overflow:auto; } }
   .ia-lado { overflow:auto; padding:12px; border-right:1px solid var(--borda); background:color-mix(in srgb, var(--painel) 92%, var(--tinta) 8%); display:flex; flex-direction:column; gap:10px; }
@@ -212,7 +254,13 @@
   .ia-cor.on { box-shadow:0 0 0 2px var(--cor); transform:scale(1.12); }
   .ia-cor.tem::after { content:''; position:absolute; right:-3px; top:-3px; width:8px; height:8px; border-radius:50%; background:var(--tinta); border:1px solid var(--painel); }
   .ia-cor-lista { display:flex; flex-direction:column; gap:5px; }
-  .ia-cor-linha { display:grid; grid-template-columns:12px 64px 1fr; align-items:center; gap:8px; font-size:12px; color:var(--sutil); }
+  .ia-cor-linha { display:grid; grid-template-columns:12px 64px 1fr auto; align-items:center; gap:8px; font-size:12px; color:var(--sutil); }
+  .ia-cor-linha.ia-sobre { outline:2px dashed var(--cor); outline-offset:2px; border-radius:6px; }
+  .ia-mat-bt { display:inline-flex; align-items:center; gap:5px; font:inherit; font-size:12px; padding:4px 9px; border:1px solid var(--borda); border-radius:6px; background:var(--painel); color:var(--tinta); cursor:pointer; white-space:nowrap; }
+  .ia-mat { display:inline-flex; align-items:center; gap:5px; max-width:190px; }
+  .ia-mat img { width:34px; height:26px; object-fit:cover; border-radius:4px; border:2px solid var(--cor); }
+  .ia-mat span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:11px; color:var(--tinta); }
+  .ia-mat button { border:0; background:none; color:var(--sutil); cursor:pointer; font-size:13px; padding:0 3px; }
   .ia-cor-linha i { width:12px; height:12px; border-radius:50%; background:var(--cor); }
   .ia-cor-linha.on span { color:var(--tinta); font-weight:600; }
   .ia-cor-linha input { min-width:0; font:inherit; font-size:13px; border:1px solid var(--borda); border-left:3px solid var(--cor); border-radius:6px; padding:5px 8px; background:var(--painel); color:var(--tinta); }
@@ -280,6 +328,7 @@
   .navegador[hidden] { display:none; }
   .navegador.recolhido { height:auto !important; }
   .navegador.recolhido > :not(.nav-topo) { display:none; }
+  .navegador.recolhido { min-height:0 !important; height:auto !important; }
   .nav-topo { display:flex; align-items:center; gap:4px; padding:4px 6px 4px 4px; border-bottom:1px solid var(--borda); background:rgba(0,0,0,.04); }
   .nav-titulo { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--sutil); font-weight:600; flex:1; }
   .nav-recolher { border:0; background:transparent; padding:0 4px; font-size:11px; color:var(--sutil); }
@@ -306,6 +355,8 @@
   .menu-nav[hidden] { display:none; }
   .menu-nav button { text-align:left; border:0; border-radius:0; background:none; padding:5px 14px; font-size:13px; }
   .menu-nav button:hover { background:rgba(31,111,209,.14); }
+  .menu-nav hr { border:0; border-top:1px solid var(--borda); margin:4px 0; }
+  .nav-arrasto.pode { border-color:#2e9d5b; }
   .nav-props { display:flex; flex-direction:column; gap:4px; padding:4px 6px 6px; border-top:1px solid var(--borda); flex-shrink:0; font-size:12px; }
   .nav-props[hidden] { display:none; }
   .nav-props .np-tit { font-weight:600; color:var(--sutil); font-size:11px; }
@@ -330,6 +381,73 @@
   .def-pontos { display:grid; grid-template-columns:repeat(3, 18px); gap:5px; }
   .def-pontos button { width:18px; height:18px; min-width:0; padding:0; border-radius:50%; }
   .def-pontos button.on { background:var(--acento); border-color:var(--acento); }
+  /* (28/11) o Navegador como o do Archicad: a pesquisa, as vistas em azul, a Propriedades com as Definições, o arrastar para a folha */
+  .nav-busca { display:flex; align-items:center; gap:4px; margin:4px 6px 2px; padding:1px 6px; border:1px solid var(--borda); border-radius:4px; background:var(--bg); }
+  .nav-busca svg { width:13px; height:13px; fill:none; stroke:var(--sutil); stroke-width:1.4; flex-shrink:0; }
+  .nav-busca input { flex:1; min-width:0; border:0; background:transparent; padding:2px 0; font-size:12px; outline:none; color:inherit; }
+  .nav-arvore li.azul svg { stroke:#2f7fd8; }
+  .nav-arvore li.achado .rot { background:color-mix(in srgb, #f2c94c 45%, transparent); border-radius:2px; }
+  .nav-arrasto { position:fixed; z-index:60; pointer-events:none; padding:3px 8px; border-radius:4px; background:var(--painel); border:1px solid var(--acento); font-size:12px; box-shadow:0 4px 14px rgba(0,0,0,.18); white-space:nowrap; }
+  .nav-arrasto[hidden] { display:none; }
+  .nav-props .np-def { display:grid; grid-template-columns:auto 1fr; gap:2px 6px; color:var(--sutil); }
+  .nav-props .np-def b { font-weight:500; color:var(--tinta); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .janela-plano-corte { z-index:40; top:90px; }
+  .janela-perfis { z-index:40; top:70px; resize:both; overflow:auto; min-width:620px; min-height:420px; max-width:96vw; max-height:92vh; }   /* (12/12) o Gestor se estica pelo canto */
+  .janela-perfis .pf-grade { display:grid; grid-template-columns:210px 1fr 230px; gap:12px; align-items:start; }
+  #janelaPerfis.pf-cheia { left:0 !important; top:0 !important; width:100vw !important; height:100vh !important; max-width:none; max-height:none; border-radius:0; resize:none; }   /* (12/12) o Enquadrar */
+  #janelaPerfis.pf-cheia .pf-lista { height:calc(100vh - 190px); }
+  #janelaPerfis.pf-cheia .pf-tela { aspect-ratio:auto; height:calc(100vh - 230px); }   /* (12/12) maximizada: a prévia cabe na altura (o zoom fica na roda e nos botões) */
+  .janela-perfis .pf-zoom { display:flex; gap:4px; flex:0 0 auto; }
+  .janela-perfis .pf-botoes .pf-zoom button { flex:0 0 auto; min-width:30px; }
+  .janela-perfis .pf-lista { border:1px solid var(--borda); height:300px; min-height:200px; overflow:auto; background:var(--fundo-campo, #f4f5f7); }
+  .janela-perfis .pf-item { display:block; width:100%; text-align:left; border:0; border-radius:0; background:transparent; padding:5px 8px; }
+  .janela-perfis .pf-item.on { background:var(--azul, #2f7de1); color:#fff; }
+  .janela-perfis .pf-botoes { display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; }
+  .janela-perfis .pf-botoes button { flex:1 1 45%; }
+  .janela-perfis .pf-tela { width:100%; height:auto; aspect-ratio:420/380; border:1px solid var(--borda); background:#fff; cursor:crosshair; touch-action:none; display:block; }
+  .janela-perfis .pf-vert { max-height:150px; overflow:auto; }
+  .janela-perfis .pf-vert input { width:62px; }
+  .janela-vis-modelo .vm-grade { display:grid; grid-template-columns:200px 1fr; gap:14px; align-items:start; }
+  .janela-vis-modelo .vm-lista { border:1px solid var(--borda); min-height:220px; max-height:340px; overflow:auto; background:var(--fundo-campo, #f4f5f7); }
+  .janela-vis-modelo .vm-item { display:block; width:100%; text-align:left; border:0; border-radius:0; background:transparent; padding:5px 8px; }
+  .janela-vis-modelo .vm-item.on { background:var(--azul, #2f7de1); color:#fff; }
+  .janela-vis-modelo .vm-botoes { display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; }
+  .janela-vis-modelo .vm-botoes button { flex:1 1 45%; }
+  .janela-vis-modelo fieldset { border:1px solid var(--borda); margin:0 0 8px; padding:6px 10px; }
+  .janela-vis-modelo legend { font-weight:600; padding:0 4px; }
+  .janela-vis-modelo .vm-op { display:block; margin:3px 0; }
+  .janela-vis-modelo .vm-sub { margin-left:22px; }
+  .janela-vis-modelo .vm-nome { display:grid; grid-template-columns:auto 1fr; gap:8px; align-items:center; margin-bottom:8px; }
+  .janela-plano-corte .pc-grade { display:grid; grid-template-columns:190px 1fr; gap:14px; align-items:start; }
+  .janela-plano-corte .pc-desenho { width:190px; height:300px; background:var(--fundo-campo, #f4f5f7); border:1px solid var(--borda); }
+  .janela-plano-corte .pc-lin { display:grid; grid-template-columns:1fr 54px 150px 82px; gap:6px; align-items:center; margin:5px 0; }
+  .janela-plano-corte .pc-lin > span { color:var(--sutil); }
+  .janela-plano-corte .pc-lin input, .janela-plano-corte .pc-lin select { width:100%; box-sizing:border-box; min-width:0; }
+  .janela-plano-corte .pc-alt { display:grid; grid-template-columns:1fr 100px; gap:6px; align-items:center; padding-bottom:8px; border-bottom:1px solid var(--borda); }
+  .janela-plano-corte h6 { margin:10px 0 2px; font-size:12px; display:flex; justify-content:space-between; }
+  .janela-plano-corte h6 small { font-weight:normal; color:var(--sutil); width:82px; }
+  .janela-plano-corte .dica { margin:8px 0 4px; }
+  .janela-def-vista .dv-topo { display:flex; justify-content:center; margin:2px 0 4px; }
+  .janela-def-vista .dv-lin { display:grid; grid-template-columns:150px 1fr; align-items:center; gap:6px; margin:5px 0; }
+  .janela-def-vista .dv-lin > span { color:var(--sutil); }
+  .janela-def-vista .dv-lin select, .janela-def-vista .dv-lin input[type=text] { width:100%; box-sizing:border-box; min-width:0; }
+  .janela-def-vista .dv-lin:has(select + input) { grid-template-columns:150px 185px 1fr; }
+  /* (30/11) Pesquisar & Selecionar */
+  .janela-pesquisa .pq-conj { display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:6px; }
+  .janela-pesquisa .pq-conj > span { color:var(--sutil); }
+  .janela-pesquisa .pq-conj select { flex:1; min-width:160px; }
+  .janela-pesquisa .pq-nome { display:flex; gap:6px; margin-bottom:6px; }
+  .janela-pesquisa .pq-nome input { flex:1; }
+  .janela-pesquisa .pq-tab { width:100%; border-collapse:collapse; margin:4px 0; }
+  .janela-pesquisa .pq-tab th { text-align:left; font-weight:500; color:var(--sutil); border-bottom:1px solid var(--borda); padding:2px 4px; }
+  .janela-pesquisa .pq-tab td { padding:2px 4px; border-bottom:1px solid color-mix(in srgb, var(--borda) 50%, transparent); }
+  .janela-pesquisa .pq-tab tr.sel td { background:color-mix(in srgb, var(--acento) 18%, transparent); }
+  .janela-pesquisa .pq-tab td select, .janela-pesquisa .pq-tab td input { width:100%; box-sizing:border-box; }
+  .janela-pesquisa .pq-tab td:first-child { width:58px; } .janela-pesquisa .pq-tab td:nth-child(3) { width:96px; }
+  .janela-pesquisa .pq-crit { white-space:nowrap; }
+  .janela-pesquisa .pq-rodape { display:flex; align-items:center; gap:10px; border-top:1px solid var(--borda); margin-top:8px; padding-top:8px; }
+  .janela-pesquisa .pq-num { flex:1; color:var(--sutil); line-height:1.5; }
+  .janela-pesquisa .pq-sel { min-width:72px; font-size:18px; line-height:1; padding:4px 10px; }
   .nav-rodape { display:flex; flex-wrap:wrap; gap:4px; padding:4px 6px; border-top:1px solid var(--borda); }
   .nav-rodape select { font-size:12px; padding:1px 3px; max-width:130px; }
   .nav-rodape [hidden], .nav-rodape[hidden] { display:none; }
@@ -337,7 +455,8 @@
   .nav-arvore .nav-renomear { flex:1; min-width:60px; font-size:12px; padding:0 3px; }
   .nav-arvore .vazio { color:var(--sutil); font-style:italic; white-space:normal; }
   .nav-rodape button { padding:2px 5px; font-size:12px; }
-  .nav-alca { position:absolute; left:0; right:0; bottom:-3px; height:6px; cursor:ns-resize; z-index:2; }
+  .nav-alca { flex:0 0 auto; position:relative; height:7px; margin:-3px 0 -4px; cursor:ns-resize; z-index:3; }
+  .nav-alca:hover, .nav-alca.arrastando { background:linear-gradient(to bottom, transparent 2px, var(--acento) 2px, var(--acento) 4px, transparent 4px); }
   .lateral h3 { margin:0 0 8px; font-size:11px; text-transform:uppercase; letter-spacing:.08em;
                 color:var(--sutil); font-weight:600; }
   .lateral h4 { margin:12px 0 6px; font-size:12.5px; color:var(--tinta); }
@@ -349,6 +468,8 @@
   .ferr { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:5px; }
   .ferr button { min-width:0; overflow:hidden; }
   .ferr .f-nome { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+  /* (30/11, pedido dele) o Retângulo de Seleção, sozinho no grupo de cima: a largura toda, com o nome inteiro */
+  .ferr[data-grupo="sel"] button { grid-column:1 / -1; }
   /* (09/11) a INTERFACE no jeito do Archicad: a faixa dos menus, a barra fina com ícones, a fileira da edição e os
      grupos da caixa de ferramentas com a faixa de título (que abre e fecha) */
   .menubar { display:flex; align-items:center; gap:10px; padding:0 10px; height:28px; background:var(--painel); border-bottom:1px solid var(--borda); flex-shrink:0; }
@@ -386,8 +507,21 @@
   .ib-campo { display:inline-flex; align-items:center; gap:4px; color:var(--sutil); max-width:260px; }
   .ib-campo > span { overflow:hidden; text-overflow:ellipsis; }
   .ib-campo input[type=text] { width:62px; padding:2px 5px; font-size:12px; }
+  /* (05/12) o nome do cômodo (e da grelha) com espaço para o nome inteiro */
+  .ib-campo.ib-largo { max-width:none; }
+  .ib-campo.ib-largo input[type=text] { width:190px; }
+  .ib-campos.compacta2 .ib-campo.ib-largo input[type=text] { width:140px; }
+  textarea.z-nome { width:100%; box-sizing:border-box; resize:vertical; font:inherit; font-size:12px; padding:3px 5px; min-height:2.6em; }
   .ib-campo select { max-width:150px; padding:1px 3px; font-size:12px; }
   .ib-campo input[type=color] { width:34px; height:22px; padding:1px; }
+  /* (02/12) a Infobox que não cabe na largura se compacta (rótulos e listas mais estreitos; o nome inteiro fica na dica do mouse) em vez de perder campos */
+  .ib-campos.compacta { gap:8px; }
+  .ib-campos.compacta .ib-campo > span { max-width:84px; white-space:nowrap; }
+  .ib-campos.compacta .ib-campo select { max-width:118px; }
+  .ib-campos.compacta2 .ib-campo > span { max-width:54px; }
+  .ib-campos.compacta2 .ib-campo select { max-width:100px; }
+  .ib-campos.compacta2 .ib-campo input[type=text] { width:50px; }
+  .ib-campos .ib-campo.ib-piso > span { max-width:none; }   /* o Piso de Origem sempre com o nome inteiro (o pedido dele: deixar claro o piso do elemento) */
   .ib-vazio { color:var(--sutil); font-style:italic; }
   .ib-rapida { flex-shrink:0; width:26px; height:24px; padding:0; display:inline-flex; align-items:center; justify-content:center; }
   .ib-rapida[hidden] { display:none; }
@@ -989,6 +1123,9 @@ canvas.cur-aplicar,#cv.cur-aplicar{cursor:url("data:image/svg+xml,%3Csvg xmlns='
   .sk-defs div { display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:12px; }
   .persp { display:flex; gap:4px; align-items:center; margin-bottom:4px; }
   .persp input { flex:1; min-width:0; }
+  .persp button { padding-left:6px; padding-right:6px; flex:0 0 auto; }
+  .persp .persp-vista { display:inline-flex; align-items:center; justify-content:center; }
+  .persp .persp-vista svg { width:15px; height:15px; fill:none; stroke:#2f7fd8; stroke-width:1.4; }
   #cartaoRecuperar { position:absolute; left:50%; top:58px; transform:translateX(-50%); z-index:30; width:min(440px, calc(100% - 32px));
                      display:flex; flex-direction:column; gap:6px; padding:12px 14px; border-radius:8px; background:var(--painel);
                      border:1px solid var(--acento); box-shadow:0 4px 18px rgba(0,0,0,.18); font-size:13px; line-height:1.5; }
@@ -1088,7 +1225,7 @@ canvas.cur-aplicar,#cv.cur-aplicar{cursor:url("data:image/svg+xml,%3Csvg xmlns='
 <body>
 
 <div id="menuBar" class="menubar">
-  <div class="marca">ARKI<span>TETUS</span></div>
+  <div class="marca"><img src="icone.svg" alt="" width="18" height="18">ARKI<span>TETUS</span></div>
   <nav id="menus" class="menus" role="menubar" aria-label="Menus"></nav>
   <span id="nomeArquivo" class="arquivo">projeto sem arquivo</span>
 </div>
@@ -1097,10 +1234,11 @@ canvas.cur-aplicar,#cv.cur-aplicar{cursor:url("data:image/svg+xml,%3Csvg xmlns='
   <button id="btAbrir" class="bt-ico" title="Abrir — abre um projeto (ou um .skp, .dxf, .dwg); o Salvar passa a gravar nele"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z M3 11h18"/></svg><span class="rot">Abrir</span></button>
   <button id="btSalvar" class="bt-ico" title="Salvar (Ctrl+S) — grava em cima do arquivo do projeto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h13l3 3v13H4z M8 4v5h8V4 M7 20v-6h10v6"/></svg><span class="rot">Salvar</span></button>
   <button id="btSalvarComo" class="bt-ico" title="Salvar como (Ctrl+Shift+S) — escolhe outro arquivo, que passa a ser o do projeto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h11l3 3v6 M4 4v16h8 M8 4v5h7V4 M15 21l6-6-2-2-6 6v2z"/></svg><span class="rot">Salvar como</span></button>
-  <input type="file" id="arquivo" accept=".json,.dxf,.dwg,.skp,.ifc" hidden>
+  <input type="file" id="arquivo" accept=".json,.arkbak,.dxf,.dwg,.skp,.ifc" hidden>
   <div class="sep"></div>
   <button id="btDesfazer" title="Ctrl+Z">↶</button>
   <button id="btRefazer" title="Ctrl+Shift+Z">↷</button>
+  <button id="btPesquisar" type="button" style="line-height:0" title="Pesquisar &amp; Selecionar (Ctrl+F): seleciona os elementos pelos critérios" aria-label="Pesquisar e Selecionar"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" style="display:block"><circle cx="6.5" cy="6.5" r="4"/><path d="M9.5 9.5l4.5 4.5"/><path d="M4.8 6.5h3.4M6.5 4.8v3.4"/></svg></button>
   <div class="sep"></div>
   <select id="unidade" title="unidade das medidas"><option value="cm">cm</option><option value="m">m</option><option value="mm">mm</option></select>
   <div class="sep"></div>
@@ -1123,6 +1261,7 @@ canvas.cur-aplicar,#cv.cur-aplicar{cursor:url("data:image/svg+xml,%3Csvg xmlns='
       <label class="chk"><input type="checkbox" id="snap-centro" checked> Centro — círculo, elipse e arco</label>
       <label class="chk"><input type="checkbox" id="snap-perpendicular" checked> Perpendicular</label>
       <label class="chk"><input type="checkbox" id="snap-nearest" checked> Nearest — sobre a linha</label>
+      <label class="chk"><input type="checkbox" id="snap-intersecao" checked> Interseção — o cruzamento de duas linhas</label>
     </div>
   </details>
   <details class="menu" id="menuGrade">
@@ -1188,7 +1327,7 @@ canvas.cur-aplicar,#cv.cur-aplicar{cursor:url("data:image/svg+xml,%3Csvg xmlns='
   <nav id="ferramentas" class="lateral">
     <div class="f-topo"><button type="button" id="ferrRecolher" class="f-recolher" title="Recolher a barra (só os ícones)" aria-label="Recolher a barra (só os ícones)"><svg class="seta-rec" viewBox="0 0 12 12" aria-hidden="true"><path d="M8 2L4 6l4 4"/></svg></button></div>
     <div class="ferr" data-grupo="sel">
-      <button data-ferr="retsel" title="Retângulo de Seleção: marca uma área; F5 mostra só ela em 3D, Ctrl+A seleciona o que está dentro"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" stroke-dasharray="3 2"/></svg><span class="f-nome">Ret. Seleção</span> <kbd>⇧X</kbd></button>
+      <button data-ferr="retsel" title="Retângulo de Seleção: marca uma área; F5 mostra só ela em 3D, Ctrl+A seleciona o que está dentro"><svg class="f-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" stroke-dasharray="3 2"/></svg><span class="f-nome">Retângulo de Seleção</span> <kbd>⇧X</kbd></button>
     </div>
     <h3 class="grupo-ferr" data-grupo="mod"><span class="seta">▾</span><span class="nome-grupo">Modelagem</span></h3>
     <div class="ferr" data-grupo="mod">
@@ -1316,14 +1455,19 @@ canvas.cur-aplicar,#cv.cur-aplicar{cursor:url("data:image/svg+xml,%3Csvg xmlns='
       </span>
     </div>
     <div id="navNome" class="nav-nome">Mapa de Projeto</div>
+    <div class="nav-busca"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 2a5 5 0 1 0 .01 0z M10.5 10.5l4 4"/></svg><input id="navBusca" type="search" placeholder="Pesquisar Mapa de Projeto" autocomplete="off" spellcheck="false" aria-label="Pesquisar no Navegador"></div>
     <ul id="navArvore" class="nav-arvore" role="tree" tabindex="0" aria-label="Navegador"></ul>
+    <!-- (07/12, pedido dele) a alça da altura na LINHA logo abaixo da lista, em todas as abas (antes, na borda de baixo do Navegador) -->
+    <div id="navAlca" class="nav-alca" title="arraste para mudar a altura do Navegador"></div>
     <div id="navRodape" class="nav-rodape">
       <button type="button" id="navNovaPrancha" data-rodape="leiautes" hidden title="Novo Leiaute: uma prancha nova, com o mestre padrão">＋ Prancha</button>
       <button type="button" id="navNovoMestre" data-rodape="leiautes" hidden title="Novo Leiaute Mestre: a folha do selo, que as pranchas usam">＋ Mestre</button>
       <button type="button" id="navNovaPasta" data-rodape="leiautes" hidden title="Novo Subconjunto: uma pasta para organizar as pranchas">＋ Pasta</button>
       <button type="button" id="navDefinicoes" data-rodape="leiautes" hidden title="Definições do item selecionado">⚙</button>
-      <button type="button" id="navSalvarVista" data-rodape="vistas" hidden title="guarda a vista aberta (a planta do pavimento, o corte, a fachada, o detalhe, a folha ou a câmera do 3D) com a escala e a combinação de layers dela">＋ Salvar vista</button>
-      <button type="button" id="navPorNaPrancha" data-rodape="vistas" hidden title="põe a vista salva selecionada na prancha aberta (com o nome, a escala e as layers dela)">Pôr na prancha</button>
+      <button type="button" id="navSalvarVista" data-rodape="vistas" hidden title="Salvar Vista Atual: as Definições de Vista da janela aberta (a planta do pavimento, o corte, a fachada, o detalhe, a folha ou a câmera do 3D), e Criar">＋ Salvar vista</button>
+      <button type="button" id="navNovaPastaVistas" data-rodape="vistas" hidden title="Nova Pasta no Mapa de Vistas (arraste as vistas para dentro dela)">＋ Pasta</button>
+      <button type="button" id="navDefVista" data-rodape="vistas" hidden title="Definições de Vista da vista selecionada">⚙</button>
+      <button type="button" id="navPorNaPrancha" data-rodape="vistas" hidden title="põe a vista salva selecionada na prancha aberta (ou arraste a vista para a folha)">Pôr na prancha</button>
       <button type="button" id="navPubNovo" data-rodape="publicador" hidden title="um conjunto novo, com todas as pranchas">＋ Conjunto</button>
       <select id="navPubFormato" data-rodape="publicador" hidden title="o formato do conjunto selecionado"></select>
       <button type="button" id="navPubProps" data-rodape="publicador" hidden title="Propriedades a Publicar: o formato, a pasta (Percurso) e como os arquivos são gravados">⚙</button>
@@ -1332,7 +1476,6 @@ canvas.cur-aplicar,#cv.cur-aplicar{cursor:url("data:image/svg+xml,%3Csvg xmlns='
       <button type="button" id="navApagarItem" data-rodape="vistas publicador leiautes" hidden title="Apagar (Del)">✕</button>
     </div>
     <div id="navProps" class="nav-props" hidden></div>
-    <div id="navAlca" class="nav-alca" title="arraste para mudar a altura do Navegador"></div>
   </section>
   <aside id="painel" class="lateral">
     <section id="secSelecao" hidden>
@@ -1349,7 +1492,7 @@ canvas.cur-aplicar,#cv.cur-aplicar{cursor:url("data:image/svg+xml,%3Csvg xmlns='
       </div>
       <div data-painel="grelha">
         <label>Nome personalizado<input id="ngrNome" type="text" placeholder="automático"></label>
-        <label>Designação automática<select id="ngrEstilo"><option value="numeros">1, 2, 3...</option><option value="letras">A, B, C...</option><option value="minusculas">a, b, c...</option><option value="romanos">I, II, III...</option></select></label>
+        <label>Designação automática<select id="ngrEstilo"><option value="automatico">Pela direção: horizontais 1, 2, 3...; verticais A, B, C...</option><option value="numeros">1, 2, 3...</option><option value="letras">A, B, C...</option><option value="minusculas">a, b, c...</option><option value="romanos">I, II, III...</option></select></label>
         <div class="dupla"><label>Prefixo<input id="ngrPrefixo" type="text"></label><label>Sufixo<input id="ngrSufixo" type="text"></label></div>
         <div class="dupla"><label>Tamanho da bola (mm)<input id="ngrDiam" type="text" inputmode="decimal"></label><label>Tamanho do texto (mm)<input id="ngrTexto" type="text" inputmode="decimal"></label></div>
         <label>Linha de Grelha<select id="ngrLinha"><option value="segmentada">Segmentada</option><option value="completa">Completa</option><option value="escondida">Escondida</option></select></label>
@@ -1421,6 +1564,7 @@ canvas.cur-aplicar,#cv.cur-aplicar{cursor:url("data:image/svg+xml,%3Csvg xmlns='
       <div data-painel="laje">
         <div class="dupla"><label>Espessura (<span class="uni">cm</span>)<input id="espLaje" type="text" inputmode="decimal"></label>
         <label>Posição<select id="posLaje"><option value="piso">Piso</option><option value="forro">Forro (teto)</option></select></label></div>
+        <label title="o plano que dá a altura da laje: o deslocamento é medido dele (Archicad: Localização do Plano de Referência)">Plano de Referência<select id="refLaje"><option value="topo">Topo</option><option value="base">Base</option><option value="nucleoTopo">Topo do Núcleo</option><option value="nucleoBase">Base do Núcleo</option></select></label>
         <label>Estrutura<select id="compostoLaje" title="básica (uma trama) ou composta (as camadas da janela Compostos; a primeira fica em cima)"></select></label>
         <label>Como desenhar<select id="modoLaje"><option value="poligono">Polígono — clique os cantos</option><option value="retangulo">Retângulo — dois cantos ou X e Y</option></select></label>
         <div class="linha-bt"><button type="button" id="btLajeParedes" hidden>Laje no contorno das paredes</button>
@@ -1429,7 +1573,7 @@ canvas.cur-aplicar,#cv.cur-aplicar{cursor:url("data:image/svg+xml,%3Csvg xmlns='
       </div>
       <div data-painel="texto">
         <div class="dupla"><label>Altura do texto (mm)<input id="alturaTexto" type="text" inputmode="decimal" value="2,5"></label>
-        <label>Alinhamento<select id="alinhaTexto"><option value="esquerda">à esquerda</option><option value="centro">centro</option><option value="direita">à direita</option></select></label></div>
+        <label>Alinhamento<select id="alinhaTexto"><option value="esquerda">à esquerda</option><option value="centro">centro</option><option value="direita">à direita</option><option value="justificado">justificado</option></select></label></div>
         <p class="dica">Altura impressa, em mm: sai do mesmo tamanho em qualquer escala. <b>Enter</b> confirma, <b>Shift+Enter</b> muda de linha, <b>Esc</b> desiste. Duplo clique num texto edita.</p>
       </div>
       <div data-painel="zona">
@@ -1445,7 +1589,8 @@ canvas.cur-aplicar,#cv.cur-aplicar{cursor:url("data:image/svg+xml,%3Csvg xmlns='
         <div class="dupla"><label>Canto<select id="filletModo"><option value="boleado">Boleado (curva)</option><option value="chanfro">Chanfro (reta)</option></select></label>
         <label><span id="filletRot">Raio</span> (<span class="uni">cm</span>)<input id="filletValor" type="text" inputmode="decimal"></label></div>
         <label class="chk"><input type="checkbox" id="filletTodos"> Polilinha e retângulo: todos os cantos num clique</label>
-        <p class="dica">Clique as duas paredes (ou as duas linhas), no trecho que deve ficar. <b>Raio 0</b> fecha o canto vivo. Nas paredes, o boleado cria uma <b>parede curva</b> entre elas e o raio é medido no <b>eixo</b>. Com duas paredes, duas linhas ou uma polilinha <b>já selecionadas</b>, a tecla <b>F</b> abre a janela Bolear/Chanfrar.</p>
+        <p class="dica">Clique as duas paredes (ou as duas vigas, ou as duas linhas), no trecho que deve ficar. <b>Raio 0</b> fecha o canto vivo. Nas paredes, o boleado cria uma <b>parede curva</b> entre elas e o raio é medido no <b>eixo</b>. Com duas paredes, duas linhas ou uma polilinha <b>já selecionadas</b>, a tecla <b>F</b> abre a janela Bolear/Chanfrar.</p>
+        <p class="dica">Com duas vigas já selecionadas, a tecla F faz o canto direto (na viga o canto é sempre vivo).</p>
       </div>
       <div data-painel="espelhar"><label class="chk"><input type="checkbox" id="manterOriginal" checked> Manter o original no lugar</label></div>
       <div id="opcoesDinamicas"></div>
@@ -1502,6 +1647,10 @@ canvas.cur-aplicar,#cv.cur-aplicar{cursor:url("data:image/svg+xml,%3Csvg xmlns='
     <select id="combSobrep" title="Combinação de sobreposição gráfica da tela"></select>
     </span>
     <span class="rodape-grupo">
+    <button id="btVisModelo" title="Opções de Visualização do Modelo: como a porta, a janela (o marcador, só o vão) e o selo da zona aparecem na planta, em combinações que cada vista salva pode usar">Visualização</button>
+    <select id="combVisModelo" title="Combinação de Opções de Visualização do Modelo da janela"></select>
+    </span>
+    <span class="rodape-grupo">
     <button id="btRastreio" title="Rastreamento e Referência: outro pavimento aparece tingido por baixo do ativo, como no Archicad">Rastreamento</button>
     </span>
     <span class="rodape-grupo" id="grupoEscala">
@@ -1517,8 +1666,9 @@ canvas.cur-aplicar,#cv.cur-aplicar{cursor:url("data:image/svg+xml,%3Csvg xmlns='
 </div>
 
 <div id="janelaNiveis" class="flutuante" hidden>
-  <div id="niveisTopo" class="flut-topo"><b>Pavimentos</b><button id="btFecharNiveis" type="button" title="Fechar">✕</button></div>
+  <div id="niveisTopo" class="flut-topo"><b>Definições de Pisos</b><button id="btFecharNiveis" type="button" title="Fechar (guarda o que foi mudado)">✕</button></div>
   <div id="niveisCorpo" class="flut-corpo"></div>
+  <div class="info-botoes" style="justify-content:flex-end"><button type="button" id="niveisCancelar">Cancelar</button><button type="button" id="niveisOk" class="on">OK</button></div>
 </div>
 
 <div id="paletaGiro" class="paleta-giro" role="dialog" hidden></div>
@@ -1560,10 +1710,11 @@ canvas.cur-aplicar,#cv.cur-aplicar{cursor:url("data:image/svg+xml,%3Csvg xmlns='
   <div id="acabAbas" class="ee-abas def-abas"><button type="button" data-acaba="acab" class="on">Acabamentos</button><button type="button" data-acaba="ti">Tramas de imagem</button></div>
   <div id="acabCorpo" class="flut-corpo"></div>
   <div id="tramasImgCorpo" class="flut-corpo" hidden></div>
+  <div class="info-botoes" style="justify-content:flex-end;padding:8px 12px"><button type="button" id="acabCancelar" title="sai sem guardar nada do que foi feito na janela">Cancelar</button><button type="button" id="acabOk" class="on" title="guarda o que foi feito na janela">OK</button></div>
 </div>
 
-<div id="janelaQuant" class="flutuante" style="width:780px;left:calc(50% - 390px)" hidden>
-  <div id="quantTopo" class="flut-topo"><b>Quantitativos</b><button id="btFecharQuant" type="button" title="Fechar">✕</button></div>
+<div id="janelaQuant" class="flutuante" style="width:1080px;left:max(12px, calc(50% - 540px))" hidden>
+  <div id="quantTopo" class="flut-topo"><b>Quantitativos</b><span class="q-topo-bts"><button id="btRecolherQuant" type="button" title="recolher à barra do título, para ver o desenho">—</button><button id="btCheiaQuant" type="button" title="Enquadrar: a janela ocupa a tela (duplo clique na barra também)" aria-label="Enquadrar">⛶</button><button id="btFecharQuant" type="button" title="Fechar">✕</button></span></div>
   <div id="quantCorpo" class="flut-corpo"></div>
 </div>
 
@@ -1716,7 +1867,8 @@ canvas.cur-aplicar,#cv.cur-aplicar{cursor:url("data:image/svg+xml,%3Csvg xmlns='
 </div>
 <div id="fundoAvisoTopo" class="fundo-aviso" hidden></div>
 <div id="janelaSobre" class="janela-aviso janela-sobre" role="dialog" aria-modal="true" aria-labelledby="sobreNome" hidden>
-  <h2 id="sobreNome">ARKI<span>TETUS</span> 1.0</h2>
+  <img class="logo-a" src="icone.svg" alt="" width="64" height="64">
+  <h2 id="sobreNome">ARKI<span>TETUS</span> 1.1</h2>
   <p class="sobre-oque">Projeto arquitetônico: planta, cortes, elevações, 3D, quantitativos e as pranchas para a prefeitura.</p>
   <dl class="sobre-dados">
     <dt>Criado em</dt><dd>11 de setembro de 2026</dd>
@@ -1736,6 +1888,7 @@ canvas.cur-aplicar,#cv.cur-aplicar{cursor:url("data:image/svg+xml,%3Csvg xmlns='
 <!-- (27/11) A CONTA: no site e na versão instalada, o programa pede a conta (cadastro gratuito, e-mail confirmado) -->
 <div id="telaConta" class="tela-conta" role="dialog" aria-modal="true" aria-labelledby="contaTitulo" hidden>
   <div class="conta-cartao">
+    <img class="logo-a" src="icone.svg" alt="" width="64" height="64">
     <h2 id="contaTitulo">ARKI<span>TETUS</span></h2>
     <p class="conta-sub">Projeto arquitetônico do desenho à prancha. Gratuito, com um cadastro simples.</p>
     <div class="conta-abas" role="tablist"><button type="button" id="contaAbaEntrar" class="on" role="tab">Entrar</button><button type="button" id="contaAbaCriar" role="tab">Criar conta</button></div>
@@ -1771,6 +1924,11 @@ canvas.cur-aplicar,#cv.cur-aplicar{cursor:url("data:image/svg+xml,%3Csvg xmlns='
   <div id="baldrameTopo" class="flut-topo"><b>Vigas Baldrame</b><button id="baldrameFechar" type="button" title="Cancelar (Esc)">✕</button></div>
   <div class="flut-corpo" id="baldrameCorpo"></div>
   <div class="info-botoes" style="justify-content:flex-end"><button type="button" id="baldrameCancelar">Cancelar</button><button type="button" id="baldrameUma">Desenhar uma a uma</button><button type="button" id="baldrameTodas" class="on">Criar sob as paredes</button></div>
+</div>
+<div id="janelaRespaldo" class="flutuante janela-salvar janela-acima janela-baldrame" role="dialog" aria-modal="true" hidden>
+  <div id="respaldoTopo" class="flut-topo"><b>Vigas de Respaldo</b><button id="respaldoFechar" type="button" title="Cancelar (Esc)">✕</button></div>
+  <div class="flut-corpo" id="respaldoCorpo"></div>
+  <div class="info-botoes" style="justify-content:flex-end"><button type="button" id="respaldoCancelar">Cancelar</button><button type="button" id="respaldoUma">Desenhar uma a uma</button><button type="button" id="respaldoTodas" class="on">Criar sobre as paredes</button></div>
 </div>
 <div id="fundoPisoSketch" class="fundo-modal fundo-acima" hidden></div>
 <div id="janelaPisoSketch" class="flutuante janela-salvar janela-acima" role="dialog" aria-modal="true" hidden>
@@ -1960,6 +2118,32 @@ canvas.cur-aplicar,#cv.cur-aplicar{cursor:url("data:image/svg+xml,%3Csvg xmlns='
   <div class="info-botoes"><span id="defNota" class="dica" style="flex:1;margin:0"></span><button type="button" id="defCancelar">Cancelar</button><button type="button" id="defOk" class="on">OK</button></div>
 </div>
 <div id="menuNav" class="menu-nav" role="menu" hidden></div>
+<div id="janelaPesquisa" class="flutuante janela-pesquisa" style="width:600px;left:calc(50% - 300px)" hidden>
+  <div id="pesquisaTopo" class="flut-topo"><b>Pesquisar &amp; Selecionar</b><button id="btFecharPesquisa" type="button" title="Fechar">✕</button></div>
+  <div id="pesquisaCorpo" class="flut-corpo"></div>
+</div>
+<div id="janelaDefVista" class="flutuante janela-leiaute janela-def-vista" style="width:530px;left:calc(50% - 265px)" hidden>
+  <div id="defVistaTopo" class="flut-topo"><b id="defVistaTitulo">Definições de Vista</b><button id="btFecharDefVista" type="button" title="Cancelar">✕</button></div>
+  <div id="defVistaCorpo" class="flut-corpo"></div>
+  <div class="info-botoes" style="justify-content:flex-end"><button type="button" id="defVistaCancelar">Cancelar</button><button type="button" id="defVistaOk" class="on">OK</button></div>
+</div>
+<div id="janelaPlanoCorte" class="flutuante janela-leiaute janela-plano-corte" style="width:660px;left:calc(50% - 330px)" hidden>
+  <div id="planoCorteTopo" class="flut-topo"><b>Definições de Plano de Corte em Planta</b><button id="btFecharPlanoCorte" type="button" title="Cancelar">✕</button></div>
+  <div id="planoCorteCorpo" class="flut-corpo"></div>
+  <div class="info-botoes" style="justify-content:flex-end"><button type="button" id="planoCorteCancelar">Cancelar</button><button type="button" id="planoCorteOk" class="on">OK</button></div>
+</div>
+<div id="janelaVisModelo" class="flutuante janela-leiaute janela-vis-modelo" style="width:640px;left:calc(50% - 320px)" hidden>
+  <div id="visModeloTopo" class="flut-topo"><b>Opções de Visualização do Modelo</b><button id="btFecharVisModelo" type="button" title="Cancelar">✕</button></div>
+  <div id="visModeloCorpo" class="flut-corpo"></div>
+  <div class="info-botoes" style="justify-content:flex-end"><button type="button" id="visModeloCancelar">Cancelar</button><button type="button" id="visModeloOk" class="on">OK</button></div>
+</div>
+<input id="visModeloArquivo" type="file" accept=".xml" hidden>
+<div id="janelaPerfis" class="flutuante janela-leiaute janela-perfis" style="width:880px;left:calc(50% - 440px)" hidden>
+  <div id="perfisTopo" class="flut-topo"><b>Gestor de Perfil</b><span class="ia-topo-bts"><button id="btCheiaPerfis" type="button" title="Enquadrar: a janela ocupa a tela (duplo clique na barra também)" aria-label="Enquadrar">⛶</button><button id="btFecharPerfis" type="button" title="Cancelar">✕</button></span></div>
+  <div id="perfisCorpo" class="flut-corpo"></div>
+  <div class="info-botoes" style="justify-content:flex-end"><button type="button" id="perfisCancelar">Cancelar</button><button type="button" id="perfisOk" class="on">OK</button></div>
+</div>
+<div id="navArrasto" class="nav-arrasto" hidden></div>
 <div id="janelaPub" class="flutuante janela-leiaute" style="width:440px;left:calc(50% - 220px)" hidden>
   <div id="pubTopo" class="flut-topo"><b>Propriedades de Conjunto Publicador</b><button id="btFecharPub" type="button" title="Cancelar">✕</button></div>
   <div id="pubCorpo" class="flut-corpo"></div>

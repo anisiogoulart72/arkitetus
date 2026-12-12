@@ -25,7 +25,7 @@
 
 ---
 
-<p align="center"><img src="imagens/planta-apresentacao.png" alt="A planta no estilo Apresentação" width="900"></p>
+<p align="center"><img src="imagens/planta-apresentacao.jpg" alt="A planta no estilo Apresentação" width="900"></p>
 
 ## O que é
 
@@ -41,7 +41,7 @@ Quem vem do Archicad, do AutoCAD ou do Revit se sente em casa.
 - **Leve e rápido**: roda inteiro no seu computador; a internet só é usada para o login e para o Render com IA.
 - Unidades em **mm, cm ou m**; normas brasileiras (NBR) nas folhas, nos tijolos, nas armaduras e nos quantitativos.
 
-<p align="center"><img src="imagens/3d.png" alt="A vista 3D" width="900"></p>
+<p align="center"><img src="imagens/3d.jpg" alt="A vista 3D" width="900"></p>
 
 ## Recursos
 
@@ -51,6 +51,7 @@ Quem vem do Archicad, do AutoCAD ou do Revit se sente em casa.
 - **Lajes** maciças, pré-moldadas ou contrapiso, com furos e nichos; **coberturas** com caimento, platibanda e rufo.
 - **Pilares, vigas, vigas baldrame, blocos sobre estacas e brocas**, com a armadura para o orçamento e a **divisa pelo lote**.
 - **Escadas** retas, em L, em U e **helicoidais**; **rampas** e **guarda-corpos**.
+- **Perfis Complexos** em paredes, vigas e pilares; **sancas**, molduras de forro e **rodapés**.
 - **Malha** de terreno, **Zonas** com área, **Lote** com frente, laterais e fundo.
 - **Operações de Elementos Sólidos**, **Grelha** estrutural, **Pavimentos** livres (até 20).
 
@@ -60,16 +61,25 @@ Quem vem do Archicad, do AutoCAD ou do Revit se sente em casa.
 - **Livro de Leiautes** com mestres A4, A3 e A2 (NBR), selo, carimbo e o **Conjunto Publicador** (PDF, DWG e DXF em pastas).
 - **Sobreposição Gráfica**, **layers** com combinações e o **estilo Apresentação** (pisos, sombras e móveis coloridos, vetorial).
 
-<p align="center"><img src="imagens/prancha.png" alt="A prancha com plantas, cortes e fachadas" width="900"></p>
+<p align="center"><img src="imagens/prancha.jpg" alt="A prancha com plantas, cortes e fachadas" width="900"></p>
+
+<p align="center"><img src="imagens/corte.jpg" alt="O corte gerado do modelo" width="900"></p>
+
+<p align="center"><img src="imagens/prancha-executivo.jpg" alt="A prancha do executivo" width="900"></p>
 
 ### 3D e apresentação
 - Vista **3D** com órbita, cortes 3D, Retângulo de Seleção, sombras e estilos (Realista, Padrão, Branco, Arame).
 - **Mobiliário paramétrico** (quarto, sala, jantar, banheiro, cozinha) que se estica pela planta, e **paisagismo** 2D.
 - **Render com IA**: a foto realista da vista 3D, a **planta humanizada**, o retoque por áreas e o vídeo.
 
+<p align="center"><img src="imagens/3d-sala.jpg" alt="A perspectiva da sala e da cozinha" width="900"></p>
+
 ### Quantitativos para orçamento
 - Concreto, fôrmas, **aço (barras e estribos)**, alvenaria com **tijolos por tipo**, reboco, contrapiso, revestimentos e pintura,
-  camada por camada; planilha em **XLSX** e **CSV**.
+  camada por camada.
+- **Painel** com gráficos e itens por etapa de obra, planilha do **Excel** formatada, **planilha orçamentária no formato do SINAPI** e relatório em **PDF**.
+
+<p align="center"><img src="imagens/quantitativos.jpg" alt="O painel dos quantitativos" width="900"></p>
 
 ### Formatos
 | Abrir e importar | Salvar e exportar |

@@ -181,6 +181,29 @@ Su dibujo se guarda automáticamente en el navegador. Para guardarlo en el disco
   también abre un **.dxf** o **.dwg** de AutoCAD/ZWCAD como proyecto nuevo (vea *Abrir un dibujo de AutoCAD*).
 - **Nuevo** empieza un proyecto sin archivo.
 
+**El archivo liviano** (01/12/2026) — el proyecto guarda dentro las imágenes que usted usa (figuras, texturas, tramas de
+imagen, el logotipo del rótulo). En el archivo va **solo la imagen que el proyecto usa**: la que salió del dibujo queda
+fuera (Ctrl+Z la sigue encontrando hasta cerrar el programa). Y la **foto JPEG grande** (las texturas bajadas de internet
+suelen venir casi sin compresión) se guarda con compresión de calidad 0,88, sin cambiar su tamaño en píxeles. Vale en el
+próximo **Guardar**.
+
+**La copia de seguridad (.arkbak)** — en cada **Guardar**, la versión que estaba en el disco va a un archivo con
+el mismo nombre y la extensión **.arkbak**, **en la misma carpeta del proyecto** (`CASA.json` → `CASA.arkbak`),
+como el .BPN de Archicad. Así, si un corte de luz al guardar daña el `.json`, la versión anterior está entera a su
+lado. El `.json` dañado nunca va a la copia: solo se cambia por un proyecto leído y verificado.
+
+1. **La primera vez** que guarda un proyecto en una carpeta, el programa avisa y abre la ventana de carpetas, ya en
+   la carpeta del archivo: haga clic en **Seleccionar carpeta** y permita (el navegador solo escribe un segundo
+   archivo con el permiso de la carpeta). Las próximas veces no pregunta (el navegador puede pedir el permiso de
+   nuevo, una vez por sesión). Si cancela, el proyecto se guarda igual, sin la copia.
+2. El aviso de Guardar dice el nombre de la copia: *Guardado en CASA.json (copia de seguridad: CASA.arkbak)*.
+3. **Recuperar:** al abrir un `.json` dañado, el programa ofrece abrir la copia de seguridad (con su fecha); si
+   acepta, el proyecto vuelve, ligado al `.json`: **Guardar** repara el archivo. También se puede abrir la copia
+   directamente: **Archivo ▸ Abrir…** y elija el `.arkbak` (el proyecto vuelve sin archivo; Guardar pregunta
+   dónde, con el nombre del proyecto).
+
+En Firefox y Safari (sin escritura directa en el disco), Guardar descarga una copia, y no hay `.arkbak`.
+
 **El programa siempre abre en un proyecto nuevo, en blanco, sin ninguna herramienta activa** (elija la
 herramienta a la izquierda). Recargar la página (F5) vuelve con el mismo dibujo.
 
@@ -256,6 +279,8 @@ hacer; los detalles de cada comando están en los capítulos siguientes.
 
 ![La pantalla de ARKITETUS: las herramientas a la izquierda, las vistas arriba, el dibujo en el medio y el panel de propiedades a la derecha.](manual/tela.jpg)
 
+![La planta en el estilo Presentación: los pisos por ambiente, las sombras y los muebles en color.](manual/planta-apresentacao.jpg)
+
 - **Arriba, los menús** — como en Archicad: **Archivo**, **Edición**, **Vista**, **Modelado**, **Documentación**,
   **Opciones**, **Ventanas** y **Ayuda** (vea *Los menús*, justo abajo). Debajo, la **barra superior** (los iconos de
   Nuevo, Abrir, Guardar y Guardar como, deshacer, la unidad, la planta, las capas, el ortogonal, el polar, las guías y
@@ -312,6 +337,10 @@ Los dos menús de la pantalla guardan elecciones **de su computadora** (valen pa
 - **Líneas de cuadrícula (1 m)**: enciende y apaga la cuadrícula del fondo.
 - **Marca del origen (0,0)**: las dos flechas cortas en el 0,0 del proyecto, **X** en rojo e **Y** en
   verde, para orientarse. Aparece solo en la pantalla de la planta; no va al plano, al SVG ni al PDF.
+- **Cámaras en la planta** (menú **Vista**, desde 04/12/2026): activa y desactiva el dibujo de las perspectivas guardadas en la planta (el
+  abanico morado, la línea hasta el objetivo y el nombre), que ensucian el dibujo. Un clic para ocultar (se va el ✓) y otro para mostrar.
+  Las cámaras siguen en el proyecto, el Navegador y el 3D; la que se está dibujando con la herramienta Perspectiva siempre aparece. Queda
+  guardado en este ordenador, como la rejilla, y nunca va al plano, al SVG ni al PDF.
 
 En los campos del panel, **Enter** o **Tab** confirma el valor.
 
@@ -330,10 +359,10 @@ del botón o de la tecla — y la tecla aparece junto al nombre, para que la vay
 | Menú | Qué tiene |
 |---|---|
 | **Archivo** | Nuevo, Abrir, Guardar (Ctrl+S), Guardar como (Ctrl+Shift+S); **Importar…** (DXF, DWG, SketchUp, OBJ, STL, GLB: el archivo pregunta el destino); **Bibliotecas y Objetos ▸** Gestor de Biblioteca, Mostrar en el Gestor de Biblioteca, Guardar Selección como ▸ Objeto, Puerta, Ventana, Importar Bloques desde DXF/DWG; **Exportar ▸** la vista en SVG y el modelo 3D en OBJ, STL o GLB; Información del Proyecto, Unidades, Copia de seguridad ▸, **Salir** |
-| **Edición** | Deshacer, Rehacer, Copiar y Pegar (Ctrl+C / Ctrl+V), Seleccionar todos del tipo (Ctrl+A) y las herramientas de edición: Mover, Copiar, Rotar, Simetría, Empalme, Recortar, Extender, Dividir, Desfase, Estirar |
-| **Vista** | **Encuadrar** (pone el dibujo entero en la pantalla — en la planta, el corte, la lámina, el 3D y el SKETCH; en el 3D y el SKETCH también la tecla **F**); **Zoom ▸** Ampliar, Reducir, Zoom por Ventana, Ajustar a la Ventana, Zoom Anterior, Zoom Siguiente; Planta baja, 3D, SKETCH; Líneas de rejilla, Marca del origen; Ortogonal (F8), Polar (F10), Ángulo polar ▸, Guías, Osnap ▸; Rastreo y Referencia, Anulación Gráfica |
+| **Edición** | Deshacer, Rehacer, Copiar y Pegar (Ctrl+C / Ctrl+V), Seleccionar todos del tipo (Ctrl+A), Buscar y Seleccionar (Ctrl+F) y las herramientas de edición: Mover, Copiar, Rotar, Simetría, Empalme, Recortar, Extender, Dividir, Desfase, Estirar |
+| **Vista** | **Encuadrar** (pone el dibujo entero en la pantalla — en la planta, el corte, la lámina, el 3D y el SKETCH; en el 3D y el SKETCH también la tecla **F**); **Zoom ▸** Ampliar, Reducir, Zoom por Ventana, Ajustar a la Ventana, Zoom Anterior, Zoom Siguiente; Planta baja, 3D, SKETCH; Líneas de rejilla, Marca del origen, Cámaras en la planta; Ortogonal (F8), Polar (F10), Ángulo polar ▸, Guías, Osnap ▸; Rastreo y Referencia, Anulación Gráfica |
 | **Modelado** | Muro, Abertura, Losa, Tejado, Pilar, Viga, Escalera, Rampa, Barandilla, Zona; Editor de Puertas y Ventanas; Conectar ▸ Recortar Elementos con la Cubierta; Plantas; el SKETCH |
-| **Documentación** | Corte, Detalle, Perspectiva; Cota, Cota de nivel, Texto, Rótulo, Trama, Imagen, Medir; **Dibujo 2D ▸** (Línea, Polilínea, Rectángulo, Círculo, Elipse, Arco, Bloque); Cantidades; Nueva lámina, Nueva hoja de trabajo |
+| **Documentación** | Corte, Detalle, Perspectiva; Cota, Cota de nivel, Texto, Rótulo, Trama, Imagen, Medir; **Visualización del Modelo ▸** (Opciones de Visualización del Modelo…, las combinaciones); **Dibujo 2D ▸** (Línea, Polilínea, Rectángulo, Círculo, Elipse, Arco, Bloque); Cantidades; Nueva lámina, Nueva hoja de trabajo |
 | **Opciones** | Capas, Combinación de capas ▸, Anulación Gráfica, **Acabados y Tramas de imagen…**, Compuestos…; Unidades del proyecto, Unidad de trabajo ▸; Idioma ▸, Tema ▸ |
 | **Ventanas** | mostrar u ocultar: el **Navegador**, la caja de herramientas recogida, la **barra de edición** y el **panel derecho** (el dibujo gana el ancho; el programa lo recuerda) |
 | **Ayuda** | el Manual y Acerca de |
@@ -346,7 +375,7 @@ Arriba de la columna derecha, sobre el panel, está el **Navegador**, como la pa
 entero en árbol, y desde ahí se abre cualquier vista. Los botones del título cambian lo que muestra (el Mapa de Vistas y los Conjuntos de Publicación están justo abajo):
 
 - **Mapa del Proyecto** (el icono de la casa): **Plantas** (de arriba abajo, numeradas como en Archicad — *0* es la
-  planta baja, *1* la de arriba, *-1* el sótano), **Cortes**, **Alzados**, **Detalles**, **Hojas de trabajo**, **3D**
+  planta baja, *1* la de arriba, *-1* el sótano), **Cortes**, **Alzados**, **Hojas de trabajo**, **Detalles**, **3D**
   (la vista 3D genérica y las **perspectivas** guardadas), el **SKETCH** y las **Listas** (las Cantidades).
 - **Libro de Diseños** (el icono del libro): cada **lámina** y, dentro de ella, las **vistas** colocadas.
 
@@ -363,6 +392,22 @@ entero en árbol, y desde ahí se abre cualquier vista. Los botones del título 
    al lado del nombre del proyecto, en el Libro de Diseños, crea una lámina (el **＋ Lámina** debajo del Libro hace lo
    mismo). Las láminas solo se crean en el Libro de Diseños. No hay botón Abrir: todo se abre con **doble clic** en el
    nombre.
+7. **Clic derecho** (como en Archicad): cada elemento tiene su menú. En un **piso**, **Renombrar** cambia el nombre allí mismo, en el árbol (escriba y **Enter**; **Esc** cancela), sin abrir las Opciones de Plantas, que siguen con el nombre también.
+   - En **Plantas** (la carpeta de los pisos): **Definiciones de Pisos…** (la ventana de los pisos; vea *Pisos*).
+   - En un **piso**, **corte**, **alzado**, **hoja de trabajo**, **detalle** o en el **3D**: **Abrir**, **Guardar Vista
+     Actual…** (vea *El Mapa de Vistas*), **Poner en la lámina abierta**; en el piso, **Definiciones de Pisos…**; en el
+     corte y el alzado, **Definiciones del Corte…** / **de la Fachada…** (el marcador seleccionado en la planta y la
+     ventana Definiciones).
+   - En el **nombre del proyecto**: **Información del Proyecto…** y **Definiciones de Pisos…**.
+   - En el Libro de Diseños: **Abrir**, **Definiciones de Lámina…**, **Renombrar**, **Borrar**; en los Conjuntos de
+     Publicación, las **Propiedades de Publicación**.
+8. **Buscar:** el campo **Buscar en el Mapa de Proyecto** (en cada pestaña, su nombre) muestra solo los elementos que
+   tienen el texto escrito, en cualquier parte del nombre, sin distinguir acentos ni mayúsculas, con las carpetas de
+   arriba abiertas. **Esc** lo limpia.
+9. **Documento nuevo** (al abrir el programa o en **Nuevo ▸ Proyecto en blanco**): el Navegador abre en el **Mapa del Proyecto**,
+   con la carpeta de los pisos abierta y la **0. Planta baja** activa (en negrita azul: es el piso abierto en la planta).
+10. **Propiedades** (debajo del árbol): el punto de vista seleccionado muestra la **ID** y el **nombre**, con **Guardar
+   Vista Actual…** y sus **Definiciones**; la carpeta de los pisos, cuántos hay y **Definiciones de Pisos…**.
 
 **Tamaño:** arrastre el **borde de abajo** del Navegador para hacerlo más alto o más bajo, y el **borde izquierdo**
 para hacerlo más ancho o más estrecho (el panel de abajo acompaña); la **flechita ▾** del título
@@ -374,25 +419,101 @@ corte, la fachada, la lámina, la hoja...): lo demás se abre desde el Navegador
 
 ### El Mapa de Vistas y los Conjuntos de Publicación (como en Archicad)
 
+![El Mapa de Vistas del proyecto de ejemplo: plantas, cortes, fachada, detalle y las perspectivas, cada uno con su escala y sus capas.](manual/mapa-de-vistas.jpg)
+
 Además del **Mapa del Proyecto** y del **Libro de Diseños**, el Navegador tiene dos botones más en el título.
 
-**Mapa de Vistas** (el icono del ojo) — las **vistas guardadas**. Una vista guardada recuerda **de dónde** sale la
-vista (la planta de un nivel, un corte, un alzado, un detalle, una hoja de trabajo o la **cámara** del 3D), el
-**nombre**, la **escala** y la **combinación de capas** que estaba en pantalla. Así se tienen, por ejemplo, *Planta
-baja — Distribución* y *Planta baja — Cotas* con capas distintas, cada una lista para la lámina.
+**Mapa de Vistas** (el icono del ojo) — las **vistas guardadas**, como en Archicad. La **vista** es un punto de vista
+del Mapa del Proyecto (la planta de un piso, un corte, un alzado, un detalle, una hoja de trabajo o la **cámara** del 3D)
+guardado con las **Definiciones de Vista**: la **ID** y el **nombre**, la **combinación de capas**, la **escala**, la
+**sobrescritura gráfica** y el **zoom**. Así se tienen, por ejemplo, *0. PLANTA BAJA* a 1:100 para la municipalidad y
+*75 PLANTA BAJA* a 1:75 con otras capas, cada una lista para la lámina. En el Navegador, las vistas tienen el **icono
+azul**; los puntos de vista del Mapa del Proyecto, el negro. La vista puesta en la lámina desde una vista guardada tiene la **Escala Original**, como en Archicad: si cambia la escala, la combinación de capas o la sobreescritura en las **Definiciones de Vista**, cambia también el dibujo en las láminas (y, si la vista editada es la abierta, el **OK** ya vale en la ventana, sin cambiar el zoom), salvo que usted haya elegido otra escala en la lámina; si el proyecto cambia, la lámina se actualiza **al instante**: el corte y la fachada cambiados aparecen con el dibujo anterior mientras el nuevo se calcula por detrás, y el nuevo entra solo poco después (en general, en menos de 1 a 2 segundos); solo la vista nunca dibujada antes (recién puesta en la lámina, o al abrir el proyecto) aparece un instante como "Calculando…". El PDF, el DXF, el SVG y la impresión siempre esperan el dibujo completo y actualizado.
 
-**Paso a paso — guardar y usar una vista:**
-1. Abra la vista (ej.: la planta baja) y elija la **combinación de capas** que debe tener.
-2. En el Navegador, haga clic en el **ojo** (Mapa de Vistas) y luego en **＋ Guardar vista** — o use **Documentación ▸
-   Guardar la vista actual**. La vista entra en su carpeta (Plantas, Cortes, Alzados, Detalles, Hojas de trabajo, 3D).
-3. **Renombrar**: seleccione la vista y haga clic en **Renombrar** (o pulse **F2**); escriba el nombre y **Enter**.
-4. **Doble clic** abre la vista guardada: el nivel, el corte o la cámara del 3D, ya con sus capas.
-5. **Poner en la lámina**: abra la lámina (desde el Libro de Diseños o la pestaña), vuelva al Mapa de Vistas,
-   seleccione la vista y haga clic en **Poner en la lámina**. Entra con el **nombre**, la **escala** y las **capas** de
-   la vista guardada (en Archicad, es arrastrar del Mapa de Vistas al diseño).
-6. **Borrar**: seleccione y haga clic en **✕** (o **Supr**). **Ctrl+Z** deshace.
+**El nombre de la vista en la lámina acompaña a la vista guardada** (el *Nombre del Dibujo: Por Vista* de Archicad): si
+renombra la vista en el **Mapa de Vistas** (por ejemplo, de "FUNDACIÓN" a "PLANTA FUNDACIÓN"), el nombre cambia también en
+*Vistas en esta hoja*, en el Libro de Diseños y en el título de la vista en todas las láminas. Si **escribe otro nombre**
+para ella en la lista de la lámina, ese nombre queda (el *Personalizado* de Archicad); **borrando** lo que escribió, vuelve
+a acompañar a la vista guardada. Los proyectos anteriores, en los que el nombre quedó copiado en la lámina, pasan a
+mostrar el nombre de la vista guardada (la vista duplicada en la lámina, con " (2)", conserva el suyo).
 
-La vista 3D se guarda (la cámara) y se abre, pero todavía no entra en la lámina.
+**El orden de las vistas** (08/12/2026): arrastre una vista guardada con el ratón por encima o por debajo de otra. Una línea azul
+muestra dónde entra (mitad de arriba de la fila: antes; mitad de abajo: después); soltada sobre una vista de otra carpeta, entra en
+esa carpeta, en ese lugar. Soltada en el nombre de una carpeta, entra en la carpeta, como antes. **Ctrl+Z** deshace.
+
+**Paso a paso — guardar una vista (como en Archicad):**
+1. En el **Mapa del Proyecto**, haga **clic derecho** en el punto de vista (ej.: *0. Planta baja*) y elija **Guardar
+   Vista Actual…**. No hace falta abrir el piso antes. (Con la vista abierta, el **＋ Guardar vista** del Mapa de Vistas,
+   el botón **Guardar Vista Actual…** de Propiedades y **Documentación ▸ Guardar Vista Actual…** hacen lo mismo.)
+2. Se abre la ventana **Guardar Vista** (las Definiciones de Vista), con las definiciones de la pantalla:
+   - **Identificación**: **ID** y **Nombre** — **Por Mapa de Proyecto** (siguen al punto de vista: *0.* y *Planta baja*),
+     **Personal** (escríbalo) o, en la ID, **Ninguno**. La **Fuente** muestra de dónde sale la vista.
+   - **General**: **Combinación de Capas** (las capas que muestra la vista), **Escala**, **Sobrescritura Gráfica** y **Opciones Visualiz. Modelo** (la combinación de Opciones de Visualización del Modelo de la vista).
+   - **Documentos 2D/3D**: **Ampliación** — **Área ampliada** (el zoom de la pantalla, si el punto de vista está
+     abierto) o **Centrar en la pantalla** — e **Ignorar el zoom al abrir esta vista**. En la planta, el botón
+     **Configuración del Plano de Corte de Planta…** (vea *Plano de Corte de Planta*, abajo): la vista guarda su plano de corte.
+   - **Solo 3D** (en la vista del 3D): la cámara y los Cortes 3D guardados.
+   - **Obtener Definiciones de la Ventana Actual** vuelve a tomar las de la pantalla (con el punto de vista abierto).
+3. **Crear**: la vista entra en el **Mapa de Vistas** (el icono del ojo), con el icono azul.
+
+**Paso a paso — usar y cambiar la vista:**
+1. **Doble clic** abre la vista **con sus definiciones**: el piso (o el corte, la cámara del 3D), las capas, la escala,
+   la sobrescritura y el zoom.
+2. **Clic** en la vista: abajo, **Propiedades** muestra la **ID**, el **nombre** (los dos se escriben ahí mismo; al
+   escribir pasan a ser personales), las **capas**, la **escala** y la **sobrescritura**, y el botón **Definiciones…**.
+3. **Definiciones…** (o el **⚙** de abajo, o clic derecho ▸ **Definiciones de Vista…**) abre la misma ventana; **OK**
+   guarda, **Cancelar** desiste. **Ctrl+Z** deshace.
+4. **Carpetas**: **＋ Carpeta** (o clic derecho ▸ **Nueva Carpeta**) crea una carpeta; **arrastre** las vistas adentro (y
+   afuera, sobre el nombre del proyecto). Borrar la carpeta no borra las vistas: vuelven a la raíz.
+5. **Poner en la lámina** (como en Archicad): abra la lámina (Libro de Diseños, doble clic), vuelva al Mapa de Vistas y
+   **arrastre la vista a la hoja**: entra **donde se soltó el ratón**, con el nombre, la escala, las capas y la
+   sobrescritura de la vista. El botón **Poner en la lámina** (y clic derecho ▸ **Poner en la lámina abierta**) la pone
+   en un lugar libre. También se puede arrastrar un punto de vista del **Mapa del Proyecto** directo a la hoja (con la
+   escala y las capas de la pantalla).
+6. **Renombrar** (**F2**) y **Borrar** (**✕** o **Supr**), desde abajo o con el clic derecho.
+
+**Plano de Corte de Planta** (01/12/2026, como en Archicad) — la planta es el edificio **cortado por un plano
+horizontal**: lo que él atraviesa sale cortado. Su altura, medida desde el piso de cada nivel, es de **1,20 m** de fábrica
+y vale en todos los pisos. Decide: el **muro de un piso de abajo** que sube más allá del plano de corte del piso de arriba
+(el vinculado a Original + 2, el de altura propia alta) aparece cortado en la planta de arriba; la **puerta y la ventana**
+muestran la parte que el plano atraviesa (la hoja, el montante); el **modelo IFC** de fuera, en la planta, va del piso al
+plano de corte.
+
+**El muro y el plano de corte** (01/12/2026, como en Archicad): solo el muro que el plano **atraviesa** sale **cortado**,
+con la trama de corte (Trama — planta y corte) y la línea gruesa. El que queda **todo por debajo** (un murete de 1,00 m
+con el corte a 1,20 m) sale **en vista**: solo su contorno, en **línea fina**, sin la trama de corte; el compuesto, sin
+las capas. El que queda **todo por encima** (la base levantada más allá del corte) sale **discontinuo**. En el encuentro,
+el cortado se queda con la esquina y el que está en vista se apoya en él. Baje el plano de corte (p. ej. 0,80 m) y el
+murete sale cortado.
+
+**Paso a paso — la trama del muro sin corte:**
+1. Seleccione el muro y abra **Definiciones…**.
+2. En la sección **Trama — planta, sin corte**, elija **Trama propia** (de fábrica: **Ninguna (solo el contorno)**).
+3. Elija el patrón y el color, como en la trama de corte, y haga clic en **OK**. Solo aparece cuando el muro está por
+   debajo del plano de corte; cortado, vale la Trama — planta y corte.
+
+**Paso a paso — cambiar el plano de corte:**
+1. **Documentación ▸ Plano de Corte de Planta…** abre la ventana **Configuración del Plano de Corte de Planta**. El dibujo
+   de la izquierda muestra el plano (en azul) y los límites.
+2. **Altura del Plano de Corte relativa al Piso Actual**: escriba en la unidad del proyecto (p. ej. *150* cm).
+3. **Rango Relativo de la Planta**: **Mostrar hasta** — **Piso actual** o **Piso(s) arriba** (con el número de pisos) — y
+   **Mostrar por debajo de** — **Piso actual** o **Piso(s) abajo** —, cada uno con su **Desfase**. De fábrica: hasta 1 piso
+   arriba, por debajo del piso actual. Si la altura del corte cae fuera del rango (un piso bajo, como la Fundación), el
+   plano va a su límite, como en Archicad; la última línea de la ventana muestra la cota del corte en el piso activo.
+4. **Límite de Visualización Absoluto**: **Mostrar por debajo de** — **Cota Cero** o un piso — y el **Desfase**.
+5. **OK** guarda en el proyecto (**Ctrl+Z** deshace); **Cancelar** desiste.
+
+**La vista guardada** tiene su propio plano de corte: al guardar la planta (Guardar Vista Actual…) va el de la pantalla;
+en las **Definiciones de Vista**, el botón **Configuración del Plano de Corte de Planta…** cambia solo el de la vista.
+**Abrir la vista** pone su plano de corte en la pantalla, y **en la lámina** la vista sale con el suyo.
+
+En Archicad, el Rango Relativo y el Límite Absoluto valen para el elemento con **Mostrar Proyección** limitada (en sus
+definiciones); ARKITETUS aún no tiene esa opción en los elementos: los valores se guardan, y solo el rango ya actúa,
+llevando el plano de corte dentro de él. La escalera mantiene la línea de quiebre a 1,50 m (NBR 6492).
+
+La vista 3D se guarda (la cámara) y se abre, pero todavía no entra en la lámina. Las Definiciones de Vista de Archicad
+tienen además el Conjunto de Plumas, las Opciones de Vista del Modelo, la Visualización de Estructura, el Filtro de
+Renovación y las Opciones de Diseño: ARKITETUS no tiene esos recursos, y no aparecen.
 
 **Conjuntos de Publicación** (el icono de la impresora) — cada conjunto es una lista de láminas y un **formato**.
 **Publicar** genera todos los archivos de una vez, sin abrir lámina por lámina.
@@ -404,7 +525,7 @@ La vista 3D se guarda (la cámara) y se abre, pero todavía no entra en la lámi
 3. Haga clic en la marca **☑** de una lámina para sacarla de esa carpeta (**☐**); haga clic de nuevo para ponerla.
 4. El **formato** es de cada carpeta: seleccione la carpeta y elíjalo en la lista de abajo (la carpeta llamada PDF, DWG, DXF o SVG cambia de nombre junto; el nombre que usted dio se queda): **PDF (un archivo)**, **PDF (uno por lámina)**,
    **DXF**, **DWG** o **SVG** (un archivo por lámina).
-5. Seleccione el conjunto (o cualquier carpeta o lámina de él) y haga clic en **Publicar**: sale el conjunto entero de una vez, todas las carpetas. Sin Ruta, los archivos van a la **carpeta de descargas**, con el nombre de la carpeta delante (ej.: *PDF - 01 Plantas.pdf*).
+5. Seleccione el conjunto (o cualquier carpeta o lámina de él) y haga clic en **Publicar**: sale el conjunto entero de una vez, todas las carpetas. Sin Ruta, los archivos van a la **carpeta de descargas**, con el nombre de la carpeta delante (ej.: *PDF - 01 Plantas.pdf*). Publicar espera las imágenes del proyecto (el logotipo del maestro, las tramas de imagen de las fachadas) y las vistas que todavía se rehacen: el archivo sale siempre completo, aun publicado justo después de abrir o cambiar el proyecto.
 
 **Publicar en una carpeta del ordenador** (como en Archicad):
 
@@ -493,6 +614,7 @@ Para quitar el Cuadro de Información de la pantalla: **Ventanas ▸ Cuadro de I
 | **R** | Rotar — selección, centro de giro, brazo de referencia, destino (o el ángulo escrito) |
 | **L** | Espejar — selección y los dos puntos del eje |
 | **Esc** | Sale del comando. Sin comando, **haga clic en un objeto** para seleccionarlo, o arrastre una **ventana**; **Shift** agrega; **Supr** borra |
+| **Espacio** (un toque) | lo mismo que **Enter**: termina el comando en curso (la polilínea, la cadena de líneas, el contorno de la losa, de la zona y del tejado, los puntos de la cota, la baranda), como en AutoCAD. **Mantener** el Espacio y arrastrar sigue moviendo la vista, y **Espacio + clic** sigue invirtiendo la Selección Rápida |
 | **D** | Cota — haga clic en un muro (el muro entero) o en las esquinas; después dónde va la línea |
 | **⇧F** | **Alzado**: dos clics definen la línea; después haga clic del lado hacia el que mira (el cursor Ojo). Vea *Alzados (fachadas), como en Archicad* |
 | **⇧Y** | **Malla**: haga clic en las esquinas del contorno. Seleccionada, haga clic en un punto y use **Elevar**. Vea *La Herramienta Malla* |
@@ -508,7 +630,7 @@ Para quitar el Cuadro de Información de la pantalla: **Ventanas ▸ Cuadro de I
 | **⇧B** | **Objeto**: coloca un elemento de la biblioteca (2D o 3D) |
 | **⇧X** | **Marquesina**: marca el área que F5 muestra en 3D |
 | **F5** | Muestra en 3D la selección o la Marquesina (para recargar la página: Ctrl+R) |
-| **⇧D** | **D**ividir: parte el muro o la losa en dos pedazos por una línea guía o una línea 2D que lo atraviesa |
+| **⇧D** | **D**ividir: parte el muro, la losa o la línea 2D en dos pedazos por una línea guía o una línea 2D que lo atraviesa (también en la lámina y en el diseño maestro) |
 | **⇧T** | Texto — haga clic donde empieza y escriba; **Enter** confirma, **Shift+Enter** hace una línea nueva |
 | **⇧M** | **M**edir — la distancia entre dos puntos |
 | **Z** | Zona — clic dentro de un ambiente o de un contorno 2D cerrado; o dibújela por rectángulo/polígono |
@@ -516,10 +638,11 @@ Para quitar el Cuadro de Información de la pantalla: **Ventanas ▸ Cuadro de I
 | **RePág / AvPág** | Va al piso de arriba / de abajo |
 | **Tab** / Shift+Tab | Con el ratón quieto sobre varios objetos: resalta el siguiente de abajo; el clic selecciona. Sobre la **medida azul** de una puerta o ventana, abre el valor para escribir |
 | **C** | **Cerrar** — **durante** un dibujo, cierra el contorno (línea, polilínea, losa, zona, trama). Sin dibujo en curso, C sigue siendo el **Corte** |
-| Ctrl+C / Ctrl+V | Copia el dibujo 2D, el texto y la trama seleccionados y **pega en otra vista** (planta → corte, corte → plano…) |
+| Ctrl+C / Ctrl+V | Copia el dibujo 2D, el texto, la trama y la **imagen** seleccionados y **pega en otra vista** (planta → corte, corte → plano…) |
+| **Ctrl+F** | **Buscar y Seleccionar**: la paleta que selecciona por criterios |
 | **Ctrl+A** | **Filtro de selección**: toma todo del tipo de la herramienta activa — o los **semejantes** a lo que ya está seleccionado |
-| **⇧O** | **Offset**: paralela a una distancia, para muros y dibujos 2D |
-| **⇧S** | **Stretch**: estira por ventana — la gruesa toma **todos los pisos** |
+| **⇧O** | **Offset**: paralela a una distancia, para muros y dibujos 2D (también en la lámina y en el diseño maestro) |
+| **⇧S** | **Stretch**: estira por ventana — la gruesa toma **todos los pisos**; en la lámina y en el diseño maestro, solo las líneas de la hoja |
 | rueda | Zoom · **espacio** o botón central desplaza la pantalla |
 | Ctrl+Z / Ctrl+Shift+Z | Deshacer / rehacer |
 | Ctrl+S / Ctrl+Shift+S | Guardar (sobre el mismo archivo) / Guardar como |
@@ -535,11 +658,11 @@ Una franja arriba del área de dibujo siempre dice cuál es el próximo paso.
 | **Nuevo** | empieza un proyecto en blanco o a partir de una **plantilla** | *Abrir*, *Plantillas* |
 | **Abrir** | abre un archivo `.ark.json` — o un dibujo de AutoCAD/ZWCAD (`.dxf`, `.dwg`) como proyecto nuevo | *Abrir*, *Abrir un dibujo de AutoCAD* |
 | **Guardar** (Ctrl+S) | graba en el archivo del proyecto | *Abrir* |
-| **Guardar como** (Ctrl+Shift+S) | graba en un archivo nuevo — o como **plantilla**, en la carpeta TEMPLATES | *Abrir*, *Plantillas* |
+| **Guardar como** (Ctrl+Shift+S) | graba en un archivo nuevo — o como **plantilla**, en la carpeta TEMPLATES o en la carpeta que usted elija (**Guardar la plantilla en…**) | *Abrir*, *Plantillas* |
 | **↶** y **↷** | deshacer y rehacer (Ctrl+Z y Ctrl+Shift+Z) | — |
 | **cm / m / mm** | la unidad de lo que se escribe y se muestra | *Unidad* |
 | **Planta baja (0,00)** (la lista) | el piso en que se dibuja | *Pisos* |
-| **Pisos** | la ventana de los pisos: crear, nombre, cota, altura | *Pisos* |
+| **Pisos** | las **Definiciones de Pisos** (también: Navegador, clic derecho en la carpeta de los pisos): Insertar Arriba/Debajo, nombre, elevación, altura, Borrar Piso | *Pisos* |
 | **Capas** y la lista **Completa** | la ventana de las capas y la combinación de la pantalla | *Capas* |
 | **Ortogonal** (O o F8) | solo horizontal y vertical | *Ortogonal y polar* |
 | **Polar** (F10) y el paso (5° a 90°) | el cursor se pega a los múltiplos del ángulo | *Ortogonal y polar* |
@@ -549,7 +672,9 @@ Una franja arriba del área de dibujo siempre dice cuál es el próximo paso.
 | **◐ ▾** | el idioma y el tema de colores | *La pantalla* |
 | **Calco** (barra de abajo) | otro piso teñido debajo del activo, para dibujar encima | *Calco y Referencia* |
 | **Los menús** (la franja de arriba) | Archivo, Edición, Vista, Modelado, Documentación, Opciones, Ventanas y Ayuda; **Vista ▸ Encuadrar** pone el dibujo entero en la pantalla (el antiguo Ajustar) | *Los menús* |
-| **El Navegador** (arriba, a la derecha) | Mapa del Proyecto y Libro de Diseños: el árbol del proyecto y de las láminas; doble clic abre la vista | *El Navegador* |
+| **El Navegador** (arriba, a la derecha) | Mapa del Proyecto, Mapa de Vistas, Libro de Diseños y Conjuntos de Publicación: doble clic abre; **clic derecho** da los comandos del elemento (Guardar Vista Actual…, Definiciones de Pisos…); la **búsqueda**; arrastrar la vista a la hoja | *El Navegador*, *El Mapa de Vistas* |
+| **Plano de Corte de Planta…** (Documentación; y en las Definiciones de Vista de la planta) | la altura del corte relativa al piso, el Rango Relativo de la Planta y el Límite de Visualización Absoluto; OK guarda, Cancelar desiste | *Plano de Corte de Planta* |
+| **Elementos no Cortados** (Definiciones del corte o del alzado ▸ Apariencia del Modelo) | Trama de la Textura (presentación, con las imágenes), Color (sin las imágenes) o Nada (técnico); y el Primer Plano de la Trama en Vista | *Elementos no Cortados* |
 | **Libro de Diseños** (Navegador, o Documentación ▸ Libro de Diseños) | ＋ Lámina, ＋ Maestro, ＋ Carpeta, Opciones… y ✕; la carpeta Maestros; arrastrar organiza y asigna el maestro | *Libro de Diseños* |
 | **Tipo de Giro** (clic en el descanso de la escalera seleccionada) | el descanso plano o con peldaños; de qué tramo salen los peldaños | *Escalera: Tipo de Giro y helicoidal* |
 | **Escalera helicoidal** (Forma ▸ Helicoidal) | los peldaños alrededor de un centro, con la Vuelta y el Radio interior | *Escalera: Tipo de Giro y helicoidal* |
@@ -563,9 +688,14 @@ Una franja arriba del área de dibujo siempre dice cuál es el próximo paso.
 | **Muros compuestos** (Opciones ▸ Compuestos…) | muros en capas (revoque, ladrillo, revoque...) con la trama de cada capa en la planta y en el corte; Estructura en el panel y en los muros nuevos; ⇄ Invertir las capas | *Muros compuestos* |
 | **Losas y cubiertas compuestas** (Estructura) | la losa y el tejado en capas, paralelas a la cara de arriba en el corte; Usar en: muros, losas, cubiertas en la ventana Compuestos | *Losas y cubiertas compuestas* |
 | **Ancho del Navegador** | arrastre el borde izquierdo del Navegador | *El Navegador* |
+| **Alto del Navegador** | arrastre la línea justo debajo de la lista (encima de los botones y de Propiedades), en cualquier pestaña; la altura queda guardada | *El Navegador* |
 | **Tipos de Línea** (Opciones ▸ Atributos de Elemento ▸ Tipos de Línea…) | continua, discontinua o símbolo; la lista con muestras en la Infobox; crear, duplicar, editar con las banderas, Pegar en el Patrón; Tamaño Modelo o Papel; quedan en el proyecto | *Tipos de Línea* |
 | **Sombreados .pat** (Opciones ▸ Sombreados de AutoCAD) | importa los patrones de sombreado de AutoCAD (mm o pulgadas) a las tramas; quedan en el proyecto | *Sombreados de AutoCAD (.pat)* |
-| **Exportar XLSX** (Cantidades) | la planilla de Excel, una hoja por tabla, los números como número | *Cantidades* |
+| **Panel** (Cantidades) | los números grandes, las barras y los ítems por etapa de obra; el clic en la línea selecciona los elementos en la planta | *El panel de las cantidades* |
+| **Planilla Excel** (Cantidades) | la planilla con formato: portada, resumen, gráficos y una hoja por tabla, con filtro y totales | *La planilla de Excel, la planilla de presupuesto y el informe en PDF* |
+| **Planilla de presupuesto** (Cantidades) | otra planilla, con las columnas de las que usan el SINAPI; usted completa el código, el valor y el BDI | *La planilla de Excel, la planilla de presupuesto y el informe en PDF* |
+| **Informe PDF** (Cantidades) | el panel y las tablas en hojas A4 | *La planilla de Excel, la planilla de presupuesto y el informe en PDF* |
+| **Logotipo…** (Cantidades) | la imagen de la portada de la planilla y del informe | *La planilla de Excel, la planilla de presupuesto y el informe en PDF* |
 | **IFC** (Archivo ▸ IFC (BIM) ▸ Guardar como IFC…) | el modelo BIM en el traductor elegido: IFC4 para Archicad y Revit, IFC2x3 o Reference View | *Exportar el modelo en IFC (BIM)* |
 | **Importar Modelo IFC…** (Archivo ▸ IFC (BIM)) | el modelo externo (estructura, hidráulica, eléctrica) como referencia, filtrado por disciplina, clase y nivel | *Importar modelos IFC externos* |
 | **Modelos IFC en el Proyecto…** (Archivo ▸ IFC (BIM)) | mostrar, opacidad, colores, posición, disciplinas, clases, niveles, capas, recargar, borrar | *Importar modelos IFC externos* |
@@ -579,6 +709,9 @@ Una franja arriba del área de dibujo siempre dice cuál es el próximo paso.
 |---|---|---|---|
 | Modelado | **Muro** (P) | muros encadenados, por el eje o por la cara | *Dibujar*, *Muro por la cara* |
 | Definiciones del muro | **Tope del muro** (Original + 1, + 2..., No vinculado) y **Desfase superior** | el muro sube por los pisos de arriba y aparece cortado en sus plantas | *Altura y base del muro* |
+| Definiciones e Infobox del muro, losa, cubierta, pilar y viga | **Planta de Origen** | muestra el piso del elemento; al cambiarla, lleva el elemento a otro piso | *Altura y base del muro* |
+| Definiciones e Infobox del pilar | **Tope** (Original + 1, + 2..., No vinculado) | el pilar sube por los pisos de arriba y aparece cortado en sus plantas | *Pilares y vigas* |
+| Definiciones del muro | **Zócalo** (Tipo, Altura, Espesor, Empotrado, Lado, Material) | el zócalo en la cara, interrumpido en las puertas: 3D, corte, fachada y cantidades (metros) | *Altura y base del muro* |
 | Definiciones del muro | **Babeta en el tope (tapia, pretil)** | la chapa de 1 cm con 1 cm de gotero a cada lado: 3D, corte, fachada y cantidades (metros) | *Altura y base del muro* |
 | Definiciones del muro | **Ladrillo o bloque**, **Asentamiento** (de pie, acostado), **Mortero de asentamiento** (1,5 o 2 cm) | la tabla Ladrillos y bloques en las cantidades, por el área de mampostería sin vanos, estructura y dinteles | *Altura y base del muro* |
 | Modelado | **Abertura** (E) | puertas, ventanas, portón, vano | *Aberturas* |
@@ -596,9 +729,9 @@ Una franja arriba del área de dibujo siempre dice cuál es el próximo paso.
 | Barra de edición | **Alinear con Shift** (sostenido) | moviendo, copiando, tirando de un grip o dibujando: traba la dirección y alinea con el punto de otro elemento | *Alinear con Shift* |
 | Barra de edición | **Copiar** (V), **Rotar** (R), **Espejar** (L) | copias, giro y espejo | *Copiar, rotar y espejar* |
 | Barra de edición | **Fillet** (F), **Trim** (T), **Extend** (X) | cierra esquinas, borra tramos, extiende extremos | *Fillet, Trim y Extend* |
-| Barra de edición | **Dividir** (⇧D) | parte el muro o la losa en dos por la línea que lo atraviesa | *Dividir* |
-| Barra de edición | **Offset** (⇧O) | la paralela a una distancia | *Offset* |
-| Barra de edición | **Stretch** (⇧S) | estira por ventana, incluso en todos los pisos | *Stretch* |
+| Barra de edición | **Dividir** (⇧D) | parte el muro, la losa o la línea 2D en dos por la línea que lo atraviesa; también en la lámina | *Dividir* |
+| Barra de edición | **Offset** (⇧O) | la paralela a una distancia; también en la lámina | *Offset* |
+| Barra de edición | **Stretch** (⇧S) | estira por ventana, incluso en todos los pisos; en la lámina, las líneas de la hoja | *Stretch* |
 | Documentación (Dibujo 2D) | **Línea** (⇧L), **Polilínea** (⇧P), **Rectángulo** (⇧R), **Círculo** (⇧C), **Elipse** (⇧E), **Arco** (⇧A) | el dibujo 2D | *Dibujo 2D* |
 | Modelado | **Objeto** (⇧B) | coloca un elemento de la biblioteca (2D o 3D) | *Bibliotecas y Objetos* |
 | Caja de herramientas | **Marquesina** (⇧X), con **F5** | marca un área; F5 muestra solo ella en 3D | *Marquesina y F5* |
@@ -606,6 +739,11 @@ Una franja arriba del área de dibujo siempre dice cuál es el próximo paso.
 | Archivo | **Salir** | cierra el programa; con cambios sin guardar, pregunta antes | *Salir del programa* |
 | Ayuda | **Mi cuenta…** | (en el sitio y en la versión instalada) el nombre, el correo, la validez de la licencia y Cerrar sesión | *La cuenta (registro gratuito)* |
 | Ayuda | **Acerca de ARKITETUS** | la versión, la fecha de creación, los créditos, el contacto (contato@arkitetus.com.br) y el botón **Apoyar a ARKITETUS** (donación, en www.arkitetus.com.br/doar) | *Salir del programa* |
+| Punto caliente de la esquina | **arrastrar sobre la esquina vecina** | borra la esquina (losa, cubierta, malla, zona, trama, lote, polilínea), como en Archicad | *Borrar una esquina* |
+| Archivo | **Guardar** (Ctrl+S) | guarda el proyecto y la **copia de seguridad .arkbak** en la misma carpeta; abrir el `.json` dañado ofrece la copia | *La copia de seguridad (.arkbak)* |
+| Ajustes de la losa | **Ubicación del Plano de Referencia** | Superior, Inferior, Superior e Inferior del Núcleo: el plano del desplazamiento; en 3D, la línea azul gruesa | *Losas* |
+| Opciones ▸ Acabados y Tramas de imagen… | **OK** / **Cancelar** | OK guarda lo hecho en la ventana; Cancelar sale sin guardar nada | *Una sola ventana: Acabados y tramas de imagen* |
+| Edición | **Buscar y Seleccionar…** (Ctrl+F, o la lupa en la barra de arriba) | selecciona por criterios (tipo, capa, nivel, espesor, altura, nombre, ID, Rectángulo de Selección), con **y**/**o**, Copiar Ajustes, Selección **+** y **−** y los conjuntos guardados en el proyecto | *Buscar y Seleccionar* |
 | Infobox de la Flecha | **Selección Rápida** (o **Edición ▸ Selección Rápida**) | activada: el clic en cualquier parte selecciona; desactivada: solo el contorno; **Espacio** + clic la invierte | *Selección Rápida* |
 | Archivo | **Importar…** | DXF, DWG, OBJ, STL, GLB, glTF y SKP en un solo lugar | *Importar* |
 | Archivo | **Bibliotecas y Objetos ▸ Guardar Selección como ▸ Objeto, Puerta, Ventana** | guarda la selección en la biblioteca | *Bibliotecas y Objetos* |
@@ -614,7 +752,7 @@ Una franja arriba del área de dibujo siempre dice cuál es el próximo paso.
 | Visualización | **Planta humanizada con IA…** | la planta (del piso o de una imagen) se convierte en la planta de presentación coloreada, vista desde arriba: pisos por ambiente, mobiliario, jardín y sombras; el trazo original encima (paredes, textos y cotas exactos); la planta entera, sin recortar | *Planta humanizada* |
 | Planta (objeto seleccionado) | **Puntos calientes de estirar** del mueble; **Tab** gira el mueble antes de colocar | cambia el ancho y el fondo en la planta (la lista de muebles en el tutorial); 90° por cada Tab | *Mobiliario paramétrico* |
 | Render con IA | **⛶ Pantalla completa** (o doble clic en la barra) | la ventana ocupa todo el navegador; la esquina cambia el tamaño | *Renderizar con IA* |
-| Gestor de Biblioteca | **Paisajismo** (Bibliotecas en el Proyecto) | árboles, palmeras, arbustos, setos, personas y autos, solo 2D; a mano o geométrico, en color o blanco y negro; planta, fachada y corte | *Paisajismo* |
+| Gestor de Biblioteca | **Paisajismo** (Bibliotecas en el Proyecto) | árboles, palmeras, arbustos y setos, solo 2D; a mano o geométrico, en color o blanco y negro; planta, fachada y corte | *Paisajismo* |
 | Barra de abajo | **Sobreposición Gráfica ▸ Apresentação colorida** (o el **Estilo Presentación** en una combinación) | la planta de presentación sin IA: piso por zona, sombra de las paredes y mobiliario en color; vectorial, en la lámina y el PDF | *Sobreposición Gráfica* |
 | Vista 3D | **Pintor de Superficie**, **Visualización de la Superficie en Corte**, **M** (Mover) y los puntos calientes | pinta una cara (también del objeto; Shift: todo su material); el color del corte; edita directamente en 3D | *Editar directamente en 3D* |
 | Capas | **Alambre** | en 3D, solo las aristas de lo que está en la capa | *Capas* |
@@ -626,10 +764,13 @@ Una franja arriba del área de dibujo siempre dice cuál es el próximo paso.
 | Visualización | **Vistas Estándar**, **Proyección Paralela**, **Estilos de la Vista 3D** | la cámara y el estilo de la vista 3D | *Navegar en 3D* |
 | Modelado | **Editor de Puertas y Ventanas…** | tipo de puerta o ventana por sus medidas; clic en la hoja para dividir | *Editor de Puertas y Ventanas* |
 | Modelado | **Abertura ▸ Tipo** (Puertas, Portones, Ventanas) | pivotante, plegable, vaivén, empotrada, con montante; portones basculante, seccional, enrollable, corredizo, batiente y pivotante; ventanas guillotina, batiente, oscilobatiente, proyectante, persiana | *Tipos de puertas, ventanas y portones* |
+| Opciones | **Perfiles Complejos ▸ Gestor de Perfil…** | la sección dibujada (tramas) para muro, viga, pilar y moldura | *Perfiles complejos y molduras de techo* |
+| Modelado | **Moldura del techo** | la moldura por el ambiente (clic dentro) o libre (las esquinas), a la altura del techo, en metros | *Perfiles complejos y molduras de techo* |
+| Modelado | **Vigas de Coronación…** | las vigas en la parte superior de los muros de la planta abierta (el ancho del muro menos el revoque, 30 cm de alto), iguales a las de la herramienta Viga | *Vigas de coronación* |
 | Modelado | **Vigas de Cimentación…** | las vigas de cimentación en el piso Cimentación, bajo los muros o una a una, con la armadura | *Armadura y vigas de cimentación* |
 | Modelado | **Bloque sobre Pilotes** | el bloque de 1, 2, 3 o 4 pilotes por el eje del pilar bajo el cursor, en la Cimentación; medianera | *Bloques, pilotes y el dintel de cada abertura* |
 | Modelado | **Lote (Límite del Terreno)**, **Convertir Polilínea en Lote**, **Revisar las Medianeras de los Bloques** | el límite del terreno, por perímetro o rectángulo, discontinuo solo en la pantalla; el tipo de cada lado; el área del terreno; el bloque de medianera solo | *Bloques, pilotes y el dintel de cada abertura* (El Lote) |
-| Modelado | **Pilote excavado** | el pilote por el eje del pilar, con la cara superior en la de la viga de cimentación | *Bloques, pilotes y el dintel de cada abertura* |
+| Modelado | **Pilote excavado** | el pilote por el eje del pilar, con la cara superior en la base de la viga de cimentación | *Bloques, pilotes y el dintel de cada abertura* |
 | Definiciones de la abertura | **Dintel/Contradintel** | activar y desactivar; solape o hasta el pilar; ancho; convencional, celosía o junta armada | *Bloques, pilotes y el dintel de cada abertura* |
 | 3D + Capas | **Alambre** en la capa de los muros | los dinteles, contradinteles y la junta armada aparecen dentro del muro y siguen cada cambio | *Bloques, pilotes y el dintel de cada abertura* |
 | Definiciones del pilar y de la viga | **Armadura (para las cantidades)** | barras longitudinales (CA-50), estribos (CA-60), recubrimiento y separación; hormigón, barras de 12 m y peso del acero | *Armadura y vigas de cimentación* |
@@ -639,19 +780,23 @@ Una franja arriba del área de dibujo siempre dice cuál es el próximo paso.
 | Ajustes del objeto | **Aristas en el 3D** | enciende o apaga las líneas del objeto en el 3D | *Modelos del 3D Warehouse sin pesar el proyecto* |
 | Archivo | **Gestor de Biblioteca ▸ Mobiliario** | camas, sofás, sillón, silla, mesas, baño y cocina paramétricos (Ajustes Personalizados) | *Mobiliario paramétrico* |
 | Documentación | **Cota** (D) | cotas del muro, por puntos o por línea libre; de **radio** y de **diámetro** | *Cotas*, *Cota de radio y de diámetro* |
+| Documentación | **Ctrl + clic** en la cota seleccionada | agrega un punto a la cadena (en una esquina, extremo, marco) o quita un punto (en la línea auxiliar) | *Cotas* |
 | Documentación | **Trama** (H) | sombreado dentro de un contorno | *Trama* |
-| Documentación | **Texto** (⇧T) | textos de una o varias líneas | *Textos* |
+| Documentación | **Texto** (⇧T) | textos de una o varias líneas; a la izquierda, centro, a la derecha o justificado; bloque fijo (Ancho del bloque) o flexible | *Textos* |
 | Modelado | **Zona** (Z) | el nombre y el área de cada ambiente | *Zonas* |
 | Punto de Vista | **Alzado** (⇧F) | un punto de vista nuevo: la línea, el lado (el cursor Ojo) y el límite horizontal, infinito o limitado; los puntos calientes mueven la línea, el límite, el marcador con el texto o solo el texto | *Alzados (fachadas), como en Archicad* |
 | Punto de Vista | **Detalle** (⇧W) | la región de una planta, corte o fachada ampliada a una escala propia, con pestaña para acotar y documentar; acompaña el proyecto | *Detalles* |
 | Navegador | **＋** en Hojas de trabajo | un lienzo de dibujo independiente para el croquis (DXF, DWG, imagen); "Mostrar como Calco y Referencia" la pone debajo de la planta | *Hojas de trabajo* |
 | Documentación | **Leyenda de acabados** (panel de la zona) | piso, pared, cielorraso, zócalo y umbral del ambiente: los símbolos con el código en el sello y las tablas en los cómputos | *Leyenda de acabados de la zona* |
 | Documentación | **Rótulo** (⇧N) | el ID del elemento con una flecha | *Rótulo e ID del elemento* |
+| Barra de abajo | **Visualización** (Documentación ▸ Visualización del Modelo) | las Opciones de Visualización del Modelo: la puerta y la ventana enteras, con o sin el sello, solo el vano u ocultas, y el sello de la zona, en combinaciones; cada vista guardada con la suya | *Opciones de Visualización del Modelo* |
+| Documentación | **Manija y tirador** (Definiciones de la puerta) | la manija o el tirador de la puerta (palanca, pomo, tubular, asa, cazoleta, antipánico) y el acabado, en el 3D y en las vistas | *Aberturas* |
 | Documentación | **Nivel** (⇧Q) | cota de nivel: en la planta (el marcador redondo) y en el corte/fachada (el triángulo) | *Cota de nivel* |
 | Documentación | **Imagen** (⇧G) | la imagen (JPG, PNG, WEBP...) en planta, corte, fachada y lámina: recortar, escalar, rotar | *Imágenes, tramas de imagen y texturas 3D* |
 | Proyecto | **Tramas de imagen…** | la biblioteca de imágenes que se repiten: tramas y texturas 3D, la carpeta TEXTURAS | *Imágenes, tramas de imagen y texturas 3D* |
 | Acabados y tramas de imagen | pestaña **Tramas de imagen**: **Nueva**, **Del ordenador…**, **Renombrar**, **Borrar** | una sola ventana con las dos pestañas; renombra cualquier trama, también las del programa | *Imágenes, tramas de imagen y texturas 3D* |
 | Punto de Vista | **Perspectiva** (⇧K) | pone la cámara del 3D por la planta | *Vista 3D* |
+| Panel del 3D | **Ojo azul** de la perspectiva / **también en el Mapa de Vistas** | guarda la perspectiva en el Mapa de Vistas, con las Definiciones de Vista (capas, sobrescritura, Estilo 3D) | *La perspectiva en el Mapa de Vistas* |
 | 3D | **Caminar** (panel del 3D) | entra en la casa: doble clic en el piso, arrastrar mira alrededor, W/S camina | *Vista 3D* |
 | Documentación | **Medir** (⇧M) | la distancia entre dos puntos | *Medir distancia* |
 | SKETCH | **Seleccionar** (Espacio), **Línea** (L), **Rectángulo** (R), **Círculo** (C), **Push/Pull** (P), **Goma** (E), **Mover** (M), **Rotar** (Q), **Balde** (B), **Cinta métrica** (T), **Chaflán** (J), **Empalme** (K), **Sígueme** (S), **Componente** (G), **Grupo** (Ctrl+G), **Órbita** (O), **Mano** (H), **Encuadrar** (F) | el modelado libre del mobiliario, en la pestaña SKETCH | *SKETCH* |
@@ -692,6 +837,9 @@ los planos con la carátula y las hojas de trabajo, listos para cada proyecto nu
    con el muro ya dibujado). Desmarcado, van solo las configuraciones.
 4. **Guardar como plantilla**: el archivo va a la carpeta **TEMPLATES** (al lado de la carpeta *app*). El
    proyecto abierto sigue igual.
+5. O **📁 Guardar la plantilla en…**: se abre la ventana de guardar de Windows y usted elige la **carpeta** y el
+   **nombre** del archivo (un pendrive, la carpeta de red de la oficina, OneDrive...). Para empezar un proyecto
+   con ella: **Nuevo** → **Elegir un archivo de plantilla…**.
 
 **Empezar por una plantilla:**
 
@@ -714,17 +862,26 @@ El menú **Osnap ▾**, arriba, activa y desactiva cada tipo de punto:
 
 | Punto | Qué atrae |
 |---|---|
-| **Endpoint** | los extremos y las esquinas: de muros, líneas, polilíneas, losas, cubiertas, tramas dibujadas y del dibujo generado en el corte |
+| **Endpoint** | los extremos y las esquinas: de los muros (el eje y las **esquinas de las caras**: la arista, la esquina interior, el encuentro en L y en T, la punta suelta, el marco), líneas, polilíneas, losas, cubiertas, pilares, vigas (el eje y las esquinas), escaleras, barandas, rejillas, zonas dibujadas, tramas, objetos de la biblioteca pieza por pieza, imágenes, el punto del texto y el dibujo generado en el corte |
 | **Midpoint** | el medio de cada tramo |
 | **Centro** | el centro del círculo, la elipse, el arco y el muro curvo |
 | **Perpendicular** | el pie de la perpendicular desde el punto anterior |
 | **Nearest** | cualquier punto encima de una línea o de una cara |
+| **Intersección** | el cruce de dos líneas cerca del cursor: cara con cara, línea con línea, los ejes de la rejilla, la cara de la viga, el lado de la losa, el dibujo de la vista en el plano |
 
 Cerca de uno de esos puntos aparece su marca, y la franja de abajo muestra el nombre (*snap endpoint*, por
-ejemplo). La elección queda guardada en la computadora. El osnap vale en todas las herramientas que piden
-puntos — en la planta, en los cortes, en las fachadas y en los planos. El **Muro** y la **Cota** se sujetan por
-el **eje** de los muros; el **dibujo 2D**, la **losa**, la **zona** y la **trama**, por la **cara**. En
-**Medir**, mantener **Alt** desactiva el osnap en ese clic.
+ejemplo). La elección queda guardada en la computadora. El osnap vale en **todos** los comandos que piden puntos — medir,
+acotar, dibujar, mover, copiar, rotar, espejar, muro, escalera, corte, texto — en la planta, en los cortes, en las fachadas y en
+los planos, siempre que el tipo de punto esté activado en el menú. Las **esquinas de las caras de los muros** atraen en todos
+(desde el 30/11/2026). Dibujando el **Muro por el eje** (o estirando su punta), la punta del **eje** de otro muro, cuando está
+al alcance, gana a la esquina de la cara: es la que une los dos muros. El **dibujo 2D**, la **losa**, la **zona**, la **trama**
+y la **cota** toman también el medio y cualquier punto de la cara. En **3D**, el **Medir** y las ediciones toman la punta y el
+medio de las aristas visibles (muros, losas, objetos de la biblioteca, mobiliario). En **Medir**, mantener **Alt** desactiva el
+osnap en ese clic.
+
+**Lo que atrae** (desde el 09/12/2026): además de muros, losas, cubiertas, pilares, vigas, bloques y pilotes, escaleras, barandillas, mallas, zonas, tramas, imágenes, textos, retículas, el lote y el dibujo 2D, también **el pilar y el muro de otro piso que aparecen cortados en la planta** (el pilar de la Planta baja con la Base en −30 cm en la planta de la Cimentación, el muro que sube), **las cotas** (la línea de cota y las líneas auxiliares; con la herramienta Cota mantienen la alineación de siempre), **las etiquetas** (la punta, el codo y la flecha), **la cota de nivel** y **el mobiliario del SKETCH** en la planta. Con el **Calco y Referencia**, el piso de referencia también atrae.
+
+**Encima de un punto, vale ese punto:** dentro del radio, el extremo gana al punto medio y al centro (la prioridad de siempre); pero con el mouse **encima** de otro punto (el medio del lado del pilar, el centro) y el extremo elegido bastante más lejos, vale el que está bajo el mouse, como en AutoCAD. El extremo del eje del muro sigue ganando a la esquina de la cara, para que los muros se unan.
 
 ### Seleccionar lo que está debajo (Tab)
 
@@ -743,6 +900,33 @@ Rotar y Espejar.
 **Con el ratón sobre la medida azul de una puerta o ventana**, el Tab hace otra cosa: abre ese número
 para que usted **escriba la distancia** hasta el muro, sin tener que acertar el clic en el texto. Solo
 cuando no hay medida ni cota bajo el cursor pasa a cambiar de elemento.
+
+### Buscar y Seleccionar (Ctrl+F)
+
+La paleta **Buscar y Seleccionar** de Archicad: selecciona los elementos por **criterios** (el tipo, la capa, el nivel, el
+espesor, la altura, el nombre, la ID, el Rectángulo de Selección), en vez de hacer clic uno por uno. Queda abierta sobre el
+dibujo mientras trabaja.
+
+1. Ábrala por **Edición ▸ Buscar y Seleccionar…**, con **Ctrl+F** o con el botón de la lupa en la barra de arriba (junto a Rehacer).
+2. En **Nombre del Conjunto de Criterios**, elija uno listo: **Todos los Elementos**, **Todos los Elementos 2D** (líneas, textos,
+   cotas, tramas, imágenes, rótulos, rejillas, cortes, alzados) o **Todos los Elementos 3D** (muros, puertas y ventanas, losas,
+   cubiertas, pilares, vigas, escaleras, barandas, zonas, mallas, objetos).
+3. O arme la lista: la primera fila es siempre el **Tipo de Elemento** (es / no es). En **Añadir…**, elija otro criterio (Capa,
+   Nivel, ID del elemento, Nombre, Espesor, Altura y, si hay Rectángulo de Selección en la planta, Rectángulo de Selección
+   dentro/fuera). Cada fila tiene el operador (es, no es, contiene, =, ≠, >, <) y el valor, en la unidad del proyecto.
+4. Entre las filas, **y** u **o**. La **y** une más fuerte, como en la cuenta: *Muro y Planta baja o Losa* toma los muros de la
+   planta baja y todas las losas. **Quitar** borra la fila elegida (haga clic en ella antes; la primera queda).
+5. **Copiar Ajustes**: seleccione un elemento en el dibujo y haga clic — los valores de las filas pasan a ser los suyos (el tipo,
+   la capa, el espesor...). Para hallar *todos los muros iguales a este*: Añadir ▸ Espesor, seleccionar el muro, Copiar Ajustes.
+6. Haga clic en **+** (Selección) para **sumar** a la selección lo que cumple los criterios, o en **−** para **quitarlo**. Abajo,
+   **Seleccionados** (cuántos están seleccionados) y **Editables** (cuántos de ellos están en la vista abierta, en capa visible y
+   desbloqueada).
+7. **Guardar como…** guarda la lista con un nombre, **en el proyecto** (va en el archivo); **Renombrar…** y **✕** cambian el
+   nombre o borran el conjunto guardado. Los tres listos no se cambian.
+
+Como en Archicad, la búsqueda mira solo la **vista abierta** (el nivel de la planta, la hoja, el corte): lo que está en **capa
+oculta o bloqueada** queda fuera. Después de la selección vale todo lo de antes: Mover, Copiar, Supr, la ventana Ajustes,
+cambiar la capa.
 
 ### Seleccionar todo de una vez (Ctrl+A)
 
@@ -801,6 +985,8 @@ antihorario (90° es hacia arriba, 180° hacia la izquierda). La tecla **<** abr
 de ángulo.
 
 ### Ortogonal y polar
+
+El programa **siempre abre** con el **ortogonal desactivado** y el **polar activado** (lo que quedó la última vez no cuenta).
 
 Con el **ortogonal** activado, solo derecha, izquierda, arriba y abajo. Desactivado, entra el
 **polar**: cuando el ratón pasa cerca de un múltiplo del paso elegido arriba (5°, 10°, 15°, 30°, 45° o
@@ -943,6 +1129,7 @@ Mover, copiar, rotar, espejar, estirar y recortar — por los grips y con la ali
 - **Puerta y ventana**: se deslizan a lo largo del muro. Arrastradas con el ratón encima de otro muro,
   **cambian de muro**. Con distancia escrita, solo se deslizan.
 - **Corte**: la línea entera se desplaza.
+- **Imagen**: se mueve entera, en la planta y en la lámina (el logotipo del cajetín también); la **cota de nivel**, la **baranda libre** y el **lote**, igual.
 
 ### Alinear con Shift (como en Archicad)
 
@@ -1003,6 +1190,20 @@ puede **moverse** — y **copiarse** — por el grip, sin cambiar de herramienta
    **Ctrl+Z** deshace.
 
 En la **escalera**, el botón Mover que ya tenía hace lo mismo (y la copia lleva sus barandillas).
+
+### Borrar una esquina (losa, cubierta, malla, zona, trama, lote, polilínea)
+
+Como en Archicad, no hay botón para borrar esquinas: **arrastre la esquina sobre la esquina vecina**.
+
+1. Seleccione la losa (o la cubierta, la malla, la zona dibujada, la trama, el lote, la polilínea).
+2. Tome el **punto caliente de la esquina** que va a salir (haga clic en él, o mantenga y arrastre).
+3. Llévelo a la **esquina de al lado** (la de antes o la de después en el contorno): el osnap se pega a ella,
+   aun con el Ortogonal o el Polar activados, y la vista previa ya muestra el contorno sin la esquina.
+4. Haga clic (o suelte): la esquina arrastrada **desaparece**, y sus dos bordes se vuelven uno.
+
+El lado que queda guarda sus ajustes (en la cubierta: el alero y el hastial). Un contorno con **3 esquinas**
+no pierde esquina (quedaría sin área), y la polilínea abierta queda con 2 puntos como mínimo. Soltada en
+cualquier otro lugar, la esquina solo cambia de lugar, como antes. **Ctrl+Z** devuelve la esquina.
 
 ### La paleta del borde (crear vértice, curvar) — como en Archicad
 
@@ -1107,12 +1308,18 @@ línea, un círculo, un arco o el eje de un muro.
   clic; el otro extremo va hasta el encuentro de los ejes. Los dos pasan a compartir el mismo extremo y
   la esquina sale en L con acabado. Los muros paralelos se rechazan. Con **radio**, la esquina se vuelve
   **curva** (vea *Fillet con radio: redondeo y chaflán*, justo abajo).
+  - **Dos vigas** (02/12/2026): **F**, haga clic en una viga y después en la otra (o seleccione las dos antes y pulse **F**:
+    la esquina sale en el acto, sin la ventana del radio): los ejes van hasta el cruce, queda el tramo marcado de cada una y la **esquina queda llena** (cada viga avanza
+    medio ancho de la otra, como cuando las dos se dibujan en la misma esquina). En la viga la esquina es siempre viva.
+    Sobre un muro, el clic toma el muro; la viga gana cuando el primer clic ya fue en una viga, cuando está seleccionada o
+    fuera del muro.
+  - **En el 3D**, el punto caliente de la viga seleccionada queda a la altura marcada en **Sujeto al cursor** (tope, medio o base).
 - **Extend** extiende el extremo más cercano al clic, en la propia dirección del muro, hasta el primer
   muro de enfrente, formando una T — **o hasta la primera línea del dibujo 2D** que esté en el camino
   (el límite del terreno, un eje, la alineación de la fachada): el muro se detiene exactamente sobre
   ella. Si el otro muro tiene la **misma trama**, el extremo va hasta su eje y los dos se funden; si
   tiene **trama diferente** (un cerco llegando a la mampostería), el extremo **se detiene en la cara**
-  del otro. Si el extremo ya toca un muro, la extensión pasa de él y va hasta el siguiente. La vista
+  del otro. **El muro más ancho que el resto del otro** (desde 04/12/2026: su extremo pasaría del extremo del otro, como un muro de 70 cm junto a una esquina) **se detiene en la cara**, aun con la misma trama: en el eje entraría en la esquina del vecino. El muro que termina en la cara de otro tampoco se estira hasta el eje en este caso, en planta y en 3D. Si el extremo ya toca un muro, la extensión pasa de él y va hasta el siguiente. La vista
   previa aparece discontinua en verde.
 - **Trim** quita el tramo clicado hasta el cruce más cercano de cada lado. Si el tramo está en el
   **medio**, el muro (o la línea) se vuelve dos. En un **contorno cerrado** el corte abre el contorno: se
@@ -1129,9 +1336,9 @@ Las aberturas que quedarían fuera del muro se quitan, y el programa avisa cuán
 3. **Shift+clic** no quita nada: **divide** el muro en dos exactamente en la guía (o en el muro) más
    cercana al clic — cada pedazo queda con las aberturas que están en él.
 
-### Dividir (⇧D): partir un muro o una losa en dos pedazos
+### Dividir (⇧D): partir un muro, una losa o una línea 2D en dos pedazos
 
-**Para qué sirve.** Un muro o una losa que tiene que volverse **dos**, sin perder nada. Por ejemplo:
+**Para qué sirve.** Un muro, una losa o una línea de dibujo que tiene que volverse **dos**, sin perder nada. Por ejemplo:
 - una losa que va a tener dos acabados de piso;
 - la parte de una losa en voladizo que va a tener otro espesor;
 - un muro que cambia de altura o de trama en el medio;
@@ -1140,7 +1347,12 @@ Las aberturas que quedarían fuera del muro se quitan, y el programa avisa cuán
 Es el comando *Dividir* de Archicad.
 
 **Dónde está.** Botón **Dividir**, en el grupo **Edición** (en la columna de la izquierda), o la tecla **⇧D**
-(Shift + D). Funciona en la **planta**.
+(Shift + D). Funciona en la **planta** y también en la **lámina** y en el **diseño maestro** (allí, en las líneas 2D
+de la hoja: vea *Dividir, Offset y Stretch en la lámina*).
+
+**La línea 2D también se divide** (línea, polilínea y rectángulo): haga clic en ella y luego en la línea que la
+atraviesa. Se vuelve dos pedazos en el cruce (la polilínea cerrada y el rectángulo se vuelven dos polilíneas abiertas).
+El arco y el tramo curvo de la polilínea todavía no se parten.
 
 **Qué corta.** Una **línea que atraviese el elemento**:
 - una **línea guía** — la naranja discontinua, del botón *┄ Línea guía* (vea *Líneas guía*); o
@@ -1221,6 +1433,10 @@ deshace todo de una vez, incluso en los pisos de arriba.
 | **Losa, tejado y zona dibujada** | los vértices de dentro (el tejado se rehace del perímetro nuevo) |
 | **Línea de corte, texto y sello de la zona** | el punto, cuando está dentro |
 | **Cotas** | las sujetas a muros y aberturas se rehacen solas; el punto suelto se mueve si está dentro |
+| **Imagen** | se mueve entera cuando está **toda dentro** de la ventana (el logotipo del cajetín, en la lámina y en el diseño maestro) |
+| **Trama** | la dibujada: vértice a vértice (el contorno y los huecos), como la losa; toda dentro, se mueve entera con el patrón. La trama de ambiente y la sujeta a un contorno se rehacen por lo que se estiró |
+| **Huecos de la losa y la cubierta, cota de nivel, baranda libre y lote** | los vértices (o el punto) de dentro |
+| **Vista en la lámina** | se mueve entera cuando el marco está **todo dentro** de la ventana |
 
 **Para qué sirve la ventana gruesa:** usted dibujó un edificio de tres pisos y necesita llevar la
 fachada del fondo 40 cm hacia atrás. Ponga la ventana gruesa alrededor de ese muro, empuje 40 cm — y los
@@ -1258,6 +1474,26 @@ comando **mueve** el elemento en vez de copiar.
 Si la distancia es tan grande que la paralela se cerraría sobre sí misma — un rectángulo de 3,00 m
 encogido 3,00 m, por ejemplo —, el programa **avisa y no hace nada**, en vez de dejar un dibujo torcido.
 **Ctrl+Z** deshace cualquier paralela.
+
+### Dividir, Offset y Stretch en la lámina (y en el diseño maestro)
+
+En la lámina y en el diseño maestro, **Dividir**, **Offset** y **Stretch** trabajan en las **líneas de dibujo de la
+hoja** (el marco, el cajetín, las líneas que usted dibujó en ella). Antes, elegir uno de ellos llevaba de vuelta a la
+Planta. La hoja no tiene plantas: el Stretch mueve solo el dibujo de la hoja (la ventana gruesa no vale aquí), y ningún
+muro ni losa del proyecto se toca.
+
+**Paso a paso — alargar una línea del cajetín en el diseño maestro:**
+
+1. En el Navegador, pestaña **Libro de Diseños**, haga **doble clic** en el diseño maestro.
+2. Elija **Edición ▸ Stretch** (o **⇧S**).
+3. Haga clic en las **dos esquinas de la ventana** alrededor del **extremo** de la línea que va a moverse (el otro
+   extremo queda fuera).
+4. Haga clic en el **punto base** (el extremo) y en **dónde** va, o escriba la distancia. La línea se estira; los
+   extremos fuera de la ventana quedan.
+
+**Dividir una línea de la hoja:** **Edición ▸ Dividir** (⇧D), haga clic en la línea y luego en la que la atraviesa.
+**Paralela a una línea de la hoja:** **Edición ▸ Offset** (⇧O), escriba la distancia (en milímetros de papel, ya que la
+hoja es el papel), haga clic en la línea y del lado hacia donde va. **Ctrl+Z** deshace cada uno.
 
 ### Fillet con radio: redondeo y chaflán
 
@@ -1479,7 +1715,39 @@ Seleccione el muro: el panel derecho trae, además del espesor,
   - **Desfase superior** (solo el vinculado): sube (positivo) o baja (negativo) el tope respecto al piso vinculado.
   - El muro que sube aparece **cortado en la planta de los pisos de arriba** que atraviesa (1,20 m sobre su piso), unido a los muros de allí, con
     la puerta y la ventana que el plano de corte toma. Para editarlo, selecciónelo en su piso. El 3D, el corte, la fachada y las cantidades usan la altura entera.
+    Donde, abajo, hacía la esquina con un muro que no sube, en la planta de arriba su punta llega a la **cara exterior** de ese muro
+    (como en el 3D, donde termina recto por encima del otro).
   - Paso a paso: seleccione el muro, **Definiciones…**, sección **Muro**, **Tope del muro** ▸ **Original + 2**, **OK**. Vaya al piso de arriba por el Navegador: está allí.
+- **Planta de Origen** (02/12/2026, los *Pisos Vinculados* de Archicad) — justo debajo del Tope del muro, el campo dice **a qué piso pertenece el
+  muro**, numerado como en el Navegador (**0. Planta Baja**, **1. ...**). También aparece en la **Infobox**, al lado del Tope, al hacer clic en el
+  elemento en la planta o en el 3D. Vale igual para la **losa** (de piso o de techo), la **cubierta**, el **pilar** y la **viga**.
+  - **Cambiar la Planta de Origen lleva el elemento** al otro piso, como en Archicad: sus alturas se miden desde el piso, por eso sube o baja con
+    él (la puerta y la ventana van con el muro; el Tope sigue siendo *Original + N* desde el piso nuevo).
+  - En la **planta**, el elemento sale del piso abierto (el aviso dice adónde fue). En el **3D**, sigue seleccionado y el piso de trabajo pasa a
+    ser el suyo. **Ctrl+Z** lo deshace.
+  - Paso a paso: haga clic en la losa (en la planta o en el 3D); en la Infobox, **Planta de Origen** ▸ **1. Piso Superior**. Sube a ese piso.
+  - En la pantalla estrecha, la Infobox se **compacta** (rótulos y listas más cortos; el nombre entero aparece al dejar el ratón encima) para que
+    todos los campos sigan en ella, la Capa incluida.
+- **Esquina de muros con alturas diferentes** (01/12/2026, como en Archicad) — en la esquina en L, la planta muestra el inglete; en 3D, en el
+  corte y en el alzado, por encima del tope del muro más bajo el más alto termina **recto** (su punta cubre la esquina). Es automático: basta
+  dar alturas diferentes a los dos muros. El programa entiende el encuentro por el dibujo, como Archicad:
+  - **Empalme (las puntas de los dos en el mismo punto, inglete en la planta):** por encima del bajo, el alto termina **recto**, cubriendo la esquina.
+  - **El alto llevado hasta la cara del bajo** (con **Extender** o el punto caliente, y el bajo pasando): el alto **se detiene en la cara**.
+    En la planta la junta queda llena; en 3D, por encima del bajo, el alto no entra en él. Lo mismo en la T y con la punta del alto en el eje del bajo.
+  - **La punta del alto en la cara exterior del bajo:** por encima del bajo, el alto pasa por encima hasta su punta.
+  - **El muro bajo recortado con la cubierta** (Recortar Elementos con la Cubierta, con el tope en el plano del tejado): vale lo mismo. El muro
+    más alto de la esquina (de tope plano, como el pretil con el remate) termina **recto** por encima del tejado, hasta la cara exterior del
+    recortado, sin el inglete a la vista; por debajo del tope del recortado, la esquina sigue siendo suya. Si el recortado queda más alto que el
+    otro en la esquina, nada cambia.
+  - **Un muro que llega a la esquina de dos muros altos:** su esquina queda entera; el muro solo se apoya.
+  - **El bajo apoyado en el alto:** el alto ya está entero, nada cambia. Tampoco en el cruce ni donde se encuentran tres o más muros.
+  - **En la planta, toda esquina en L sale como el empalme**, como sea que se hayan juntado las puntas (una en la cara interior y la otra en
+    la exterior, las dos en el eje, las dos en la cara exterior): el inglete y, en los muros compuestos, cada capa una L, con el revestimiento
+    exterior rodeando la esquina. El 3D sigue el dibujo, como arriba. En la T de verdad (el otro muro pasa más allá de la esquina), el núcleo
+    del que llega toca el núcleo del que pasa y el revoque se detiene en el núcleo. Ninguna capa queda encima de otra.
+  - **Dos muros básicos de materiales diferentes** (el muro de trama negra y el pretil blanco): la esquina es de uno solo, como en Archicad.
+    Se la queda el de mayor **prioridad**; en el empate, el **más alto**, que llega recto hasta la cara exterior del otro, y el otro solo se apoya en él.
+    Con la misma altura y la misma prioridad, el inglete.
 - **Ladrillo o bloque** (25/11/2026) — para que las **cantidades** cuenten los ladrillos del muro. Paso a paso:
   1. Seleccione el muro (o varios) y abra **Definiciones…**; en la sección **Muro**, elija el **Ladrillo o bloque** en la lista: ladrillo
      macizo 5 × 10 × 20; cerámico de 6 huecos 9 × 14 × 19 y 9 × 14 × 24; de 8 huecos 9 × 19 × 19, 9 × 19 × 24 y 9 × 19 × 29; bloque
@@ -1493,13 +1761,23 @@ Seleccione el muro: el panel derecho trae, además del espesor,
     antepecho de hormigón también salen del **volumen de mampostería** y entran en la columna "Estructura descontada".
   - El Cuentagotas (Alt + clic) lleva el ladrillo de un muro a otro. La arena, el cemento y la cal del mortero entran después, con las dosificaciones.
 - **Babeta en el tope (tapia, pretil)** (13/11/2026) — la chapa sobre el tope del muro: 1 cm de alto y **1 cm de gotero a cada lado**
-  de la cara (en el muro de 15 cm la chapa tiene 17 cm; abierta, con las dos alas, 19 cm). Paso a paso:
+  de la cara (en el muro de 15 cm la chapa tiene 17 cm; abierta, con las dos alas, 19 cm; en las esquinas, las babetas de los dos muros se encuentran en la línea del inglete, sin sobra ni hueco; en la punta donde el otro muro es más bajo, la babeta termina recta, donde el muro termina arriba). Paso a paso:
   1. Seleccione la tapia o el pretil (puede ser más de uno) y abra **Definiciones…**.
   2. En la sección **Muro**, marque **Babeta en el tope (tapia, pretil)** y haga clic en **OK**.
   3. La babeta aparece en el **3D**, en el **corte** (con la trama de chapa, la misma del canalón) y en la **fachada**, por todo el
      largo, también en el muro curvo. En el pretil va en su tope, por encima del techo.
   4. En las **cantidades** entra en metros, por ancho de chapa: *Babeta en el tope de tapia y pretil (chapa de 17,0 cm, desarrollo 19,0 cm)*.
   - El muro que queda debajo de un agua (el hastial) no recibe babeta: su tope no es recto. Desmarque la casilla para quitarla.
+- **Zócalo** (12/12/2026) — la franja del zócalo pegada a la cara del muro, desde el piso hasta su altura. Paso a paso:
+  1. Seleccione el muro (o varios) y abra **Definiciones…**; en la sección **Muro**, marque **Zócalo**.
+  2. **Tipo de zócalo**: Poliestireno (blanco), MDF blanco, Madera maciza, Cerámico (del piso), Porcelanato o Granito o mármol. Cada tipo
+     trae las medidas de mercado (poliestireno 10 × 1,3 cm; granito 7 × 2 cm); cambie la **Altura** y el **Espesor** si hace falta.
+  3. **Empotrado en el revoque**: al ras del muro; desmarcado, sobresale, con el espesor hacia afuera.
+  4. **Lado del zócalo**: En los dos lados, Cara del lado izquierdo o Cara del lado derecho (los mismos lados de la Sobrescritura de Superficies).
+  5. **Material del zócalo**: un acabado, uno del programa o una trama de imagen (vacío: el color del tipo). Haga clic en **OK**.
+  - **Se interrumpe solo** en puertas, portones y vanos que llegan al piso (la ventana, con alféizar por encima del zócalo, no corta). En
+    las esquinas, los zócalos de dos muros se encuentran en la línea del inglete.
+  - Aparece en el **3D**, en el **corte** y en la **fachada**. En las **cantidades**, en metros, por tipo, altura y material.
 - **Elevación de la base** — cuánto sube o baja la base respecto al piso. **Negativa** baja (la viga de
   cimentación que arranca debajo del piso, como en su corte); **positiva** levanta (murete, antepecho de
   balcón, muro que nace sobre la losa de un entrepiso).
@@ -1560,6 +1838,16 @@ con el muro, del lado de fuera de la hoja — el **nombre** arriba y **ancho x a
 ventanas; escriba otro en *Nombre en la etiqueta*. El texto tiene la altura del estilo de cota Estándar
 y sale en el papel como las cotas. Hacer clic en la etiqueta selecciona la abertura. Para que las
 aberturas nuevas ya entren con etiqueta, marque la misma opción en el panel de la herramienta Abertura.
+
+**El tamaño y el color del texto de la etiqueta** (desde 04/12/2026, como el Marcador de la abertura en Archicad):
+
+1. Seleccione la abertura (o varias: Mayús + clic, o Buscar y Seleccionar) y abra las **Definiciones** (Ctrl+T).
+2. En la sección **Etiqueta**, con *Mostrar la etiqueta* marcado: **Tamaño del texto (mm en papel)** (vacío = el de las cotas) y **Color del texto**.
+3. **Como la abertura** vuelve al color de la abertura. **OK**. Vale en la pantalla, la lámina, el PDF, el SVG y el DXF; seleccionada, la abertura sigue azul.
+
+Para que las próximas salgan iguales, capte una con el cuentagotas (Alt + clic).
+
+**Manija y tirador** (09/12/2026): seleccione la puerta (o varias), abra las **Definiciones** (Ctrl+T) y, en la sección **Manija y tirador**, elija el **Tipo** (manija de palanca, pomo, tirador tubular de 60 cm, tirador asa de 30 cm, tirador cazoleta embutido, barra antipánico por dentro, o ninguno) y el **Acabado** (cromado, inox cepillado, negro mate, dorado). La pieza queda del lado contrario a la bisagra (en la corredera, en la punta que se tira), a 1,00 m del piso, de los dos lados de la hoja, y aparece en el **3D**, en las **fachadas** y en los **cortes**. Vale para las puertas del Editor y para las de antes (de abrir y correderas).
 
 **Puerta de madera en la planta**: la puerta batiente (las de madera 60, 70, 80, 90 y la de dos hojas)
 muestra los dos **marcos** en el vano y la **hoja abierta con su espesor**, apoyada en el marco de la
@@ -1678,14 +1966,19 @@ se limpia y el comando en curso se cancela.
 
 **Crear un piso** — paso a paso, para una casa de dos plantas:
 
-1. Haga clic en **Pisos**, arriba. Se abre una ventana con la lista, el más alto arriba (como en el
-   edificio).
-2. Haga clic en **＋ Piso arriba**. Nace el "1er piso", con la misma altura del de abajo, en la cota
-   correcta (por ejemplo +2,80), y usted **ya pasa a dibujar en él**.
-3. La planta baja aparece **en gris** debajo, solo de referencia: no se puede seleccionar ni tocar desde
+1. Abra la ventana **Definiciones de Pisos** (como en Archicad): en el Navegador, **clic derecho** en **Plantas** (la
+   carpeta de los pisos) ▸ **Definiciones de Pisos…** — o el botón **Pisos**, arriba. La lista tiene el más alto arriba
+   (como en el edificio): **N.º** (0 la planta baja), **Nombre**, **Elevación** (la cota), **Altura hasta el siguiente**,
+   **Corte** e **Ítems**.
+2. Haga clic en el **número** del piso de referencia (ej.: la planta baja) y en **Insertar Arriba**. El piso nuevo entra
+   **justo encima** de él, con la misma altura, y los de arriba **suben** esa altura (con todo lo que tienen); usted **ya
+   pasa a dibujar en él**. **Insertar Debajo** pone el piso nuevo justo debajo del elegido (él y los de arriba suben;
+   debajo del más bajo, nadie sube).
+3. **OK** (o la **✕**) cierra la ventana guardando los cambios. **Cancelar** deshace **todo** lo que se cambió en ella.
+4. La planta baja aparece **en gris** debajo, solo de referencia: no se puede seleccionar ni tocar desde
    aquí. Los extremos y las esquinas de los muros de abajo **atraen el osnap** — úselos para dibujar los
    muros de arriba exactamente sobre los de abajo.
-4. Dibuje los muros del piso normalmente. No se "empalman" con los de la planta baja, aunque pasen por
+5. Dibuje los muros del piso normalmente. No se "empalman" con los de la planta baja, aunque pasen por
    el mismo lugar.
 
 Para **aprovechar muros de la planta baja**, en vez de redibujarlos: en la planta baja, seleccione los
@@ -1693,10 +1986,10 @@ muros (y lo que más quiera: líneas, cotas, textos), y en el panel derecho, en 
 destino y haga clic en **Copiar** (los deja aquí y pone una copia allá, en el mismo lugar) o **Llevar**
 (los quita de aquí y los pone allá). Las puertas y ventanas van junto con el muro.
 
-**En la ventana Pisos:**
+**En la ventana Definiciones de Pisos:**
 
 - **Nombre** — haga clic y escriba (por ejemplo "Superior", "Cubierta técnica").
-- **Cota del piso** y **Altura** (de piso a piso) — las dos en la **unidad del proyecto** (en cm, si el proyecto está en cm), y las dos se
+- **Elevación** (la cota del piso) y **Altura hasta el siguiente** (de piso a piso) — las dos en la **unidad del proyecto** (en cm, si el proyecto está en cm), y las dos se
   escriben en **cualquier piso**, como en el diálogo Definiciones de Pisos de Archicad:
   - cambiar la **altura** sube o baja **todos los pisos de arriba** (el edificio entero crece o se encoge);
   - cambiar la **cota** mueve **solo ese piso**: cambian la altura del de abajo y la suya, y los demás quedan donde están. En el más bajo, solo
@@ -1704,9 +1997,9 @@ destino y haga clic en **Copiar** (los deja aquí y pone una copia allá, en el 
   - Ejemplo: Planta Cubierta en 315 y una Planta Sala 1,20 m arriba. Escriba **435** en la cota de la Planta Sala (o **120** en la altura de la
     Planta Cubierta): la Sala va a +4,35.
   - La cota queda siempre entre la del piso de abajo y la del de arriba; la altura mínima es 1 cm.
-- **Ir** — va a ese piso. **✕** borra el piso **y todo lo que está en él** (pide confirmación; se puede
-  deshacer con Ctrl+Z); los de arriba bajan.
-- **＋ Piso abajo** crea un sótano.
+- **Borrar Piso** borra el piso elegido (haga clic en su número) **y todo lo que está en él** (pide confirmación; se puede
+  deshacer con Ctrl+Z); los de arriba bajan. Para ir a un piso, use el Navegador (doble clic) o la lista de arriba.
+- **Insertar Debajo** en el más bajo crea un sótano.
 - *Mostrar el piso de abajo en gris* — desmarque para dibujar sin la referencia. Las **puertas y
   ventanas** del piso de abajo aparecen en gris junto con los muros.
 
@@ -1714,7 +2007,7 @@ Las **losas** y los **tejados** se dibujan con sus propias herramientas (vea aba
 Los **cortes y las fachadas** muestran el edificio entero, con todos los pisos apilados. La línea de
 corte, marcada en cualquier piso, vale para todos.
 
-La altura de cada piso se cambia **solo aquí**, en la ventana **Pisos** (columna *Altura*) — el campo que
+La altura de cada piso se cambia **solo aquí**, en la ventana **Definiciones de Pisos** (columna *Altura hasta el siguiente*) — el campo que
 estaba en el panel Proyecto salió (08/10).
 
 ### Mostrar en los pisos (el elemento en otras plantas)
@@ -1795,7 +2088,7 @@ Detalles:
 
 ### Hojas de trabajo (el croquis como referencia)
 
-![La hoja de trabajo mostrada como Calco y Referencia: su dibujo aparece en naranja debajo de la planta, con el marcador del detalle D-01.](manual/folha-referencia.png)
+![Calco y Referencia: la Cimentación aparece en naranja debajo de la planta baja. La hoja de trabajo aparece de la misma forma.](manual/folha-referencia.jpg)
 
 La **hoja de trabajo** es un lienzo de dibujo **independiente**, como el de Archicad: no es un piso ni una vista
 del modelo. En ella entra el **croquis** — la planta en DWG/DXF del relevamiento, la imagen escaneada, el dibujo
@@ -1816,6 +2109,25 @@ del modelo. En ella entra el **croquis** — la planta en DWG/DXF del relevamien
 > Puede ir al plano como cualquier vista. **Borrar la hoja** (en el panel) quita la hoja y lo que tiene.
 
 ### Losas
+
+**Ubicación del Plano de Referencia (como en Archicad).** El plano que da la altura de la losa: el
+**Desplazamiento** se mide desde él. En la losa básica, **Superior** (el predeterminado, el de siempre) o
+**Inferior**; en la compuesta con núcleo (las capas de hormigón o de mampostería entre los acabados), también
+**Superior del Núcleo** e **Inferior del Núcleo**.
+
+1. Seleccione la losa y abra los **Ajustes** (o use la Infobox): **Ubicación del Plano de Referencia**.
+2. Elija el plano. Como en Archicad, el desplazamiento queda y **la losa se reposiciona**: con Inferior, la base de
+   la losa pasa a estar en el desplazamiento. El campo pasa a llamarse **Desplazamiento del plano de referencia**,
+   y el panel muestra la cota superior y la del plano.
+3. En la **vista 3D**, la losa seleccionada muestra el plano de referencia como una **línea azul gruesa**, con la
+   forma de su cara superior.
+4. Para las losas nuevas, la herramienta **Losa** tiene el campo **Plano de Referencia**.
+
+**Junta entre elementos en el mismo plano (como en Archicad).** En los alzados y en 3D, la línea entre dos
+elementos cuyas caras quedan en el **mismo plano** desaparece: el muro que sube hasta la cara superior de la losa,
+el borde de la losa y el antepecho encima, todos enrasados por fuera, forman una sola cara (desde el 30/11/2026
+también cuando las caras se superponen, como la losa apoyada en el muro). Las esquinas reales y los bordes sin nada
+del otro lado siguen.
 
 **El borde (la cara del espesor), como en las "Opciones de bordes" de Archicad.** Cada lado de la losa
 tiene el acabado de su cara lateral:
@@ -1991,6 +2303,11 @@ muro descuenta su volumen en el corte, en la fachada y en las cantidades.
    de Archicad: el borde es la sección del pilar y los puntos son el eje, las cuatro esquinas y el medio
    de los cuatro lados (en la sección circular, el centro y los cuatro cuadrantes). El punto elegido
    queda azul y su nombre aparece al lado.
+   - **Desfase en X** y **Desfase en Y** (01/12/2026): el cursor queda alejado del punto, **hacia fuera** del
+     pilar. P. ej.: la esquina inferior izquierda con **1,5** y **1,5 cm** — haga clic en la esquina del muro
+     terminado (con el revoque) y el pilar entra en el ladrillo, con el revoque ya descontado. En la esquina valen
+     los dos; en el medio de una cara, solo el de esa cara; en el eje, ninguno. Negativo: hacia dentro. Es solo de
+     la inserción (el pilar colocado no lo guarda).
 3. Haga clic donde va. **Las esquinas y las caras de los muros atraen el cursor** — así se encaja el
    pilar en la esquina del muro — y la vista previa muestra la sección ya en el lugar donde va a caer.
 
@@ -2000,7 +2317,14 @@ independientes:
 - **Subir el tope** — lleva el tope más allá del techo (para que entre en el piso siguiente);
 - **Subir o bajar la base** — baja la base (zapata, viga de cimentación) o la levanta.
 
-Quien prefiera dar la medida directamente cambia **Tope** a *altura propia* y escribe la altura.
+Quien prefiera dar la medida directamente cambia **Tope** a *No vinculado (altura propia)* y escribe la altura.
+
+**El Tope vinculado al piso** (02/12/2026, como el del muro y el de Archicad): **Original + 1** es el techo del piso del pilar (lo de siempre);
+**Original + 2**, **+ 3**... llevan el pilar hasta el techo del piso de arriba, atravesando los pisos (el pilar de dos plantas, el tanque de agua).
+Al lado de cada opción aparece el nombre del piso. **Subir el tope** sigue valiendo desde ahí (negativo para parar bajo la viga). El pilar que sube
+aparece **cortado en la planta de los pisos de arriba** que atraviesa; para editarlo, selecciónelo en su piso. El 3D, el corte, la fachada, el IFC
+y las cantidades (hormigón y armadura) usan la altura entera. Justo debajo del Tope, la **Planta de Origen** (vea en los Muros) dice de qué piso es
+el pilar, y al cambiarla lo lleva a otro.
 
 **La viga**
 
@@ -2011,6 +2335,11 @@ Quien prefiera dar la medida directamente cambia **Tope** a *altura propia* y es
      (izquierda y derecha en el sentido en que dibuja);
    - en **vertical**, la cota de referencia toca el **tope** de la viga (lo normal, cuelga), su
      **medio**, o la **base** (la viga se asienta encima, como una viga de piso).
+   - **Desfase en X** y **Desfase en Y** (01/12/2026; en Z no hay: para eso, **Subir o bajar**): la **X** aleja
+     los **extremos** de la viga de los puntos marcados, hacia dentro (1,5 cm = el revoque de los muros en los
+     extremos); la **Y** aleja la línea dibujada de la **cara** elegida, hacia fuera de la viga (con el eje en la
+     cuadrícula, no vale). Negativo: lo contrario. En la viga seleccionada, en las Definiciones, cambiar el desfase
+     mantiene la línea dibujada y mueve el cuerpo.
 3. Haga clic en los **dos extremos**. Las esquinas y las caras de los muros atraen el cursor, y la vista
    previa muestra el ancho y la medida.
 
@@ -2073,7 +2402,7 @@ El pilar, la viga y la viga de cimentación guardan su armadura para las **canti
 
 **Vigas de cimentación:**
 - El documento nuevo ya nace con el piso **Cimentación**, de −0,30 m hasta la Planta baja. Cambie su altura en **Pisos** si hace falta.
-- Las vigas de cimentación son las vigas de ese piso, con la cara superior en el piso de la Planta baja.
+- Las vigas de cimentación son las vigas de ese piso, con la cara superior en la **base del muro** que está encima (con la Base 0, en el piso de la Planta baja).
 
 1. **Modelado ▸ Vigas de Cimentación…**
 2. Escriba la **Sección** (ancho y alto) y la **Armadura**.
@@ -2085,6 +2414,57 @@ El pilar, la viga y la viga de cimentación guardan su armadura para las **canti
 
 En el proyecto que aún no tiene la Cimentación, se crea 0,30 m debajo del piso más bajo, y los otros pisos no se mueven.
 
+**La viga de cimentación acompaña al muro:** cada viga creada bajo un muro queda ligada a él. Cambie la **Base** del muro (en las Definiciones o en la Infobox, por ejemplo −30 cm) y la viga baja junto, con la cara superior siempre en la base del muro, en 3D, cortes, fachadas y cantidades. La viga dibujada una a una sobre el eje de un muro también se liga sola, y las vigas de cimentación de proyectos anteriores pasan a acompañar el muro al abrir el archivo. La cara superior de la viga ligada queda **siempre** en la base del muro: en las **Definiciones** de la viga, **Subir o bajar** aparece bloqueado (para cambiar la altura, cambie la Base del muro). **Acompañar la base del muro** muestra la liga; solo desmarcándola la viga queda suelta, a la altura que usted escriba.
+
+### Perfiles complejos y molduras de techo
+
+![El Gestor de Perfil: la lista de los perfiles, la vista previa y dónde se usa cada uno.](manual/gestor-de-perfil.jpg)
+
+**Perfil complejo** (como el de Archicad: Opciones ▸ Perfiles Complejos): la sección dibujada (una o más tramas), usada en el **muro**, la
+**viga**, el **pilar** y la **moldura del techo**. El proyecto nuevo trae algunos listos (molduras, buña, moldura de cielorraso, pilar en L y en T,
+viga T, murete con albardilla).
+
+**Crear o editar un perfil:**
+1. **Opciones ▸ Perfiles Complejos ▸ Gestor de Perfil…** A la izquierda, la lista: **Nuevo**, **Duplicar**, **Capturar** y **Borrar**. En el
+   medio, la **vista previa** del perfil (la **cruz roja es el origen**: muro, el eje en la base; viga, el eje en la cota de referencia; pilar,
+   el centro; moldura, la esquina del muro con el techo). A la derecha, el **Nombre** y **Usar con**. La ventana se **estira por la esquina de
+   abajo a la derecha**; el botón **⛶ Encuadrar**, en la esquina de arriba junto a la ✕, la hace ocupar la pantalla. En la vista previa, la **rueda del mouse** acerca y aleja, el **arrastre** mueve la vista, y los botones **−**, **+** y **Ajustar** quedan junto a Editar…. **OK** guarda; **Cancelar** desiste.
+2. **Editar…** (o doble clic en el nombre o en la vista previa) abre el perfil en el **Editor de Perfil**, en el **área de dibujo** (la pestaña
+   *Perfil: nombre*), como en Archicad: un área de dibujo 2D de verdad, con zoom, osnap, Ortogonal, medidas tecleadas y **todas las
+   herramientas 2D**: Línea, Polilínea, Rectángulo, Círculo, Elipse, Arco, Cota, Texto, y **Mover, Copiar, Rotar, Simetría, Empalme,
+   Recortar, Extender, Dividir, Equidistancia, Estirar**. Las de modelado (Muro, Losa...) no valen allí.
+3. **Solo las TRAMAS entran en el perfil** (como en Archicad): dibuje la sección con líneas y, con la herramienta **Trama**, **haga clic
+   dentro** de cada área cerrada. Una trama dentro de otra es un **hueco** (el pilar hueco: el perfil circular con el círculo de dentro sale hueco en planta, 3D, corte y hormigón). Las líneas, cotas y textos quedan como **apoyo** del dibujo.
+4. **Seleccione una trama** para elegir la **Trama**, el **Color** y, en *En el perfil*, el **Material (nombre)** y el **Material en el 3D**.
+5. **Guardar Perfil** (en el panel) pasa las tramas al perfil; los elementos que lo usan reciben la forma nueva. **Cerrar el editor** vuelve
+   a la planta.
+
+**Un dibujo de la planta como perfil:** dibuje la sección en la planta, selecciónela y elija **Opciones ▸ Perfiles Complejos ▸ Capturar Perfil
+de la Selección**: las áreas que el dibujo cierra se vuelven las tramas de un perfil nuevo, *Personalizado*, abierto en el Editor de Perfil
+(el origen en la esquina de abajo a la izquierda). También vale copiar en la planta (**Ctrl+C**) y pegar en el editor (**Ctrl+V**).
+
+**Usar el perfil:** seleccione el elemento, abra **Definiciones…** y elija: en el **muro**, el **Perfil complejo**; en la **viga**, la
+**Sección**; en el **pilar**, la **Sección**. Aparece en el **3D**, el **corte**, la **fachada** y las **cantidades** (el hormigón por el área).
+
+**Moldura y cornisa del techo** (Archicad lo hace con la viga de perfil complejo; aquí el comando la pone sola):
+1. **Modelado ▸ Sanca e moldura do forro**. En el panel: el **Perfil**, **Dibujar**: **Por el ambiente** o **Libre**, y **Subir o bajar del techo**.
+2. **Por el ambiente:** haga clic dentro del ambiente: la moldura corre por todo el perímetro, en la cara interior de los muros. **Libre:**
+   haga clic en las esquinas; clic en la primera para cerrar, o **Enter** para terminar abierta.
+3. La altura: el **techo** es el fondo de la losa que cubre el ambiente (sin losa, el techo de la planta), más el Subir o bajar.
+4. Cada tramo es una viga con el perfil (Definiciones); las esquinas en inglete; en las **cantidades**, en metros, por perfil.
+
+**Vigas de coronación** (la viga en la parte superior de los muros, hecha sola; Archicad no tiene el comando):
+1. Abra la planta de los muros (por ejemplo **0. Planta Baja**) y elija **Modelado ▸ Vigas de Coronación…**
+2. La **Sección**: de fábrica, el **ancho es el espesor del muro menos el revoque de los dos lados** (1,5 cm de cada lado: el muro
+   de 15 cm lleva la viga de 12 cm; el de 20 cm, la de 17 cm; el compuesto por la suma de las capas) y la **altura es 30 cm**.
+   Desmarque la casilla para escribir un solo ancho. Lo que escribe queda para la próxima vez.
+3. Elija **dónde**: **En la parte superior de todos los muros de la planta** (la abierta) o **de los muros seleccionados**.
+4. Haga clic en **Crear sobre los muros**: cada muro recibe una viga por el eje, con la **parte superior en la del muro**, de arriba
+   hacia abajo (el de altura fija, en la suya). Las esquinas quedan llenas; pedir de nuevo no duplica; **Ctrl+Z** las quita.
+5. Las vigas son iguales a las de la herramienta **Viga** (las mismas Definiciones: armadura, trama, planta, anclaje): cambie la
+   sección, la altura y el resto en las **Definiciones** de cada una. O haga clic en **Dibujar una a una**: la herramienta **Viga**
+   ya con esta sección.
+
 **Las planillas** (**Documentación ▸ Cantidades…**, también en el CSV, el XLSX y en la lámina):
 - **Vigas de cimentación — hormigón y armadura**, **Pilares — hormigón y armadura** y **Vigas — hormigón y armadura**. Una fila por pieza (VB1, P1, V1…, o su nombre) con: el piso, la sección, la altura o la longitud, el hormigón, las longitudinales (cantidad, diámetro, la longitud de cada una y el total, las barras de 12 m), los estribos (diámetro, separación, un estribo, la cantidad, el total, las barras de 12 m) y el acero en kg. Hay una fila de total.
 - **Acero — resumen por diámetro**: lo que hay que comprar, por acero (CA-50 y CA-60) y diámetro. Tiene la longitud, las barras de 12 m (por el total, aprovechando los sobrantes de una pieza en otra), la masa por metro y el peso.
@@ -2093,6 +2473,11 @@ En el proyecto que aún no tiene la Cimentación, se crea 0,30 m debajo del piso
 
 ### Bloques, pilotes y el dintel de cada abertura
 
+![La planta de cimentación: los cabezales, los pilotes, los pilares y las vigas de cimentación, con la grilla.](manual/planta-fundacao.jpg)
+
+Los bloques y las brocas nacen en la capa **Cimentación** (los pilares y las vigas siguen en Estructura). El proyecto anterior gana esa capa
+al abrir, y los bloques y brocas que estaban en Estructura van a ella, visibles u ocultos como estaban en cada combinación.
+
 **Bloque sobre pilotes:**
 1. **Modelado ▸ Bloque sobre Pilotes.**
 2. Lleve el cursor hasta un pilar. Se ilumina, con el bloque que va a entrar. En la Cimentación, los pilares del piso de arriba aparecen en trazos.
@@ -2100,7 +2485,11 @@ En el proyecto que aún no tiene la Cimentación, se crea 0,30 m debajo del piso
 
 **Acotar la planta de cimentación:** con la herramienta **Cota**, en el piso Cimentación, el cursor atrae el **eje** de cada pilote, el centro del bloque, sus esquinas y el medio de sus lados.
 
-**Pilote excavado:** **Modelado ▸ Pilote excavado** y el clic en el pilar. El pilote entra en su eje, con la cara superior en el mismo lugar, haya o no viga de cimentación. Cada pilar recibe una sola cimentación.
+**Pilote excavado:** **Modelado ▸ Pilote excavado** y el clic en el pilar. El pilote entra en su eje con la cara superior en la **base de la viga de cimentación** que pasa sobre el pilar (desde el 09/12/2026: la viga se hormigona sobre los pilotes); sin viga ahí, en la base del pilar. Cada pilar recibe una sola cimentación.
+
+**La vista previa del bloque de medianera** (desde el 09/12/2026): con el Lote dibujado y el **Bloque de medianera** en *Automático (por el lote)*, el bloque que aparece en el cursor ya es el que va a entrar, hacia dentro del lote.
+
+**Los pilares en la planta de la Cimentación** (desde el 09/12/2026): el pilar de la Planta baja con la **Base** debajo del piso (−30 cm, tocando la cara superior de la viga de cimentación) aparece cortado en la planta de la Cimentación, como el pilar que sube aparece en la planta de arriba. Solo se dibuja ahí: para cambiarlo, vaya a la Planta baja.
 
 **Las medidas** (selecciónelo y haga clic en **Definiciones…**):
 - **Bloque:**
@@ -2492,7 +2881,7 @@ Los muros llegan al tejado solo cuando usted lo pide. El muro sube si el tejado 
 3. En la ventana, los tejados que están sobre los muros ya vienen marcados. Revíselos y haga clic en **Recortar**.
 4. Para deshacer: seleccione el muro y use **Modelado ▸ Conectar ▸ Quitar Recorte con la Cubierta**. Vuelve a su altura, y ningún tejado lo recorta.
 
-El muro que pasa del tejado sube solo en el tramo cubierto. Con peto, el muro bajo el lado marcado sube solo, incluso con el tejado en la planta superior. **Diferencia con Archicad:** allí se hace clic en el tejado con el cursor; aquí es una lista, porque la planta no muestra el tejado de otra planta. Por ahora el comando vale para muros, no para pilares ni vigas.
+El muro que pasa del tejado sube solo en el tramo cubierto. En la esquina con un muro más alto (el peto, por ejemplo), el más alto termina recto por encima del tejado, sin el inglete a la vista (ver *Esquina de muros con alturas diferentes*). Con peto, el muro bajo el lado marcado sube solo, incluso con el tejado en la planta superior. **Diferencia con Archicad:** allí se hace clic en el tejado con el cursor; aquí es una lista, porque la planta no muestra el tejado de otra planta. Por ahora el comando vale para muros, no para pilares ni vigas.
 
 ### Tejados
 
@@ -2539,7 +2928,8 @@ El tejado aparece en la planta con las líneas de las aguas (alero, cumbrera, li
 - **Aguas y hastiales** (botón): haga clic en los lados que son **hastial** (no desaguan) — los otros
   se vuelven aguas — y aplique con el botón derecho. Así se hace, por ejemplo, un tejado de dos aguas que
   sigue una planta en L, o uno de tres aguas.
-- **Lados con alero** (botón): marque de nuevo los lados con alero y aplique con el botón derecho.
+- **Lados con alero** (botón): marque de nuevo los lados con alero y aplique con el botón derecho. La marca queda guardada aun
+  con el alero en 0; el valor escrito en **Alero en los lados marcados** va **solo a los lados marcados** (sin ningún lado marcado, a todos).
 - **Alero**: la medida en los lados marcados.
 - **El agua corre**:
   - **Hacia fuera — cumbrera en el medio** (lo normal): el agua baja hacia los bordes.
@@ -2587,7 +2977,18 @@ Sin pretil, los muros interiores que quedan enteros debajo del tejado siempre su
 **Canalones**: esta opción viene activada. El canalón es una chapa en U con el **ancho** y el **alto**
 elegidos (estándar 25 × 15 cm) y queda justo debajo del borde bajo del tejado:
 - **junto a los pretiles**, en los lados adonde llega el agua;
-- **en el medio**, en el tejado mariposa.
+- **en el medio**, en el tejado mariposa;
+- **en la punta del agua sin alero** (alero 0, sin pretil), como en el tejado de dos aguas hacia fuera con las dos puntas sin alero
+  (un canalón en cada punta). El canalón queda **dentro del límite del tejado**, pegado a él (no encima del muro de fuera), y la
+  teja retrocede para entrar en él, como en el pretil: no hace falta empujar el borde del tejado hacia dentro.
+
+**Retroceso de la teja en el canalón** (en las Definiciones del tejado, junto al ancho y al alto del canalón): la distancia del
+límite del tejado (la cara de fuera del canalón) a la punta de la teja. El estándar es el ancho menos los 5 cm que la teja entra en
+el canalón: 20 cm en el canalón de 25. Va de 2 cm al ancho del canalón. El canalón pedido en un lado **con** alero (Con canalón)
+sigue colgado en la punta del alero. El **área del tejado** (en planta y la inclinada, la de tejas, en las cantidades) ya sale **sin la
+franja que ocupa el canalón**: el tejado de 4,30 × 10,90 m con canalón en las dos puntas y retroceso de 20 cm da (4,30 − 0,40) × 10,90 = 42,51 m² en planta. Las **perforaciones** que atraviesan
+el tejado (claraboya, chimenea) también salen del área: la de 1 × 1 m quita 1,00 m², la que queda en las dos aguas cuenta una vez, y la
+que pasa del borde quita solo la parte de dentro. El **nicho** (el rebaje que no atraviesa) no quita nada: la teja continúa.
 
 En los lados con alero no hay canalón, porque el agua cae libre. El panel muestra cuántos canalones hay
 y el largo total.
@@ -2721,9 +3122,13 @@ detalles.
 | en **puntos**, uno tras otro — cuantos quiera —, después el **botón derecho** (o Enter), y entonces donde va la línea | la cadena entre los puntos, **recta**, como en Archicad: esquinas, extremos, jambas o cualquier lugar; pueden estar a los dos lados del espesor, a alturas diferentes, y todos se proyectan en la dirección del muro. Sirve para acotar solo un tramo (el muro y el vano) o varios elementos en una sola línea (el muro y el cerco que continúa). Con un solo punto, el botón derecho cancela |
 | en una **línea libre** (dos clics fuera de los muros) que cruza muros | el espesor de cada muro cruzado y cada vano libre |
 
+**La cota vertical siempre se lee de abajo hacia arriba** (09/12/2026), con el texto del mismo lado de la línea, como en la planta: también la hecha de arriba hacia abajo y la casi vertical (los puntos marcados hasta 2° fuera de plomo, como en el corte con la cara de la losa y la del piso desencontradas). Antes, salía con el texto al revés y del otro lado de la línea.
+
 La cota del muro **se rehace sola**: puerta o ventana nueva, abertura movida, tabique nuevo o borrado —
 la cota cambia junto. Cuando las esquinas clicadas pertenecen a más de un muro (los dos lados de una
 esquina, por ejemplo), vale la dirección en la que el ratón queda **al lado** de los puntos.
+
+**Agregar o quitar un punto de la cota** (desde el 10/12/2026, como en Archicad): seleccione la cota y, con **Ctrl** presionado, haga clic **en un punto** (la esquina de un muro, el extremo, el marco): entra en la cadena y el tramo se vuelve dos (la cota intermedia). **Ctrl + clic en la línea auxiliar** de un punto de la cota quita ese punto (los dos tramos se vuelven uno). La línea de cota queda donde estaba. Vale para la cota horizontal, vertical e inclinada, en la planta y en los cortes y fachadas. La cota necesita al menos dos puntos. En Mac, Cmd + clic.
 
 **Esc** vuelve un paso (deshace el último clic).
 
@@ -2778,7 +3183,7 @@ cota asociativa de AutoCAD.
 
 ### Cota de radio y de diámetro
 
-![La cota de radio en el muro curvo: del centro al arco, con la flecha en el arco y el texto R 6,38.](manual/cota-raio.png)
+![La cota de radio en el muro curvo: del centro al arco, con la flecha en el arco y el texto del radio.](manual/cota-raio.jpg)
 
 Para el muro curvo, el círculo y el arco: **R 2,50** (del centro al arco) o **Ø 5,00** (de lado a lado), con la
 flecha en el arco.
@@ -2923,7 +3328,7 @@ Sólido a un patrón de líneas, las líneas pasan a negro (el gris claro desapa
 
 1. Tecla **Shift+T** (o botón **Texto**, en Documentación).
 2. En el panel derecho, elija la **altura** (en mm impresos — 2,5 es lo normal; títulos 5) y la
-   **alineación**.
+   **alineación**: a la izquierda, centro, a la derecha o **justificado** (los cuatro botones del Archicad).
 3. Haga clic en el dibujo donde empieza el texto. Se abre una caja: escriba.
    - **Enter** confirma.
    - **Shift+Enter** cambia de línea (texto de varias líneas).
@@ -2934,8 +3339,23 @@ Sólido a un patrón de líneas, las líneas pasan a negro (el gris claro desapa
 selecciónelo con un clic y cambie en el panel derecho: el texto, la **altura**, el **ángulo** (en grados;
 90 pone el texto de pie) y la alineación. Borrar todo el contenido de la caja borra el texto.
 
+**Texto de varias líneas alineado:** a la izquierda, todas las líneas empiezan en el mismo punto; a la
+derecha, todas terminan en el mismo punto — medido con la letra real, en la pantalla, en la lámina, en PDF y SVG
+(también el texto importado de otro programa).
+
+**Bloque de texto fijo o flexible** (como en Archicad), para un párrafo largo dentro de un recuadro:
+1. Seleccione el texto y, en el panel, escriba el **Ancho del bloque (mm)** (mm impresos, como la altura). Ej.: 180.
+2. El texto pasa a ser un **bloque fijo**: la línea que supera el ancho **se corta sola en la palabra**. Vacío,
+   el bloque es **flexible**: solo los saltos que usted escribió (Shift+Enter).
+3. En **Alineación**, elija **justificado**: cada línea se estira hasta el borde del bloque, menos la última del
+   párrafo — el texto queda un rectángulo, como en el rótulo de la municipalidad. Sin el ancho del bloque, las
+   líneas se estiran hasta la más larga.
+4. En el DXF, el justificado sale a la izquierda (con las mismas líneas).
+
 **Mover:** tire del grip azul (el punto donde empieza el texto), o use Mover, Copiar, Rotar y Espejar
-como en cualquier objeto. La altura es de papel: en la planta a 1:50 o a 1:100, el texto sale impreso
+como en cualquier objeto. **Rotar un grupo de textos** (también en la lámina): cada texto gira con el grupo,
+hacia el mismo lado, alrededor del punto que usted eligió; en la lámina, el ángulo escrito es el de la pantalla
+(positivo = antihorario), como en la planta. La altura es de papel: en la planta a 1:50 o a 1:100, el texto sale impreso
 del mismo tamaño. Los textos quedan en la capa **Textos** y en el piso en que se escribieron.
 
 ### Cota de nivel (como en Archicad)
@@ -2951,10 +3371,15 @@ losa, el muro o la cubierta cambian, o si cambia la altura de un piso, la cota c
    la losa de la planta baja, **±0,00**; en la planta de cubierta, en la losa a 3,15 m, **+3,15** — automáticamente.
 3. Selecciónela para cambiar la altura del texto y el diámetro; el panel muestra a qué está sujeta (tope de
    la losa, del muro, de la cubierta o el piso del nivel).
+   En la **malla**, la cota es la de la **superficie en ese punto** (en una rampa, cambia según el lugar); la losa y la cubierta encima de ella
+   ganan el clic.
 4. El **grip** la lleva a otro lugar — y pasa a ser la del elemento que esté ahí. En la paletita del grip,
    **Mover** (con **Ctrl**, copiar). **Supr** la borra.
 
-**En el corte y en la fachada** — el triángulo con la cota encima:
+Las cotas de nivel quedan en la capa **Cota Nível** (cota de nivel): apáguela para quitarlas todas de una vez. Un proyecto anterior gana esa capa
+al abrirse, y sus cotas de nivel (plantas, cortes y fachadas) que estaban en la capa de las cotas pasan a ella.
+
+**En el corte y en la fachada** — el triángulo con la cota encima (en la **malla**, va a su **tope** en esa vertical de la vista):
 1. Abra el corte (o la fachada) y elija **Nivel** (⇧Q); en el panel, la **Altura del texto** y el **Tamaño del
    triángulo** (mm en el papel).
 2. Haga clic **en la losa**, **en la cubierta** o **en el muro** cortado: el triángulo va a su **tope** y queda
@@ -2988,6 +3413,21 @@ ventana, el nombre del bloque o del acabado.
 dibujo generado: el muro cortado, la losa, la cubierta, la puerta y la ventana, el pilar, la viga — y la
 **franja del acabado** (haga clic en el azulejo del baño y el rótulo muestra *Revest. Cerámica*). El
 rótulo del corte queda en la documentación de ese corte y va al plano junto con él.
+
+**El canalón y el remate** (08/12/2026): en el corte y en la fachada, el Rótulo con clic en el **canalón** muestra el nombre del
+canalón, y no el de la teja; con clic en el **remate** (la chapa del tope del muro con *Remate en el tope*), muestra el nombre del
+remate, y no el del muro. En la planta, el Rótulo con clic en el canalón del tejado también. El nombre viene de las Definiciones:
+**Nombre del canalón** (en el tejado, junto al ancho del canalón) y **Nombre del remate** (en el muro, debajo de *Remate en el tope*),
+para canalones y remates de materiales diferentes. En blanco: *Canalón metálico* y *Remate metálico galvanizado*. El mismo nombre sale
+en las **cantidades**, una línea por nombre.
+
+**El texto en varias líneas** (09/12/2026, como en Archicad):
+
+1. Con la Flecha, haga **doble clic en el texto de la etiqueta**: el cuadro de texto se abre ahí, con su texto.
+2. **Shift + Enter** corta la línea donde está el cursor; **Enter** guarda; **Esc** desiste.
+3. O, con la etiqueta seleccionada, escriba en el campo **Texto de la etiqueta** del panel (Shift + Enter corta la línea).
+
+Si solo corta las líneas del texto automático, la etiqueta **sigue el ID** (cambió el ID, cambia la etiqueta, con los cortes en las mismas palabras). Escribiendo otro texto, se queda con su texto. Borre todo para volver al automático. Ctrl+Z deshace.
 
 **El estilo** (Info Box de la herramienta, para los próximos; panel del rótulo seleccionado, para él):
 **altura del texto** y **tamaño de la flecha** en mm de papel (salen del mismo tamaño en cualquier
@@ -3041,6 +3481,24 @@ normales las tres detecciones dan el mismo resultado, así que nada cambia en lo
 área sale un poco menor que la del nombre. En una planta llena, 2 mm hace que el sello quepa en el
 pasillo; en un plano de implantación, 5 mm hace que el nombre se lea de lejos. Para las **próximas**
 zonas, los mismos campos están en el panel de la herramienta Zona.
+
+**El nombre en más de una línea** (como el sello de zona de Archicad):
+
+1. Seleccione la zona (clic en el sello) y abra **Definiciones…**.
+2. En **Nombre del ambiente**, pulse **Enter** donde debe cortar la línea: "Área" ↵ "de Servicio". El
+   sello sigue centrado en el mismo punto.
+3. O elija **Cortar el nombre: Automático (por el ancho del ambiente)**: el nombre más ancho que el
+   ambiente se corta solo en las palabras (una palabra nunca se parte). Las zonas nuevas ya nacen así; las
+   anteriores quedan como estaban hasta que usted elija. Con el sello llevado fuera del ambiente, no corta.
+4. En la **Infobox** el campo del nombre es ancho y el corte aparece como **↵**; para poner un corte
+   escribiendo allí, use **Shift+Enter** (el Enter solo confirma).
+
+En el cuadro de áreas, las cantidades, el nombre en los cortes y el IFC, el nombre va en una sola línea.
+
+**La altura del área y mostrar el área:** en las Definiciones de la zona, **Altura del nombre (mm)** y
+**Altura del área (mm)** son separadas; con la del área vacía, sale 5/6 de la del nombre, como siempre.
+Desmarcar **Mostrar el área** saca el área del sello (el nombre queda centrado); el área sigue en el
+cuadro de áreas y en las cantidades.
 
 **El área acompaña a los muros:** mueva, estire o borre un muro y el área se rehace. Si la habitación
 deja de estar cerrada, o si se borra el contorno 2D, la zona queda **huérfana** — el sello queda rojo y el
@@ -3121,6 +3579,8 @@ Las vistas generadas del modelo: documentar el corte y la fachada y navegar en 3
 
 ![El corte generado del modelo — cambió la planta, el corte se rehace solo.](manual/corte.jpg)
 
+![El corte transversal, con el tejado, los canalones y los nombres de los ambientes.](manual/corte-transversal.jpg)
+
 Después de los dos clics de la línea, el corte pregunta hacia dónde mira:
 
 - línea **horizontal**: **↑** hacia arriba o **↓** hacia abajo
@@ -3145,6 +3605,12 @@ de la línea y, detrás de ella, hasta la **profundidad de visión**. Un muro qu
 sin cruzar la línea, no aparece. Para incluir algo, estire la línea por el grip del extremo hasta que
 pase por él; para ver más lejos detrás del corte, aumente la profundidad en el panel.
 
+**Alinear la cabeza de un corte con la de otro** (01/12/2026): seleccione el corte, haga clic en el punto caliente del
+extremo (la cabeza, donde está el marcador) y lleve el ratón cerca de la vertical (u horizontal) de la cabeza del otro
+corte: la **guía de alineación** aparece discontinua y el punto se pega a ella; haga clic. Los extremos de los otros
+cortes y alzados también atraen en el osnap. Solo vale trabajando en un corte o un alzado (sus puntos calientes, o las
+herramientas Corte y Alzado): en los otros comandos, las líneas de corte, que cruzan el proyecto, no estorban.
+
 **El marcador del corte (como en las Opciones de Sección de Archicad)**: seleccione la línea de corte y
 elija en el panel, en **Marcador**:
 - **Símbolo**: *Flecha simple* (el de antes), *Círculo con la letra y triángulo* (el de Archicad: el
@@ -3163,9 +3629,9 @@ los ambientes cortados** lo activa y desactiva, solo en ese corte.
 **Zona que no es ambiente — el Área Permeable:** es zona (para el cuadro de áreas), pero su nombre **no
 aparece en los cortes**. Cada zona tiene, en su panel, **Mostrar el nombre en los cortes**: desactívelo en las
 que no son ambientes (jardín, proyección, acera). La zona llamada **Área Permeável** ya viene desactivada;
-actívela si quiere. *Por qué un ambiente a veces no muestra su nombre en el corte:* cuando el tramo cortado es
-más estrecho que el texto (una franja de 90 cm cortada de través, por ejemplo), el nombre no cabe y no se
-escribe.
+actívela si quiere. **El nombre nunca desaparece** (desde el 09/12/2026): cuando el tramo cortado es más estrecho que el texto (a 1:100 el texto se duplica
+en el modelo), el nombre **se corta en las palabras** (*Área de / Servicio*) y, si la palabra más larga aún no cabe, **se achica hasta
+el 60%**. Las líneas suben desde el piso. Antes, el nombre que no cabía no se escribía.
 
 **Hueco en el muro por el corte o por la fachada**:
 1. Abra el corte (o la fachada) en que el muro aparece **de frente**.
@@ -3273,6 +3739,19 @@ las fachadas; el dibujo no cambia en nada más.
 El nombre que aparece es el de la columna **Nombre** de la misma ventana, en mayúsculas — renómbrelo
 allí (por ejemplo "PLANTA BAJA", "CUBIERTA") y el corte acompaña.
 
+**El desvío del nombre** (08/12/2026, como el codo de Revit y el escalonamiento de la cabeza de la Retícula): cuando dos pisos
+quedan muy cerca (la Fundación a 30 cm de la Planta baja), los nombres se superponen. Para apartarlos:
+
+**Llevar los nombres hacia el lado** (desde el 10/12/2026): el mismo punto caliente, arrastrado a la **derecha** o a la izquierda, lleva los nombres de **todos** los niveles de esa vista juntos (alineados), y la línea discontinua va hasta ellos; arrastrado hacia arriba o abajo, sigue siendo el desvío de ese nombre. Ctrl+Z deshace. **Toda línea de nivel activada aparece**, también arriba o abajo del dibujo (antes, sin la Retícula, el nivel por encima del tejado quedaba fuera).
+
+1. Abra el corte o la fachada con la **Flecha**.
+2. Lleve el ratón cerca de la línea de nivel: aparece el **punto caliente** azul en su extremo, del lado del nombre.
+3. **Arrastre** el punto hacia arriba o hacia abajo (o haga clic, lleve el ratón y haga clic otra vez). El nombre va con él y la
+   línea hace el desvío: un tramo a 45° y el recto hasta el nombre. **Esc** cancela.
+4. Para deshacer, traiga el punto cerca de la línea (el desvío desaparece) o use **Ctrl+Z**.
+
+El desvío es de cada corte y de cada fachada y sale igual en la lámina, en el PDF, en el SVG y en el DXF.
+
 ### Seleccionar en el corte y en la fachada
 
 En el corte y en la fachada, el dibujo generado **también se puede clicar**. Pulse **Esc** y haga clic
@@ -3292,7 +3771,7 @@ en un muro seccionado, una losa, una cubierta, un pilar, una viga o una **puerta
 
 ### Detalles (la región ampliada que acompaña el proyecto)
 
-![La pestaña del detalle D-01 en 1:10: el fondo es el dibujo del proyecto dentro de la región (punteada), y el panel con la escala y el origen.](manual/detalhe.png)
+![La pestaña del detalle D-01 en 1:20: el fondo es el dibujo del proyecto dentro de la región (punteada), y el panel con la escala y el origen.](manual/detalhe.jpg)
 
 El **detalle** es un pedazo de una **planta**, **corte** o **fachada** ampliado a una escala propia (1:10,
 1:5...) para acotar y documentar — como la herramienta Detalle de Archicad.
@@ -3414,7 +3893,15 @@ enciende en azul. Mientras el plano está en edición (antes de Finalizar), el p
 
 ### Vista 3D (orbitar, perspectivas y la imagen para el fotorrealismo)
 
-![La vista 3D realista, con sombra del sol, terreno y las texturas de los acabados.](manual/vista-3d.jpg)
+![La vista 3D realista, con el cielo y las texturas de los acabados.](manual/vista-3d.jpg)
+
+![La perspectiva guardada de la sala y la cocina, con el mobiliario.](manual/3d-sala.jpg)
+
+![El patio, con las aberturas y el césped.](manual/3d-patio.jpg)
+
+![El garaje, con la puerta plegable de vidrio abierta a la sala.](manual/3d-garagem.jpg)
+
+![La combinación de capas ESTRUTURA: los muros en Alambre, con los pilares, las vigas y las losas a la vista.](manual/3d-estrutura.jpg)
 
 La pestaña **3D**, justo después de la *Planta*, muestra el proyecto entero en tres dimensiones — los
 mismos muros, losas, cubiertas, pilares, vigas, puertas y ventanas del corte, con los **acabados** en las
@@ -3493,6 +3980,32 @@ escribe allí. También se puede posicionar la cámara **en la planta**, como en
 **Perspectiva** (⇧K, en *Documentación*), un clic donde está el observador y otro hacia donde mira — la
 cámara nace a 1,60 m del piso, con las verticales rectas, y la vista 3D se abre en ella. Las cámaras
 aparecen en la planta en morado (solo en pantalla, no salen en el plano).
+
+**La perspectiva en el Mapa de Vistas** (como las plantas y los cortes, con las Definiciones de Vista):
+1. En la lista de perspectivas, haga clic en el **ojo azul** de su línea. (Para las nuevas: marque **también
+   en el Mapa de Vistas** debajo de **＋ Guardar esta perspectiva**; la casilla queda recordada en este
+   ordenador. En el Navegador, el botón derecho en la perspectiva ▸ **Guardar Vista Actual…** hace lo mismo.)
+2. Se abre la ventana **Guardar Vista**: el **Nombre** viene Por Mapa de Proyecto (el de la perspectiva), la
+   **Combinación de Capas**, la **Sobrescritura Gráfica** y, en **Solo 3D**, el **Estilo 3D** (Realista,
+   Estándar, Maqueta blanca, Alambre; como en Archicad, el estilo se guarda con la vista).
+3. **Crear**: la vista entra en el **Mapa de Vistas**, con el icono azul de la cámara. El **doble clic** en
+   ella abre el 3D con su cámara, capas, sobrescritura, Cortes 3D y estilo.
+
+La vista queda **vinculada** a la perspectiva: renombrada la perspectiva, el nombre de la vista la sigue; el
+**Grabar** de la perspectiva lleva la nueva cámara también a la vista. Borrada la perspectiva, la vista sigue,
+con la cámara y el último nombre.
+
+**La vista 3D en la lámina** (la vista guardada en el Mapa de Vistas):
+1. Abra la lámina (Libro de Layouts) y, en el **Mapa de Vistas**, **arrastre** la vista 3D a la hoja — o
+   selecciónela y haga clic en **Poner en la lámina**, o elija *Vista 3D — nombre* en el selector **Vista** del
+   panel e **Insertar en la hoja**.
+2. Entra con **180 × 101,3 mm** (16:9), con la imagen de su cámara, en sus **capas**, **Cortes 3D** y **Estilo
+   3D**, y el título con el nombre (sin escala: la perspectiva no tiene escala).
+3. Seleccionada, los **cuadraditos azules** del marco cambian el tamaño (la imagen se rehace en la nueva
+   proporción); o escriba el **Ancho** y la **Altura del marco** en el panel. La combinación de capas se cambia
+   en la lista de la hoja.
+4. Si cambia el proyecto, la cámara (el **Grabar** de la perspectiva) o el estilo, la imagen se rehace sola.
+   Sale en el **PDF** y en el **SVG** (como imagen, a 300 dpi); en el **DXF/DWG** solo el marco.
 
 **La imagen.** Elija la **resolución** (Full HD, 2K, 4K, A4 a 300 dpi, o el tamaño de la pantalla) y
 **Guardar imagen (PNG)**: sale el encuadre de la pantalla, en alta resolución, listo para llevar a una
@@ -3597,6 +4110,20 @@ con él; la IA encuentra el elemento entero bajo el trazo y cambia solo eso.
    Fill rehace exactamente esa área.
 8. El resultado entra en la galería como una **versión nueva**, en el mismo grupo, y **Comparar** se abre con el antes y el después. Se puede
    retocar de nuevo la versión nueva cuantas veces quiera. Cada paso se cobra en fal.ai: reconocer cada color cuesta poco; la edición, como una imagen.
+
+**Cambiar el acabado por un material de referencia** (desde 04/12/2026: poner el ladrillo de una foto en lugar del jardín vertical, la piedra
+en el muro, la madera en el portón):
+1. Con la imagen en el escenario, haga clic en **Retocar**, elija un **color** y marque la superficie (el trazo con el Pincel, o el área exacta
+   con el **Polígono**: en una pared en perspectiva, cuatro clics en las esquinas).
+2. En la línea del color, haga clic en **Material…** y elija la **foto del material** (PNG, JPG o WEBP: la foto de una pared de ladrillo, de
+   una piedra, de un deck). O arrastre la imagen a la línea. La miniatura y el nombre aparecen en la línea; la **✕** quita el material.
+3. El texto del color pasa a ser **opcional**: escriba solo un detalle, si quiere ("colocado en horizontal", "juntas finas").
+4. **Aplicar el retoque**. La foto del material va junto con la imagen marcada al modelo de edición (Nano Banana Pro), que aplica **solo el
+   material** (las piezas, el color, la textura y las juntas) en la superficie marcada, siguiendo la perspectiva y la luz de la escena; los
+   objetos de la foto del material (muebles, la TV, las lámparas) no vienen. Fuera del área marcada, nada cambia.
+   - Se puede usar un material distinto en cada color (hasta seis) y mezclarlos con colores que solo tienen texto, en el mismo retoque.
+   - En la galería, la versión nueva dice el material usado ("Verde: material ladrillo").
+   - La foto del material se reduce a 1024 px antes de salir del ordenador; no se guarda en la galería ni en el proyecto.
 
 **Una imagen de la computadora** (la captura de otro programa, una foto de la maqueta): en **Origen**, elija **Imagen de la computadora**,
 haga clic en el área punteada y elija la imagen (PNG, JPG o WEBP), o arrastre el archivo sobre ella o sobre el escenario. En **Qué es la
@@ -3766,6 +4293,8 @@ Como en Archicad, tome todas las propiedades de un elemento del proyecto y úsel
 
 Después de captar, todavía puede cambiar cualquier valor en la Infobox. En 3D, el programa vuelve a la planta, donde se dibuja el elemento.
 
+**Puerta, ventana y portón:** captar una abertura elige su tipo en la herramienta Abertura, y las siguientes de ese tipo salen con las medidas y los ajustes de la captada. Si después elige **otro tipo** en la lista de la herramienta, la nueva sale del tipo elegido, con sus medidas (desde 02/12/2026; antes, la abertura captada se insertaba en lugar de cualquier tipo elegido).
+
 **Para aplicar en elementos ya dibujados:**
 
 1. Capte el modelo con **Alt** + clic.
@@ -3782,12 +4311,20 @@ La Retícula es la línea de eje con un marcador, la "bola", en cada extremo. Si
 **Crear:**
 
 1. **Documentación ▸ Retícula** (tecla [[⇧E]]).
-2. En **Designación automática**, elija 1, 2, 3 o A, B, C (o a, b, c; o I, II, III). Si quiere, ponga **Prefijo** y **Sufijo**, o escriba un **Nombre personalizado** solo para la próxima.
-3. Haga clic en los **dos extremos** de la línea. El nombre sale en la secuencia.
+2. En **Designación automática**, el estándar es **Por la dirección**: las líneas **horizontales** reciben **números** (1, 2, 3...) y las
+   **verticales**, **letras** (la primera vertical es la **A**, después B, C, D...), cada secuencia por su cuenta. La inclinada sigue la
+   dirección que más pesa. También se puede elegir una sola secuencia para todas: 1, 2, 3 o A, B, C (o a, b, c; o I, II, III). Si quiere,
+   ponga **Prefijo** y **Sufijo**, o escriba un **Nombre personalizado** solo para la próxima.
+3. Haga clic en los **dos extremos** de la línea. El nombre sale en la secuencia (la vista previa ya muestra el nombre por la dirección del ratón).
+
+La retícula nueva nace siempre en la capa **Retícula** (Capas ▸ *Capa de los elementos nuevos*). El proyecto anterior gana esta capa al
+abrirse, y las retículas que habían quedado en la capa General pasan a ella una vez; las que estaban en una capa elegida se quedan donde están.
 
 **Editar con los puntos calientes** (seleccione la retícula con un clic):
 
-- **En el borde del marcador**: alarga o acorta la línea, sin salir de su dirección.
+- **En el borde del marcador**: alarga o acorta la línea, sin salir de su dirección. **Las cabezas se alinean**, como en las líneas de corte:
+  llevando el extremo cerca de la altura (o del plomo) de la cabeza de otra retícula, aparece la línea guía y el punto se pega a ella. Vale
+  también al dibujar la retícula nueva, e incluso antes de haber muros en el proyecto.
 - **En el codo**, el cuadrado en la línea, cerca del marcador: **escalona**. El marcador sale hacia el lado junto con un tramo de la línea, y un tramo inclinado los une. Es lo que acomoda las bolas cuando dos quedan muy cerca. De vuelta cerca de la línea, el escalonamiento desaparece.
 - **En el medio**: lleva la línea entera.
 
@@ -3891,25 +4428,45 @@ Los puntos entran como una **cumbre**, una línea que siempre aparece. Los punto
 
 **Crear un agujero:** con la malla seleccionada y la herramienta Malla, dibuje un polígono cerrado, entero dentro de ella. En la ventana, marque **Crear Agujero**.
 
+**Perforar con un contorno 2D** (desde 04/12/2026, como en la losa y la cubierta): dibuje el hueco con las herramientas 2D (círculo, rectángulo, elipse o polilínea cerrada), entero dentro de la malla; seleccione la malla y, en el panel de la derecha, haga clic en **Perforar con un contorno 2D…**; lleve el cursor dentro del dibujo y haga clic (o pulse Espacio). El borde del hueco queda en la superficie. La lista de huecos aparece en el mismo panel: la **✕** quita uno (**Quitar el último** quita el último). El dibujo 2D se puede borrar después: el hueco queda.
+
 Mover, Copiar, Rotar, Reflejar, Stretch, Capas, el cuentagotas y las Operaciones de Elementos Sólidos valen para la malla. Aparece en 3D, en secciones, alzados, en la lámina, en PDF, DXF y SVG. En planta, sale el contorno y las curvas.
 
 ### Sobreposición de Superficies (como en Archicad)
 
 Da un material a cada cara del elemento, sin cambiar el elemento: muro (las dos caras y los extremos), losa y tejado (superior, base y bordes), pilar y viga (lados, superior e inferior). Vale para el 3D.
 
-**Por la Infobox:** seleccione el elemento y haga clic en **Superficie ▾**. En cada fila, elija un material, un **Acabado del proyecto**, una textura o un color (el cuadradito al lado). **Como el elemento** quita la sobreposición. **Vinculadas** hace que todas las caras usen el mismo material. Lo mismo está en la ventana **Definiciones**.
+**Por la Infobox:** seleccione el elemento y haga clic en **Superficie ▾**. En cada fila, elija un **Acabado**, una **Trama de imagen** o un color (el cuadradito al lado). Las listas traen los de **Opciones ▸ Acabados y Tramas de imagen…** (allí se crean, cambian y borran); los materiales listos (césped, asfalto, hormigón…) son los acabados **del programa**, al final del grupo. **Como el elemento** quita la sobreposición. **Vinculadas** hace que todas las caras usen el mismo material. Lo mismo está en la ventana **Definiciones**.
 
 **Pintor de Superficie (el balde):** en la vista 3D, sin nada seleccionado, elija el **Material** en el panel (o **Color elegido** y el color al lado) y haga clic en **Pintar una cara**. El siguiente clic en 3D pinta solo esa cara y sale, como en Archicad. **Esc** cancela. Vale para muros, losas, cubiertas, pilares, vigas y también para los **Objetos** (el modelo importado y el mobiliario): en el objeto, el clic pinta la cara y **Shift + clic** pinta todas las caras de ese material; solo cambia ese objeto colocado. **Como el elemento** quita la pintura.
 
-**Diferencia con Archicad:** la opción de sustituir el extremo usando los muros adyacentes aún no existe.
-
 **Sustituir el extremo usando los muros adyacentes** (solo en el muro): la cara del extremo del muro toma el material de la cara del vecino que está en el mismo plano.
+
+**El extremo solo** (desde 02/12/2026, como el "Sobrescribir usando Muros Adyacentes" de Archicad): con el Extremo en **Como el elemento**, la punta del muro que toca el plano de la cara de otro muro toma el material de esa cara (su Sobreposición o sus acabados, en las mismas alturas): en la esquina de dos muros de ladrillo, el ladrillo rodea la esquina, sin la franja gris. Con un material propio en el Extremo, vale el suyo, a menos que **Sustituir el extremo usando los muros adyacentes** esté marcado.
+
+**En las fachadas y los cortes** (desde 02/12/2026): las caras del muro con Sobreposición de Superficies aparecen en las vistas con el material elegido (la trama de imagen, el color), sobre los acabados de esa cara. Cómo aparecen (con las imágenes, solo el color o nada) se elige en cada corte y alzado: vea **Elementos no Cortados**, abajo. En la losa, el pilar, la viga y la cubierta la sobreposición aún vale solo en 3D.
+
+**Todas las listas de acabado traen las tramas de imagen** (desde 02/12/2026): el borde de la losa, las franjas de acabado de la cara, la escalera, la rampa, la zona y la leyenda listan los **Acabados**, los acabados **del programa** y las **Tramas de imagen** (las suyas, como "Madeira - ANISIO", y las del programa). Elegir una trama de imagen crea (o reutiliza) el acabado "Textura – nombre" con ella, que aparece en 3D y en las vistas.
+
+### Elementos no Cortados: vista técnica o de presentación (como en Archicad)
+
+En el corte y el alzado, las caras vistas (las que la línea no corta) con acabado o Sobreposición de Superficies pueden aparecer de tres maneras, como en **Definiciones de Corte ▸ Apariencia del Modelo** de Archicad:
+
+1. Seleccione la línea del corte o el marcador del alzado en la planta (o haga clic en la pestaña de la vista) y abra las **Definiciones** (Ctrl+T).
+2. En **Apariencia del Modelo**, elija **Elementos no Cortados**:
+   - **Superficie – Trama de la Textura** (el predeterminado): las tramas de imagen (ladrillo, madera) y los colores. Es la vista de **presentación**.
+   - **Superficie – Color**: cada acabado en su color (la media de la imagen), sin las imágenes.
+   - **Nada**: el dibujo **técnico**, solo las líneas.
+3. **Superficie – Primer Plano de la Trama en Vista** (marcada): los trazos de las tramas vectoriales (cerámica, porcelanato) por encima, en cualquiera de los tres. Desmárquela para quitarlos.
+4. **OK**. La vista, la lámina, el PDF y el SVG cambian juntos; cada corte y cada alzado guarda la suya (un corte técnico y una fachada de presentación en el mismo proyecto).
+
+**Diferencia con Archicad:** los modos con sombreado y la Pluma Uniforme aún no existen.
 
 ### SKETCH — modelado libre del mobiliario
 
 **En qué planta:** con más de una planta en el proyecto, al hacer clic en **SKETCH** el programa pregunta cuál es la referencia. La ventana lista las plantas, con los muros y las piezas de mobiliario de cada una. La planta elegida queda en el suelo, y lo que dibuje se guarda en ella: aparece en su planta, en 3D, en las secciones y en la lámina. Solo el mobiliario de esa planta aparece y se puede editar en SKETCH; para cambiar, use **Planta de referencia** en el panel, sin salir. Si cambia la cota de una planta, su mobiliario la acompaña.
 
-![La pestaña SKETCH: la caja dibujada dentro de la casa (los muros translúcidos, como referencia), la barra de herramientas y el cursor pegado al extremo (verde).](manual/sketch.png)
+![La pestaña SKETCH: la casa translúcida como referencia y la barra de herramientas para modelar dentro de ella.](manual/sketch.jpg)
 
 La pestaña **SKETCH** (al lado de **3D**) es la mesa de **modelado libre**, al modo de SketchUp: para la
 mesada de la pileta, el armario, la isla de la cocina. Usted dibuja líneas en el espacio; el **lazo cerrado se
@@ -4255,12 +4812,24 @@ de piezas (baldosa, junta), el **Tamaño de la pieza (cm)**: 45 = 45 x 45 cm en 
      aparece; tire hacia afuera y vuelve;
    - el grip del **centro** mueve;
    - **Mover**, **Copiar**, **Rotar** y **Simetría** valen para ella como para cualquier elemento.
-5. En el panel: **Ancho** y **Alto** (con *Mantener la proporción*), **Ángulo**, **Opacidad** (%), el **Recorte**
+5. En el panel (en la Infobox y en **⚙ Definiciones…**, también con la imagen seleccionada en una **lámina**, donde
+   entra derecha): **Ancho** y **Alto** (con *Mantener la proporción*), **Ángulo**, **Opacidad** (%), el **Recorte**
    en % de cada lado, **Espejada**, **Sin recorte** y **Cambiar la imagen…**.
-6. La imagen queda **guardada dentro del proyecto**: el archivo abre en otra computadora sin la carpeta
+6. **Ctrl+C** y **Ctrl+V**: seleccione la imagen donde esté (planta, corte, fachada o lámina), **Ctrl+C**, abra la
+   otra vista o lámina y **Ctrl+V**: la copia entra seleccionada, lista para **Mover**.
+7. La imagen queda **guardada dentro del proyecto**: el archivo abre en otra computadora sin la carpeta
    original. Las muy grandes se reducen (lado mayor 2400 px) para que el archivo no crezca.
-7. Sale en la **lámina**, el **PDF** y el **SVG**. Consejo: el osnap toma las **esquinas** de la imagen — útil
+8. Sale en la **lámina**, el **PDF** y el **SVG**. Consejo: el osnap toma las **esquinas** de la imagen — útil
    para alinear un plano escaneado con el dibujo.
+
+**OK y Cancelar** (30/11/2026): abajo de la ventana. **OK** guarda lo hecho en ella (acabados y tramas nuevos, cambiados o
+borrados) y cierra; **Cancelar** cierra sin guardar nada de lo hecho desde que se abrió. La ✕ del título cierra guardando.
+
+**Dónde aparecen los acabados y las tramas:** en los **Ajustes** de muro, losa y cubierta, las listas de la **Sobreposición de
+Superficies** y de la sección **Acabados** tienen solo dos grupos, con los nombres de esta ventana: **Acabados** y **Tramas de imagen**.
+Lo que usted crea aquí aparece allí. Los materiales listos de antes (césped, asfalto, hormigón, teja…) están al final del grupo Acabados,
+como acabados **del programa**: al elegir uno, entra en la biblioteca del proyecto y pasa a ser editable aquí (el nombre, el color en 3D,
+la textura de imagen), o borrable. Lo que ya usaba un material antiguo sigue igual.
 
 **Una sola ventana: Acabados y tramas de imagen** (26/11/2026) — la ventana de **Acabados** tiene dos pestañas, **Acabados** y
 **Tramas de imagen**; En el menú **Opciones** es una sola entrada, **Acabados y Tramas de imagen…** (entre Anulación Gráfica… y Compuestos…); el botón **Tramas de imagen…** de la pestaña Acabados (y el del panel Proyecto) abre directo la segunda. Tiene el
@@ -4320,7 +4889,7 @@ al de fábrica), y su imagen, tamaño y rotación siguen de fábrica: para cambi
 
 ### Cantidades (mampostería, revoque, acabados, hormigón, aberturas, áreas)
 
-![La ventana de cantidades: las tablas medidas del dibujo, con CSV y tabla en el plano.](manual/quantitativos.jpg)
+![El panel de las cantidades: los números grandes, las barras y los ítems por etapa de obra.](manual/quantitativos.jpg)
 
 En el panel **Proyecto**, **Cantidades…** abre la ventana con las tablas medidas del propio dibujo —
 solo geometría (m, m², m³), sin precio ni consumo de material:
@@ -4377,13 +4946,40 @@ elección queda grabada en el proyecto y vale para la ventana, para el CSV y par
 
 **Sumar:** el proyecto entero o un solo piso.
 
-**Exportar CSV** descarga la planilla: abre directo en **Excel** en portugués (columnas separadas por
+**CSV** descarga la planilla simple: abre directo en **Excel** en portugués (columnas separadas por
 punto y coma, decimal con coma, tildes correctas).
 
-**Exportar XLSX** descarga una planilla de **Excel** de verdad (.xlsx): **una hoja por tabla** (Mampostería, Revoque,
-Acabados...), el título y el encabezado en negrita, el total al final — y los números entran como **número** (con los
-decimales correctos), así la planilla **suma**, hace gráficos y fórmulas sin ajustes. Abre en Excel, LibreOffice y
-Google Sheets.
+#### El panel de las cantidades
+
+**Documentación ▸ Cantidades…** abre en el **Panel**, que se rehace solo con cada cambio del proyecto:
+
+1. Arriba, **Sumar**: el proyecto entero o un piso.
+2. Los **números grandes**: área de los ambientes, hormigón, acero, mampostería, revoque de los muros, cubierta y aberturas.
+3. Las **barras**: el hormigón y el acero por elemento, el acero por diámetro y el hormigón por piso. Con el mouse encima, el valor y el porcentaje.
+4. **Ítems por etapa de obra**: elija la etapa (Cimentación, Estructura, Mampostería, Cubierta, Aberturas, Revestimientos, Pisos,
+   Complementos) y vea los servicios, con el código, la cantidad y la unidad.
+5. **Haga clic en una línea**: sus elementos quedan **seleccionados en la planta**, encuadrados, y la ventana se recoge a la barra del título.
+   **Mostrar el panel** la trae de vuelta. Los de otro piso y los de una capa oculta o bloqueada solo se cuentan en el aviso.
+6. La pestaña **Tablas** tiene las tablas de siempre, también separadas por etapa.
+7. El **—** recoge la ventana; el **⛶** (o doble clic en la barra del título) la abre en pantalla completa.
+
+#### La planilla de Excel, la planilla de presupuesto y el informe en PDF
+
+1. (Opcional) **Logotipo…** elige la imagen de su empresa, que sale en la portada de la planilla y del informe. Queda guardada en este
+   navegador; la **✕** al lado la quita.
+2. **Planilla Excel** descarga la planilla con formato: la **portada** (el proyecto, los campos completados de *Información del Proyecto*, el
+   resumen general y los enlaces de las hojas), el **resumen** por etapa, los **gráficos** y **una hoja por tabla**, numerada por la etapa, con el
+   encabezado fijo, el filtro y el total en fórmula, que acompaña el filtro. Sale lista para imprimir en A4. El contenido está en portugués.
+3. **Planilla de presupuesto** descarga **otra** planilla, con las columnas de las que usan el **SINAPI** (las tablas públicas de costos de
+   Brasil): ítem, código, banco, descripción, unidad, cantidad, valor unitario, valor unitario con BDI, total y peso. Las cantidades vienen del
+   dibujo. Complete las **celdas amarillas** (el **BDI** arriba y el **código**, el **banco** y el **valor unitario** de cada ítem): el total de cada
+   etapa, el total general y el peso se calculan solos. El programa no trae códigos ni precios del SINAPI: cambian cada mes y por
+   estado. El ladrillo no aparece porque ya es parte de la composición de la mampostería.
+4. **Informe PDF** descarga el mismo panel en hojas A4: la portada con los números y las barras, el resumen por etapa y las tablas.
+5. **CSV** sigue como antes.
+
+Los tres valen para lo que está en **Sumar**. Los totales de Excel suman las líneas ya redondeadas: pueden diferir de la ventana en una unidad
+en el último decimal.
 
 **En el plano:** abra el plano y, en el **Mapa de vistas**, elija **Cantidades — Acabados** (u otra) e
 **Insertar en la hoja**. La tabla entra como una vista: arrástrela para posicionarla, **Supr** la quita.
@@ -4415,6 +5011,7 @@ barra del título para quitarla de delante del dibujo, y ciérrela en la **✕**
 | Zonas | Zonas |
 | Losas | Losas |
 | Tejados | Tejados |
+| Bloques sobre pilotes y brocas | Cimentación |
 
 **Las puertas y ventanas quedan en la capa del muro** donde están. Para cambiar la capa de un elemento
 que ya existe, selecciónelo y cambie el campo **Capa** arriba del panel derecho (vale para todos los
@@ -4423,7 +5020,9 @@ al final de la ventana.
 
 En la lista de capas:
 
-- **Visible** desmarcado — la capa **desaparece** de la planta, los cortes y las fachadas, no se
+- **Visible** desmarcado — la capa **desaparece** de la planta, los cortes, las fachadas y el **3D** (también de la referencia del
+  SKETCH), como en Archicad; el elemento que corta a otro en una Operación de Elementos Sólidos sigue cortando aunque su capa esté
+  oculta. No se
   selecciona y no atrae el osnap. El botón de arriba queda **Capas •** para recordar que hay algo
   oculto. Si dibuja algo que nace en una capa oculta, un aviso explica por qué no apareció.
 - **Bloq.** marcado — la capa **aparece** y atrae el osnap, pero sus elementos **no se pueden
@@ -4484,6 +5083,8 @@ Todo proyecto ya viene con cuatro combinaciones listas:
 |---|---|
 | **Projeto Legal** | los muros cortados en negro sólido, en la planta y en el corte |
 | **Estrutura em destaque** | pilares y vigas en rojo (trama y líneas) |
+| **Fundação (pilares, baldrames, blocos e brocas)** | para la planta de la Cimentación: los pilares cortados con la trama de líneas a 45° en rojo, las vigas de cimentación en negro, los bloques y pilotes en gris (desde el 09/12/2026; los criterios Pilares, Vigas y Bloques y pilotes también sirven en sus reglas) |
+| **Planta de forro** (planta de techo) | el mobiliario oculto, las molduras del techo en línea llena azul, las vigas en línea llena y los muros cortados en gris oscuro (desde 12/12/2026) |
 | **Apresentação (sem cotas e sem 2D)** | oculta las cotas y el dibujo 2D |
 | **Apresentação colorida** | el **estilo Presentación**: el piso de cada zona, la sombra de las paredes y el mobiliario en color, con las paredes en negro y sin cotas (vea abajo) |
 
@@ -4493,7 +5094,9 @@ vectorial: nítida en cualquier escala, directo a la lámina, el PDF y el SVG. Y
   y circulación; cerámica 30 × 30 en baño, toilette y lavadero; cerámica 45 × 45 en la cocina; deck en balcón y quincho; hormigón en el
   garaje; piedra en vereda y patio; césped en el jardín y el área permeable; agua en la piscina. La pieza y la tabla tienen el tamaño real
   (la tabla, 12 cm). Para elegir otro piso en una zona: seleccione la zona y, en su panel, cambie **Piso en la Presentación** (por defecto
-  **Automático (por el nombre)**);
+  **Automático (por el nombre)**). Desde el 09/12/2026 la lista tiene también **todos los acabados** (los del proyecto y los del
+  programa, que entran en la biblioteca del proyecto al elegirlos) y **todas las tramas de imagen** (las del proyecto, como las que usted
+  creó en *Acabados y Tramas de imagen*, y las del programa): el piso sale con la trama o la imagen de ellos, en su tamaño;
 - **los ambientes integrados** (desde el 19/11/2026): zonas que se tocan sin pared entre ellas (la sala y la cocina abiertas, la
   circulación) son un solo ambiente y reciben el **mismo piso**, el de la zona mayor (o el elegido en **Piso en la Presentación** en una
   de ellas). El despiece sigue de una zona a la otra, sin escalón en el límite;
@@ -4567,6 +5170,26 @@ Detalles:
 - Diferente de las **Capas**: la capa oculta por grupo y vale también para seleccionar; la sobreposición cambia
   la **apariencia** por tipo, capa, ID y piso, sin tocar lo que se selecciona.
 
+### Opciones de Visualización del Modelo (como en Archicad)
+
+Las **Opciones de Visualización del Modelo** dicen **cómo algunos elementos aparecen en la planta**, sin cambiar el modelo: la puerta y la ventana **enteras** (con o sin el **marcador**, el sello), **solo el vano** u **ocultas**, y el **sello de la zona** (el nombre y el área). Quedan en **combinaciones** con nombre, y cada **vista guardada** puede tener la suya: el sello de las aberturas aparece en la vista del *02 Proyecto Legal* y no en la del *01 Estudio Preliminar*, cada una en su escala.
+
+Combinaciones de fábrica: **ARKITETUS Estándar** (todo, como siempre), **01 Estudio Preliminar** (sin los sellos de las aberturas), **02 Proyecto Legal** (con los sellos) y **03 Implantación** (solo los vanos, sin el sello de la zona).
+
+**Cambiar la de la ventana:**
+- en la **barra de abajo**, entre la *Sobrescritura* y el *Calco*: la lista al lado del botón **Visualización**; o
+- **Documentación ▸ Visualización del Modelo ▸** el nombre de la combinación (la actual tiene el ✓).
+
+**Crear o cambiar una combinación:**
+1. **Documentación ▸ Visualización del Modelo ▸ Opciones de Visualización del Modelo…** (o el botón **Visualización** de la barra de abajo).
+2. A la izquierda, haga clic en la combinación. **Nueva** hace una copia de ella (dé el **Nombre**); **Borrar** quita la elegida; **Exportar…** graba un `.xml` e **Importar…** trae el `.xml` a otro proyecto.
+3. A la derecha, para la **Puerta** y la **Ventana**: **Mostrar la Puerta/Ventana entera** (con **con Marcador** marcado, el sello aparece donde esté activado en la abertura), **Mostrar Solo el Vano** (la abertura en el muro, sin el símbolo y sin el sello) u **Ocultar en las Plantas** (el muro pasa entero; la abertura no se toma en la planta). En la **Zona**: **Mostrar Sello de la Zona**. En el **Detalle**: **Mostrar el Marcador del Detalle** (la región y el círculo con el nombre; vale también en cortes y fachadas: desmarcado en una combinación, la vista de 1:100 que la usa sale sin el marcador).
+4. **Aceptar**: la combinación elegida pasa a valer en la ventana. **Cancelar** desiste. Ctrl+Z deshace.
+
+**En una vista guardada:** Navegador ▸ Mapa de Vistas, la vista ▸ **Definiciones…** ▸ **Opciones Visualiz. Modelo:** elija la combinación. Abrir la vista aplica la suya en la ventana; en la **lámina**, la vista puesta a partir de ella usa siempre la suya (la de la ventana puede ser otra). En la lámina, la lista **Visualización** de cada vista (en el panel de la hoja) la cambia solo ahí.
+
+Vale en la pantalla, en la lámina, en el PDF, en el SVG y en el DXF de la planta (el marcador del Detalle también en el corte y la fachada). El 3D y las cantidades no cambian. Las opciones de Archicad para pilar, viga, losa, escalera, barandilla y el nivel de detalle de las bibliotecas todavía no están aquí.
+
 ### Grosor de las líneas por escala
 
 El dibujo generado usa **pluma de plano**: línea gruesa en lo que se cortó, fina en lo que se ve, más
@@ -4594,7 +5217,17 @@ El plano para la municipalidad, el PDF, la información del proyecto y el interc
 
 ### Planos (la entrega)
 
-![El plano A1 con plantas, cortes, fachada, carátula y cuadro de áreas, listo para el PDF.](manual/prancha.jpg)
+![El plano A2 municipal: la planta, los cortes, el cuadro de áreas, la leyenda y la carátula, listo para el PDF.](manual/prancha.jpg)
+
+![El plano A3 solo con la planta, en el maestro vertical.](manual/prancha-a3.jpg)
+
+![El plano A3 con los cortes A y C.](manual/prancha-cortes.jpg)
+
+![El plano A3 con los cortes B, D y E y la fachada frontal.](manual/prancha-cortes-fachada.jpg)
+
+![El plano A1 del ejecutivo: la cimentación, la planta y el detalle, cada uno en su escala.](manual/prancha-executivo.jpg)
+
+![El plano de las perspectivas: las vistas 3D guardadas, en la hoja.](manual/prancha-perspectivas.jpg)
 
 El plano es la hoja que va al municipio. **Apunta** a las vistas del proyecto — no guarda copia de
 ningún dibujo. Cambió la planta, el plano ya viene correcto: nada de exportar y rearmar.
@@ -4711,6 +5344,11 @@ La escala se cambia en la tabla *Vistas en esta hoja*; **Supr** (o la ✕) quita
    alrededor de ellas (la ventana toma las vistas por el marco).
 2. Pulse **M** (Mover). Haga clic en el **punto base** — el osnap toma **cualquier punto del dibujo de la
    vista**: la esquina de un muro cortado, la línea del piso, una línea de la fachada, una esquina de la planta.
+   En la planta, **todo lo que ella dibuja** atrae: pilares, vigas de fundación, bloques y estacas, la retícula
+   (las líneas y el centro de las burbujas), cotas, puertas y ventanas, líneas 2D — por eso la planta de
+   **Fundación** (sin muros) también se toma por la esquina de un pilar. La propia vista seleccionada atrae en el
+   punto base; después de él, anda con el cursor y ya no atrae. Las **líneas guía** de la hoja también se
+   alinean en cualquier línea recta del dibujo de las vistas.
 3. Haga clic en el destino — cerca de una **línea guía** se pega a ella — o **escriba la distancia**: en la hoja
    es en **mm de papel** (`25` Enter = 25 mm en la dirección del ratón; con el **ortogonal** activado, solo en x o
    solo en y; **Tab** pasa al ángulo).
@@ -4780,11 +5418,7 @@ entero**, y un texto que muestra el valor del campo en cualquier plano.
 **Abrir:** el botón **Información del Proyecto…** en el panel del plano (o en **Proyecto**, al final del
 panel derecho) abre la **ventana flotante** — se arrastra por la barra del título. Cada línea tiene el
 **nombre del campo** y, delante, el **valor**. Los campos que el proyecto nuevo ya trae (sus nombres son
-datos del proyecto, así que mantienen los nombres brasileños): Proprietário 1, CPF cliente 1,
-Proprietário 2, CPF cliente 2, Rua/Av, Lote, Quadra, Bairro, Inscrição Cadastral, Zona, Área do
-Terreno, Área Fechada, Área Aberta, TXT Área Aberta, Total da Construção, Área Permeável, Taxa
-Permeável, Taxa de Ocupação, n. Alvará, n. Endereço, n. pavimento, n. dormitório, n. banheiro, Forro
-(tipo), Caixa D´agua y Projetista. Renómbrelos como quiera.
+datos del proyecto, así que mantienen los nombres brasileños; desde el 30/11/2026, la lista del `INFORMAÇÕES_DO_PROJETO.xml` del usuario): Proprietário 1, CPF 1, Proprietário 2, CPF 2, Rua, Lote, Quadra, Bairro, Inscrição Cadastral, Zona, Área do Terreno, Área Fechada, Área Aberta, TXT Área Aberta, Área Total, Área Permeável, Taxa Permeável, Taxa de Ocupação, Alvará Numero, Endereço Numero, Projetista, Esquina, SEI Numero, Alvará Ano, % Livre Terreno, Área Impermeável y Área Livre Terreno. Los proyectos anteriores siguen con su lista. Renómbrelos como quiera.
 
 **Usarlo en un texto (el ejemplo del Área do Terreno):**
 
@@ -4802,15 +5436,25 @@ mostrando `#Área do Terreno`, para que vea lo que falta llenar. Vale también p
 **{escalas}** y **{data}** (número del plano, total de planos, nombre de la hoja, escalas y fecha de hoy), que salen de
 la propia hoja — y los textos antiguos con `{rua}`, `{obra}`… siguen funcionando.
 
+**El Texto Automático de la hoja** (como el de Archicad): en un texto de la lámina o del Layout Maestro, `#Escala` muestra las escalas
+de los dibujos de la hoja (`1:75, 1:100`, sin repetir, de la menor a la mayor; la tabla y la vista 3D no cuentan), `#Número de Leiaute`
+la posición de la hoja en el Libro de Layouts y `#Número de Leiautes` cuántas hay, `#ID de Leiaute` su ID, `#Nome do Leiaute`,
+`#Data (Curta)`, `#Data (Longa)`, `#Ano (longo)`, `#Mês (nome)`, `#Nome do arquivo`. En un texto del **maestro**, cada layout muestra su
+valor. Sin valor (la hoja sin dibujos) el campo desaparece. **Para insertar sin escribir:** seleccione el texto y, en sus Definiciones,
+elija el campo en **Insertar Texto Automático**: va al final del texto (la lista trae también los campos de la Información del Proyecto).
+
 **En la ventana:**
 
 - **Agregar** crea un campo nuevo ("Campo nuevo"): cambie el nombre y escriba el valor. El nombre de
   cualquier campo se puede corregir allí mismo.
 - **Quitar** borra el campo de la línea elegida (haga clic en la línea antes).
-- **Exportar .xml** graba los campos en un archivo `.xml` **en el formato de Archicad**; **Importar
-  .xml** trae los valores de un `.xml` exportado de aquí o de la *Información del Proyecto* de Archicad.
-  El campo con el mismo nombre recibe el valor (se reconocen grafías de Archicad como "n. pav.",
-  "CPF 1" y "Caixa dgaua"); el campo que no existe aquí solo entra si vino lleno.
+- **Exportar .xml** graba los campos en un archivo `.xml` **en el formato de Archicad**; **Importar .xml**
+  carga un `.xml` exportado de aquí o de la *Información del Proyecto* de Archicad y, **como en Archicad, la
+  lista pasa a ser la del archivo**: los mismos campos, con los nombres, el orden y los valores de allá (el campo
+  borrado no vuelve, el renombrado viene con el nombre nuevo, el vacío también viene). Del `.xml` del propio
+  Archicad, los campos estándar vacíos quedan fuera (exporta decenas), y grafías como "n. pav." y "Caixa dgaua"
+  caen en los campos del proyecto. Ejemplo: en un documento, borre y renombre campos, **Exportar .xml**; abra
+  otro documento, **Importar .xml** y **OK**: la lista queda igual a la exportada.
 - **OK** aplica todo de una vez (un **Ctrl+Z** deshace); **Cancelar**, la **✕** o **Esc** cierran sin
   cambiar nada. **Enter** pasa al valor de la línea de abajo.
 
@@ -4873,7 +5517,7 @@ Para que los textos del sello muestren los datos de cada hoja, use `#ID do Leiau
 - arrastre la lámina sobre el maestro, o el maestro sobre la lámina;
 - abra **Opciones…** y elíjalo en **Diseño Maestro**.
 
-El tamaño de la hoja viene del maestro. Si cambia el tamaño en el maestro, cambian sus láminas. Para editar el sello, abra el maestro: doble clic en el árbol, **Abrir el Diseño Maestro** en el panel de la hoja, o **Documentación ▸ Libro de Diseños ▸ Abrir el Diseño Maestro asignado**.
+Todo lo dibujado en el maestro aparece en sus láminas: líneas, textos, bloques, **imágenes** (el logotipo), tramas y cotas. El tamaño de la hoja viene del maestro. Si cambia el tamaño en el maestro, cambian sus láminas. Para editar el sello, abra el maestro: doble clic en el árbol, **Abrir el Diseño Maestro** en el panel de la hoja, o **Documentación ▸ Libro de Diseños ▸ Abrir el Diseño Maestro asignado**.
 
 **Opciones de Diseño** (seleccione la lámina y haga clic en **Opciones…**):
 
@@ -5232,18 +5876,19 @@ Lo que se cambia en cada uno:
 | Mueble | Ajustes Personalizados |
 |---|---|
 | **Cama** | ancho y largo del colchón, altura del colchón, cabecero (sí o no) y su altura, almohadas (1 a 3), madera, color de la colcha |
-| **Ropero** | ancho, altura, profundidad, **Puertas** batientes o correderas, **Número de puertas** (batientes, 1 a 8, en pares con la bisagra afuera; correderas, 2 a 4 hojas en dos rieles), **Cajones** abajo y **Altillo** arriba (batientes), **Apertura de las puertas en planta** (la hoja a 90° y el arco), madera, **Tirador** (cromado, negro o sin: uñero) |
+| **Ropero** | **Forma**: **Recto**, **En L (de esquina)** o **En U (vestidor)**; en la L y la U, el **Largo de los laterales** (y, en la L, el **Lado de la L**: a la derecha o a la izquierda), con el módulo de esquina cerrado y las puertas hacia adentro del cuarto; ancho, altura, profundidad, **Puertas** batientes o correderas, **Número de puertas** (batientes, 1 a 8, en pares con la bisagra afuera; correderas, 2 a 4 hojas en dos rieles), **Cajones** abajo y **Altillo** arriba (batientes), **Apertura de las puertas en planta** (la hoja a 90° y el arco), madera, **Tirador** (cromado, negro o sin: uñero) |
 | **Sofá** | **Forma** (recto, con chaise o esquinero, en L), plazas (2 a 5), ancho, profundidad, **Largo de la L** y **Lado de la L** (a la derecha o a la izquierda), altura, altura del asiento, brazos, color de la tela, madera de las patas |
 | **Sillón** | ancho, profundidad, altura, altura del asiento, brazos, color de la tela, madera de las patas |
 | **Silla** | ancho, profundidad, altura, altura del asiento, asiento tapizado, madera, color del tapizado |
 | **Inodoro** | modelo (con tanque acoplado, con válvula de descarga o suspendido, con el tanque empotrado en la pared), ancho, profundidad, altura del asiento, altura del tanque, barras de apoyo (la lateral y la del fondo, de 0,80 m, a 0,75 m del piso; confirme la posición en la NBR 9050 de su caso) y el lado de la barra lateral |
-| **Lavabo** | ancho, profundidad, altura, mueble (sí o no), tablero (granito negro, mármol blanco, acero inoxidable, laca blanca), madera del mueble |
+| **Lavabo** | ancho, profundidad, altura, mueble (sí o no), tablero (granito negro, mármol blanco, acero inoxidable, laca blanca), madera del mueble. La cubeta de encastrar es real (desde 04/12/2026): la encimera perforada, el borde de loza y la pila que baja 15 cm, con la válvula en el fondo |
 | **Mampara con ducha** | ancho, profundidad, altura del vidrio; **Vidrio**: al frente, al frente y en el lado izquierdo, o al frente y en el lado derecho (visto de frente); **Ducha en la pared**: del fondo (frente al vidrio), izquierda o derecha, con el brazo y la ducha en la planta; **Altura de la ducha** |
 | **Bañera** | ancho, profundidad, altura |
-| **Fregadero** | **Modelo**: contra la pared o **Isla**; ancho, profundidad (hasta 1,40 m), altura, **Barra para taburetes** (en la isla: el tablero avanza detrás del mueble), senos (0, 1 o 2; con 0, solo la mesada), **Anafe** (sin, 4 o 5 hornallas, en el tablero), mueble, **Frente** y **Fondo del mueble** (puertas, panel liso o abierto, con el estante: la isla con puertas de los dos lados), **Tirador** (sin, uñero, cromado, negro, perfil de aluminio), **Tablero bajando por los lados** (izquierdo, derecho o los dos, hasta el piso, en el espesor del tablero), tablero, madera del mueble |
+| **Fregadero** | **Modelo**: contra la pared o **Isla**; ancho, profundidad (hasta 1,40 m), altura, **Barra para taburetes** (en la isla: el tablero avanza detrás del mueble), senos (0, 1 o 2; con 0, solo la mesada), **Anafe** (sin, 4 o 5 hornallas, en el tablero), **Posición del anafe** (en el extremo derecho, en el izquierdo o en el medio; los senos van al mayor tramo libre), **Frontis** (sin, al fondo, al fondo y en un lado o en los dos, en la piedra del tablero, solo contra la pared) y la **Altura del frontis**, mueble, **Frente** y **Fondo del mueble** (puertas, panel liso o abierto, con el estante: la isla con puertas de los dos lados), **Tirador** (sin, uñero, cromado, negro, perfil de aluminio), **Tablero bajando por los lados** (izquierdo, derecho o los dos, hasta el piso, en el espesor del tablero), tablero, madera del mueble |
 | **Alacena** | ancho, altura, profundidad, **Altura del fondo de la alacena** (desde el piso), **Puertas** batientes, rebatibles (abren hacia arriba), correderas o sin puertas (nicho), **Número de puertas**, **Puertas de** madera, vidrio con marco o laca blanca, **Tirador** (sin, uñero, cromado, negro, perfil de aluminio; abajo de la puerta), estantes, madera. En planta, punteada (encima del plano de corte) |
 | **Cocina** | 4, 5 o 6 hornallas, ancho, profundidad, altura, acabado (acero inoxidable, blanco, negro) |
 | **Refrigerador** | ancho, profundidad, altura, dos puertas (congelador arriba), acabado |
+| **Parrilla** (carpeta **Área gourmet**, desde 04/12/2026) | **Modelo**: **de mampostería** (la base hasta el piso, con el nicho de la leña) o **suspendida** (fijada a la pared, sin base); **Abertura lateral (chimenea en voladizo)**: la boca se abre también en el lado izquierdo, en el derecho o **en los dos lados**, sin el pilar de la esquina, y el cuerpo de arriba queda en voladizo sobre ella (la parrilla **flotante**); **Revestimiento del brasero** (ladrillo refractario, granito negro, o granito con el fondo refractario: con granito, el marco de granito bajo el dintel); ancho, profundidad, **Altura del brasero** (desde el piso), **Altura de la boca**, **Campana** (en tronco de pirámide o recta) y su altura, **Parte de arriba** (con chimenea, o **cerrada recta hasta el tope**, sin chimenea: todo el cuerpo sube), **Parte de abajo** (abierta: el nicho, o libre en la suspendida; **cerrada hasta el piso**, o cerrada **con la portezuela** de la leña), **Tope de la chimenea o del cierre** (desde el piso: hasta el cielorraso o por encima del techo), **Revestimiento** (ladrillo visto, revoque pintado, piedra, hormigón visto, porcelanato símil madera, porcelanato blanco símil mármol, granito negro), **Parrilla (rejilla)**, **Mesada al lado** (sin, a la izquierda, a la derecha o a los dos lados) con el ancho de cada una y el tablero. El brasero va revestido de ladrillo refractario. En planta: el contorno, el brasero, la rejilla, y la campana y la chimenea a trazos (sobre el corte) |
 | **Mesa** | rectangular o redonda, ancho (el diámetro en la redonda), profundidad, altura, sillas (0 a 10, alrededor y mirando a la mesa), tablero de madera, vidrio o laca blanca, madera, color del tapizado de las sillas |
 
 Las maderas son las mismas de las puertas y ventanas, cada una con su veta. En el archivo del proyecto van **solo las medidas**: el
@@ -5251,6 +5896,13 @@ dibujo se rehace al abrir y el archivo sigue liviano. **Tomar el mueble** (desde
 esquinas, los puntos medios, el centro de los círculos y las aristas de cada pieza de su dibujo. Diferencia con Archicad: los muebles son dibujos de ARKITETUS (ningún modelo de
 fuera) y no tienen puntos calientes para estirar; las medidas se escriben.
 
+
+**Nuevos el 30/11/2026:** en la carpeta **Dormitorio**, el **Ropero de esquina (en L)** y el **Ropero en U (vestidor)**. Paso a paso: en el
+Gestor de Biblioteca, carpeta **Dormitorio**, elija uno y **Colocar en el proyecto**; en las **Definiciones Personalizadas**, la **Forma** (Recto,
+En L, En U), el **Largo de los laterales** y el **Lado de la L**; haga clic en la planta en la esquina de abajo a la izquierda del conjunto (el
+**Tab** lo gira 90° antes del clic). El punto caliente del frente estira los laterales. En la **U** (desde 04/12/2026), cada punta tiene su punto caliente: tire de la izquierda o de la derecha, y la otra queda (en las Definiciones, **Longitud del lateral izquierdo (U)**; vacío = la misma de la derecha). Cualquier ropero pasa a L o U por la Forma, y vuelve. En la
+esquina, el módulo queda cerrado (la X en planta), y la hoja junto a él tiene la bisagra lejos de la esquina, para que las puertas de las dos
+paredes no choquen.
 
 **Nuevos el 19/11/2026:** en la carpeta **Dormitorio**, cuatro **roperos** (de 2 y 4 puertas batientes, este con cajones, y de 2 y 3
 puertas correderas), todos configurables; en la carpeta **Cocina**, la **Isla de cocina con seno y anafe** (es el Fregadero con el Modelo
@@ -5287,7 +5939,7 @@ a ella. En **Capas**, la fila **Mobiliario** de la lista de dónde nace cada tip
 3. Haga clic en la planta con el frente hacia el ambiente (el fondo, arriba en la planta, contra la pared). En planta sale punteada, con
    las diagonales; en 3D, corte y fachada, a la altura correcta.
 
-### Paisajismo: árboles, palmeras, arbustos, setos, personas y autos (solo 2D)
+### Paisajismo: árboles, palmeras, arbustos y setos (solo 2D)
 
 Desde el 19/11/2026, el Gestor de Biblioteca tiene la biblioteca **Paisajismo**, que viene con el programa, junto al Mobiliario. Son piezas
 dibujadas aquí, paramétricas como los muebles, **solo en 2D**: aparecen en la **planta**, la **fachada** y el **corte**, y salen iguales en
@@ -5297,9 +5949,9 @@ valores de cada pieza (pocos bytes; el dibujo se rehace al abrir).
 Los ítems listos, en carpetas:
 - **Árboles**: de copa redondeada, con las ramas a la vista, de copa en matas, el pequeño ornamental y el **ciprés**;
 - **Palmeras**: la palmera, la pequeña (tipo areca), el **cocotero** (el tronco curvo, las palmas caídas) y el **bananero** (las hojas anchas);
-- **Arbustos y cubresuelos**: el arbusto, el florido, el cubresuelo, la gramínea ornamental y el **seto** (del largo que quiera);
-- **Personas**: **hombre**, **mujer** y **niño**, a la altura ingresada;
-- **Vehículos**: **auto hatchback**, **sedán** y **SUV**, con el largo, el ancho, la altura y el color.
+- **Arbustos y cubresuelos**: el arbusto, el florido, el cubresuelo, la gramínea ornamental y el **seto** (del largo que quiera).
+
+Las personas y los autos salieron de la biblioteca el 30/11/2026 (pedido del usuario); los que ya estaban en un proyecto siguen dibujados.
 
 **Dos elecciones en cada pieza** (en los Ajustes Personalizados):
 - **Dibujo**: **A mano** (la copa en nube, el trazo suelto, como el croquis de un paisajista) o **Geométrico** (círculos y rectas limpios, de
@@ -5445,8 +6097,7 @@ Honestidad sobre el alcance — cada ítem es trabajo previsto, no sorpresa:
 - **Vista 3D, lo que falta:** caminar por dentro (el modo caminar), el corte 3D (la caja de corte),
   escaleras y el mobiliario (los bloques 2D no se vuelven 3D), y la imagen fotorrealista hecha dentro del
   programa
-- **Cantidades, lo que falta:** la interfaz (elegir las tablas, los pisos lado a lado, hacer clic en la
-  fila y ver los elementos, el campo del traslapo del dintel) y el tejado automático de los proyectos antiguos
+- **Cantidades, lo que falta:** los pisos lado a lado, el campo del traslapo del dintel y el tejado automático de los proyectos antiguos
 - **Muro curvo**: dibujar la curva directo con la herramienta Muro (hoy nace del redondeo), Trim, Extend y
   Dividir en él, redondeo entre un muro curvo y uno recto, y las medidas azules de la abertura en la curva
 

@@ -181,6 +181,29 @@ Your drawing is kept automatically in the browser. To save it to disk:
   AutoCAD/ZWCAD **.dxf** or **.dwg** as a new project (see *Opening an AutoCAD drawing*).
 - **New** starts a project without a file.
 
+**The light file** (1 Dec 2026) — the project keeps inside it the images you use (figures, textures, image fills, the
+title block logo). Only the **images the project uses** go into the file: one that left the drawing is left out (Ctrl+Z
+still finds it until you close the program). And a **large JPEG photo** (textures downloaded from the internet often come
+almost uncompressed) is kept with quality 0.88 compression, without changing its size in pixels. It applies on the next
+**Save**.
+
+**The backup copy (.arkbak)** — on every **Save**, the version that was on disk goes to a file with the same
+name and the **.arkbak** extension, **in the project's folder** (`HOUSE.json` → `HOUSE.arkbak`), like Archicad's
+.BPN. So, if a power cut while saving damages the `.json`, the previous version is intact next to it. A damaged
+`.json` never goes to the backup: it is only replaced by a project that was read and checked.
+
+1. **The first time** you save a project in a folder, the program warns you and opens the folder window, already
+   in the file's folder: click **Select folder** and allow it (the browser only writes a second file with the
+   folder's permission). After that it does not ask (the browser may ask for the permission again, once per
+   session). If you cancel, the project is saved anyway, without the backup.
+2. The Save notice names the backup: *Saved to HOUSE.json (backup: HOUSE.arkbak)*.
+3. **Recover:** when you open a damaged `.json`, the program offers to open the backup (with its date); if you
+   accept, the project comes back linked to the `.json`: **Save** repairs the file. You can also open the backup
+   directly: **File ▸ Open…** and pick the `.arkbak` (the project comes back without a file; Save asks where,
+   with the project's name).
+
+In Firefox and Safari (no direct writing to disk), Save downloads a copy, and there is no `.arkbak`.
+
 **The program always opens on a new, blank project, with no tool active** (choose the tool on the left).
 Reloading the page (F5) comes back with the same drawing.
 
@@ -256,6 +279,8 @@ A walkthrough from start to finish — from the first wall to the PDF of the she
 
 ![The ARKITETUS screen: the tools on the left, the views at the top, the drawing in the middle and the properties panel on the right.](manual/tela.jpg)
 
+![The plan in the Presentation style: floors by room, shadows and colored furniture.](manual/planta-apresentacao.jpg)
+
 - **At the top, the menus** — as in Archicad: **File**, **Edit**, **View**, **Modeling**, **Documentation**,
   **Options**, **Windows** and **Help** (see *The menus*, just below). Right under them, the **top bar** (the icons
   for New, Open, Save and Save as, undo, the unit, the story, the layers, ortho, polar, guides and the Osnap, ▦ and ◐
@@ -304,6 +329,10 @@ The two screen menus keep choices **of your computer** (they apply to any projec
 - **Grid lines (1 m)**: turns the background grid on and off.
 - **Origin mark (0,0)**: the two short arrows at the project's 0,0, **X** in red and **Y** in green, to
   find your way. It appears only on the plan screen; it does not go to the sheet, the SVG or the PDF.
+- **Cameras on plan** (**View** menu, since 04/12/2026): turns on and off the drawing of the saved perspectives on the plan (the purple
+  fan, the line to the target and the name), which clutter the drawing. Click once to hide (the ✓ goes away) and again to show. The cameras
+  stay in the project, the Navigator and 3D; the one being drawn with the Perspective tool always shows. It is kept on this computer, like
+  the grid, and never goes to the sheet, the SVG or the PDF.
 
 In the panel fields, **Enter** or **Tab** confirms the value.
 
@@ -322,10 +351,10 @@ button or the key — and the key is shown next to the name, so you learn it alo
 | Menu | What it has |
 |---|---|
 | **File** | New, Open, Save (Ctrl+S), Save as (Ctrl+Shift+S); **Import…** (DXF, DWG, SketchUp, OBJ, STL, GLB: the file asks for the destination); **Libraries and Objects ▸** Library Manager, Show in Library Manager, Save Selection as ▸ Object, Door, Window, Import Blocks from DXF/DWG; **Export ▸** the view as SVG and the 3D model as OBJ, STL or GLB; Project Info, Units, Backup copy ▸, **Exit** |
-| **Edit** | Undo, Redo, Copy and Paste (Ctrl+C / Ctrl+V), Select all of the type (Ctrl+A) and the edit tools: Move, Copy, Rotate, Mirror, Fillet, Trim, Extend, Split, Offset, Stretch |
-| **View** | **Frame** (puts the whole drawing on screen — on the plan, section, sheet, 3D and SKETCH; in 3D and SKETCH also the **F** key); **Zoom ▸** Zoom In, Zoom Out, Zoom Window, Fit in Window, Previous Zoom, Next Zoom; Floor plan, 3D, SKETCH; Grid lines, Origin mark; Ortho (F8), Polar (F10), Polar angle ▸, Guides, Osnap ▸; Tracking and Reference, Graphic Overrides |
+| **Edit** | Undo, Redo, Copy and Paste (Ctrl+C / Ctrl+V), Select all of the type (Ctrl+A), Find & Select (Ctrl+F) and the edit tools: Move, Copy, Rotate, Mirror, Fillet, Trim, Extend, Split, Offset, Stretch |
+| **View** | **Frame** (puts the whole drawing on screen — on the plan, section, sheet, 3D and SKETCH; in 3D and SKETCH also the **F** key); **Zoom ▸** Zoom In, Zoom Out, Zoom Window, Fit in Window, Previous Zoom, Next Zoom; Floor plan, 3D, SKETCH; Grid lines, Origin mark, Cameras on plan; Ortho (F8), Polar (F10), Polar angle ▸, Guides, Osnap ▸; Tracking and Reference, Graphic Overrides |
 | **Modeling** | Wall, Opening, Slab, Roof, Column, Beam, Stair, Ramp, Guardrail, Zone; Door and Window Editor; Connect ▸ Trim Elements to Roof; Stories; SKETCH |
-| **Documentation** | Section, Detail, Perspective; Dimension, Level dimension, Text, Label, Hatch, Image, Measure; **2D drawing ▸** (Line, Polyline, Rectangle, Circle, Ellipse, Arc, Block); Quantities; New sheet, New worksheet |
+| **Documentation** | Section, Detail, Perspective; Dimension, Level dimension, Text, Label, Hatch, Image, Measure; **Model View ▸** (Model View Options…, the combinations); **2D drawing ▸** (Line, Polyline, Rectangle, Circle, Ellipse, Arc, Block); Quantities; New sheet, New worksheet |
 | **Options** | Layers, Layer combination ▸, Graphic Overrides, **Finishes and Image fills…**, Composites…; Project units, Working unit ▸; Language ▸, Theme ▸ |
 | **Windows** | show or hide: the **Navigator**, the collapsed toolbox, the **edit toolbar** and the **right panel** (the drawing gets the width; the program remembers) |
 | **Help** | the Manual and About |
@@ -338,7 +367,7 @@ At the top of the right column, above the panel, sits the **Navigator**, like Ar
 project as a tree, and any view opens from there. The buttons in its title switch what it shows (the View Map and the Publisher Sets are just below):
 
 - **Project Map** (the house icon): **Stories** (top to bottom, numbered as in Archicad — *0* is the ground floor, *1*
-  the one above, *-1* the basement), **Sections**, **Elevations**, **Details**, **Worksheets**, **3D** (the generic 3D
+  the one above, *-1* the basement), **Sections**, **Elevations**, **Worksheets**, **Details**, **3D** (the generic 3D
   view and the saved **perspectives**), **SKETCH** and the **Schedules** (Quantities).
 - **Layout Book** (the book icon): each **sheet** and, inside it, the **views** placed on it.
 
@@ -354,6 +383,20 @@ project as a tree, and any view opens from there. The buttons in its title switc
 6. **Create:** the **＋** next to **Worksheets** (in the Project Map) creates a worksheet; the **＋** next to the
    project name, in the Layout Book, creates a sheet (the **＋ Sheet** button below the Book does the same). Sheets are
    only created in the Layout Book. There is no Open button: everything opens with a **double-click** on its name.
+7. **Right-click** (as in Archicad): every item has its own menu. On a **story**, **Rename** changes the name right there in the tree
+   (type and **Enter**; **Esc** cancels), without opening the Story Settings, which still have the name too.
+   - On **Stories**: **Story Settings…** (the stories window; see *Stories*).
+   - On a **story**, **section**, **elevation**, **worksheet**, **detail** or the **3D**: **Open**, **Save Current View…**
+     (see *The View Map*), **Place on the open layout**; on a story, **Story Settings…**; on a section or elevation,
+     **Section Settings…** / **Elevation Settings…** (the marker selected on the plan and the Settings window).
+   - On the **project name**: **Project Info…** and **Story Settings…**.
+   - In the Layout Book: **Open**, **Layout Settings…**, **Rename**, **Delete**; in the Publisher Sets, **Publishing Properties**.
+8. **Search:** the **Search Project Map** field (on each tab, its own name) shows only the items containing the typed
+   text, anywhere in the name, ignoring accents and case, with the folders above them open. **Esc** clears it.
+9. **New document** (when the program opens or with **New ▸ Blank project**): the Navigator opens on the **Project Map**, with the
+   Stories folder open and **0. Ground floor** active (in bold blue: it is the story open on the plan).
+10. **Properties** (below the tree): the selected viewpoint shows its **ID** and **name**, with **Save Current View…** and
+   its **Settings**; the Stories folder shows the number of stories and **Story Settings…**.
 
 **Size:** drag the Navigator's **bottom edge** to make it taller or shorter, and its **left edge** to make it wider
 or narrower (the panel below follows); the **little ▾ arrow** in the title
@@ -365,25 +408,98 @@ elevation, sheet, worksheet...): everything else opens from the Navigator, with 
 
 ### The View Map and the Publisher Sets (as in Archicad)
 
+![The View Map of the sample project: plans, sections, elevation, detail and the perspectives, each with its own scale and layers.](manual/mapa-de-vistas.jpg)
+
 Besides the **Project Map** and the **Layout Book**, the Navigator has two more buttons in its title.
 
-**View Map** (the eye icon) — the **saved views**. A saved view keeps **where** the view comes from (the plan of a
-story, a section, an elevation, a detail, a worksheet or the 3D **camera**), its **name**, its **scale** and the
-**layer combination** that was on screen. This is how you get, for example, *Ground floor plan — Layout* and *Ground
-floor plan — Dimensions* with different layers, each one ready to go on a sheet.
+**View Map** (the eye icon) — the **saved views**, as in Archicad. A **view** is a viewpoint of the Project Map (the
+plan of a story, a section, an elevation, a detail, a worksheet or the 3D **camera**) stored with its **View
+Settings**: the **ID** and **name**, the **layer combination**, the **scale**, the **graphic override** and the **zoom**.
+This is how you get, for example, *0. FLOOR PLAN* at 1:100 for the city hall and *75 FLOOR PLAN* at 1:75 with other
+layers, each one ready to go on a sheet. In the Navigator, views have a **blue icon**; Project Map viewpoints, a black one.
 
-**Step by step — saving and using a view:**
-1. Open the view (e.g. the ground floor plan) and choose the **layer combination** it should have.
-2. In the Navigator, click the **eye** (View Map) and then **＋ Save view** — or use **Documentation ▸ Save the
-   current view**. The view goes into its folder (Plans, Sections, Elevations, Details, Worksheets, 3D).
-3. **Rename**: select the view and click **Rename** (or press **F2**); type the name and **Enter**.
-4. **Double-click** opens the saved view: the story, the section or the 3D camera, already with its layers.
-5. **Place on sheet**: open the sheet (from the Layout Book or the tab), go back to the View Map, select the view and
-   click **Place on sheet**. It comes in with the **name**, **scale** and **layers** of the saved view (in Archicad,
-   this is dragging from the View Map to the layout).
-6. **Delete**: select it and click **✕** (or **Del**). **Ctrl+Z** undoes.
+**The order of the views** (8 Dec 2026): drag a saved view with the mouse above or below another. A blue line shows where it goes
+(upper half of the row: before; lower half: after); dropped on a view in another folder, it goes into that folder, at that place.
+Dropped on a folder name, it goes into the folder, as before. **Ctrl+Z** undoes it.
 
-The 3D view can be saved (the camera) and opened, but it does not go on a sheet yet.
+**Step by step — saving a view (as in Archicad):**
+1. In the **Project Map**, **right-click** the viewpoint (e.g. *0. Ground floor*) and choose **Save Current View…**. You
+   do not need to open the story first. (With the view open, **＋ Save view** in the View Map, the **Save Current View…**
+   button in Properties and **Documentation ▸ Save Current View…** do the same.)
+2. The **Save View** window opens (the View Settings), with the screen's settings:
+   - **Identification**: **ID** and **Name** — **By Project Map** (they follow the viewpoint: *0.* and *Ground floor*),
+     **Custom** (type it) or, for the ID, **None**. **Source** shows where the view comes from.
+   - **General**: **Layer Combination** (the layers the view shows), **Scale**, **Graphic Override** and **Model View Options** (the view's Model View Options combination).
+   - **2D/3D Documents**: **Zoom** — **Zoomed area** (the screen zoom, if the viewpoint is open) or **Fit in window** —
+     and **Ignore zoom when opening this view**. On a plan, the **Floor Plan Cut Plane Settings…** button (see *Floor Plan
+     Cut Plane*, below): the view keeps its own cut plane.
+   - **3D Only** (for the 3D view): the stored camera and 3D Cutting Planes.
+   - **Get Settings from Current Window** takes the screen's settings again (with the viewpoint open).
+3. **Create**: the view goes into the **View Map** (the eye icon), with the blue icon.
+
+A drawing placed on a sheet from a saved view has the **Original Scale**, as in Archicad: change the scale, the layer combination or the graphic override in the **View Settings** and the drawing on the sheets changes too. If the view you edited is the open one, **OK** already applies to the window (choosing a "NO FURNITURE" combination removes the furniture from the section at once), without changing the zoom. If you chose another scale for it on the sheet (the sheet panel, under **Views on this sheet**), that scale stays. When the project changes, the sheet updates **at once**: a changed section or elevation shows its previous drawing while the new one is computed in the background, and the new one comes in by itself shortly after (usually in under 1 to 2 seconds), without freezing the sheet. Only a view never drawn before (just placed on the sheet, or right after opening the project) shows "Calculating…" for a moment. PDF, DXF, SVG and printing always wait for the full, up-to-date drawing.
+
+**The view name on the sheet follows the saved view** (Archicad's *Drawing Name: By View*): rename the view in the **View
+Map** (for example, from "FOUNDATION" to "FOUNDATION PLAN") and the name also changes under *Views on this sheet*, in the
+Layout Book and in the view title on every sheet. If you **type another name** for it in the sheet list, that name stays
+(Archicad's *Custom*); **deleting** what you typed makes it follow the saved view again. Older projects, where the name
+was copied onto the sheet, now show the saved view's name (a view duplicated on the sheet, with " (2)", keeps its own).
+
+**Step by step — using and changing the view:**
+1. **Double-click** opens the view **with its settings**: the story (or the section, the 3D camera), the layers, the
+   scale, the override and the zoom.
+2. **Click** the view: below, **Properties** shows the **ID**, the **name** (both can be typed right there; typing makes
+   them custom), the **layers**, the **scale** and the **override**, and the **Settings…** button.
+3. **Settings…** (or the **⚙** at the bottom, or right-click ▸ **View Settings…**) opens the same window; **OK** saves,
+   **Cancel** gives up. **Ctrl+Z** undoes.
+4. **Folders**: **＋ Folder** (or right-click ▸ **New Folder**) creates a folder; **drag** views into it (and out, onto the
+   project name). Deleting the folder does not delete the views: they go back to the root.
+5. **Place on a sheet** (as in Archicad): open the sheet (Layout Book, double-click), go back to the View Map and **drag
+   the view onto the sheet**: it lands **where the mouse was released**, with the view's name, scale, layers and
+   override. The **Place on sheet** button (and right-click ▸ **Place on the open layout**) puts it in a free spot. You
+   can also drag a viewpoint from the **Project Map** straight onto the sheet (with the screen's scale and layers).
+6. **Rename** (**F2**) and **Delete** (**✕** or **Del**), from the bottom bar or the right-click menu.
+
+**Floor Plan Cut Plane** (1 Dec 2026, as in Archicad) — the plan is the building **cut by a horizontal plane**: whatever
+it crosses is shown cut. Its height, measured from each story's floor, is **1.20 m** by default and applies to all
+stories. It decides: a **wall from a lower story** that rises past the cut plane of the story above (one linked to
+Home + 2, or a tall one with its own height) appears cut on the upper plan; **doors and windows** show the part the plane
+crosses (the leaf, the transom); the outside **IFC model** on the plan goes from the floor up to the cut plane.
+
+**The wall and the cut plane** (1 Dec 2026, as in Archicad): only the wall the plane **crosses** is shown **cut**, with the
+cut hatch (Hatch — plan and section) and the thick line. A wall **entirely below** it (a 1.00 m low wall with the cut at
+1.20 m) is shown **in view**: only its outline, as a **thin line**, without the cut hatch; a composite one, without its
+layers. A wall **entirely above** (its base raised past the cut) is shown **dashed**. Where they meet, the cut wall keeps
+the corner and the one in view butts against it. Lower the cut plane (e.g. 0.80 m) and the low wall is shown cut.
+
+**Step by step — the hatch of an uncut wall:**
+1. Select the wall and open **Settings…**.
+2. In the **Hatch — plan, uncut** section, choose **Own hatch** (by default: **None (outline only)**).
+3. Choose the pattern and colour, as for the cut hatch, and click **OK**. It only shows when the wall is below the cut
+   plane; when cut, the Hatch — plan and section applies.
+
+**Step by step — changing the cut plane:**
+1. **Documentation ▸ Floor Plan Cut Plane…** opens the **Floor Plan Cut Plane Settings** window. The drawing on the left
+   shows the plane (in blue) and the limits.
+2. **Cut Plane Height relative to Current Story**: type it in the project unit (e.g. *150* cm).
+3. **Relative Floor Plan Range**: **Show up to** — **Current Story** or **Story(s) above** (with the number of stories) —
+   and **Show down to** — **Current Story** or **Story(s) below** —, each with its **Offset**. By default: up to 1 story
+   above, down to the current story. If the cut height falls outside the range (a low story, like the Foundation), the
+   plane goes to its limit, as in Archicad; the last line of the window shows the cut elevation on the active story.
+4. **Absolute Display Limit**: **Show down to** — **Project Zero** or a story — and the **Offset**.
+5. **OK** saves it in the project (**Ctrl+Z** undoes); **Cancel** gives up.
+
+**A saved view** keeps its own cut plane: saving the plan (Save Current View…) takes the screen's; in the **View
+Settings**, the **Floor Plan Cut Plane Settings…** button changes only the view's. **Opening the view** puts its cut plane
+on the screen, and **on the sheet** the view uses its own.
+
+In Archicad, the Relative Range and the Absolute Limit apply to elements whose **Show Projection** is limited (in their
+settings); ARKITETUS does not have that option on elements yet: the values are kept, and only the range already acts,
+bringing the cut plane inside it. Stairs keep their break line at 1.50 m (NBR 6492).
+
+The 3D view can be saved (the camera) and opened, but it does not go on a sheet yet. Archicad's View Settings also have
+the Pen Set, Model View Options, Partial Structure Display, Renovation Filter and Design Options: ARKITETUS does not have
+those features, so they do not appear.
 
 **Publisher Sets** (the printer icon) — each set is a list of sheets and a **format**. **Publish** generates all the
 files at once, without opening sheet by sheet.
@@ -395,7 +511,7 @@ files at once, without opening sheet by sheet.
 3. Click the **☑** mark of a sheet to take it out of that folder (**☐**); click again to put it back.
 4. The **format** belongs to each folder: select the folder and choose it on the bottom list (a folder named PDF, DWG, DXF or SVG is renamed along; a name you gave stays): **PDF (one file)**, **PDF (one per sheet)**,
    **DXF**, **DWG** or **SVG** (one file per sheet).
-5. Select the set (or any folder or sheet of it) and click **Publish**: the whole set comes out at once, all folders. With no Path, the files go to the **downloads folder**, with the folder name in front (e.g. *PDF - 01 Plans.pdf*).
+5. Select the set (or any folder or sheet of it) and click **Publish**: the whole set comes out at once, all folders. With no Path, the files go to the **downloads folder**, with the folder name in front (e.g. *PDF - 01 Plans.pdf*). Publish waits for the project images (the master logo, the image hatches of the elevations) and for the views still being rebuilt: the file always comes out complete, even when published right after opening or changing the project.
 
 **Publishing to a folder on the computer** (as in Archicad):
 
@@ -483,6 +599,7 @@ To remove the Info Box from the screen: **Windows ▸ Info Box**. The program re
 | **R** | Rotate — selection, rotation center, reference arm, destination (or the typed angle) |
 | **L** | Mirror — selection and the two points of the axis |
 | **Esc** | Leaves the command. With no command, **click an object** to select it, or drag a **window**; **Shift** adds; **Del** deletes |
+| **Space** (a tap) | the same as **Enter**: ends the command in progress (the polyline, the chain of lines, the outline of the slab, zone and roof, the dimension points, the railing), as in AutoCAD. **Holding** Space and dragging still pans the view, and **Space + click** still inverts Quick Selection |
 | **D** | Dimension — click a wall (the whole wall) or the corners; then where the line goes |
 | **⇧F** | **Elevation**: two clicks define the line; then click on the side it looks at (the Eye cursor). See *Elevations, as in Archicad* |
 | **⇧Y** | **Mesh**: click the corners of the outline. Selected, click a point and use **Elevate**. See *The Mesh Tool* |
@@ -498,7 +615,7 @@ To remove the Info Box from the screen: **Windows ▸ Info Box**. The program re
 | **⇧B** | **Object**: places a library item (2D or 3D) |
 | **⇧X** | **Marquee**: marks the area that F5 shows in 3D |
 | **F5** | Shows the selection or the Marquee in 3D (to reload the page: Ctrl+R) |
-| **⇧D** | **Split** (*Dividir*): splits the wall or slab in two pieces by a guide line or a 2D line crossing it |
+| **⇧D** | **Split** (*Dividir*): splits the wall, slab or 2D line in two pieces by a guide line or a 2D line crossing it (also on the sheet and the master layout) |
 | **⇧T** | Text — click where it starts and type; **Enter** confirms, **Shift+Enter** makes a new line |
 | **⇧M** | **M**easure — the distance between two points |
 | **Z** | Zone — click inside a room or a closed 2D outline; or draw it by rectangle/polygon |
@@ -506,10 +623,11 @@ To remove the Info Box from the screen: **Windows ▸ Info Box**. The program re
 | **PageUp / PageDown** | Goes to the story above / below |
 | **Tab** / Shift+Tab | With the mouse still over several objects: highlights the next one below; the click selects. Over the **blue measurement** of a door or window, opens the value to type |
 | **C** | **Close** — **during** a drawing, closes the outline (line, polyline, slab, zone, hatch). With no drawing in progress, C is still the **Section** |
-| Ctrl+C / Ctrl+V | Copies the selected 2D drawing, text and hatch and **pastes into another view** (plan → section, section → sheet…) |
+| Ctrl+C / Ctrl+V | Copies the selected 2D drawing, text, hatch and **image** and **pastes into another view** (plan → section, section → sheet…) |
+| **Ctrl+F** | **Find & Select**: the palette that selects by criteria |
 | **Ctrl+A** | **Selection filter**: takes everything of the active tool type — or the **similar** ones to what is already selected |
-| **⇧O** | **Offset**: parallel at a distance, for walls and 2D drawings |
-| **⇧S** | **Stretch**: stretches by window — the thick one takes **all stories** |
+| **⇧O** | **Offset**: parallel at a distance, for walls and 2D drawings (also on the sheet and the master layout) |
+| **⇧S** | **Stretch**: stretches by window — the thick one takes **all stories**; on the sheet and the master layout, only the sheet lines |
 | wheel | Zoom · **space** or middle button pans the screen |
 | Ctrl+Z / Ctrl+Shift+Z | Undo / redo |
 | Ctrl+S / Ctrl+Shift+S | Save (over the same file) / Save as |
@@ -525,11 +643,11 @@ A strip at the top of the drawing area always says what the next step is.
 | **New** | starts a blank project or one from a **template** | *Opening*, *Templates* |
 | **Open** | opens a `.ark.json` file — or an AutoCAD/ZWCAD drawing (`.dxf`, `.dwg`) as a new project | *Opening*, *Opening an AutoCAD drawing* |
 | **Save** (Ctrl+S) | writes to the project file | *Opening* |
-| **Save as** (Ctrl+Shift+S) | writes to a new file — or as a **template**, in the TEMPLATES folder | *Opening*, *Templates* |
+| **Save as** (Ctrl+Shift+S) | writes to a new file — or as a **template**, in the TEMPLATES folder or in a folder you choose (**Save the template in…**) | *Opening*, *Templates* |
 | **↶** and **↷** | undo and redo (Ctrl+Z and Ctrl+Shift+Z) | — |
 | **cm / m / mm** | the unit of what is typed and shown | *Unit* |
 | **Ground floor (0,00)** (the list) | the story you draw on | *Stories* |
-| **Stories** | the stories window: create, name, level, height | *Stories* |
+| **Stories** | the **Story Settings** (also: Navigator, right-click on Stories): Insert Above/Below, name, elevation, height, Delete Story | *Stories* |
 | **Layers** and the **Complete** list | the layers window and the screen combination | *Layers* |
 | **Ortho** (O or F8) | horizontal and vertical only | *Ortho and polar* |
 | **Polar** (F10) and the step (5° to 90°) | the cursor sticks to multiples of the angle | *Ortho and polar* |
@@ -538,7 +656,9 @@ A strip at the top of the drawing area always says what the next step is.
 | **▦ ▾** | grid lines and origin mark | *The screen* |
 | **◐ ▾** | language and color theme | *The screen* |
 | **The menus** (the strip at the top) | File, Edit, View, Modeling, Documentation, Options, Windows and Help; **View ▸ Frame** puts the whole drawing on screen (the old Fit) | *The menus* |
-| **The Navigator** (top right) | Project Map and Layout Book: the tree of the project and of the sheets; double-click opens the view | *The Navigator* |
+| **The Navigator** (top right) | Project Map, View Map, Layout Book and Publisher Sets: double-click opens; **right-click** gives the item's commands (Save Current View…, Story Settings…); **search**; drag the view onto the sheet | *The Navigator*, *The View Map* |
+| **Floor Plan Cut Plane…** (Documentation; and in the View Settings of a plan) | the cut height relative to the story, the Relative Floor Plan Range and the Absolute Display Limit; OK saves, Cancel gives up | *Floor Plan Cut Plane* |
+| **Uncut Elements** (section or elevation Settings ▸ Model Appearance) | Texture Fill (presentation, with the images), Color (without the images) or None (technical); and the Fill Foreground in View | *Uncut Elements* |
 | **Layout Book** (Navigator, or Documentation ▸ Layout Book) | ＋ Sheet, ＋ Master, ＋ Folder, Settings… and ✕; the Masters folder; dragging organizes and assigns the master | *Layout Book* |
 | **Turn Type** (click the landing of the selected stair) | the landing flat or with steps; which flight the steps come from | *Stair: Turn Type and spiral* |
 | **Spiral stair** (Shape ▸ Spiral) | the steps around a center, with the Turn and the Inner radius | *Stair: Turn Type and spiral* |
@@ -552,9 +672,14 @@ A strip at the top of the drawing area always says what the next step is.
 | **Composite walls** (Options ▸ Composites…) | layered walls (plaster, brick, plaster...) with each layer's hatch on the plan and in the section; Structure in the panel and for new walls; ⇄ Flip the layers | *Composite walls* |
 | **Composite slabs and roofs** (Structure) | slab and roof in layers, parallel to the top face in the section; Use in: walls, slabs, roofs in the Composites window | *Composite slabs and roofs* |
 | **Navigator width** | drag the Navigator's left edge | *The Navigator* |
+| **Navigator height** | drag the line right below the list (above the buttons and Properties), in any tab; the height is kept | *The Navigator* |
 | **Line Types** (Options ▸ Element Attributes ▸ Line Types…) | solid, dashed or symbol; the list with samples on the Infobox; create, duplicate, edit with the flags, Paste to Pattern; Model or Paper size; saved in the project | *Line Types* |
 | **.pat hatches** (Options ▸ AutoCAD hatches) | imports AutoCAD hatch patterns (mm or inches) into the hatches; saved in the project | *AutoCAD hatches (.pat)* |
-| **Export XLSX** (Quantities) | the Excel workbook, one sheet per table, numbers as numbers | *Quantities* |
+| **Dashboard** (Quantities) | the big numbers, the bars and the items by construction stage; clicking a row selects the elements on the plan | *The quantities dashboard* |
+| **Excel workbook** (Quantities) | the formatted workbook: cover, summary, charts and one sheet per table, with filter and totals | *The Excel workbook, the budget worksheet and the PDF report* |
+| **Budget worksheet** (Quantities) | another workbook, with the columns used with SINAPI; you fill in the code, the price and the BDI | *The Excel workbook, the budget worksheet and the PDF report* |
+| **PDF report** (Quantities) | the dashboard and the tables on A4 sheets | *The Excel workbook, the budget worksheet and the PDF report* |
+| **Logo…** (Quantities) | the image on the cover of the workbook and of the report | *The Excel workbook, the budget worksheet and the PDF report* |
 | **IFC** (File ▸ IFC (BIM) ▸ Save as IFC…) | the BIM model with the chosen translator: IFC4 for Archicad and Revit (editable walls, slabs, columns and beams, doors and windows in openings), IFC2x3 or Reference View | *Exporting the model to IFC (BIM)* |
 | **Import IFC Model…** (File ▸ IFC (BIM)) | an external model (structure, plumbing, electrical) as a reference, filtered by discipline, class and story; discipline colors in 3D and plan | *Importing external IFC models* |
 | **IFC Models in the Project…** (File ▸ IFC (BIM)) | show, opacity, colors, position, disciplines, classes, stories, layers, reload, delete | *Importing external IFC models* |
@@ -569,6 +694,9 @@ A strip at the top of the drawing area always says what the next step is.
 |---|---|---|---|
 | Modeling | **Wall** (P) | chained walls, by the axis or by the face | *Drawing*, *Wall by the face* |
 | Wall settings | **Top of the wall** (Home + 1, + 2..., Not linked) and **Top offset** | the wall rises through the upper stories and appears cut in their plans | *Wall height and base* |
+| Settings and Infobox of wall, slab, roof, column and beam | **Home Story** | shows the element's story; changed, it moves the element to another story | *Wall height and base* |
+| Column settings and Infobox | **Top** (Home + 1, + 2..., Not linked) | the column rises through the upper stories and appears cut in their plans | *Columns and beams* |
+| Wall settings | **Baseboard** (Type, Height, Thickness, Embedded, Side, Material) | the baseboard on the face, stopping at doors: 3D, section, elevation and quantities (meters) | *Wall height and base* |
 | Wall settings | **Flashing on top (wall, parapet)** | the 1 cm sheet with a 1 cm drip edge on each side: 3D, section, elevation and quantities (meters) | *Wall height and base* |
 | Wall settings | **Brick or block**, **Laying** (standing, lying), **Laying mortar** (1.5 or 2 cm) | the Bricks and blocks table in the quantities, from the masonry area without openings, structure and lintels | *Wall height and base* |
 | Modeling | **Opening** (E) | doors, windows, gate, open span | *Openings* |
@@ -586,9 +714,9 @@ A strip at the top of the drawing area always says what the next step is.
 | Edit toolbar | **Align with Shift** (held) | moving, copying, pulling a grip or drawing: locks the direction and aligns with the point of another element | *Align with Shift* |
 | Edit toolbar | **Copy** (V), **Rotate** (R), **Mirror** (L) | copies, rotation and mirror | *Copy, rotate and mirror* |
 | Edit toolbar | **Fillet** (F), **Trim** (T), **Extend** (X) | closes corners, deletes stretches, extends ends | *Fillet, Trim and Extend* |
-| Edit toolbar | **Split** (⇧D) | splits the wall or slab in two by the line crossing it | *Split* |
-| Edit toolbar | **Offset** (⇧O) | the parallel at a distance | *Offset* |
-| Edit toolbar | **Stretch** (⇧S) | stretches by window, also on all stories | *Stretch* |
+| Edit toolbar | **Split** (⇧D) | splits the wall, slab or 2D line in two by the line crossing it; also on the sheet | *Split* |
+| Edit toolbar | **Offset** (⇧O) | the parallel at a distance; also on the sheet | *Offset* |
+| Edit toolbar | **Stretch** (⇧S) | stretches by window, also on all stories; on the sheet, the sheet lines | *Stretch* |
 | Documentation (2D drawing) | **Line** (⇧L), **Polyline** (⇧P), **Rectangle** (⇧R), **Circle** (⇧C), **Ellipse** (⇧E), **Arc** (⇧A) | the 2D drawing | *2D drawing* |
 | Modeling | **Object** (⇧B) | places a library item (2D or 3D) | *Libraries and Objects* |
 | Toolbox | **Marquee** (⇧X), with **F5** | marks an area; F5 shows only it in 3D | *Marquee and F5* |
@@ -596,6 +724,11 @@ A strip at the top of the drawing area always says what the next step is.
 | File | **Exit** | closes the program; with unsaved changes, it asks first | *Exiting the program* |
 | Help | **My account…** | (on the website and in the installed version) the name, the e-mail, the license validity and Sign out | *The account (free sign-up)* |
 | Help | **About ARKITETUS** | the version, creation date, credits, the contact (contato@arkitetus.com.br) and the **Support ARKITETUS** button (donation, on www.arkitetus.com.br/doar) | *Exiting the program* |
+| Corner hotspot | **drag onto the neighbouring corner** | deletes the corner (slab, roof, mesh, zone, hatch, lot, polyline), as in Archicad | *Deleting a corner* |
+| File | **Save** (Ctrl+S) | saves the project and the **.arkbak backup** in the same folder; opening a damaged `.json` offers the backup | *The backup copy (.arkbak)* |
+| Slab settings | **Reference Plane Location** | Top, Bottom, Core Top and Core Bottom: the plane of the offset; in 3D, the thick blue line | *Slabs* |
+| Options ▸ Finishes and Image fills… | **OK** / **Cancel** | OK keeps what was done in the window; Cancel leaves without keeping anything | *One window: Finishes and image fills* |
+| Edit | **Find & Select…** (Ctrl+F, or the magnifier on the top bar) | selects by criteria (type, layer, story, thickness, height, name, ID, Marquee), with **and**/**or**, Copy Settings, Selection **+** and **−** and the sets saved in the project | *Find & Select* |
 | Arrow Infobox | **Quick Selection** (or **Edit ▸ Quick Selection**) | on: a click on any part selects; off: only the outline; **Space** + click inverts it | *Quick Selection* |
 | File | **Import…** | DXF, DWG, OBJ, STL, GLB, glTF and SKP in one place | *Import* |
 | File | **Libraries and Objects ▸ Save Selection as ▸ Object, Door, Window** | saves the selection in the library | *Libraries and Objects* |
@@ -604,7 +737,7 @@ A strip at the top of the drawing area always says what the next step is.
 | View | **Humanized Plan with AI…** | the floor plan (of the story or from an image) becomes a colored presentation plan seen from above: floors by room, furniture, garden and shadows; the original linework on top (exact walls, texts and dimensions); the whole plan, without cropping | *Humanized plan* |
 | Plan (object selected) | Furniture **stretch hotspots**; **Tab** rotates the piece before placing | changes width and depth on the plan (the list of pieces in the tutorial); 90° per Tab | *Parametric furniture* |
 | Render with AI | **⛶ Full screen** (or double-click the bar) | the window fills the whole browser; the corner resizes it | *Render with AI* |
-| Library Manager | **Landscaping** (Libraries in Project) | trees, palms, shrubs, hedges, people and cars, 2D only; hand-drawn or geometric, colored or black and white; plan, elevation and section | *Landscaping* |
+| Library Manager | **Landscaping** (Libraries in Project) | trees, palms, shrubs and hedges, 2D only; hand-drawn or geometric, colored or black and white; plan, elevation and section | *Landscaping* |
 | Bottom bar | **Graphic Override ▸ Apresentação colorida** (or the **Presentation style** in a combination) | the presentation plan without AI: floor by zone, wall shadows and colored furniture; vector, on the layout and PDF | *Graphic Overrides* |
 | 3D view | **Surface Painter**, **Cut Surface Display**, **M** (Move) and hot spots | paints one face (also on objects; Shift: its whole material); the cut color; edits directly in 3D | *Editing directly in 3D* |
 | Layers | **Wireframe** | in 3D, only the edges of what is on the layer | *Layers* |
@@ -616,10 +749,13 @@ A strip at the top of the drawing area always says what the next step is.
 | View | **Standard Views**, **Parallel Projection**, **3D View Styles** | camera and style of the 3D view | *Navigating in 3D* |
 | Modeling | **Door and Window Editor…** | door or window type from its sizes; click the leaf to divide | *Door and Window Editor* |
 | Modeling | **Opening ▸ Type** (Doors, Gates, Windows) | pivot, folding, double-acting, pocket, with transom; up-and-over, sectional, roller, sliding, swing and pivot gates; sash, casement, tilt-and-turn, top-hung, louvered windows | *Door, window and gate types* |
+| Options | **Complex Profiles ▸ Profile Manager…** / **Capture Profile from Selection** | the drawn section (hatches) for wall, beam, column and cove: New, draw, drag corners, Use with | *Complex profiles and coves* |
+| Modeling | **Cove and ceiling molding** | the cove by room (click inside) or free (the corners), at the ceiling height, in meters in the quantities | *Complex profiles and coves* |
+| Modeling | **Bond Beams…** | the beams on top of the walls of the open story (the wall width minus the plaster, 30 cm high), the same as the Beam tool's | *Bond beams* |
 | Modeling | **Grade Beams…** | grade beams on the Foundation story, under the walls or one by one, with the reinforcement | *Reinforcement and grade beams* |
 | Modeling | **Pile Cap** | a cap on 1, 2, 3 or 4 piles on the axis of the column under the cursor, on the Foundation; boundary cap | *Pile caps, bored piles and each opening's lintel* |
 | Modeling | **Lot (Site Boundary)**, **Convert Polyline to Lot**, **Review Pile Cap Boundaries** | the site boundary, by perimeter or rectangle, dashed on screen only; each side's type; the site area; the boundary cap by itself | *Pile caps, bored piles and each opening's lintel* (The Lot) |
-| Modeling | **Bored Pile** | a bored pile on the column axis, with the top at the grade beam top | *Pile caps, bored piles and each opening's lintel* |
+| Modeling | **Bored Pile** | a bored pile on the column axis, with the top at the grade beam bottom | *Pile caps, bored piles and each opening's lintel* |
 | Opening settings | **Lintel/Sill beam** | on and off; overlap or up to the column; width; conventional, lattice or reinforced joint | *Pile caps, bored piles and each opening's lintel* |
 | 3D + Layers | **Wireframe** on the walls' layer | lintels, sill beams and the reinforced joint appear inside the wall and follow every change | *Pile caps, bored piles and each opening's lintel* |
 | Column and beam Settings | **Reinforcement (for the quantities)** | longitudinal bars (CA-50), stirrups (CA-60), cover and spacing; concrete, 12 m bars and steel weight | *Reinforcement and grade beams* |
@@ -629,19 +765,23 @@ A strip at the top of the drawing area always says what the next step is.
 | Object settings | **Edges in 3D** | turns the object's lines in 3D on or off | *3D Warehouse models without weighing down the project* |
 | File | **Library Manager ▸ Furniture** | parametric beds, sofas, armchair, chair, tables, bathroom and kitchen (Custom Settings) | *Parametric furniture* |
 | Documentation | **Dimension** (D) | wall dimensions, by points or by a free line; **radius** and **diameter** | *Dimensions*, *Radius and diameter dimension* |
+| Documentation | **Ctrl + click** on the selected dimension | adds a point to the chain (on a corner, end, jamb) or removes one (on the extension line) | *Dimensions* |
 | Documentation | **Hatch** (H) | hatch inside an outline | *Hatch* |
-| Documentation | **Text** (⇧T) | single or multi-line texts | *Texts* |
+| Documentation | **Text** (⇧T) | single or multi-line texts; left, center, right or justified; fixed block (Block width) or flexible | *Texts* |
 | Modeling | **Zone** (Z) | the name and area of each room | *Zones* |
 | Viewpoint | **Elevation** (⇧F) | a new viewpoint: the line, the side (the Eye cursor) and the horizontal range, infinite or limited; the hotspots move the line, the limit, the marker with its text, or only the text | *Elevations, as in Archicad* |
 | Viewpoint | **Detail** (⇧W) | the region of a plan, section or elevation enlarged at its own scale, with a tab to dimension and document; follows the project | *Details* |
 | Navigator | **＋** on Worksheets | an independent drawing canvas for the sketch (DXF, DWG, image); "Show as Trace & Reference" puts it under the plan | *Worksheets* |
 | Documentation | **Finish legend** (zone panel) | floor, wall, ceiling, baseboard and threshold of the room: the symbols with the code in the stamp and the tables in the quantities | *Zone finish legend* |
 | Documentation | **Label** (⇧N) | the element ID with an arrow | *Label and element ID* |
+| Bottom bar | **Model View** (Documentation ▸ Model View) | the Model View Options: doors and windows entire, with or without the stamp, opening only or hidden, and the zone stamp, in combinations; each saved view with its own | *Model View Options* |
+| Documentation | **Door handle and pull** (door Settings) | the door handle or pull (lever, knob, tubular, bar, flush, panic bar) and the finish, in 3D and in the views | *Doors and windows* |
 | Documentation | **Level** (⇧Q) | level dimension: on the plan (round marker) and in section/elevation (triangle) | *Level dimension* |
 | Documentation | **Image** (⇧G) | the image (JPG, PNG, WEBP...) on plan, section, elevation and sheet: crop, scale, rotate | *Images, image fills and 3D textures* |
 | Project | **Image fills…** | the library of repeating images: fills and 3D textures, the TEXTURAS folder | *Images, image fills and 3D textures* |
 | Finishes and image fills | **Image fills** tab: **New**, **From the computer…**, **Rename**, **Delete** | one window with both tabs; renames any fill, the program's too | *Images, image fills and 3D textures* |
 | Viewpoint | **Perspective** (⇧K) | places the 3D camera on the plan | *3D view* |
+| 3D panel | The perspective's **blue eye** / **also in the View Map** | saves the perspective in the View Map, with the View Settings (layers, override, 3D Style) | *The perspective in the View Map* |
 | 3D | **Walk** (3D panel) | goes inside the house: double-click the floor, dragging looks around, W/S walks | *3D view* |
 | Documentation | **Measure** (⇧M) | the distance between two points | *Measuring distance* |
 | SKETCH | **Select** (Space), **Line** (L), **Rectangle** (R), **Circle** (C), **Push/Pull** (P), **Eraser** (E), **Move** (M), **Rotate** (Q), **Paint Bucket** (B), **Tape Measure** (T), **Chamfer** (J), **Fillet** (K), **Follow Me** (S), **Component** (G), **Group** (Ctrl+G), **Orbit** (O), **Hand** (H), **Frame** (F) | free modeling of furniture, in the SKETCH tab | *SKETCH* |
@@ -682,6 +822,9 @@ worksheets, ready for each new project.
    lot with the boundary wall already drawn). Unchecked, only the settings go.
 4. **Save as template**: the file goes to the **TEMPLATES** folder (next to the *app* folder). The open project
    stays the same.
+5. Or **📁 Save the template in…**: the Windows save window opens and you choose the **folder** and the **file
+   name** (a flash drive, the office network folder, OneDrive...). To start a project from it: **New** →
+   **Choose a template file…**.
 
 **Starting from a template:**
 
@@ -703,16 +846,25 @@ The **Osnap ▾** menu, at the top, turns each type of point on and off:
 
 | Point | What it attracts |
 |---|---|
-| **Endpoint** | ends and corners: of walls, lines, polylines, slabs, roofs, drawn hatches and the generated drawing in the section |
+| **Endpoint** | ends and corners: of walls (the axis and the **face corners**: outer corner, inner corner, L and T junctions, free end, door jamb), lines, polylines, slabs, roofs, columns, beams (axis and corners), stairs, railings, grids, drawn zones, hatches, library objects piece by piece, images, the text point and the generated drawing in the section |
 | **Midpoint** | the middle of each stretch |
 | **Center** | the center of circle, ellipse, arc and curved wall |
 | **Perpendicular** | the foot of the perpendicular from the previous point |
 | **Nearest** | any point on a line or a face |
+| **Intersection** | the crossing of two lines near the cursor: face with face, line with line, grid axes, beam face, slab edge, the view drawing on the sheet |
 
 Near one of these points its mark appears, and the bottom strip shows its name (*snap endpoint*, for example).
-The choice is kept on the computer. Osnap works in every tool that asks for points — on the plan, in sections,
-elevations and sheets. **Wall** and **Dimension** hold to the wall **axis**; the **2D drawing**, **slab**,
-**zone** and **hatch**, to the **face**. In **Measure**, holding **Alt** turns osnap off for that click.
+The choice is kept on the computer. Osnap works in **every** command that asks for points — measure, dimension, draw, move,
+copy, rotate, mirror, wall, stair, section, text — on the plan, in sections, elevations and sheets, whenever the point type is
+on in the menu. The **wall face corners** attract in all of them (since 30 Nov 2026). Drawing a **Wall by its axis** (or
+stretching its end), the **axis** end of another wall, when within reach, wins over the face corner: it is what joins the two
+walls. The **2D drawing**, **slab**, **zone**, **hatch** and **dimension** also take the middle and any point of the face. In
+**3D**, **Measure** and the edits take the end and the middle of the visible edges (walls, slabs, library objects, furniture).
+In **Measure**, holding **Alt** turns osnap off for that click.
+
+**What attracts** (since 12/09/2026): besides walls, slabs, roofs, columns, beams, pile caps and piles, stairs, railings, meshes, zones, hatches, images, texts, grids, the lot and the 2D drawing, also **the column and the wall from another story that appear cut on the plan** (a Ground floor column with its Base at −30 cm on the Foundation plan, a wall going up), **dimensions** (the dimension line and the extension lines; with the Dimension tool they keep the usual alignment), **labels** (the tip, the elbow and the arrow), **the level dimension** and **the SKETCH furniture** on the plan. With **Trace & Reference**, the reference story attracts too.
+
+**On top of a point, that point wins:** inside the radius, an endpoint beats a midpoint and a center (the usual priority); but with the mouse **on top of** another point (the midpoint of a column side, the center) and the chosen endpoint much farther, the point under the mouse wins, as in AutoCAD. The end of a wall axis still beats the face corner, so walls join.
 
 ### Selecting what is underneath (Tab)
 
@@ -731,6 +883,31 @@ and Mirror.
 **With the mouse over the blue measurement of a door or window**, Tab does something else: it opens
 that number for you to **type the distance** to the wall, without having to hit the text with the
 click. Only when there is no measurement or dimension under the cursor does it switch elements.
+
+### Find & Select (Ctrl+F)
+
+Archicad's **Find & Select** palette: selects elements by **criteria** (type, layer, story, thickness, height, name, ID, the
+Marquee) instead of clicking them one by one. It stays open over the drawing while you work.
+
+1. Open it with **Edit ▸ Find & Select…**, **Ctrl+F** or the magnifier button on the top bar (next to Redo).
+2. In **Criteria Set Name**, pick a ready one: **All Elements**, **All 2D Elements** (lines, texts, dimensions, hatches, images,
+   labels, grids, sections, elevations) or **All 3D Elements** (walls, doors and windows, slabs, roofs, columns, beams, stairs,
+   railings, zones, meshes, objects).
+3. Or build the list: the first row is always the **Element Type** (is / is not). In **Add…**, pick another criterion (Layer,
+   Story, Element ID, Name, Thickness, Height and, when there is a Marquee on the plan, Marquee inside/outside). Each row has
+   the operator (is, is not, contains, =, ≠, >, <) and the value, in the project unit.
+4. Between the rows, **and** or **or**. **And** binds tighter, as in arithmetic: *Wall and Ground floor or Slab* takes the
+   ground-floor walls and every slab. **Remove** deletes the chosen row (click it first; the first row stays).
+5. **Copy Settings**: select an element in the drawing and click — the row values become its values (type, layer,
+   thickness...). To find *every wall like this one*: Add ▸ Thickness, select the wall, Copy Settings.
+6. Click **+** (Selection) to **add** what meets the criteria to the selection, or **−** to **remove** it. Below, **Selected**
+   (how many are selected) and **Editable** (how many of them are in the open view, on a visible, unlocked layer).
+7. **Save as…** keeps the list under a name, **in the project** (it goes with the file); **Rename…** and **✕** rename or delete
+   the saved set. The three ready ones cannot be changed.
+
+As in Archicad, the search looks only at the **open view** (the plan story, the sheet, the section): what is on a **hidden or
+locked layer** is left out. After the selection, everything works as before: Move, Copy, Del, the Settings window, changing
+the layer.
 
 ### Selecting everything at once (Ctrl+A)
 
@@ -789,6 +966,8 @@ the length comes from the mouse. The angle is **absolute**: 0° points right and
 counterclockwise (90° is up, 180° left). The **<** key opens the box already on the angle field.
 
 ### Ortho and polar
+
+The program **always opens** with **ortho off** and **polar on** (what was left last time does not count).
 
 With **ortho** on, only right, left, up and down. Off, **polar** comes in: when the mouse passes near
 a multiple of the step chosen at the top (5°, 10°, 15°, 30°, 45° or 90°), the line sticks to that
@@ -931,6 +1110,7 @@ Move, copy, rotate, mirror, stretch and trim — by the grips and with the Shift
 - **Door and window**: slide along the wall. Dragged with the mouse over another wall, they **change
   wall**. With a typed distance, they only slide.
 - **Section**: the whole line moves.
+- **Image**: moves whole, on the plan and on the sheet (the title block logo too); the **level mark**, the **free railing** and the **lot**, likewise.
 
 ### Align with Shift (as in Archicad)
 
@@ -990,6 +1170,20 @@ Every selected element (wall, slab, roof, beam, stair, section, dimension, text,
    **Ctrl+Z** undoes.
 
 On the **stair**, the Move button it already had does the same (and the copy takes its guardrails).
+
+### Deleting a corner (slab, roof, mesh, zone, hatch, lot, polyline)
+
+As in Archicad, there is no delete-corner button: **drag the corner onto the neighbouring corner**.
+
+1. Select the slab (or the roof, mesh, drawn zone, hatch, lot, polyline).
+2. Take the **corner hotspot** that will go (click it, or hold and drag).
+3. Bring it to the **next corner** (the one before or after it on the outline): osnap holds it there, even
+   with Orthogonal or Polar on, and the preview already shows the outline without the corner.
+4. Click (or release): the dragged corner **disappears**, and its two edges become one.
+
+The remaining edge keeps its settings (on the roof: the eave and the gable). An outline with **3 corners**
+does not lose a corner (it would have no area), and an open polyline keeps at least 2 points. Dropped
+anywhere else, the corner just moves, as before. **Ctrl+Z** brings the corner back.
 
 ### The edge palette (create vertex, curve) — as in Archicad
 
@@ -1095,11 +1289,16 @@ arc or the axis of a wall.
   the other end goes up to the meeting of the axes. Both start sharing the same end and the corner
   comes out as a finished L. Parallel walls are refused. With a **radius**, the corner becomes a
   **curve** (see *Fillet with radius: round and chamfer*, just below).
+  - **Two beams** (2 Dec 2026): **F**, click one beam and then the other (or select both first and press **F**: the corner is made at once, without the radius window): the axes
+    go to the crossing, the clicked stretch of each stays and the **corner is filled** (each beam advances half the other's
+    width, as when both are drawn to the same corner). On beams the corner is always sharp. Over a wall, the click takes the
+    wall; the beam wins when the first click was already on a beam, when it is selected or outside the wall.
+  - **In 3D**, the hotspot of the selected beam sits at the height marked in **Held by the cursor** (top, middle or bottom).
 - **Extend** extends the end nearest to the click, in the wall's own direction, up to the first wall
   in front, forming a T — **or up to the first 2D drawing line** in the way (the lot boundary, an
   axis, the facade alignment): the wall stops exactly on it. If the other wall has the **same hatch**,
   the end goes up to its axis and the two merge; if it has a **different hatch** (a fence reaching the
-  masonry), the end **stops at the face** of the other. If the end already touches a wall, the
+  masonry), the end **stops at the face** of the other. **A wall wider than the rest of the other one** (since 04/12/2026: its end would pass the other wall's end, like a 70 cm wall next to a corner) **stops at the face**, even with the same hatch: at the axis it would go into the neighbor's corner. A wall ending on another's face is not extended to the axis in this case either, in plan and in 3D. If the end already touches a wall, the
   extension passes it and goes to the next one. The preview appears dashed in green.
 - **Trim** removes the clicked stretch up to the nearest crossing on each side. If the stretch is in
   the **middle**, the wall (or the line) becomes two. On a **closed outline** the cut opens the
@@ -1115,9 +1314,9 @@ Openings that would end up outside the wall are removed, and the program says ho
 3. **Shift+click** removes nothing: it **splits** the wall in two exactly at the guide (or wall)
    nearest to the click — each piece keeps the openings that are in it.
 
-### Split (⇧D): dividing a wall or a slab in two pieces
+### Split (⇧D): dividing a wall, a slab or a 2D line in two pieces
 
-**What it is for.** A wall or a slab that has to become **two**, without losing anything. For example:
+**What it is for.** A wall, a slab or a drawing line that has to become **two**, without losing anything. For example:
 - a slab that will have two floor finishes;
 - the cantilevered part of a slab that will have another thickness;
 - a wall that changes height or hatch in the middle;
@@ -1126,7 +1325,12 @@ Openings that would end up outside the wall are removed, and the program says ho
 It is Archicad's *Split* command.
 
 **Where it is.** The **Split** (*Dividir*) button, in the **Editing** group (on the left column), or the
-**⇧D** key (Shift + D). It works on the **plan**.
+**⇧D** key (Shift + D). It works on the **plan** and also on the **sheet** and the **master layout** (there, on the
+sheet's 2D lines: see *Split, Offset and Stretch on the sheet*).
+
+**A 2D line can be split too** (line, polyline and rectangle): click it, then the line that crosses it. It becomes
+two pieces at the crossing (a closed polyline and a rectangle become two open polylines). Arcs and the curved
+stretch of a polyline cannot be split yet.
 
 **What cuts.** A **line crossing the element**:
 - a **guide line** — the dashed orange one, from the *┄ Guide line* button (see *Guide lines*); or
@@ -1205,6 +1409,10 @@ the window); **Ctrl+Z** undoes everything at once, including on the upper storie
 | **Slab, roof and drawn zone** | the vertices inside (the roof is remade from the new perimeter) |
 | **Section line, text and zone stamp** | the point, when it is inside |
 | **Dimensions** | the ones tied to walls and openings remake themselves; the loose point moves if it is inside |
+| **Image** | moves whole when it is **entirely inside** the window (the title block logo, on the sheet and on the master layout) |
+| **Hatch** | the drawn one: vertex by vertex (outline and holes), like the slab; entirely inside, it moves whole with its pattern. The room hatch and the one tied to an outline follow what was stretched |
+| **Slab and roof holes, level mark, free railing and lot** | the vertices (or the point) inside |
+| **View on the sheet** | moves whole when its frame is **entirely inside** the window |
 
 **What the thick window is for:** you drew a three-story building and need to pull the rear facade
 40 cm back. Put the thick window around that wall, push 40 cm — and the three stories go together, in
@@ -1242,6 +1450,25 @@ The box **Keep the original in place (copy)** comes checked, as in AutoCAD. Unch
 If the distance is so large that the parallel would close on itself — a 3.00 m rectangle shrunk
 3.00 m, for example —, the program **warns and does nothing**, instead of leaving a crooked drawing.
 **Ctrl+Z** undoes any parallel.
+
+### Split, Offset and Stretch on the sheet (and on the master layout)
+
+On a sheet and on a master layout, **Split**, **Offset** and **Stretch** work on the **sheet's drawing lines** (the frame,
+the title block, the lines you drew on it). Before, choosing one of them took you back to the Floor plan. A sheet has no
+stories: Stretch moves only the sheet drawing (the thick window does not apply here), and no wall or slab of the project
+is touched.
+
+**Step by step — lengthening a title block line on the master layout:**
+
+1. In the Navigator, **Layout Book** tab, **double-click** the master layout.
+2. Choose **Edit ▸ Stretch** (or **⇧S**).
+3. Click the **two corners of the window** around the **end** of the line that will move (the other end stays outside).
+4. Click the **base point** (the end) and **where** it goes, or type the distance. The line stretches; the ends
+   outside the window stay.
+
+**Splitting a sheet line:** **Edit ▸ Split** (⇧D), click the line, then the line that crosses it.
+**Parallel to a sheet line:** **Edit ▸ Offset** (⇧O), type the distance (in paper millimeters, since the sheet is the
+paper), click the line and the side it goes to. **Ctrl+Z** undoes each one.
 
 ### Fillet with radius: round and chamfer
 
@@ -1457,7 +1684,39 @@ Select the wall: the right panel brings, besides the thickness,
   - **Top offset** (linked only): raises (positive) or lowers (negative) the top relative to the linked story.
   - The rising wall appears **cut in the plan of the upper stories** it crosses (1.20 m above their floor), joined with the walls there, with the
     door and window the cut plane catches. To edit it, select it on its own story. 3D, section, elevation and quantities use the full height.
+    Where, down below, it made a corner with a wall that does not rise, on the upper plan its end goes to the **outer face** of that wall
+    (as in 3D, where it ends square above the other one).
   - Step by step: select the wall, **Settings…**, **Wall** section, **Top of the wall** ▸ **Home + 2**, **OK**. Go to the upper story in the Navigator: it is there.
+- **Home Story** (2 Dec 2026, Archicad's *Linked Stories*) — right below the Top of the wall, the field tells **which story the wall belongs to**,
+  numbered as in the Navigator (**0. Ground Floor**, **1. ...**). It also shows in the **Infobox**, next to the Top, when you click the element in
+  the plan or in 3D. The same goes for the **slab** (floor or ceiling), the **roof**, the **column** and the **beam**.
+  - **Changing the Home Story moves the element** to the other story, as in Archicad: its heights are measured from the floor, so it goes up or
+    down with it (door and window go with the wall; the Top stays *Home + N* from the new floor).
+  - In the **plan**, the element leaves the open story (a message says where it went). In **3D**, it stays selected and the working story becomes
+    its own. **Ctrl+Z** undoes it.
+  - Step by step: click the slab (in the plan or in 3D); in the Infobox, **Home Story** ▸ **1. Upper Floor**. It moves up to that story.
+  - On a narrow screen, the Infobox **compacts** itself (shorter labels and lists; the full name shows when the mouse rests on it) so all fields
+    stay in it, the Layer included.
+- **Corner of walls with different heights** (1 Dec 2026, as in Archicad) — at an L corner, the plan shows the miter; in 3D, section and
+  elevation, above the top of the lower wall the taller one ends **square** (its end covers the corner). It is automatic: just give the
+  two walls different heights. The program reads the joint from the drawing, as Archicad does:
+  - **Fillet (both ends at the same point, miter in plan):** above the lower wall, the taller one ends **square**, covering the corner.
+  - **The taller wall taken to the face of the lower one** (with **Extend** or the hotspot, the lower one passing): the taller **stops at
+    the face**. In plan the joint stays filled; in 3D, above the lower wall, the taller does not enter it. The same at a T and with the
+    taller's end on the lower's axis.
+  - **The taller's end at the lower's outer face:** above the lower wall, the taller passes over it up to its end.
+  - **The lower wall trimmed to the roof** (Trim Elements to Roof, with its top on the roof plane): the same applies. The taller wall at the
+    corner (with a flat top, like the parapet with the flashing) ends **square** above the roof, up to the outer face of the trimmed one, with
+    no miter showing; below the trimmed wall's top, the corner stays its own. If the trimmed wall is taller than the other at the corner, nothing changes.
+  - **A low wall arriving at the corner of two taller walls:** their corner stays whole; the low wall just butts.
+  - **The lower wall butting into the taller:** the taller is already whole, nothing changes. Nor at crossings or where three or more walls meet.
+  - **In plan, every L corner comes out as the fillet**, however the ends were brought together (one at the inner face and the other at the
+    outer, both on the axis, both at the outer face): the miter and, on composite walls, each layer an L, with the outer finish wrapping the
+    corner. 3D follows the drawing, as above. At a real T (the other wall passes beyond the corner), the arriving wall's core meets the passing
+    wall's core and the plaster stops at the core. No layer lies on top of another.
+  - **Two basic walls of different materials** (the black-hatched wall and the white parapet): the corner belongs to one of them, as in Archicad.
+    The one with the higher **priority** keeps it; on a tie, the **taller** one, which runs square to the outer face of the other, and the other just butts against it.
+    With the same height and the same priority, the miter.
 - **Brick or block** (25 Nov 2026) — so the **quantities** count the wall's bricks. Step by step:
   1. Select the wall (or several) and open **Settings…**; in the **Wall** section, choose the **Brick or block** in the list: solid brick
      5 × 10 × 20; ceramic 6-hole 9 × 14 × 19 and 9 × 14 × 24; 8-hole 9 × 19 × 19, 9 × 19 × 24 and 9 × 19 × 29; ceramic block 14 × 19 × 29
@@ -1471,13 +1730,25 @@ Select the wall: the right panel brings, besides the thickness,
     sill beam also leave the **masonry volume** and go into the "Structure discounted" column.
   - The Eyedropper (Alt + click) carries the brick from one wall to another. Sand, cement and lime for the mortar come later, with the mixes.
 - **Flashing on top (wall, parapet)** (13 Nov 2026) — the metal sheet on top of the wall: 1 cm high and **1 cm drip edge on each
-  side** of the face (on a 15 cm wall the sheet is 17 cm; opened, with the two flaps, 19 cm). Step by step:
+  side** of the face (on a 15 cm wall the sheet is 17 cm; opened, with the two flaps, 19 cm; at corners the flashings of the two walls meet on the miter line, with no overlap or gap; at an end where the other wall is lower, the flashing ends square, where the wall ends up there). Step by step:
   1. Select the wall or the parapet (more than one is fine) and open **Settings…**.
   2. In the **Wall** section, check **Flashing on top (wall, parapet)** and click **OK**.
   3. The flashing shows in **3D**, in the **section** (with the sheet hatch, the same as the gutter) and in the **elevation**, along
      the whole length, also on curved walls. On a parapet it sits on its top, above the roof.
   4. In the **quantities** it goes in meters, by sheet width: *Flashing on top of wall and parapet (17.0 cm sheet, 19.0 cm developed)*.
   - A wall under a roof pitch (the gable) gets no flashing: its top is not flat. Uncheck the box to remove it.
+- **Baseboard** (12 Dec 2026) — the baseboard strip on the wall face, from the floor up to its height. Step by step:
+  1. Select the wall (or several) and open **Settings…**; in the **Wall** section, check **Baseboard**.
+  2. **Baseboard type**: Polystyrene (white), White MDF, Solid wood, Ceramic (from the floor), Porcelain tile or Granite or marble. Each
+     type brings the market dimensions (polystyrene 10 × 1.3 cm; granite 7 × 2 cm); change the **Height** and **Thickness** if needed
+     (changing the type brings back its dimensions).
+  3. **Embedded in the plaster**: flush with the wall; unchecked, it projects, with the thickness outward.
+  4. **Baseboard side**: Both sides, Left side face or Right side face (the same sides as the Surface Override).
+  5. **Baseboard material**: a finish, one of the program's or an image hatch (empty: the type's color). Click **OK**.
+  - It **stops by itself** at doors, gates and openings that reach the floor (a window, with a sill above the baseboard, does not cut it).
+    At corners, the baseboards of two walls meet on the miter line.
+  - It shows in **3D**, in the **section** and in the **elevation**. In the **quantities**, in meters, by type, height and material; the
+    count is the wall length minus the openings that reach the floor, on each side.
 - **Base elevation** — how much the base rises or drops relative to the story floor. **Negative** drops
   (the grade beam starting below the floor, as in your section); **positive** raises (low wall, balcony
   parapet, wall born on a mezzanine slab).
@@ -1537,6 +1808,16 @@ automatic name is P1, P2... for doors and J1, J2... for windows; type another on
 The text has the height of the Standard dimension style and comes out on paper like the dimensions.
 Clicking the tag selects the opening. For new openings to come in already with a tag, check the same
 option on the Opening tool panel.
+
+**The size and color of the tag text** (since 04/12/2026, like the opening Marker in Archicad):
+
+1. Select the opening (or several: Shift + click, or Find & Select) and open the **Settings** (Ctrl+T).
+2. In the **Tag** section, with *Show the tag* checked: **Text size (mm on paper)** (empty = the dimension one) and **Text color**.
+3. **As the opening** goes back to the opening color. **OK**. It applies on screen, sheet, PDF, SVG and DXF; selected, the opening stays blue.
+
+For the next ones to come out the same, pick one up with the eyedropper (Alt + click).
+
+**Door handle and pull** (12/09/2026): select the door (or several), open the **Settings** (Ctrl+T) and, in the **Door handle and pull** section, choose the **Type** (lever handle, knob, 60 cm tubular pull, 30 cm bar pull, recessed flush pull, panic bar inside, or none) and the **Finish** (chrome, brushed stainless steel, matte black, gold). The piece goes on the side opposite the hinge (on a sliding door, at the end you pull), 1.00 m above the floor, on both sides of the leaf, and appears in **3D**, in **elevations** and in **sections**. It works for the Editor doors and for the older ones (swing and sliding).
 
 **Wooden door on the plan**: the swing door (the wooden ones 60, 70, 80, 90 and the double one) shows
 the two **jambs** in the opening and the **open leaf with its thickness**, against the hinge jamb, with
@@ -1653,13 +1934,18 @@ selection is cleared and the command in progress is canceled.
 
 **Creating a story** — step by step, for a two-story house:
 
-1. Click **Stories**, at the top. A window opens with the list, the highest on top (as in the building).
-2. Click **＋ Story above**. The "1st floor" is born, with the same height as the one below, at the
-   right level (for example +2.80), and you **already start drawing on it**.
-3. The ground floor appears **in gray** underneath, only as reference: you cannot select it or change it
+1. Open the **Story Settings** window (as in Archicad): in the Navigator, **right-click** **Stories** ▸ **Story
+   Settings…** — or the **Stories** button at the top. The list has the highest on top (as in the building): **No.**
+   (0 is the ground floor), **Name**, **Elevation** (the level), **Height to next**, **Section** and **Items**.
+2. Click the **number** of the reference story (e.g. the ground floor) and **Insert Above**. The new story goes **right
+   above** it, with the same height, and the ones above **move up** by that height (with everything on them); you
+   **already start drawing on it**. **Insert Below** puts the new story right below the chosen one (it and the ones
+   above move up; below the lowest, nothing moves).
+3. **OK** (or the **✕**) closes the window keeping the changes. **Cancel** undoes **everything** changed in it.
+4. The ground floor appears **in gray** underneath, only as reference: you cannot select it or change it
    from here. The ends and corners of the walls below **attract osnap** — use them to draw the upper
    walls exactly on top of the lower ones.
-4. Draw the walls of the story normally. They do not "join" with those of the ground floor, even
+5. Draw the walls of the story normally. They do not "join" with those of the ground floor, even
    passing in the same place.
 
 To **reuse ground floor walls**, instead of redrawing: on the ground floor, select the walls (and
@@ -1667,10 +1953,10 @@ whatever else you want: lines, dimensions, texts), and on the right panel, in **
 the destination and click **Copy** (leaves them here and puts a copy there, in the same place) or
 **Take** (removes them from here and puts them there). Doors and windows go along with the wall.
 
-**In the Stories window:**
+**In the Story Settings window:**
 
 - **Name** — click and type (for example "Upper", "Technical roof").
-- **Floor level** and **Height** (floor to floor) — both in the **project unit** (cm, if the project is in cm), and both typed on
+- **Elevation** (the floor level) and **Height to next** (floor to floor) — both in the **project unit** (cm, if the project is in cm), and both typed on
   **any story**, as in Archicad's Story Settings dialog:
   - changing the **height** raises or lowers **all the stories above** (the whole building grows or shrinks);
   - changing the **level** moves **only that story**: the height of the one below and its own change, and the others stay where they are.
@@ -1678,9 +1964,9 @@ the destination and click **Copy** (leaves them here and puts a copy there, in t
   - Example: Roof Plan at 315 and a Living Room plan 1.20 m above. Type **435** in the Living Room level (or **120** in the Roof Plan height):
     the Living Room goes to +4.35.
   - The level always stays between the story below and the one above; the minimum height is 1 cm.
-- **Go** — goes to that story. **✕** deletes the story **and everything on it** (asks for confirmation;
-  it can be undone with Ctrl+Z); the upper ones come down.
-- **＋ Story below** creates a basement.
+- **Delete Story** deletes the chosen story (click its number) **and everything on it** (asks for confirmation;
+  it can be undone with Ctrl+Z); the upper ones come down. To go to a story, use the Navigator (double-click) or the list at the top.
+- **Insert Below** on the lowest one creates a basement.
 - *Show the story below in gray* — uncheck to draw without the reference. The story below's **doors and
   windows** appear in gray along with the walls.
 
@@ -1688,7 +1974,7 @@ the destination and click **Copy** (leaves them here and puts a copy there, in t
 elevations** show the whole building, with all stories stacked. The section line, marked on any story,
 applies to all.
 
-The height of each story is changed **only here**, in the **Stories** window (*Height* column) — the field
+The height of each story is changed **only here**, in the **Story Settings** window (*Height to next* column) — the field
 that was on the Project panel was removed (08/10).
 
 ### Show on stories (the element on other plans)
@@ -1768,7 +2054,7 @@ Details:
 
 ### Worksheets (the sketch as a reference)
 
-![The worksheet shown as Trace & Reference: its drawing appears in orange under the plan, with the marker of detail D-01.](manual/folha-referencia.png)
+![Trace & Reference: the Foundation appears in orange under the ground floor plan. The worksheet appears the same way.](manual/folha-referencia.jpg)
 
 The **worksheet** is an **independent** drawing canvas, like Archicad's: it is not a story nor a view of the
 model. It holds the **sketch** — the survey plan in DWG/DXF, the scanned image, the 2D drawing — and it can
@@ -1789,6 +2075,22 @@ appear **under the plan**, as a reference to draw over.
 > like any view. **Delete the worksheet** (in the panel) removes it and what is on it.
 
 ### Slabs
+
+**Reference Plane Location (as in Archicad).** The plane that sets the slab's height: the **Offset** is measured
+from it. On a basic slab, **Top** (the default, as always) or **Bottom**; on a composite with a core (the concrete
+or masonry layers between the finishes), also **Core Top** and **Core Bottom**.
+
+1. Select the slab and open the **Settings** (or use the Infobox): **Reference Plane Location**.
+2. Pick the plane. As in Archicad, the offset stays and **the slab is repositioned**: with Bottom, the slab's bottom
+   goes to the offset (a ceiling slab on Bottom has its bottom at the ceiling). The field becomes **Reference plane
+   offset**, and the panel shows the top elevation and the plane's.
+3. In the **3D view**, the selected slab shows its reference plane as a **thick blue line**, in the shape of its top.
+4. For new slabs, the **Slab** tool has the **Reference Plane** field.
+
+**Joint between elements on the same plane (as in Archicad).** In elevations and 3D, the line between two elements
+whose faces lie on the **same plane** disappears: the wall rising to the top of the slab, the slab edge and the
+parapet above, all flush on the outside, form a single face (since 30 Nov 2026 also when the faces overlap, like the
+slab against the wall). Real corners and edges with nothing on the other side remain.
 
 **The edge (the face of the thickness), as in Archicad's "Edge settings".** Each side of the slab has
 the finish of its side face:
@@ -1955,6 +2257,11 @@ the wall deducts their volume in the section, the elevation and the quantities.
    drawing as in Archicad: the border is the column section and the points are the axis, the four
    corners and the middle of the four sides (on the circular section, the center and the four
    quadrants). The chosen point turns blue and its name appears beside it.
+   - **Offset in X** and **Offset in Y** (1 Dec 2026): the cursor stays away from the point, **outside** the
+     column. E.g. the lower left corner with **1.5** and **1.5 cm** — click the corner of the finished wall (with
+     plaster) and the column goes into the brick, with the plaster already deducted. At a corner both apply; at the
+     middle of a face, only that face's; at the axis, none. Negative: inward. It is only for placing (the placed
+     column does not keep it).
 3. Click where it goes. **The wall corners and faces attract the cursor** — that is how you fit the
    column in the wall corner — and the preview shows the section already where it will fall.
 
@@ -1964,7 +2271,13 @@ panel there are two independent adjustments:
 - **Raise the top** — takes the top beyond the ceiling (so it enters the next story);
 - **Raise or lower the base** — lowers the base (foundation block, grade beam) or raises it.
 
-Those who prefer to give the measurement directly change **Top** to *own height* and type the height.
+Those who prefer to give the measurement directly change **Top** to *Not linked (own height)* and type the height.
+
+**Top linked to a story** (2 Dec 2026, like the wall's and Archicad's): **Home + 1** is the ceiling of the column's story (as always);
+**Home + 2**, **+ 3**... take the column up to the ceiling of the story above, through the floors (a two-story column, the water tank). Next to
+each option is the story name. **Raise the top** still applies from there (negative to stop under the beam). The rising column appears **cut in
+the plan of the upper stories** it crosses; to edit it, select it on its own story. 3D, section, elevation, IFC and quantities (concrete and
+rebar) use the full height. Right below the Top, the **Home Story** (see Walls) tells which story the column belongs to, and changing it moves it.
 
 **The beam**
 
@@ -1975,6 +2288,11 @@ Those who prefer to give the measurement directly change **Top** to *own height*
      and right in the direction you draw);
    - **vertically**, the reference level touches the **top** of the beam (the normal, it hangs), its
      **middle**, or the **base** (the beam sits on top, like a floor beam).
+   - **Offset in X** and **Offset in Y** (1 Dec 2026; there is none in Z: use **Raise or lower**): **X** moves the
+     beam **ends** away from the clicked points, inward (1.5 cm = the plaster of the walls at the ends); **Y** moves
+     the drawn line away from the chosen **face**, outside the beam (with the axis in the grid, it does not apply).
+     Negative: the opposite. On a selected beam, in the Settings, changing the offset keeps the drawn line and moves
+     the body.
 3. Click the **two ends**. The wall corners and faces attract the cursor, and the preview shows the
    width and the measurement.
 
@@ -2037,7 +2355,7 @@ Columns, beams and grade beams keep their reinforcement for the **quantities and
 
 **Grade beams:**
 - A new document already has the **Foundation** story, from −0.30 m up to the Ground floor. Change its height in **Stories** if needed.
-- Grade beams are the beams on that story, with the top at the Ground floor.
+- Grade beams are the beams on that story, with the top at the **base of the wall** above them (with Base 0, at the Ground floor).
 
 1. **Modeling ▸ Grade Beams…**
 2. Type the **Section** (width and height) and the **Reinforcement**.
@@ -2049,6 +2367,64 @@ Columns, beams and grade beams keep their reinforcement for the **quantities and
 
 In a project without a Foundation, it is created 0.30 m below the lowest story, and the other stories do not move.
 
+**The grade beam follows the wall:** each beam created under a wall stays linked to it. Change the wall **Base** (in the Settings or the Infobox, for example −30 cm) and the beam goes down with it, with its top always at the wall base, in 3D, sections, elevations and quantities. A beam drawn one by one on a wall axis also links by itself, and grade beams of older projects start following the wall when the file is opened. The top of a linked beam is **always** at the wall base: in the beam **Settings**, **Raise or lower** is locked (to change the height, change the wall Base). **Follow the wall base** shows the link; only by unchecking it is the beam freed, at the height you type.
+
+### Complex profiles and coves
+
+![The Profile Manager: the list of profiles, the preview and where each one is used.](manual/gestor-de-perfil.jpg)
+
+**Complex profile** (like Archicad's: Options ▸ Complex Profiles): the drawn section (one or more hatches), used on the **wall**, the **beam**,
+the **column** and the **cove**. A new project brings some ready ones (coves, shadow gap, ceiling molding, L and T columns, T beam, low wall with coping).
+
+**Create or edit a profile:**
+1. **Options ▸ Complex Profiles ▸ Profile Manager…** On the left, the list: **New**, **Duplicate**, **Capture** and **Delete**. In the middle,
+   the **preview** of the picked profile (the **red cross is the origin**: wall, the axis at the base; beam, the axis at the reference level;
+   column, the center; cove, the wall/ceiling corner). On the right, the **Name** and **Use with** (Walls, Beams, Columns, Coves and ceiling
+   moldings). The window **stretches by the bottom-right corner** (the preview grows with it); the **⛶ Fit** button, at the top corner next to ✕ (or a double click on the title bar), makes it fill the screen, and again restores it. In the preview, the **mouse wheel** zooms in and out around the cursor, **dragging** moves the view, and the **−**, **+** and **Fit** (the whole profile) buttons sit next to Edit…. **OK** saves; **Cancel** gives up.
+2. **Edit…** (or double-click the name or the preview). In the editor, the **snap catches the origin** (the red cross), like the drawing endpoints opens the profile in the **Profile Editor**, in the **drawing area** (the *Profile: name*
+   tab), as in Archicad: a real 2D drawing area, as big as the window, with zoom, snaps, Orthogonal, typed distances and **all the 2D tools**:
+   Line, Polyline, Rectangle, Circle, Ellipse, Arc, Dimension, Text, and **Move, Copy, Rotate, Mirror, Fillet, Trim, Extend, Split, Offset,
+   Stretch**. Modeling tools (Wall, Slab...) are not available there (a notice says so).
+3. **Only HATCHES go into the profile** (as in Archicad): draw the section with lines and, with the **Hatch** tool, **click inside** each closed
+   area (or draw the outline point by point). A hatch inside another becomes a **hole** (a tube, a hollow molding, a **hollow column**: the circular profile with the inner circle, applied to a column, comes out hollow in plan, 3D, section and concrete). Lines, dimensions and texts
+   stay as drawing **aids** and are kept with the profile.
+4. **Select a hatch** to pick the **Hatch** and **Color** (sections and plan) and, under *In the profile*, the **Material (name)** and the
+   **3D material**.
+5. **Save Profile** (in the right panel) passes the hatches to the profile, and the walls, beams, columns and coves using it get the new shape.
+   **Close the editor** goes back to the plan (unsaved, the drawing stays in the editor and a notice reminds you). **Profile Manager…** goes
+   back to the list.
+
+**A plan drawing as a profile:** draw the section in the plan (lines, polylines, rectangles, circles or hatches), select it and choose
+**Options ▸ Complex Profiles ▸ Capture Profile from Selection** (or **Capture** in the Manager): the areas the drawing closes become the hatches
+of a new *Custom* profile, opened in the Profile Editor with the drawing (the origin at the bottom-left corner: bring the drawing to the cross
+with **Move**). With a wall, beam or column selected, its section. Copying in the plan (**Ctrl+C**) and pasting in the editor (**Ctrl+V**) also
+works.
+
+**Using a profile:** select the element, open **Settings…** and choose: on the **wall**, the **Complex profile** (height and thickness come
+from the profile; doors and windows cut the profile; corners mitered); on the **beam**, the **Section** (Rectangular or a profile); on the
+**column**, the **Section** (Rectangular, Circular or a profile). It shows in **3D**, **section**, **elevation** and the **quantities** (concrete
+by the section area). In plan, a profiled wall shows with the profile's total width.
+
+**Cove and ceiling molding** (Archicad does it with a complex-profile beam; here the command places it by itself):
+1. **Modeling ▸ Cove and ceiling molding**. In the panel: the **Profile** (those with Use with Coves), **Draw**: **By room** or **Free**, and
+   **Raise or lower from the ceiling**.
+2. **By room:** move the cursor into the room (the outline shows dashed) and click: the cove runs along the whole perimeter, on the inner
+   face of the walls. **Free:** click the corners; click the first corner to close, or **Enter** to finish open.
+3. Height: the **ceiling** is the bottom of the slab over the room (no slab: the story ceiling), plus the Raise or lower.
+4. Each run is a beam with the profile: change the profile, height and material in its **Settings**; corners are mitered. In the
+   **quantities**, in meters, by profile (*Coves and ceiling moldings*); they do not count as concrete.
+
+**Bond beams** (the beam on top of the walls, made by itself; Archicad has no such command):
+1. Open the story of the walls (for example **0. Ground floor**) and choose **Modeling ▸ Bond Beams…**
+2. The **Section**: by default, the **width is the wall thickness minus the plaster on both sides** (1.5 cm on each side: a 15 cm
+   wall gets a 12 cm beam; a 20 cm one, 17 cm; the composite by the sum of its layers) and the **height is 30 cm**. Untick the box to
+   type a single width. What you type is kept for next time.
+3. Choose **where**: **On top of all the walls of the story** (the open one) or **On top of the selected walls**.
+4. Click **Create on the walls**: each wall gets a beam along its axis, with the **top at the top of the wall**, from the top down
+   (the fixed-height wall, at its top). The corners are filled; asking again does not duplicate; **Ctrl+Z** removes them.
+5. The beams are the same as the **Beam** tool's (the same Settings: reinforcement, hatch, plan, anchor): change the section, the
+   height and the rest in each one's **Settings**. Or click **Draw one by one**: the **Beam** tool already with this section.
+
 **The spreadsheets** (**Documentation ▸ Quantities…**, also in the CSV, the XLSX and on the sheet):
 - **Grade beams — concrete and reinforcement**, **Columns — concrete and reinforcement** and **Beams — concrete and reinforcement**. One row per piece (VB1, P1, V1…, or its name) with: the story, the section, the height or the length, the concrete, the longitudinal bars (number, gauge, the length of each and the total, the 12 m bars), the stirrups (gauge, spacing, one stirrup, the number, the total, the 12 m bars) and the steel in kg. There is a total row.
 - **Steel — summary by gauge**: what to buy, by steel (CA-50 and CA-60) and gauge. It has the length, the 12 m bars (from the total, reusing one piece's leftovers in another), the mass per meter and the weight.
@@ -2057,6 +2433,11 @@ In a project without a Foundation, it is created 0.30 m below the lowest story, 
 
 ### Pile caps, bored piles and each opening's lintel
 
+![The foundation plan: the pile caps, the bored piles, the columns and the grade beams, with the grid.](manual/planta-fundacao.jpg)
+
+Pile caps and bored piles are created on the **Foundation** layer (columns and beams stay on Structure). An older project gets that layer
+when opened, and the caps and piles that were on Structure move to it, visible or hidden as they were in each combination.
+
 **Pile cap:**
 1. **Modeling ▸ Pile Cap.**
 2. Move the cursor to a column. It lights up, with the cap that will go in. On the Foundation, the columns of the story above show dashed.
@@ -2064,7 +2445,11 @@ In a project without a Foundation, it is created 0.30 m below the lowest story, 
 
 **Dimensioning the foundation plan:** with the **Dimension** tool, on the Foundation story, the cursor snaps to the **axis** of each pile and bored pile, the cap center, its corners and the middle of its sides.
 
-**Bored pile:** **Modeling ▸ Bored Pile** and click the column. The pile goes on its axis, with the top at the same place, with or without a grade beam. Each column gets only one foundation.
+**Bored pile:** **Modeling ▸ Bored Pile** and click the column. The pile goes on its axis with the top at the **bottom of the grade beam** over the column (since 12/09/2026: the grade beam is cast on the piles); with no grade beam there, at the column base. Each column gets only one foundation.
+
+**The boundary cap preview** (since 12/09/2026): with the Lot drawn and the **Boundary cap** set to *Automatic (by the lot)*, the cap shown at the cursor is already the one that goes in, inside the lot.
+
+**Columns on the Foundation plan** (since 12/09/2026): a Ground floor column with its **Base** below the floor (−30 cm, touching the top of the grade beam) appears cut on the Foundation plan, as a column going up appears on the plan above. It is only drawn there: to change it, go to the Ground floor.
 
 **The sizes** (select it and click **Settings…**):
 - **Cap:**
@@ -2448,7 +2833,7 @@ Walls go up to the roof only when you ask. The wall rises if the roof is above, 
 3. In the window, the roofs above the walls are already checked. Review them and click **Trim**.
 4. To undo: select the wall and use **Modeling ▸ Connect ▸ Remove Trim to Roof**. It returns to its own height, and no roof trims it.
 
-A wall that extends past the roof rises only along the covered stretch. With a parapet, the wall under the marked side rises by itself, even with the roof on the story above. **Difference from Archicad:** there you click the roof with the cursor; here it is a list, because the plan does not show a roof on another story. For now the command applies to walls, not to columns and beams.
+A wall that extends past the roof rises only along the covered stretch. At a corner with a taller wall (a parapet, for instance), the taller one ends square above the roof, with no miter showing (see *Corner of walls with different heights*). With a parapet, the wall under the marked side rises by itself, even with the roof on the story above. **Difference from Archicad:** there you click the roof with the cursor; here it is a list, because the plan does not show a roof on another story. For now the command applies to walls, not to columns and beams.
 
 ### Roofs
 
@@ -2494,7 +2879,8 @@ back one step at any time.
 - **Slopes and gables** (button): click the sides that are **gables** (they do not drain) — the others
   become slopes — and apply with the right button. That is how you make, for example, a two-slope roof
   following an L plan, or a three-slope one.
-- **Sides with eave** (button): mark again the sides with eave and apply with the right button.
+- **Sides with eave** (button): mark again the sides with eave and apply with the right button. The mark is kept even with the
+  eave at 0; the value typed in **Eave on the marked sides** then goes **only to the marked sides** (with no side marked, to all).
 - **Eave**: the measurement on the marked sides.
 - **Water runs**:
   - **Outward — ridge in the middle** (the normal): water runs down to the edges.
@@ -2542,7 +2928,18 @@ Without a parapet, inner walls entirely under the roof always rise up to it.
 **Gutters**: this option comes on. The gutter is a U-shaped sheet with the chosen **width** and
 **height** (default 25 × 15 cm) and sits just below the low edge of the roof:
 - **next to the parapets**, on the sides where water arrives;
-- **in the middle**, on the butterfly roof.
+- **in the middle**, on the butterfly roof;
+- **at the low end of a slope with no eave** (eave 0, no parapet), as on a two-slope roof draining outwards with both ends without
+  eave (one gutter at each end). The gutter sits **inside the roof limit**, against it (not over the outer wall), and the roofing
+  sets back to go into it, as at a parapet: there is no need to push the roof edge inwards.
+
+**Roofing setback in the gutter** (in the roof Settings, next to the gutter width and height): the distance from the roof limit
+(the outer face of the gutter) to the end of the roofing. The default is the width minus the 5 cm the roofing goes into the gutter:
+20 cm in a 25 cm gutter. It ranges from 2 cm to the gutter width. A gutter asked for on a side **with** an eave (With gutter) still
+hangs at the eave edge. The **roof area** (on plan and the sloped one, for the roofing, in the quantities) already comes **without the
+strip the gutter takes**: a 4.30 × 10.90 m roof with gutters at both ends and a 20 cm setback gives (4.30 − 0.40) × 10.90 = 42.51 m² on plan. **Holes** that go
+through the roof (skylight, chimney) are taken off too: a 1 × 1 m hole takes 1.00 m², one across both slopes counts once, and one past
+the edge takes only the part inside. A **niche** (a recess that does not go through) takes nothing: the roofing continues.
 
 On eave sides there is no gutter, because water falls freely. The panel shows how many gutters there
 are and the total length.
@@ -2673,9 +3070,13 @@ the **direction comes from the wall** — horizontal, vertical or inclined — w
 | on **points**, one after the other — as many as you want —, then the **right button** (or Enter), and then where the line goes | the chain between the points, **straight**, as in Archicad: corners, ends, jambs or anywhere; they can be on both sides of the thickness, at different heights, and are all projected on the wall direction. It serves to dimension only a stretch (the wall and the opening) or several elements on a single line (the wall and the fence that continues). With only one point, the right button cancels |
 | on a **free line** (two clicks away from the walls) crossing walls | the thickness of each crossed wall and each clear span |
 
+**The vertical dimension always reads from bottom to top** (12/09/2026), with the text on the same side of the line, as in the plan: also the one drawn from top to bottom and the almost vertical one (the clicked points up to 2° out of plumb, as in a section with the slab face and the floor face not aligned). Before, it came out with the text upside down and on the other side of the line.
+
 The wall dimension is **remade by itself**: new door or window, moved opening, new or deleted
 partition — the dimension changes along. When the clicked corners belong to more than one wall (the
 two sides of a corner, for example), the direction in which the mouse stays **beside** the points wins.
+
+**Adding or removing a dimension point** (since 10 Dec 2026, as in Archicad): select the dimension and, holding **Ctrl**, click **a point** (a wall corner, an end, a jamb): it enters the chain and the segment becomes two (the intermediate dimension). **Ctrl + click on the extension line** of a dimension point removes that point (the two segments become one). The dimension line stays where it was. It works for horizontal, vertical and inclined dimensions, on the plan and in sections and elevations. A dimension needs at least two points. On Mac, Cmd + click.
 
 **Esc** goes back one step (undoes the last click).
 
@@ -2732,7 +3133,7 @@ tied (on a copy, tied to the copied walls). Moved **alone**, it comes loose and 
 
 ### Radius and diameter dimension
 
-![The radius dimension on the curved wall: from the center to the arc, with the arrow on the arc and the text R 6.38.](manual/cota-raio.png)
+![The radius dimension on the curved wall: from the center to the arc, with the arrow on the arc and the radius text.](manual/cota-raio.jpg)
 
 For the curved wall, the circle and the arc: **R 2.50** (from the center to the arc) or **Ø 5.00** (side to
 side), with the arrow on the arc.
@@ -2876,7 +3277,7 @@ Switching from Solid to a line pattern, the lines become black (light gray would
 
 1. **Shift+T** key (or the **Text** button, in Documentation).
 2. On the right panel, choose the **height** (in printed mm — 2.5 is the normal; titles 5) and the
-   **alignment**.
+   **alignment**: left, center, right or **justified** (the four Archicad buttons).
 3. Click on the drawing where the text starts. A box opens: type.
    - **Enter** confirms.
    - **Shift+Enter** changes line (multi-line text).
@@ -2888,8 +3289,23 @@ Or select it with one click and change it on the right panel: the text, the **he
 (in degrees; 90 stands the text up) and the alignment. Deleting all the content in the box deletes the
 text.
 
+**Aligned multi-line text:** left-aligned, every line starts at the same point; right-aligned, every line
+ends at the same point — measured with the real letters, on screen, on the sheet, in PDF and SVG (text imported
+from another program too).
+
+**Fixed or flexible text block** (as in Archicad), for a long paragraph inside a frame:
+1. Select the text and, on the panel, type the **Block width (mm)** (printed mm, like the height). E.g.: 180.
+2. The text becomes a **fixed block**: a line longer than the width **wraps by itself at a word**. Empty, the
+   block is **flexible**: only the line breaks you typed (Shift+Enter).
+3. In **Alignment**, choose **justified**: each line stretches to the edge of the block, except the last one of
+   the paragraph — the text becomes a rectangle, like the city hall title block. Without a block width, the
+   lines stretch to the longest one.
+4. In DXF, justified text comes out left-aligned (with the same lines).
+
 **Moving:** pull the blue grip (the point where the text starts), or use Move, Copy, Rotate and Mirror
-as with any object. The height is on paper: on the plan at 1:50 or 1:100, the text comes out printed at
+as with any object. **Rotating a group of texts** (also on the sheet): each text turns with the group, the
+same way, around the point you chose; on the sheet, the typed angle is the screen angle (positive =
+counterclockwise), as on the plan. The height is on paper: on the plan at 1:50 or 1:100, the text comes out printed at
 the same size. Texts are on the **Texts** layer and on the story where they were written.
 
 ### Level dimension (as in Archicad)
@@ -2905,10 +3321,15 @@ drawing**: if the slab, wall or roof changes, or a story height changes, the val
    floor slab, **±0,00**; on the roof plan, on the slab at 3.15 m, **+3,15** — automatically.
 3. Select it to change the text height and the diameter; the panel shows what it is attached to (top of the
    slab, wall, roof or the story floor).
+   On the **mesh**, the value is that of the **surface at that point** (on a ramp, it changes with the place); the slab and the roof
+   above it win the click.
 4. The **grip** takes it elsewhere — and it becomes the value of the element there. On the grip palette,
    **Move** (with **Ctrl**, copy). **Del** deletes.
 
-**In section and elevation** — the triangle with the value above:
+Level dimensions stay on the **Cota Nível** (level dimension) layer: turn it off to remove them all at once. An older project gains this layer
+when opened, and its level dimensions (plans, sections and elevations) that were on the dimensions layer move to it.
+
+**In section and elevation** — the triangle with the value above (on the **mesh**, it goes to its **top** on that vertical of the view):
 1. Open the section (or elevation) and choose **Level** (⇧Q); on the panel, the **Text height** and the
    **Triangle size** (mm on paper).
 2. Click **on the slab**, **on the roof** or **on the wall** cut: the triangle goes to its **top** and stays
@@ -2943,6 +3364,20 @@ family, the name of the block or finish.
 generated drawing: the cut wall, the slab, the roof, the door and window, the column, the beam — and
 the **finish band** (click the bathroom tile and the label shows *Ceramic Cladding*). The section label
 stays in the documentation of that section and goes to the sheet along with it.
+
+**Gutter and flashing** (8 Dec 2026): in the section and elevation, the Label clicked on the **gutter** shows the gutter's name, not
+the roofing; clicked on the **flashing** (the metal sheet on top of a wall with *Flashing on top*), it shows the flashing's name, not the
+wall's. On the plan, the Label clicked on a roof gutter does too. The name comes from the Settings: **Gutter name** (on the roof, next
+to the gutter width) and **Flashing name** (on the wall, right below *Flashing on top*), for gutters and flashings of different
+materials. Left blank: *Metal gutter* and *Galvanized metal flashing*. The same name goes to the **quantities**, one line per name.
+
+**Text in several lines** (12/09/2026, as in Archicad):
+
+1. With the Arrow, **double-click the label text**: the text box opens there, with its text.
+2. **Shift + Enter** breaks the line at the cursor; **Enter** saves; **Esc** cancels.
+3. Or, with the label selected, type in the **Label text** field of the panel (Shift + Enter breaks the line).
+
+If you only break the lines of the automatic text, the label **keeps following the ID** (change the ID and the label changes, with the breaks at the same words). Typing another text, it keeps your text. Erase everything to go back to the automatic one. Ctrl+Z undoes.
 
 **The style** (the tool's Info Box, for the next ones; the selected label's panel, for it): **text
 height** and **arrow size** in paper mm (the same size at any scale), **text color**, **line and arrow
@@ -2993,6 +3428,23 @@ The height is measured **on paper**, like the dimension: 3 mm is the default, an
 out a bit smaller than the name. On a crowded plan, 2 mm lets the stamp fit in the hallway; on a site
 plan sheet, 5 mm makes the room name readable from afar. For the **next** zones, the same fields are on
 the Zone tool panel.
+
+**The name on more than one line** (like the Archicad zone stamp):
+
+1. Select the zone (click the stamp) and open **Settings…**.
+2. In **Room name**, press **Enter** where the line should break: "Laundry" ↵ "Room". The stamp stays
+   centered on the same point.
+3. Or choose **Break the name: Automatic (by the room width)**: a name wider than the room breaks by
+   itself at the words (a word is never split). New zones are born this way; older ones stay as they
+   were until you choose. With the stamp moved outside the room, it does not break.
+4. In the **Infobox** the name field is wide and the break shows as **↵**; to add a break while typing
+   there, use **Shift+Enter** (Enter alone confirms).
+
+In the area table, the quantities, the room names in sections and the IFC, the name goes on one line.
+
+**Area height and showing the area:** in the zone Settings, **Name height (mm)** and **Area height (mm)**
+are separate; with the area height empty it is 5/6 of the name, as always. Unchecking **Show the area**
+takes the area off the stamp (the name stays centered); the area stays in the area table and quantities.
 
 **The area follows the walls:** move, stretch or delete a wall and the area is remade. If the room is no
 longer closed, or if the 2D outline is deleted, the zone becomes **orphan** — the stamp turns red and
@@ -3072,6 +3524,8 @@ The views generated from the model: documenting the section and the elevation, a
 
 ![The section generated from the model — change the plan and the section redraws itself.](manual/corte.jpg)
 
+![The cross section, with the roof, the gutters and the room names.](manual/corte-transversal.jpg)
+
 After the two clicks of the line, the section asks where it looks:
 
 - **horizontal** line: **↑** up or **↓** down
@@ -3096,6 +3550,12 @@ drawing and, behind it, up to the **view depth**. A wall passing beside the end,
 line, does not appear. To include something, stretch the line by the end grip until it passes over it;
 to see farther behind the section, increase the depth on the panel.
 
+**Aligning the head of a section with another one** (1 Dec 2026): select the section, click the end hotspot (the head,
+where the marker is) and move the mouse near the vertical (or horizontal) of the other section's head: the **alignment
+guide** shows dashed and the point sticks to it; click. The ends of the other sections and elevations also attract in the
+osnap. This only applies while working on a section or an elevation (their hotspots, or the Section and Elevation tools):
+in other commands, the section lines, which cross the whole project, do not get in the way.
+
 **The section marker (as in Archicad's Section Settings)**: select the section line and choose on the
 panel, under **Marker**:
 - **Symbol**: *Simple arrow* (the old one), *Circle with the letter and triangle* (Archicad's: the
@@ -3114,8 +3574,9 @@ and off, only in that section.
 **A zone that is not a room — the Permeable Area:** it is a zone (for the area table), but its name **does not
 appear in sections**. Each zone has, on its panel, **Show the name in sections**: turn it off on those that
 are not rooms (garden, projection, sidewalk). The zone named **Área Permeável** comes already off; turn it on
-if you want. *Why a room sometimes does not show its name in the section:* when the cut stretch is narrower
-than the text (a 90 cm strip cut across, for example), the name does not fit and is not written.
+if you want. **The name never disappears** (since 12/09/2026): when the cut stretch is narrower than the text (at 1:100 the text doubles in model
+size), the name **breaks at the words** (*Laundry / Area*) and, if the longest word still does not fit, **shrinks down to 60%**. The
+lines go up from the floor. Before, the name that did not fit was not written.
 
 **Hole in the wall through the section or the elevation**:
 1. Open the section (or elevation) where the wall appears **from the front**.
@@ -3225,6 +3686,19 @@ the drawing changes in nothing else.
 The name that appears is the one of the **Name** column of the same window, in capitals — rename it
 there (for example "GROUND FLOOR", "ROOF") and the section follows.
 
+**Offsetting the name** (8 Dec 2026, like Revit's elbow and the staggered Grid head): when two stories are very close (the
+Foundation 30 cm below the Ground floor), the names overlap. To move one away:
+
+**Pulling the names sideways** (since 10 Dec 2026): the same hotspot, dragged to the **right** or left, takes the names of **all** levels of that view together (aligned), and the dashed line goes to them; dragged up or down, it is still that name's offset. Ctrl+Z undoes. **Every level line that is on appears**, also above or below the drawing (before, without the Grid, a level above the roof was left out).
+
+1. Open the section or elevation with the **Arrow**.
+2. Move the mouse near the level line: the blue **hotspot** appears at its end, on the name side.
+3. **Drag** the point up or down (or click it, move the mouse and click again). The name goes with it and the line makes the offset:
+   a 45° segment and a straight one up to the name. **Esc** cancels.
+4. To undo, bring the point back near the line (the offset disappears) or press **Ctrl+Z**.
+
+The offset belongs to each section and elevation and comes out the same on the sheet, in PDF, SVG and DXF.
+
 ### Selecting in the section and elevation
 
 In the section and elevation, the generated drawing **can also be clicked**. Press **Esc** and click a
@@ -3244,7 +3718,7 @@ panel opens its properties, the same as on the plan.
 
 ### Details (the enlarged region that follows the project)
 
-![The tab of detail D-01 at 1:10: the background is the project drawing inside the region (dashed), and the panel with the scale and the origin.](manual/detalhe.png)
+![The tab of detail D-01 at 1:20: the background is the project drawing inside the region (dashed), and the panel with the scale and the origin.](manual/detalhe.jpg)
 
 The **detail** is a piece of a **plan**, **section** or **elevation** enlarged at its own scale (1:10, 1:5...)
 to dimension and document — like Archicad's Detail tool.
@@ -3365,7 +3839,15 @@ is being edited (before Finish), the fill stays, so you can see where it cuts.
 
 ### 3D view (orbiting, perspectives and the image for photorealism)
 
-![The realistic 3D view, with sun shadows, terrain and the finish textures.](manual/vista-3d.jpg)
+![The realistic 3D view, with the sky and the finish textures.](manual/vista-3d.jpg)
+
+![The saved perspective of the living room and kitchen, with the furniture.](manual/3d-sala.jpg)
+
+![The courtyard, with the openings and the grass.](manual/3d-patio.jpg)
+
+![The garage, with the glass folding door open to the living room.](manual/3d-garagem.jpg)
+
+![The ESTRUTURA layer combination: the walls in Wireframe, with the columns, beams and slabs showing.](manual/3d-estrutura.jpg)
 
 The **3D** tab, right after the *Floor plan*, shows the whole project in three dimensions — the same
 walls, slabs, roofs, columns, beams, doors and windows of the section, with the **finishes** on the
@@ -3444,6 +3926,30 @@ is typed there. You can also position the camera **on the plan**, as in Archicad
 tool (⇧K, in *Documentation*), one click where the observer is and another where they look — the camera
 is born 1.60 m above the floor, with straight verticals, and the 3D view opens on it. Cameras appear on
 the plan in purple (only on screen, they do not go to the sheet).
+
+**The perspective in the View Map** (like plans and sections, with the View Settings):
+1. In the perspectives list, click the **blue eye** on its row. (For new ones: tick **also in the View
+   Map** under **＋ Save this perspective**; the box is remembered on this computer. In the Navigator,
+   right-click on the perspective ▸ **Save Current View…** does the same.)
+2. The **Save View** window opens: the **Name** comes By Project Map (the perspective's), the **Layer
+   Combination**, the **Graphic Override** and, in **3D Only**, the **3D Style** (Realistic, Standard, White
+   model, Wireframe; as in Archicad, the style is saved with the view).
+3. **Create**: the view goes into the **View Map**, with the blue camera icon. **Double-clicking** it opens
+   3D with its camera, layers, override, 3D Cutaways and style.
+
+The view stays **linked** to the perspective: rename the perspective and the view name follows; the
+perspective's **Record** also takes the new camera to the view. If the perspective is deleted, the view
+stays, with the camera and the last name.
+
+**The 3D view on the sheet** (the view saved in the View Map):
+1. Open the sheet (Layout Book) and, in the **View Map**, **drag** the 3D view onto the sheet — or select it
+   and click **Place on sheet**, or choose *3D view — name* in the panel's **View** selector and **Insert on sheet**.
+2. It comes in at **180 × 101.3 mm** (16:9), with the image from its camera, in its **layers**, **3D Cutaways**
+   and **3D Style**, and the title with the name (no scale: a perspective has no scale).
+3. Selected, the frame's **blue squares** change the size (the image is redone in the new proportion); or type
+   the frame **Width** and **Height** in the panel. The layer combination is changed in the sheet list.
+4. If the project, the camera (the perspective's **Record**) or the style changes, the image is redone by
+   itself. It goes to the **PDF** and the **SVG** (as an image, at 300 dpi); in **DXF/DWG** only the frame.
 
 **The image.** Choose the **resolution** (Full HD, 2K, 4K, A4 at 300 dpi, or the screen size) and
 **Save image (PNG)**: the screen framing comes out, in high resolution, ready to take to a photorealistic
@@ -3545,6 +4051,20 @@ with it; the AI finds the whole element under the scribble and changes only it.
    Fill redoes exactly that area.
 8. The result goes into the gallery as a **new version**, in the same group, and **Compare** opens with the before and after. You can retouch
    the new version again as many times as you want. Each step is charged on fal.ai: recognizing each color costs little; the edit, like one image.
+
+**Replace a finish with a reference material** (since 04/12/2026: put the brick from a photo in place of the green wall, stone on the wall,
+wood on the gate):
+1. With the image on the stage, click **Retouch**, choose a **color** and mark the surface (a stroke with the Brush, or the exact area with the
+   **Polygon**: on a wall in perspective, four clicks on the corners).
+2. On the color's line, click **Material…** and choose the **photo of the material** (PNG, JPG or WEBP: a photo of a brick wall, a stone, a
+   deck). Or drag the image onto the line. The thumbnail and the name appear on the line; the **✕** removes the material.
+3. The color's text becomes **optional**: write only a detail, if you want ("laid horizontally", "thin joints").
+4. **Apply the retouch**. The material photo goes with the marked image to the editing model (Nano Banana Pro), which applies **only the
+   material** (the units, color, texture and joints) to the marked surface, following the perspective and light of the scene; the objects in the
+   material photo (furniture, the TV, lamps) do not come along. Outside the marked area, nothing changes.
+   - You can use a different material for each color (up to six), and mix them with colors that only have text, in the same retouch.
+   - In the gallery, the new version says which material was used ("Green: material brick").
+   - The material photo is reduced to 1024 px before it leaves the computer; it is not kept in the gallery or in the project.
 
 **An image from the computer** (a screenshot from another program, a photo of the model): in **Source**, choose **Image from the computer**,
 click the dashed area and pick the image (PNG, JPG or WEBP), or drag the file onto it or onto the stage. In **What the image is**, describe
@@ -3710,6 +4230,8 @@ As in Archicad, pick up all the properties of an element in the project and use 
 
 After picking up, you can still change any value in the Infobox. In 3D, the program returns to the plan, where the element is drawn.
 
+**Door, window and gate:** picking up an opening chooses its type in the Opening tool, and the next ones of that type come with the picked-up sizes and settings. If you then choose **another type** in the tool list, the new one is of the chosen type, with its own sizes (since 02/12/2026; before, the picked-up opening was inserted in place of any chosen type).
+
 **To apply to elements already drawn:**
 
 1. Pick up the model with **Alt** + click.
@@ -3726,12 +4248,20 @@ The Grid is the axis line with a marker, the "bubble", at each end. It numbers t
 **To create:**
 
 1. **Documentation ▸ Grid** (key [[⇧E]]).
-2. In **Automatic naming**, choose 1, 2, 3 or A, B, C (or a, b, c; or I, II, III). If you wish, set a **Prefix** and **Suffix**, or type a **Custom name** just for the next one.
-3. Click the **two ends** of the line. The name comes next in the sequence.
+2. In **Automatic naming**, the default is **By direction**: **horizontal** lines get **numbers** (1, 2, 3...) and **vertical** ones get
+   **letters** (the first vertical is **A**, then B, C, D...), each sequence on its own. A slanted line follows its dominant direction. You
+   can also choose a single sequence for all: 1, 2, 3 or A, B, C (or a, b, c; or I, II, III). If you wish, set a **Prefix** and **Suffix**,
+   or type a **Custom name** just for the next one.
+3. Click the **two ends** of the line. The name comes next in the sequence (the preview already shows the name for the mouse direction).
+
+A new grid is always created on the **Grid** layer (Layers ▸ *Layer for new elements*). An older project gets this layer when opened, and
+the grids that had stayed on the General layer move to it once; those on a chosen layer stay where they are.
 
 **To edit with the hot spots** (select the grid with a click):
 
-- **On the edge of the marker**: lengthens or shortens the line, keeping its direction.
+- **On the edge of the marker**: lengthens or shortens the line, keeping its direction. **The heads line up**, as with section lines:
+  bring the end near the level (or plumb) of another grid's head and the guide line appears and the point snaps to it. It also works while
+  drawing a new grid, even before the project has any walls.
 - **On the elbow**, the square on the line, near the marker: **staggers**. The marker moves sideways together with a piece of the line, and a slanted piece joins them. This is what fits the bubbles when two are too close. Back near the line, the stagger is gone.
 - **In the middle**: moves the whole line.
 
@@ -3835,19 +4365,39 @@ The points enter as a **ridge**, a line that always shows. Points outside the ou
 
 **To create a hole:** with the mesh selected and the Mesh tool on, draw a closed polygon entirely inside it. In the dialog, check **Create Hole**.
 
+**Cut with a 2D outline** (since 04/12/2026, as in the slab and roof): draw the hole with the 2D tools (circle, rectangle, ellipse or closed polyline), entirely inside the mesh; select the mesh and, in the right panel, click **Cut with a 2D outline…**; move the cursor inside the drawing and click (or press Space). The hole edge stays on the surface. The list of holes appears in the same panel: **✕** removes one (**Remove the last** removes the last). The 2D drawing can be deleted afterwards: the hole stays.
+
 Move, Copy, Rotate, Mirror, Stretch, Layers, the eyedropper and Solid Element Operations work on the mesh. It appears in 3D, in sections, elevations, on sheets, in PDF, DXF and SVG. On plan, the outline and the ridges show.
 
 ### Surface Override (as in Archicad)
 
 Gives each face of an element a material, without changing the element: wall (both faces and the ends), slab and roof (top, bottom and edges), column and beam (sides, top and bottom). It applies to 3D.
 
-**From the Infobox:** select the element and click **Surface ▾**. In each row, choose a material, a **Project finish**, a texture or a color (the small square beside it). **Same as the element** removes the override. **Linked** makes all faces use the same material. The same is in the **Settings** window.
+**From the Infobox:** select the element and click **Surface ▾**. In each row, choose a **Finish**, an **Image fill** or a color (the small square beside it). The lists bring those of **Options ▸ Finishes and Image fills…** (create, change and delete them there); the ready-made materials (grass, asphalt, concrete…) are the **program** finishes, at the end of the group. **Same as the element** removes the override. **Linked** makes all faces use the same material. The same is in the **Settings** window.
 
 **Surface Painter (the bucket):** in the 3D view, with nothing selected, choose the **Material** in the panel (or **Chosen color** and the color beside it) and click **Paint one face**. The next click in 3D paints only that face and leaves, as in Archicad. **Esc** cancels. It works on walls, slabs, roofs, columns, beams and also on **Objects** (imported models and furniture): on an object, a click paints the face and **Shift + click** paints every face of that material; only that placed object changes. **As the element** removes the paint.
 
-**Difference from Archicad:** the option to override the end using adjacent walls does not exist yet.
-
 **Replace the end using adjacent walls** (walls only): the end face of the wall takes the material of the neighbor's face in the same plane.
+
+**The end on its own** (since 02/12/2026, like Archicad's "Override using Adjacent Walls"): with the End set to **As the element**, the end of a wall that touches the plane of another wall's face takes the material of that face (its Surface Override or its finishes, at the same heights): at the corner of two brick walls, the brick wraps the corner, without the grey strip. With its own material on the End, that one wins, unless **Replace the end using adjacent walls** is checked.
+
+**In elevations and sections** (since 02/12/2026): wall faces with a Surface Override appear in the views with the chosen material (the image fill, the color), over the finishes of that face. How they appear (with the images, color only or nothing) is chosen in each section and elevation: see **Uncut Elements**, below. On slabs, columns, beams and roofs the override still applies only in 3D.
+
+**Every finish list has the image fills** (since 02/12/2026): the slab edge, the face finish bands, the stair, the ramp, the zone and the legend list the **Finishes**, the **program** finishes and the **Image fills** (yours, such as "Madeira - ANISIO", and the program's). Choosing an image fill creates (or reuses) the finish "Texture – name" with it, shown in 3D and in the views.
+
+### Uncut Elements: technical or presentation view (as in Archicad)
+
+In sections and elevations, the seen faces (those the line does not cut) with a finish or Surface Override can appear in three ways, as in Archicad's **Section Settings ▸ Model Appearance**:
+
+1. Select the section line or the elevation marker in the plan (or click the view tab) and open the **Settings** (Ctrl+T).
+2. In **Model Appearance**, choose **Uncut Elements**:
+   - **Surface – Texture Fill** (the default): the image fills (brick, wood) and the colors. This is the **presentation** view.
+   - **Surface – Color**: each finish in its color (the image average), without the images.
+   - **None**: the **technical** drawing, lines only.
+3. **Surface – Fill Foreground in View** (checked): the strokes of the vector fills (ceramic, porcelain tile) on top, in any of the three. Uncheck to remove them.
+4. **OK**. The view, the sheet, the PDF and the SVG change together; each section and elevation keeps its own (a technical section and a presentation elevation in the same project).
+
+**Difference from Archicad:** the shaded modes and the Uniform Pen do not exist yet.
 
 ### SKETCH — free modeling of furniture
 
@@ -3860,7 +4410,7 @@ Gives each face of an element a material, without changing the element: wall (bo
 and in **elevations**: click it (it turns blue). The panel offers **Edit in SKETCH** (opens the SKETCH tab with it selected, to move,
 rotate, copy or change the material) and **Delete** (or the **Delete** key).
 
-![The SKETCH tab: the box drawn inside the house (the walls translucent, as a reference), the tool bar and the cursor snapped to the endpoint (green).](manual/sketch.png)
+![The SKETCH tab: the translucent house as a reference and the tool bar to model inside it.](manual/sketch.jpg)
 
 The **SKETCH** tab (next to **3D**) is the **free modeling** board, the SketchUp way: for the sink counter, the
 cabinet, the kitchen island. You draw lines in space; the **closed loop becomes a face**; **Push/Pull** pulls
@@ -4204,12 +4754,24 @@ hatches (tile, joint), the **Piece size (cm)**: 45 = 45 x 45 cm on the model.
      it returns;
    - the **center** grip moves it;
    - **Move**, **Copy**, **Rotate** and **Mirror** work on it like on any element.
-5. On the panel: **Width** and **Height** (with *Keep proportion*), **Angle**, **Opacity** (%), the **Crop** in %
-   of each side, **Mirrored**, **No crop** and **Replace image…**.
-6. The image is **stored inside the project**: the file opens on another computer without the original
+5. On the panel (in the Infobox and in **⚙ Settings…**, also with the image selected on a **sheet**, where it
+   comes in right side up): **Width** and **Height** (with *Keep proportion*), **Angle**, **Opacity** (%), the
+   **Crop** in % of each side, **Mirrored**, **No crop** and **Replace image…**.
+6. **Ctrl+C** and **Ctrl+V**: select the image wherever it is (plan, section, elevation or sheet), **Ctrl+C**,
+   open the other view or sheet and **Ctrl+V**: the copy comes in selected, ready for **Move**.
+7. The image is **stored inside the project**: the file opens on another computer without the original
    folder. Very large ones are reduced (longest side 2400 px) so the file does not bloat.
-7. It goes to the **sheet**, the **PDF** and the **SVG**. Tip: osnap snaps to the image **corners** — handy to
+8. It goes to the **sheet**, the **PDF** and the **SVG**. Tip: osnap snaps to the image **corners** — handy to
    align a scanned plan with the drawing.
+
+**OK and Cancel** (30 Nov 2026): at the bottom of the window. **OK** keeps what was done in it (new, changed or deleted finishes
+and fills) and closes; **Cancel** closes without keeping anything done since it opened. The ✕ in the title closes keeping it.
+
+**Where finishes and fills appear:** in the **Settings** of walls, slabs and roofs, the **Surface Override** and **Finishes** lists have
+only two groups, with this window's names: **Finishes** and **Image fills**. What you create here appears there. The ready-made materials
+from before (grass, asphalt, concrete, tile…) are at the end of the Finishes group as **program** finishes: choosing one adds it to the
+project library, and it becomes editable here (name, 3D color, image texture) or deletable. Whatever already used an old material stays
+the same.
 
 **One window: Finishes and image fills** (11/26/2026) — the **Finishes** window has two tabs, **Finishes** and **Image fills**;
 In the **Options** menu it is a single entry, **Finishes and Image fills…** (between Graphic Overrides… and Composites…); the **Image fills…** button on the Finishes tab (and the Project panel one) opens the second tab directly. It has the same layout: the
@@ -4266,7 +4828,7 @@ size and rotation stay as shipped: to change those, **New** makes your own copy.
 
 ### Quantities (masonry, plaster, finishes, concrete, openings, areas)
 
-![The quantities window: the tables measured from the drawing, with CSV and a table on the sheet.](manual/quantitativos.jpg)
+![The quantities dashboard: the big numbers, the bars and the items by construction stage.](manual/quantitativos.jpg)
 
 On the **Project** panel, **Quantities…** opens the window with the tables measured from the drawing
 itself — geometry only (m, m², m³), with no price or material consumption:
@@ -4322,13 +4884,39 @@ is saved in the project and applies to the window, the CSV and the table on the 
 
 **Sum:** the whole project or a single story.
 
-**Export CSV** downloads the spreadsheet: it opens directly in **Excel** in Portuguese (columns
+**CSV** downloads the plain spreadsheet: it opens directly in **Excel** in Portuguese (columns
 separated by semicolons, decimal comma, correct accents).
 
-**Export XLSX** downloads a real **Excel** workbook (.xlsx): **one sheet per table** (Masonry, Render and plaster,
-Finishes...), the title and header in bold, the total at the end — and the numbers go in as **numbers** (with the
-right decimals), so the spreadsheet **sums**, charts and calculates without adjustment. Opens in Excel, LibreOffice and
-Google Sheets.
+#### The quantities dashboard
+
+**Documentation ▸ Quantities…** opens on the **Dashboard**, which refreshes by itself on every project change:
+
+1. At the top, **Add up**: the whole project or one story.
+2. The **big numbers**: room area, concrete, steel, masonry, wall plaster, roof and openings.
+3. The **bars**: concrete and steel by element, steel by bar size and concrete by story. Hover for the value and the percentage.
+4. **Items by construction stage**: choose the stage (Foundation, Structure, Masonry, Roof, Openings, Wall finishes, Floors,
+   Complements) and see the services, with the code, the quantity and the unit.
+5. **Click a row**: its elements become **selected on the plan**, framed, and the window collapses to its title bar.
+   **Show the dashboard** brings it back. Those on another story, or on a hidden or locked layer, are only counted in the notice.
+6. The **Tables** tab has the usual tables, also split by stage.
+7. The **—** collapses the window; the **⛶** (or a double-click on the title bar) opens it full screen.
+
+#### The Excel workbook, the budget worksheet and the PDF report
+
+1. (Optional) **Logo…** picks your company image, shown on the cover of the workbook and of the report. It is kept in this
+   browser; the **✕** beside it removes it.
+2. **Excel workbook** downloads the formatted workbook: the **cover** (the project, the filled-in fields of *Project Info*, the general
+   summary and the links to the sheets), the **summary** by stage, the **charts** and **one sheet per table**, numbered by stage,
+   with a frozen header, a filter and formula totals that follow the filter. It is ready to print on A4. The contents are in Portuguese.
+3. **Budget worksheet** downloads **another** workbook, with the columns used with **SINAPI** (the Brazilian public cost tables): item,
+   code, source, description, unit, quantity, unit price, unit price with markup (BDI), total and weight. The quantities come from the
+   drawing. Fill in the **yellow cells** (the **BDI** at the top and each item's **code**, **source** and **unit price**): the stage totals,
+   the grand total and the weights are calculated. The program brings no SINAPI codes or prices: they change every month and by
+   state. Bricks are left out because they already belong to the masonry composition.
+4. **PDF report** downloads the same dashboard on A4 sheets: the cover with the numbers and the bars, the summary by stage and the tables.
+5. **CSV** stays as before.
+
+All three follow **Add up**. The Excel totals add the already rounded rows: they may differ from the window by one unit in the last decimal.
 
 **On the sheet:** open the sheet and, in the **View map**, choose **Quantities — Finishes** (or another)
 and **Insert on the sheet**. The table comes in as a view: drag to position it, **Del** removes it. On
@@ -4360,6 +4948,7 @@ get it out of the way of the drawing, and close it on the **✕**.
 | Zones | Zones |
 | Slabs | Slabs |
 | Roofs | Roofs |
+| Pile caps and bored piles | Foundation |
 
 **Doors and windows are on the layer of the wall** they are in. To change the layer of an existing
 element, select it and change the **Layer** field at the top of the right panel (it applies to all
@@ -4368,7 +4957,8 @@ the window.
 
 On the layer list:
 
-- **Visible** unchecked — the layer **disappears** from the plan, sections and elevations, is not
+- **Visible** unchecked — the layer **disappears** from the plan, sections, elevations and **3D** (also the SKETCH reference), as in
+  Archicad; an element that cuts another in a Solid Element Operation keeps cutting even with its layer hidden. It is not
   selected and does not attract osnap. The top button becomes **Layers •** to remind you something is
   hidden. If you draw something born on a hidden layer, a notice explains why it did not appear.
 - **Lock** checked — the layer **appears** and attracts osnap, but its elements **cannot be selected**
@@ -4431,6 +5021,8 @@ Every project already comes with four ready combinations:
 |---|---|
 | **Projeto Legal** | cut walls in solid black, on the plan and in the section |
 | **Estrutura em destaque** | columns and beams in red (hatch and lines) |
+| **Fundação (pilares, baldrames, blocos e brocas)** | for the Foundation plan: cut columns with the 45° line hatch in red, grade beams in black, pile caps and bored piles in gray (since 12/09/2026; the Columns, Beams and Pile caps and piles criteria also work in your rules) |
+| **Planta de forro** (ceiling plan) | furniture hidden, coves and ceiling moldings in solid blue lines, beams in solid lines, cut walls in dark gray (since 12/12/2026; the new criteria *Coves and ceiling moldings* and *Furniture* and the effect *Beam line in plan* also work in your rules) |
 | **Apresentação (sem cotas e sem 2D)** | hides dimensions and 2D drawing |
 | **Apresentação colorida** | the **Presentation style**: each zone's floor, wall shadows and colored furniture, with black walls and no dimensions (see below) |
 
@@ -4440,7 +5032,9 @@ scale, straight to the layout, PDF and SVG. It already knows every zone and ever
   circulation; 30 × 30 ceramic in bathrooms, powder room and laundry; 45 × 45 ceramic in the kitchen; deck on the balcony and gourmet
   area; concrete in the garage; stone on sidewalk and yard; grass in the garden and permeable area; water in the pool. Tiles and planks
   have their real size (the plank, 12 cm). To choose another floor for a zone: select the zone and, in its panel, change **Floor in
-  Presentation** (default **Automatic (by name)**);
+  Presentation** (default **Automatic (by name)**). Since 12/09/2026 the list also has **all the finishes** (the project's and the
+  program's, which enter the project library when chosen) and **all the image fills** (the project's, like the ones you created in
+  *Finishes and Image fills*, and the program's): the floor comes out with their fill or image, at their size;
 - **integrated rooms** (since 11/19/2026): zones that touch with no wall between them (an open living room and kitchen, the
   circulation) are one room and get the **same floor**, the largest zone's (or the one chosen in **Floor in Presentation** in one of them).
   The tiling continues from one zone to the other, with no step at the boundary;
@@ -4513,6 +5107,26 @@ Details:
 - Different from **Layers**: a layer hides by group and also applies to selecting; the override changes the
   **appearance** by type, layer, ID and story, without touching what is selected.
 
+### Model View Options (as in Archicad)
+
+The **Model View Options** say **how some elements appear in the plan**, without changing the model: doors and windows **entire** (with or without the **marker**, the stamp), **opening only** or **hidden**, and the **zone stamp** (the name and the area). They are kept in named **combinations**, and each **saved view** can have its own: the door and window stamps appear in the *02 Permit Drawings* view and not in the *01 Preliminary Design* one, each at its own scale.
+
+Factory combinations: **ARKITETUS Default** (everything, as always), **01 Preliminary Design** (without the door and window stamps), **02 Permit Drawings** (with the stamps) and **03 Site Plan** (openings only, without the zone stamp).
+
+**Change the window's combination:**
+- in the **bottom bar**, between *Graphic Overrides* and *Trace*: the list next to the **Model View** button; or
+- **Documentation ▸ Model View ▸** the name of the combination (the current one has the ✓).
+
+**Create or change a combination:**
+1. **Documentation ▸ Model View ▸ Model View Options…** (or the **Model View** button of the bottom bar).
+2. On the left, click the combination. **New** makes a copy of it (give the **Name**); **Delete** removes the chosen one; **Export…** saves an `.xml` and **Import…** brings the `.xml` into another project.
+3. On the right, for the **Door** and the **Window**: **Show Entire Door/Window** (with **with Marker** checked, the stamp appears where it is turned on in the door or window), **Show Opening Only** (the opening in the wall, without the symbol and without the stamp) or **Hide on Plans** (the wall runs through; the door or window cannot be picked in the plan). For the **Zone**: **Show Zone Stamp**. For the **Detail**: **Show the Detail Marker** (the region and the circle with the name; it also applies in sections and elevations: unchecked in a combination, the 1:100 view using it comes out without the marker).
+4. **OK**: the chosen combination applies to the window. **Cancel** gives up. Ctrl+Z undoes.
+
+**In a saved view:** Navigator ▸ View Map, the view ▸ **Settings…** ▸ **Model View Options:** choose the combination. Opening the view applies its combination to the window; on a **sheet**, the view placed from it always uses its own (the window's may be another). On the sheet, the **Model View** list of each view (in the sheet panel) changes it only there.
+
+It works on screen, on the sheet, in the PDF, SVG and DXF of the plan (the Detail marker also in sections and elevations). The 3D and quantities do not change. Archicad's options for column, beam, slab, stair, railing and the library detail level are not here yet.
+
 ### Line weight by scale
 
 The generated drawing uses **sheet pens**: thick line on what was cut, thin on what is seen, thinner
@@ -4540,7 +5154,17 @@ The permit sheet, the PDF, the project information and the exchange with AutoCAD
 
 ### Sheets (the delivery)
 
-![The A1 sheet with plans, sections, elevation, title block and area table, ready for the PDF.](manual/prancha.jpg)
+![The A2 permit sheet: the plan, the sections, the area table, the legend and the title block, ready for the PDF.](manual/prancha.jpg)
+
+![The A3 sheet with the plan only, on the portrait master.](manual/prancha-a3.jpg)
+
+![The A3 sheet with sections A and C.](manual/prancha-cortes.jpg)
+
+![The A3 sheet with sections B, D and E and the front elevation.](manual/prancha-cortes-fachada.jpg)
+
+![The A1 construction sheet: the foundation, the plan and the detail, each at its own scale.](manual/prancha-executivo.jpg)
+
+![The perspectives sheet: the saved 3D views on the sheet.](manual/prancha-perspectivas.jpg)
 
 The sheet is the page that goes to the city hall. It **points** to the project views — it keeps no copy
 of any drawing. Change the plan, and the sheet is already right: no exporting and reassembling.
@@ -4654,7 +5278,11 @@ and **Ctrl+Z** brings it back.
 1. Select the views: click one and **Shift**+click the others, or pass the **selection window** around them
    (the window takes the views by the frame).
 2. Press **M** (Move). Click the **base point** — osnap takes **any point of the view drawing**: the corner
-   of a cut wall, the floor line, an elevation line, a corner of the plan.
+   of a cut wall, the floor line, an elevation line, a corner of the plan. In the plan, **everything it draws**
+   snaps: columns, grade beams, pile caps and piles, the grid (the lines and the center of the bubbles),
+   dimensions, doors and windows, 2D lines — so the **Foundation** plan (without walls) can also be taken by the
+   corner of a column. The selected view itself snaps for the base point; after it, the view moves with the
+   cursor and no longer snaps. The sheet **guide lines** also align to any straight line of the views' drawing.
 3. Click the destination — near a **guide line** it sticks to it — or **type the distance**: on the sheet it
    is in **paper mm** (`25` Enter = 25 mm in the mouse direction; with **ortho** on, only in x or only in y;
    **Tab** goes to the angle).
@@ -4722,10 +5350,7 @@ shows the field value on any sheet.
 **Opening:** the **Project Info…** button on the sheet panel (or in **Project**, at the end of the
 right panel) opens the **floating window** — it drags by the title bar. Each line has the **field name**
 and, in front, the **value**. The fields a new project already brings (their names are project data,
-so they keep the Brazilian names): Proprietário 1, CPF cliente 1, Proprietário 2, CPF cliente 2,
-Rua/Av, Lote, Quadra, Bairro, Inscrição Cadastral, Zona, Área do Terreno, Área Fechada, Área Aberta,
-TXT Área Aberta, Total da Construção, Área Permeável, Taxa Permeável, Taxa de Ocupação, n. Alvará,
-n. Endereço, n. pavimento, n. dormitório, n. banheiro, Forro (tipo), Caixa D´agua and Projetista. Rename
+so they keep the Brazilian names; since 30 Nov 2026, the list of the user's `INFORMAÇÕES_DO_PROJETO.xml`): Proprietário 1, CPF 1, Proprietário 2, CPF 2, Rua, Lote, Quadra, Bairro, Inscrição Cadastral, Zona, Área do Terreno, Área Fechada, Área Aberta, TXT Área Aberta, Área Total, Área Permeável, Taxa Permeável, Taxa de Ocupação, Alvará Numero, Endereço Numero, Projetista, Esquina, SEI Numero, Alvará Ano, % Livre Terreno, Área Impermeável and Área Livre Terreno. Older projects keep their own list. Rename
 them as you like.
 
 **Using it in a text (the Área do Terreno example):**
@@ -4744,15 +5369,25 @@ sheet, besides the fields, **{prancha}**, **{totalPranchas}**, **{conteudo}**, *
 **{data}** work (sheet number, total of sheets, sheet name, scales and today's date), coming from the sheet itself
 — and old texts with `{rua}`, `{obra}`… keep working.
 
+**The sheet's Autotext** (like Archicad's): in a text on the sheet or on the Master Layout, `#Escala` shows the scales of the drawings
+on the sheet (`1:75, 1:100`, without repeating, smallest to largest; the schedule and the 3D view do not count), `#Número de Leiaute`
+the sheet's position in the Layout Book and `#Número de Leiautes` how many there are, `#ID de Leiaute` its ID, `#Nome do Leiaute`,
+`#Data (Curta)` (12/11/2026 style), `#Data (Longa)`, `#Ano (longo)`, `#Mês (nome)`, `#Nome do arquivo`. In a **master** text, each
+layout shows its own value. With no value (a sheet without drawings) the field disappears. **To insert without typing:** select the
+text and, in its Settings, choose the field in **Insert Autotext**: it goes to the end of the text (the list also has the Project Info fields).
+
 **In the window:**
 
 - **Add** creates a new field ("New field"): change the name and type the value. The name of any field
   can be corrected right there.
 - **Remove** deletes the field of the chosen line (click the line first).
-- **Export .xml** writes the fields to an `.xml` file **in the Archicad format**; **Import .xml** brings
-  the values from an `.xml` exported from here or from Archicad's *Project Info*. A field with the same
-  name receives the value (Archicad spellings like "n. pav.", "CPF 1" and "Caixa dgaua" are
-  recognized); a field that does not exist here only comes in if it was filled.
+- **Export .xml** writes the fields to an `.xml` file **in the Archicad format**; **Import .xml** loads an
+  `.xml` exported from here or from Archicad's *Project Info* and, **as in Archicad, the list becomes the
+  file's list**: the same fields, with their names, order and values (a deleted field does not come back, a
+  renamed one comes with its new name, an empty one comes too). From Archicad's own `.xml`, the empty standard
+  fields are left out (it exports dozens), and spellings like "n. pav." and "Caixa dgaua" land on the project's
+  fields. Example: in one document, delete and rename fields, **Export .xml**; open another document, **Import
+  .xml** and **OK**: the list is the same as the exported one.
 - **OK** applies everything at once (one **Ctrl+Z** undoes); **Cancel**, the **✕** or **Esc** close
   without changing anything. **Enter** goes to the value of the line below.
 
@@ -4814,7 +5449,7 @@ To make title block texts show each sheet's data, use `#ID do Leiaute`, `#Nome d
 - drag the sheet onto the master, or the master onto the sheet;
 - open **Settings…** and choose it in **Master Layout**.
 
-The page size comes from the master. Change the size in the master and its sheets change. To edit the title block, open the master: double click in the tree, **Open the Master Layout** on the sheet panel, or **Documentation ▸ Layout Book ▸ Open the assigned Master Layout**.
+Everything drawn on the master shows on its sheets: lines, texts, blocks, **images** (the logo), hatches and dimensions. The page size comes from the master. Change the size in the master and its sheets change. To edit the title block, open the master: double click in the tree, **Open the Master Layout** on the sheet panel, or **Documentation ▸ Layout Book ▸ Open the assigned Master Layout**.
 
 **Layout Settings** (select the sheet and click **Settings…**):
 
@@ -5163,18 +5798,19 @@ What can be changed on each:
 | Piece | Custom Settings |
 |---|---|
 | **Bed** | mattress width and length, mattress height, headboard (yes or no) and its height, pillows (1 to 3), wood, bedspread color |
-| **Wardrobe** | width, height, depth, **Doors** hinged or sliding, **Number of doors** (hinged, 1 to 8, in pairs with the hinge on the outside; sliding, 2 to 4 leaves on two tracks), **Drawers** at the bottom and **Top cupboard** (hinged), **Door swing in plan** (the leaf at 90° and the arc), wood, **Handle** (chrome, black or none: a finger pull) |
+| **Wardrobe** | **Shape**: **Straight**, **L (corner)** or **U (walk-in)**; on the L and U, the **Side length** (and, on the L, the **L side**: right or left), with a closed corner module and the doors facing into the room; width, height, depth, **Doors** hinged or sliding, **Number of doors** (hinged, 1 to 8, in pairs with the hinge on the outside; sliding, 2 to 4 leaves on two tracks), **Drawers** at the bottom and **Top cupboard** (hinged), **Door swing in plan** (the leaf at 90° and the arc), wood, **Handle** (chrome, black or none: a finger pull) |
 | **Sofa** | **Shape** (straight, with chaise or corner, L-shaped), seats (2 to 5), width, depth, **Length of the L** and **Side of the L** (right or left), height, seat height, arms, fabric color, leg wood |
 | **Armchair** | width, depth, height, seat height, arms, fabric color, leg wood |
 | **Chair** | width, depth, height, seat height, upholstered seat, wood, upholstery color |
 | **Toilet** | model (with attached tank, with flush valve or wall-hung with the tank built into the wall), width, depth, seat height, tank height, grab bars (side and back, 0.80 m, 0.75 m above the floor; check the position in NBR 9050 for your case) and the side of the side bar |
-| **Washbasin** | width, depth, height, cabinet (yes or no), top (black granite, white marble, stainless steel, white lacquer), cabinet wood |
+| **Washbasin** | width, depth, height, cabinet (yes or no), top (black granite, white marble, stainless steel, white lacquer), cabinet wood. The drop-in bowl is real (since 04/12/2026): the countertop has the hole, the porcelain rim and the basin going 15 cm down, with the drain at the bottom |
 | **Shower enclosure** | width, depth, glass height; **Glass**: in front, in front and on the left side, or in front and on the right side (as seen from the front); **Shower on the wall**: back (facing the glass), left or right, with the arm and the head in the plan; **Shower height** |
 | **Bathtub** | width, depth, height |
-| **Kitchen sink** | **Model**: against the wall or **Island**; width, depth (up to 1.40 m), height, **Bar overhang for stools** (on the island: the top extends behind the cabinet), bowls (0, 1 or 2; with 0, just the counter), **Cooktop** (none, 4 or 5 burners, on the top), cabinet, **Cabinet front** and **Cabinet back** (doors, plain panel or open, with the shelf: the island with doors on both sides), **Handle** (none, finger pull, chrome, black, aluminum profile), **Countertop down the sides** (left, right or both, to the floor, in the top's thickness), top, cabinet wood |
+| **Kitchen sink** | **Model**: against the wall or **Island**; width, depth (up to 1.40 m), height, **Bar overhang for stools** (on the island: the top extends behind the cabinet), bowls (0, 1 or 2; with 0, just the counter), **Cooktop** (none, 4 or 5 burners, on the top), **Cooktop position** (right end, left end or middle; the bowls go to the largest free stretch), **Backsplash** (none, at the back, at the back and on one side or both, in the top's stone, only when against the wall) and the **Backsplash height**, cabinet, **Cabinet front** and **Cabinet back** (doors, plain panel or open, with the shelf: the island with doors on both sides), **Handle** (none, finger pull, chrome, black, aluminum profile), **Countertop down the sides** (left, right or both, to the floor, in the top's thickness), top, cabinet wood |
 | **Wall cabinet** | width, height, depth, **Cabinet bottom height** (from floor), **Doors** hinged, lift-up, sliding or none (niche), **Number of doors**, **Doors of** wood, framed glass or white lacquer, **Handle** (none, finger pull, chrome, black, aluminum profile; at the bottom of the door), shelves, wood. In plan, dashed (above the cut plane) |
 | **Range** | 4, 5 or 6 burners, width, depth, height, finish (stainless steel, white, black) |
 | **Refrigerator** | width, depth, height, two-door (freezer on top), finish |
+| **Barbecue** (folder **Gourmet area**, since 04/12/2026) | **Model**: **masonry** (the base down to the floor, with the firewood niche) or **suspended** (fixed to the wall, no base); **Side opening (cantilevered chimney)**: the opening also goes round the left side, the right side or **both sides**, with no corner pillar, and the upper body is cantilevered over it (the **floating** barbecue); **Firebox lining** (firebrick, black granite, or granite with a firebrick back: with granite, a granite frame under the lintel); width, depth, **Firebox height** (from the floor), **Opening height**, **Hood** (truncated pyramid or straight) and its height, **Top part** (with chimney, or **closed straight to the top**, no chimney: the whole body goes up), **Bottom part** (open: the niche, or free on the suspended one; **closed down to the floor**, or closed **with the small door** for the firewood), **Top of the chimney or of the closure** (from the floor: take it to the ceiling or above the roof), **Cladding** (exposed brick, painted plaster, stone, exposed concrete, wood-look porcelain tile, white marble-look porcelain tile, black granite), **Grill**, **Counter beside it** (none, left, right or both) with each one's width and the top. The firebox is lined with firebrick. On plan: the outline, the firebox, the grill, and the hood and chimney dashed (above the cut) |
 | **Table** | rectangular or round, width (diameter if round), depth, height, chairs (0 to 10, around it and facing it), wood, glass or white lacquer top, wood, chair upholstery color |
 
 The woods are the same as for doors and windows, each with its own grain. Only the **sizes** go in the project file: the drawing is
@@ -5182,6 +5818,12 @@ rebuilt on opening, so the file stays light. **Picking the piece** (since 18 Nov
 corners, edge midpoints, circle centers and edges of every part of its drawing. Difference from Archicad: the pieces are ARKITETUS drawings (no outside models) and have
 no hotspots to stretch; the sizes are typed in.
 
+
+**New on 11/30/2026:** in the **Bedroom** folder, the **Corner wardrobe (L)** and the **U wardrobe (walk-in)**. Step by step: in the Library
+Manager, **Bedroom** folder, choose one of them and **Place in project**; in the **Custom Settings**, the **Shape** (Straight, L, U), the **Side
+length** and the **L side**; click on the plan at the lower-left corner of the set (**Tab** turns it 90° before the click). The front hotspot
+stretches the sides. In the **U** (since 04/12/2026), each end has its own hotspot: pull the left or the right one and the other stays (in the Settings, **Length of the left side (U)**; empty = the same as the right). Any wardrobe becomes L or U by the Shape, and back. At the corner, the module is closed (the X in plan), and the leaf next to
+it has its hinge away from the corner, so the doors of the two walls do not hit each other.
 
 **New on 11/19/2026:** in the **Bedroom** folder, four **wardrobes** (2 and 4 hinged doors, the latter with drawers, and 2 and 3 sliding
 doors), all configurable; in the **Kitchen** folder, the **Kitchen island with sink and cooktop** (it is the Kitchen sink with the **Island**
@@ -5217,7 +5859,7 @@ with a 3D model; AutoCAD 2D blocks stay on 2D Drawing); in older projects the la
 3. Click on the plan with the front facing the room (the back, at the top in the plan, against the wall). In plan it is dashed, with the
    diagonals; in 3D, section and elevation, at the right height.
 
-### Landscaping: trees, palms, shrubs, hedges, people and cars (2D only)
+### Landscaping: trees, palms, shrubs and hedges (2D only)
 
 Since 11/19/2026, the Library Manager has the **Landscaping** library, which comes with the program, next to Furniture. The pieces are
 drawn here, parametric like the furniture, **2D only**: they appear in **plan**, **elevation** and **section**, and come out the same on the
@@ -5227,9 +5869,9 @@ bytes; the drawing is rebuilt on opening).
 Ready items, in folders:
 - **Trees**: rounded crown, visible branches, clustered crown, small ornamental and **cypress**;
 - **Palms**: the palm, a small areca-like one, the **coconut palm** (curved trunk, drooping fronds) and the **banana plant** (broad leaves);
-- **Shrubs and ground covers**: shrub, flowering shrub, ground cover, ornamental grass and **hedge** (at any length);
-- **People**: **man**, **woman** and **child**, at the typed height;
-- **Vehicles**: **hatchback**, **sedan** and **SUV**, with length, width, height and color.
+- **Shrubs and ground covers**: shrub, flowering shrub, ground cover, ornamental grass and **hedge** (at any length).
+
+People and cars left the library on 30 Nov 2026 (user's request); those already placed in a project are still drawn.
 
 **Two choices in each piece** (in Custom Settings):
 - **Drawing**: **Hand-drawn** (cloud-like crown, loose line, like a landscape architect's sketch) or **Geometric** (clean circles and lines,
@@ -5367,8 +6009,7 @@ Honesty about the scope — each item is planned work, not a surprise:
 - **Opening over a crossing of walls** — not handled; avoid it for now
 - **3D view, what is missing:** walking inside (walk mode), the 3D section (section box), stairs and
   furniture (2D blocks do not become 3D), and the photorealistic image made inside the program
-- **Quantities, what is missing:** the interface (choosing the tables, stories side by side, clicking a
-  row to see the elements, the lintel overlap field) and the automatic roof of old projects
+- **Quantities, what is missing:** stories side by side, the lintel overlap field and the automatic roof of old projects
 - **Curved wall**: drawing the curve directly with the Wall tool (today it is born from the round), Trim,
   Extend and Split on it, a round between a curved and a straight wall, and the blue opening measurements on
   the curve
