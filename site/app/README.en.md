@@ -60,6 +60,8 @@ what was kept on this computer (use it on a borrowed computer).
 
 ### On the website (www.arkitetus.com.br)
 
+**The "Your browser needs an update" notice** appears when the browser version is too old for ARKITETUS. Update Edge, Chrome, Firefox or Safari and open the page again, or click **Install ARKITETUS**: the installed program does not depend on the browser. **Continue anyway** closes the notice, but some parts may not work.
+
 ARKITETUS also opens straight in the browser, from the website, with nothing to install. It is the same program, with
 these differences, because on the website there is no program running on your computer behind the page:
 

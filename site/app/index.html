@@ -5,6 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ARKITETUS</title>
 <link rel="icon" href="icone.svg?v=ecb39fe1" type="image/svg+xml">
+<script>
+  // (12/12, ideia dele) O navegador antigo demais para o programa: o aviso para atualizar, em vez da tela parada. Script comum, de propósito:
+  // o navegador antigo não chega a ler os módulos. Só aparece quando falta algo de que o programa precisa.
+  (function () {
+    var falta = !('noModule' in document.createElement('script')) || typeof structuredClone !== 'function' || typeof DecompressionStream !== 'function';
+    if (!falta) {
+      var modulo = false;
+      try { new Worker('data:text/javascript,', { get type() { modulo = true; return 'module'; } }).terminate(); } catch (e) { /* o teste é só o type ter sido lido */ }
+      falta = !modulo;
+    }
+    if (!falta) return;
+    var lingua = (navigator.language || 'pt').slice(0, 2);
+    var t = lingua === 'en' ? ['Your browser needs an update', 'ARKITETUS uses features that this version of the browser does not have. Update your browser (Edge, Chrome, Firefox or Safari) and open this page again.', 'You can also install ARKITETUS on your computer: it does not depend on the browser.', 'Install ARKITETUS', 'Continue anyway']
+      : lingua === 'es' ? ['Su navegador necesita una actualización', 'ARKITETUS usa recursos que esta versión del navegador no tiene. Actualice el navegador (Edge, Chrome, Firefox o Safari) y abra esta página de nuevo.', 'También puede instalar ARKITETUS en el ordenador: no depende del navegador.', 'Instalar ARKITETUS', 'Continuar de todos modos']
+        : ['Atualize o seu navegador', 'O ARKITETUS usa recursos que esta versão do navegador não tem. Atualize o navegador (Edge, Chrome, Firefox ou Safari) e abra esta página de novo.', 'Você também pode instalar o ARKITETUS no computador: ele não depende do navegador.', 'Instalar o ARKITETUS', 'Continuar assim mesmo'];
+    document.addEventListener('DOMContentLoaded', function () {
+      var d = document.createElement('div');
+      d.id = 'navegadorAntigo';
+      d.setAttribute('role', 'alertdialog');
+      d.setAttribute('style', 'visibility:visible !important;position:fixed;top:0;left:0;width:100%;height:100%;z-index:2147483647;background:#2a313c;color:#fff;text-align:center;font:16px/1.5 Segoe UI,Roboto,Helvetica,Arial,sans-serif;padding:12vh 24px 24px;overflow:auto');
+      d.innerHTML = '<img src="icone.svg?v=ecb39fe1" width="72" height="72" alt=""><h1 style="font-size:26px;margin:18px 0 10px">' + t[0] + '</h1><p style="max-width:520px;margin:0 auto 10px">' + t[1] + '</p><p style="max-width:520px;margin:0 auto 22px">' + t[2] + '</p>'
+        + '<a href="https://www.arkitetus.com.br/instalar" style="display:inline-block;background:#3ea6ff;color:#10202e;font-weight:700;text-decoration:none;padding:11px 22px;border-radius:8px">' + t[3] + '</a>'
+        + '<p><button type="button" id="navegadorContinuar" style="background:none;border:0;color:#cfd6df;text-decoration:underline;font:inherit;cursor:pointer;padding:10px">' + t[4] + '</button></p>';
+      document.body.appendChild(d);
+      document.getElementById('navegadorContinuar').onclick = function () { d.parentNode.removeChild(d); };
+    });
+  })();
+</script>
 <style>
   :root {
     --bg:#ececeb; --painel:#fff; --borda:#d5d5d0; --tinta:#141412; --sutil:#6d6d66;

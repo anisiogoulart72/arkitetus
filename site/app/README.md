@@ -58,6 +58,8 @@ ficou guardado neste computador (use num computador emprestado).
 
 ### No site (www.arkitetus.com.br)
 
+**O aviso "Atualize o seu navegador":** aparece quando a versão do navegador é antiga demais para o ARKITETUS. Atualize o Edge, o Chrome, o Firefox ou o Safari e abra a página de novo, ou clique em **Instalar o ARKITETUS**: o programa instalado não depende do navegador. **Continuar assim mesmo** fecha o aviso, mas algumas partes podem não funcionar.
+
 O ARKITETUS também abre direto no navegador, pelo site, sem instalar nada. É o mesmo programa, com estas diferenças,
 porque no site não há o programa rodando no seu computador por trás da página:
 
