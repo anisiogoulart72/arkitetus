@@ -9,8 +9,11 @@
 
 <p align="center">
   <a href="https://www.arkitetus.com.br"><b>www.arkitetus.com.br</b></a> ·
+  <a href="https://www.arkitetus.com.br/app/">Abrir no navegador</a> ·
   <a href="#download">Download</a> ·
+  <a href="#novidades-da-versão-110">Novidades</a> ·
   <a href="#recursos">Recursos</a> ·
+  <a href="https://www.arkitetus.com.br/app/manual.html">Manual</a> ·
   <a href="#perguntas-frequentes">Perguntas frequentes</a>
 </p>
 
@@ -20,7 +23,7 @@
   <img alt="Mac" src="https://img.shields.io/badge/Mac-.dmg-1f5f8b">
   <img alt="Linux" src="https://img.shields.io/badge/Linux-AppImage%20%7C%20.deb-1f5f8b">
   <img alt="Navegador" src="https://img.shields.io/badge/navegador-Edge%20%7C%20Chrome-1f5f8b">
-  <img alt="Situação" src="https://img.shields.io/badge/navegador-no%20ar-2e7d32">
+  <a href="../../releases/latest"><img alt="Versão" src="https://img.shields.io/github/v/release/anisiogoulart72/arkitetus?label=vers%C3%A3o&color=2e7d32"></a>
 </p>
 
 ---
@@ -37,11 +40,25 @@ O jeito de trabalhar segue o **Archicad**: as mesmas ferramentas, os mesmos nome
 Quem vem do Archicad, do AutoCAD ou do Revit se sente em casa.
 
 - **Gratuito para usar**, com um cadastro simples (nome e e-mail verificado).
-- **No navegador**, em www.arkitetus.com.br, sem instalar nada; ou **instalado** no Windows e no Linux.
+- **No navegador**, em www.arkitetus.com.br, sem instalar nada; ou **instalado** no Windows, no Mac e no Linux.
 - **Leve e rápido**: roda inteiro no seu computador; a internet só é usada para o login e para o Render com IA.
 - Unidades em **mm, cm ou m**; normas brasileiras (NBR) nas folhas, nos tijolos, nas armaduras e nos quantitativos.
 
 <p align="center"><img src="imagens/3d.jpg" alt="A vista 3D" width="900"></p>
+
+## Novidades da versão 1.1.0
+
+*12 de dezembro de 2026*
+
+- **Painel dos quantitativos**: números, gráficos e itens por etapa de obra; o clique na linha mostra os elementos na planta.
+- **Planilha orçamentária no formato do SINAPI** (você preenche os códigos e os preços), planilha do Excel formatada e relatório em PDF.
+- **Perfis Complexos** em paredes, vigas e pilares, com um editor próprio; **sancas**, molduras de forro e **rodapés**.
+- **Perspectivas 3D na prancha**, em 300 dpi, e as Definições de Vista como no Archicad.
+- **Pesquisar e Selecionar**, Plano de Corte em Planta, Opções de Visualização do Modelo e Piso de Origem.
+- **Cópia de segurança** (.arkbak) a cada Salvar, osnap em tudo o que se vê e pranchas muito mais rápidas.
+- Vigas de respaldo, churrasqueira e guarda-roupas em L e em U, e a marca nova.
+
+O histórico completo: [www.arkitetus.com.br/novidades](https://www.arkitetus.com.br/novidades).
 
 ## Recursos
 
@@ -69,13 +86,14 @@ Quem vem do Archicad, do AutoCAD ou do Revit se sente em casa.
 
 ### 3D e apresentação
 - Vista **3D** com órbita, cortes 3D, Retângulo de Seleção, sombras e estilos (Realista, Padrão, Branco, Arame).
-- **Mobiliário paramétrico** (quarto, sala, jantar, banheiro, cozinha) que se estica pela planta, e **paisagismo** 2D.
-- **Render com IA**: a foto realista da vista 3D, a **planta humanizada**, o retoque por áreas e o vídeo.
+- **Mobiliário paramétrico** (quarto, sala, jantar, banheiro, cozinha e área gourmet) que se estica pela planta, e **paisagismo** 2D.
+- **Render com IA**: a foto realista da vista 3D, a **planta humanizada**, o retoque por áreas e o vídeo (no programa instalado, com a sua
+  própria chave do fal.ai; no navegador, em breve).
 
 <p align="center"><img src="imagens/3d-sala.jpg" alt="A perspectiva da sala e da cozinha" width="900"></p>
 
 ### Quantitativos para orçamento
-- Concreto, fôrmas, **aço (barras e estribos)**, alvenaria com **tijolos por tipo**, reboco, contrapiso, revestimentos e pintura,
+- Concreto, **aço (barras e estribos)**, alvenaria com **tijolos por tipo**, reboco, contrapiso, revestimentos e pintura,
   camada por camada.
 - **Painel** com gráficos e itens por etapa de obra, planilha do **Excel** formatada, **planilha orçamentária no formato do SINAPI** e relatório em **PDF**.
 
@@ -127,7 +145,12 @@ instaladores. Veja os [termos de uso](TERMOS.md).
 
 ## Contato
 
-Site: **[www.arkitetus.com.br](https://www.arkitetus.com.br)**
+- Site: **[www.arkitetus.com.br](https://www.arkitetus.com.br)**
+- E-mail: **[contato@arkitetus.com.br](mailto:contato@arkitetus.com.br)**
+- Defeitos e sugestões: **[Issues](../../issues)** deste repositório
+- O ARKITETUS é gratuito. Para ajudar a mantê-lo: **[Apoiar o ARKITETUS](https://www.arkitetus.com.br/doar)**
+
+Criado por **Anisio Goulart**, engenheiro civil.
 
 ---
 
