@@ -277,9 +277,9 @@ hacer; los detalles de cada comando están en los capítulos siguientes.
 
 ### La pantalla
 
-![La pantalla de ARKITETUS: las herramientas a la izquierda, las vistas arriba, el dibujo en el medio y el panel de propiedades a la derecha.](manual/tela.jpg)
+![La pantalla de ARKITETUS: las herramientas a la izquierda, las vistas arriba, el dibujo en el medio y el panel de propiedades a la derecha.](manual/tela.jpg?v=8277c687)
 
-![La planta en el estilo Presentación: los pisos por ambiente, las sombras y los muebles en color.](manual/planta-apresentacao.jpg)
+![La planta en el estilo Presentación: los pisos por ambiente, las sombras y los muebles en color.](manual/planta-apresentacao.jpg?v=28091d92)
 
 - **Arriba, los menús** — como en Archicad: **Archivo**, **Edición**, **Vista**, **Modelado**, **Documentación**,
   **Opciones**, **Ventanas** y **Ayuda** (vea *Los menús*, justo abajo). Debajo, la **barra superior** (los iconos de
@@ -419,7 +419,7 @@ corte, la fachada, la lámina, la hoja...): lo demás se abre desde el Navegador
 
 ### El Mapa de Vistas y los Conjuntos de Publicación (como en Archicad)
 
-![El Mapa de Vistas del proyecto de ejemplo: plantas, cortes, fachada, detalle y las perspectivas, cada uno con su escala y sus capas.](manual/mapa-de-vistas.jpg)
+![El Mapa de Vistas del proyecto de ejemplo: plantas, cortes, fachada, detalle y las perspectivas, cada uno con su escala y sus capas.](manual/mapa-de-vistas.jpg?v=24b52fe5)
 
 Además del **Mapa del Proyecto** y del **Libro de Diseños**, el Navegador tiene dos botones más en el título.
 
@@ -1151,7 +1151,7 @@ mouse a la derecha, Shift, mouse en el extremo del otro muro, clic. La barra de 
 mientras la traba vale.
 ### Grips
 
-![Un muro seleccionado: los grips azules en el dibujo y sus propiedades en el panel de la derecha.](manual/parede-selecionada.jpg)
+![Un muro seleccionado: los grips azules en el dibujo y sus propiedades en el panel de la derecha.](manual/parede-selecionada.jpg?v=b95e1e6e)
 
 Seleccione un muro y aparecen tres cuadraditos azules: los dos **extremos** y el **medio** — en su **línea de referencia** (el eje, o la cara por la que se dibujó; vea *Muro por la cara*). Pasando el
 ratón sobre uno de ellos queda rosa; tomándolo, queda rojo.
@@ -2088,7 +2088,7 @@ Detalles:
 
 ### Hojas de trabajo (el croquis como referencia)
 
-![Calco y Referencia: la Cimentación aparece en naranja debajo de la planta baja. La hoja de trabajo aparece de la misma forma.](manual/folha-referencia.jpg)
+![Calco y Referencia: la Cimentación aparece en naranja debajo de la planta baja. La hoja de trabajo aparece de la misma forma.](manual/folha-referencia.jpg?v=0978b23a)
 
 La **hoja de trabajo** es un lienzo de dibujo **independiente**, como el de Archicad: no es un piso ni una vista
 del modelo. En ella entra el **croquis** — la planta en DWG/DXF del relevamiento, la imagen escaneada, el dibujo
@@ -2418,7 +2418,7 @@ En el proyecto que aún no tiene la Cimentación, se crea 0,30 m debajo del piso
 
 ### Perfiles complejos y molduras de techo
 
-![El Gestor de Perfil: la lista de los perfiles, la vista previa y dónde se usa cada uno.](manual/gestor-de-perfil.jpg)
+![El Gestor de Perfil: la lista de los perfiles, la vista previa y dónde se usa cada uno.](manual/gestor-de-perfil.jpg?v=88bfdb00)
 
 **Perfil complejo** (como el de Archicad: Opciones ▸ Perfiles Complejos): la sección dibujada (una o más tramas), usada en el **muro**, la
 **viga**, el **pilar** y la **moldura del techo**. El proyecto nuevo trae algunos listos (molduras, buña, moldura de cielorraso, pilar en L y en T,
@@ -2473,7 +2473,7 @@ de la Selección**: las áreas que el dibujo cierra se vuelven las tramas de un 
 
 ### Bloques, pilotes y el dintel de cada abertura
 
-![La planta de cimentación: los cabezales, los pilotes, los pilares y las vigas de cimentación, con la grilla.](manual/planta-fundacao.jpg)
+![La planta de cimentación: los cabezales, los pilotes, los pilares y las vigas de cimentación, con la grilla.](manual/planta-fundacao.jpg?v=f044b807)
 
 Los bloques y las brocas nacen en la capa **Cimentación** (los pilares y las vigas siguen en Estructura). El proyecto anterior gana esa capa
 al abrir, y los bloques y brocas que estaban en Estructura van a ella, visibles u ocultos como estaban en cada combinación.
@@ -2572,7 +2572,7 @@ La viga de equilibrio automática y los retiros e índices (tasa de ocupación, 
 
 ### Escaleras
 
-![Escalera y rampa en U en la planta, con las barandillas.](manual/escadas-planta.jpg)
+![Escalera y rampa en U en la planta, con las barandillas.](manual/escadas-planta.jpg?v=118e1e7e)
 
 La herramienta **Escalera** (tecla **U**, en Construcción) hace la escalera **recta**, **en L** o **en U**, ya
 calculada por la **fórmula de Blondel** (63 cm ≤ 2c + h ≤ 64 cm, c = contrahuella, h = huella). Usted no
@@ -2823,7 +2823,7 @@ cambió la altura del piso, la rampa se rehace.
 
 ### Barandilla libre y los espesores
 
-![En 3D: la rampa con pasamanos doble, la escalera con barandilla clásica y de vidrio, y la barandilla libre en el borde de la losa.](manual/escadas-3d.jpg)
+![En 3D: la rampa con pasamanos doble, la escalera con barandilla clásica y de vidrio, y la barandilla libre en el borde de la losa.](manual/escadas-3d.jpg?v=eef6dcf3)
 
 **La barandilla LIBRE** — fuera de la escalera: en el balcón, en el borde de un altillo, en cualquier camino.
 Herramienta **Barandilla** (tecla **⇧H**, en **Construcción**):
@@ -3183,7 +3183,7 @@ cota asociativa de AutoCAD.
 
 ### Cota de radio y de diámetro
 
-![La cota de radio en el muro curvo: del centro al arco, con la flecha en el arco y el texto del radio.](manual/cota-raio.jpg)
+![La cota de radio en el muro curvo: del centro al arco, con la flecha en el arco y el texto del radio.](manual/cota-raio.jpg?v=884b1f07)
 
 Para el muro curvo, el círculo y el arco: **R 2,50** (del centro al arco) o **Ø 5,00** (de lado a lado), con la
 flecha en el arco.
@@ -3538,7 +3538,7 @@ Las zonas quedan en la capa **Zonas** — oculte la capa para ver la planta sin 
 
 ### Leyenda de acabados de la zona
 
-![La leyenda de acabados en el sello de la zona y en el panel: ○ piso, △ pared, □ cielorraso, ⬡ zócalo, ◇ umbral.](manual/legenda-acabamentos.jpg)
+![La leyenda de acabados en el sello de la zona y en el panel: ○ piso, △ pared, □ cielorraso, ⬡ zócalo, ◇ umbral.](manual/legenda-acabamentos.jpg?v=1eb37600)
 
 Como en Archicad: cada ambiente dice lo que tiene en el **piso**, la **pared**, el **cielorraso**, el **zócalo**
 y el **umbral** — en el sello de la zona, debajo del área, cada uno es un **símbolo con el código** del acabado
@@ -3577,9 +3577,9 @@ Las vistas generadas del modelo: documentar el corte y la fachada y navegar en 3
 
 ### Cortes
 
-![El corte generado del modelo — cambió la planta, el corte se rehace solo.](manual/corte.jpg)
+![El corte generado del modelo — cambió la planta, el corte se rehace solo.](manual/corte.jpg?v=b292b8bf)
 
-![El corte transversal, con el tejado, los canalones y los nombres de los ambientes.](manual/corte-transversal.jpg)
+![El corte transversal, con el tejado, los canalones y los nombres de los ambientes.](manual/corte-transversal.jpg?v=4e578ba8)
 
 Después de los dos clics de la línea, el corte pregunta hacia dónde mira:
 
@@ -3694,7 +3694,7 @@ no cambien. El marcador, la línea y la región siguen la capa de los cortes.
 
 ### Documentar el corte y la fachada
 
-![La fachada: las aberturas, los niveles y el dibujo 2D que usted agregue.](manual/fachada.jpg)
+![La fachada: las aberturas, los niveles y el dibujo 2D que usted agregue.](manual/fachada.jpg?v=2c561c95)
 
 La pestaña de un **corte** o de una **fachada** abre la vista **en el mismo lienzo de la planta** — ya
 no es un dibujo bloqueado. El dibujo generado del modelo (muros cortados con trama, lo que se ve, las
@@ -3771,7 +3771,7 @@ en un muro seccionado, una losa, una cubierta, un pilar, una viga o una **puerta
 
 ### Detalles (la región ampliada que acompaña el proyecto)
 
-![La pestaña del detalle D-01 en 1:20: el fondo es el dibujo del proyecto dentro de la región (punteada), y el panel con la escala y el origen.](manual/detalhe.jpg)
+![La pestaña del detalle D-01 en 1:20: el fondo es el dibujo del proyecto dentro de la región (punteada), y el panel con la escala y el origen.](manual/detalhe.jpg?v=d359371f)
 
 El **detalle** es un pedazo de una **planta**, **corte** o **fachada** ampliado a una escala propia (1:10,
 1:5...) para acotar y documentar — como la herramienta Detalle de Archicad.
@@ -3893,15 +3893,15 @@ enciende en azul. Mientras el plano está en edición (antes de Finalizar), el p
 
 ### Vista 3D (orbitar, perspectivas y la imagen para el fotorrealismo)
 
-![La vista 3D realista, con el cielo y las texturas de los acabados.](manual/vista-3d.jpg)
+![La vista 3D realista, con el cielo y las texturas de los acabados.](manual/vista-3d.jpg?v=b3ce52d7)
 
-![La perspectiva guardada de la sala y la cocina, con el mobiliario.](manual/3d-sala.jpg)
+![La perspectiva guardada de la sala y la cocina, con el mobiliario.](manual/3d-sala.jpg?v=7cabc693)
 
-![El patio, con las aberturas y el césped.](manual/3d-patio.jpg)
+![El patio, con las aberturas y el césped.](manual/3d-patio.jpg?v=9f54fc8c)
 
-![El garaje, con la puerta plegable de vidrio abierta a la sala.](manual/3d-garagem.jpg)
+![El garaje, con la puerta plegable de vidrio abierta a la sala.](manual/3d-garagem.jpg?v=7d7b0848)
 
-![La combinación de capas ESTRUTURA: los muros en Alambre, con los pilares, las vigas y las losas a la vista.](manual/3d-estrutura.jpg)
+![La combinación de capas ESTRUTURA: los muros en Alambre, con los pilares, las vigas y las losas a la vista.](manual/3d-estrutura.jpg?v=74f9fe1e)
 
 La pestaña **3D**, justo después de la *Planta*, muestra el proyecto entero en tres dimensiones — los
 mismos muros, losas, cubiertas, pilares, vigas, puertas y ventanas del corte, con los **acabados** en las
@@ -4466,7 +4466,7 @@ En el corte y el alzado, las caras vistas (las que la línea no corta) con acaba
 
 **En qué planta:** con más de una planta en el proyecto, al hacer clic en **SKETCH** el programa pregunta cuál es la referencia. La ventana lista las plantas, con los muros y las piezas de mobiliario de cada una. La planta elegida queda en el suelo, y lo que dibuje se guarda en ella: aparece en su planta, en 3D, en las secciones y en la lámina. Solo el mobiliario de esa planta aparece y se puede editar en SKETCH; para cambiar, use **Planta de referencia** en el panel, sin salir. Si cambia la cota de una planta, su mobiliario la acompaña.
 
-![La pestaña SKETCH: la casa translúcida como referencia y la barra de herramientas para modelar dentro de ella.](manual/sketch.jpg)
+![La pestaña SKETCH: la casa translúcida como referencia y la barra de herramientas para modelar dentro de ella.](manual/sketch.jpg?v=45c9b8ea)
 
 La pestaña **SKETCH** (al lado de **3D**) es la mesa de **modelado libre**, al modo de SketchUp: para la
 mesada de la pileta, el armario, la isla de la cocina. Usted dibuja líneas en el espacio; el **lazo cerrado se
@@ -4889,7 +4889,7 @@ al de fábrica), y su imagen, tamaño y rotación siguen de fábrica: para cambi
 
 ### Cantidades (mampostería, revoque, acabados, hormigón, aberturas, áreas)
 
-![El panel de las cantidades: los números grandes, las barras y los ítems por etapa de obra.](manual/quantitativos.jpg)
+![El panel de las cantidades: los números grandes, las barras y los ítems por etapa de obra.](manual/quantitativos.jpg?v=f4a41a9b)
 
 En el panel **Proyecto**, **Cantidades…** abre la ventana con las tablas medidas del propio dibujo —
 solo geometría (m, m², m³), sin precio ni consumo de material:
@@ -5217,17 +5217,17 @@ El plano para la municipalidad, el PDF, la información del proyecto y el interc
 
 ### Planos (la entrega)
 
-![El plano A2 municipal: la planta, los cortes, el cuadro de áreas, la leyenda y la carátula, listo para el PDF.](manual/prancha.jpg)
+![El plano A2 municipal: la planta, los cortes, el cuadro de áreas, la leyenda y la carátula, listo para el PDF.](manual/prancha.jpg?v=73356b34)
 
-![El plano A3 solo con la planta, en el maestro vertical.](manual/prancha-a3.jpg)
+![El plano A3 solo con la planta, en el maestro vertical.](manual/prancha-a3.jpg?v=8f875c43)
 
-![El plano A3 con los cortes A y C.](manual/prancha-cortes.jpg)
+![El plano A3 con los cortes A y C.](manual/prancha-cortes.jpg?v=6ae187d1)
 
-![El plano A3 con los cortes B, D y E y la fachada frontal.](manual/prancha-cortes-fachada.jpg)
+![El plano A3 con los cortes B, D y E y la fachada frontal.](manual/prancha-cortes-fachada.jpg?v=a904a505)
 
-![El plano A1 del ejecutivo: la cimentación, la planta y el detalle, cada uno en su escala.](manual/prancha-executivo.jpg)
+![El plano A1 del ejecutivo: la cimentación, la planta y el detalle, cada uno en su escala.](manual/prancha-executivo.jpg?v=2ffd2e08)
 
-![El plano de las perspectivas: las vistas 3D guardadas, en la hoja.](manual/prancha-perspectivas.jpg)
+![El plano de las perspectivas: las vistas 3D guardadas, en la hoja.](manual/prancha-perspectivas.jpg?v=82a9f839)
 
 El plano es la hoja que va al municipio. **Apunta** a las vistas del proyecto — no guarda copia de
 ningún dibujo. Cambió la planta, el plano ya viene correcto: nada de exportar y rearmar.

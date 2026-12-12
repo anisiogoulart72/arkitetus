@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ARKITETUS — Manual</title>
-<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="icon" href="icone.svg?v=ecb39fe1" type="image/svg+xml">
 <style>
   :root {
     --bg:#f3f4f6; --papel:#ffffff; --tinta:#1c1f24; --sutil:#5f6672; --borda:#e1e4e8; --codigo:#f2f3f5;
@@ -222,7 +222,7 @@
 <header>
   <button id="menuBt" class="botao" type="button" aria-label="menu">☰</button>
   <a class="marca" href="#" id="marca">
-    <img src="icone.svg" alt="" width="28" height="28">
+    <img src="icone.svg?v=ecb39fe1" alt="" width="28" height="28">
     <b>ARKI<span>TETUS</span></b><small id="rotManual">Manual</small>
   </a>
   <div id="migalhas"></div>
@@ -484,7 +484,7 @@ function montarCapa() {
   const nomeTecla = { pt: 0, en: 1, es: 2 }[lng];
   texto.innerHTML = `<div class="capa"><div class="sobre">${u.manual}</div><h1>ARKI<span>TETUS</span></h1><p>${u.sub}</p><div class="acoes">`
     + (rapido ? `<a class="prim" href="#${rapido.id}">▶ ${u.comecar}</a>` : '') + (atal ? `<a class="sec" href="#${atal.id}">⌨ ${u.atalhos}</a>` : '') + '</div></div>'
-    + `<div class="capa-img"><img src="manual/capa.jpg" alt="" data-legenda=""></div>`
+    + `<div class="capa-img"><img src="manual/capa.jpg?v=f0215adc" alt="" data-legenda=""></div>`
     + `<div class="intro-geral">${intro}</div>`
     + `<div class="titulo-bloco">${u.capitulos}</div><div class="grade">`
     + caps.map((c, k) => `<a class="cartao" href="#${c.id}" style="--c:${c.meta.cor}"><div class="topo-c"><span class="selo">${c.meta.icone}</span><span class="num">${u.capitulo.toUpperCase()} ${k + 1}</span></div>`
