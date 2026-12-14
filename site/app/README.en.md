@@ -1,7 +1,6 @@
 # ARKITETUS — Manual
 
-The program. You draw the floor plan with the mouse; plan, sections and elevations come out of the
-geometric engine validated in Spike 1.
+You draw the floor plan with the mouse; the sections, elevations, 3D, quantities and sheets come out of the same drawing.
 
 > This is the English translation of the manual. The program itself can be switched to English in the
 > **◐** menu at the top (**Language**).
@@ -5991,53 +5990,20 @@ library…**).
 
 ## About the program
 
-What does not exist yet and how the program is made.
+Who makes ARKITETUS, the version and the contact.
 
-### Not yet
+### About ARKITETUS
 
-Honesty about the scope — each item is planned work, not a surprise:
+Architectural design: plan, sections, elevations, 3D, quantities and the sheets for the city hall.
 
-- **Dimensions: dragging only the text and removing a point from the chain** — and the overall
-  dimension (the total on a second line, outside the chain)
-- **Zones: number, ceiling height and categories** (color by use), construction area per story and the
-  area table printed on the sheet
-- **Stairs** — without them, the section of a two-story house still does not show the link between
-  stories
-- **Roof**: a different slope on each plane, mansard, dormer and flashing; two roofs meeting currently
-  overlap instead of cutting each other
-- **Sections and elevations**: automatically dimensioning the openings (today each dimension is made by
-  clicking), and **horizontal** dimensions tied to the model (vertical ones already follow the project;
-  the horizontal one stays where it was put)
-- **Changing the opening width by grip**
-- **Pens** (line weight per layer or per element)
-- **Sheet**: cropping the view in a non-rectangular shape, marker legend ("section A-A on sheet 3") and
-  the area table printed in the stamp
-- **Languages**: the texts you wrote (names of stories, zones, finishes, Project Info fields) are not
-  translated; some notices built with variable pieces may come out partly in Portuguese
-- **Opening over a crossing of walls** — not handled; avoid it for now
-- **3D view, what is missing:** walking inside (walk mode), the 3D section (section box), stairs and
-  furniture (2D blocks do not become 3D), and the photorealistic image made inside the program
-- **Quantities, what is missing:** stories side by side, the lintel overlap field and the automatic roof of old projects
-- **Curved wall**: drawing the curve directly with the Wall tool (today it is born from the round), Trim,
-  Extend and Split on it, a round between a curved and a straight wall, and the blue opening measurements on
-  the curve
-
-### Structure
-
-| File | What it is |
+| Information | ARKITETUS |
 |---|---|
-| `nucleo.mjs` | Geometric engine. No dependencies, no Node API — runs in the browser and the terminal |
-| `app.mjs` | Interface: canvas, tools, osnap, history, persistence |
-| `index.html` | Markup and style |
-| `svg-canvas.mjs` | Writes SVG with the same drawing code as the screen |
-| `pdf-canvas.mjs` | Writes the vector PDF of the sheet, with the same code |
-| `dxf.mjs` | Reads AutoCAD DXF: drawings, texts, blocks, dimensions, hatches (with the pattern) and the layers with color and state |
-| `dxf-escrita.mjs` | Writes the AutoCAD 2004 DXF: tables, layers, linetypes, dimension styles, blocks, HATCH, DIMENSION, MTEXT |
-| `informacoes.mjs` | Project Info: the fields, the `#Field` of texts and Archicad's `.xml` |
-| `dxf-canvas.mjs` | Writes the DXF of the sheet, with the same drawing code (with real hatch, dimension, paragraph and block) |
-| `i18n.mjs`, `i18n-en.mjs`, `i18n-es.mjs` | The interface translation (English and Spanish) and the dictionaries |
-| `manual.html` | Opens this manual (`README.md`, `README.en.md`, `README.es.md`) in the browser |
-| `servidor.mjs` | Local server that opens the browser |
-| `testes/` | The test files with simulated mouse and keyboard (`rodar-todos.mjs`) and the check in a real Edge (`verificar-navegador.mjs`) |
+| **Version** | 1.1.1 |
+| **Created on** | September 11, 2026 |
+| **Created by** | Anisio Goulart, Civil Engineer |
+| **E-mail** | contato@arkitetus.com.br |
+| **Website** | https://www.arkitetus.com.br |
 
-`nucleo.mjs` can be imported directly in Node for testing without an interface.
+**♥ Support ARKITETUS:** ARKITETUS is free. If it helps your work, a donation keeps the development going: https://www.arkitetus.com.br/doar
+
+The same information is in the program, under **Help ▸ About ARKITETUS**.

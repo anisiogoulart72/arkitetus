@@ -1,7 +1,6 @@
-# ARKITETUS — Fase 1
+# ARKITETUS — Manual
 
-O programa. Você desenha a planta com o mouse; planta, cortes e fachadas saem do
-motor geométrico validado no Spike 1.
+Você desenha a planta com o mouse; os cortes, as fachadas, o 3D, os quantitativos e as pranchas saem do mesmo desenho.
 
 ## Primeiros passos
 
@@ -6047,71 +6046,20 @@ isso ele não vai junto quando você leva o arquivo do projeto para outra máqui
 
 ## Sobre o programa
 
-O que ainda não existe e como o programa é feito.
+Quem faz o ARKITETUS, a versão e o contato.
 
-### O que ainda não
+### Sobre o ARKITETUS
 
-Honestidade sobre o alcance — cada item é trabalho previsto, não surpresa:
+Projeto arquitetônico: planta, cortes, elevações, 3D, quantitativos e as pranchas para a prefeitura.
 
-- **Cotas: arrastar só o texto e tirar um ponto da cadeia** — e a cota geral (o total numa segunda
-  linha, por fora da cadeia)
-- **Zonas: número, pé-direito e categorias** (cor por uso), área de construção por pavimento e o quadro
-  de áreas impresso na prancha
-- **Escada** — sem ela, o corte de um sobrado ainda não mostra a ligação entre os pavimentos
-- **Telhado**: inclinação diferente em cada água, mansarda, água-furtada e rufo; dois telhados que
-  se encontram hoje se sobrepõem em vez de se recortar
-- **Cortes e fachadas**: cotar automaticamente as esquadrias (hoje cada cota se faz clicando), e cotas
-  **horizontais** presas ao modelo (as verticais já acompanham o projeto; a horizontal fica onde foi posta)
-- **Mudar a largura da esquadria por grip**
-- **Penas** (espessura de linha por layer ou por elemento)
-- **Prancha**: recortar a vista numa forma que não seja retângulo, legenda de marcação ("corte A-A na
-  prancha 3") e o quadro de áreas impresso no selo
-- **Idiomas**: os textos que você escreveu (nomes de pavimentos, zonas, acabamentos, campos das
-  Informações do Projeto) não são traduzidos; alguns avisos montados com pedaços variáveis podem sair em
-  parte em português
-- **Esquadria sobre um cruzamento de paredes** — não tratado; evite por enquanto
-- **A fila combinada saiu inteira:** filtro de seleção (**Ctrl+A**), **Offset**, **Stretch**, **pilares e
-  vigas**, **acabamentos**, **quantitativos** e a **vista 3D**
-- **Vista 3D, o que falta:** andar por dentro (o modo caminhar), o corte 3D (a caixa de corte), escadas
-  e o mobiliário (os blocos 2D não viram 3D), e a imagem fotorrealista feita dentro do programa
-- **Quantitativos, o que falta:** os pavimentos lado a lado, o campo do transpasse da verga e o telhado automático dos projetos antigos
-- **Parede curva**: desenhar a curva direto com a ferramenta Parede (hoje ela nasce do boleado), Trim,
-  Extend e Dividir nela, boleado entre uma parede curva e uma reta, e as medidas azuis da esquadria na curva
-
-### Estrutura
-
-| Arquivo | O que é |
+| Informação | ARKITETUS |
 |---|---|
-| `nucleo.mjs` | Motor geométrico. Sem dependência, sem API de Node — roda no navegador e no terminal |
-| `app.mjs` | Interface: canvas, ferramentas, osnap, histórico, persistência |
-| `index.html` | Marcação e estilo |
-| `svg-canvas.mjs` | Escreve SVG com o mesmo código de desenho da tela |
-| `pdf-canvas.mjs` | Escreve o PDF vetorial da prancha, pelo mesmo código |
-| `dxf.mjs` | Lê o DXF do AutoCAD: desenhos, textos, blocos, cotas, hachuras (com o padrão) e as layers com cor e estado |
-| `dxf-escrita.mjs` | Grava o DXF do AutoCAD 2004: tabelas, layers, tipos de linha, estilos de cota, blocos, HATCH, DIMENSION, MTEXT |
-| `informacoes.mjs` | Informações do Projeto: os campos, o `#Campo` dos textos e o `.xml` do Archicad |
-| `dxf-canvas.mjs` | Escreve o DXF da prancha, pelo mesmo código de desenho (com a trama, a cota, o parágrafo e o bloco de verdade) |
-| `i18n.mjs`, `i18n-en.mjs`, `i18n-es.mjs` | A tradução da interface (inglês e espanhol) e os dicionários |
-| `manual.html` | Abre este manual (`README.md`, `README.en.md`, `README.es.md`) no navegador |
-| `servidor.mjs` | Servidor local que abre o navegador |
-| `testes/` | Os arquivos de teste com mouse e teclado simulados (`rodar-todos.mjs`) e a verificação no Edge de verdade (`verificar-navegador.mjs`) |
+| **Versão** | 1.1.1 |
+| **Criado em** | 11 de setembro de 2026 |
+| **Criador** | Anisio Goulart, Engenheiro Civil |
+| **E-mail** | contato@arkitetus.com.br |
+| **Site** | https://www.arkitetus.com.br |
 
-`nucleo.mjs` é importável direto no Node para teste sem interface — foi assim que a
-regressão de fragmentação abaixo foi encontrada.
+**♥ Apoiar o ARKITETUS:** o ARKITETUS é gratuito. Se ele ajuda no seu trabalho, uma doação mantém o desenvolvimento: https://www.arkitetus.com.br/doar
 
-### Um defeito achado ao portar
-
-O Spike 1 usava **bias fixo** de profundidade. Ao generalizar as paredes para grafo,
-a fachada passou a sair com **739 segmentos** onde deveria ter 17: cada aresta
-picotada em dezenas de fragmentos.
-
-Causa: o z-buffer guarda a profundidade no **centro** do pixel. Numa superfície
-inclinada em profundidade — a água do telhado, vista de frente, varia mais de 10 mm
-por pixel — a aresta que repousa sobre ela ora passa ora não passa num bias de 4 mm,
-e o teste oscila ao longo dela.
-
-Correção: **bias proporcional à inclinação**, estimada pela variação entre pixels
-vizinhos do próprio buffer, com teto de `10 × mm/px` para que o salto de uma
-silhueta não vire bias gigante e revele o que devia ficar oculto. Depois disso o
-resultado ficou estável (9 a 17 segmentos) em resoluções de 1200 a 4000 px e bias de
-4 a 100 mm — antes, mudar a resolução mudava o desenho.
+As mesmas informações estão no programa, em **Ajuda ▸ Sobre o ARKITETUS**.

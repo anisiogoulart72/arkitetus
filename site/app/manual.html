@@ -292,7 +292,8 @@ const inline = (s) => esc(s)
   .replace(/`([^`]+)`/g, '<code>$1</code>')
   .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
   .replace(/(^|[^*\w])\*([^*\s][^*]*?)\*/g, '$1<i>$2</i>')
-  .replace(/(https?:\/\/[^\s)<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+  .replace(/(https?:\/\/[^\s)<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')
+  .replace(/(^|[\s>(])([\w.-]+@[\w-]+(?:\.[\w-]+)+)/g, '$1<a href="mailto:$2">$2</a>');
 const idDe = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const ehInicioDeBloco = (l) => /^(#|\||>|```|!\[)/.test(l);
 const ehTecla = (p) => p.split('+').every((q) => TECLA.test(q.trim()) || /^(roda|wheel|rueda)$/i.test(q.trim()));

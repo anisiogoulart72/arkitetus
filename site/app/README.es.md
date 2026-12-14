@@ -1,7 +1,6 @@
 # ARKITETUS — Manual
 
-El programa. Usted dibuja la planta con el ratón; planta, cortes y fachadas salen del motor
-geométrico validado en el Spike 1.
+Usted dibuja la planta con el ratón; los cortes, las fachadas, el 3D, las cantidades y los planos salen del mismo dibujo.
 
 > Esta es la traducción al español del manual. El propio programa se puede poner en español en el
 > menú **◐** de arriba (**Idioma**).
@@ -6078,53 +6077,20 @@ lugares.
 
 ## Sobre el programa
 
-Lo que aún no existe y cómo está hecho el programa.
+Quién hace ARKITETUS, la versión y el contacto.
 
-### Lo que aún no
+### Sobre ARKITETUS
 
-Honestidad sobre el alcance — cada ítem es trabajo previsto, no sorpresa:
+Proyecto arquitectónico: planta, cortes, alzados, 3D, cantidades y los planos para el ayuntamiento.
 
-- **Cotas: arrastrar solo el texto y quitar un punto de la cadena** — y la cota general (el total en una
-  segunda línea, por fuera de la cadena)
-- **Zonas: número, altura libre y categorías** (color por uso), área de construcción por piso y el cuadro
-  de áreas impreso en el plano
-- **Escalera** — sin ella, el corte de una casa de dos plantas aún no muestra la conexión entre los pisos
-- **Tejado**: pendiente diferente en cada agua, mansarda, buhardilla y babero; dos tejados que se
-  encuentran hoy se superponen en vez de recortarse
-- **Cortes y fachadas**: acotar automáticamente las aberturas (hoy cada cota se hace haciendo clic), y
-  cotas **horizontales** sujetas al modelo (las verticales ya acompañan al proyecto; la horizontal queda
-  donde se puso)
-- **Cambiar el ancho de la abertura por grip**
-- **Plumas** (grosor de línea por capa o por elemento)
-- **Plano**: recortar la vista en una forma que no sea rectángulo, leyenda de marcación ("corte A-A en el
-  plano 3") y el cuadro de áreas impreso en la estampilla
-- **Idiomas**: los textos que usted escribió (nombres de pisos, zonas, acabados, campos de la Información
-  del Proyecto) no se traducen; algunos avisos armados con piezas variables pueden salir en parte en
-  portugués
-- **Abertura sobre un cruce de muros** — no tratado; evítelo por ahora
-- **Vista 3D, lo que falta:** caminar por dentro (el modo caminar), el corte 3D (la caja de corte),
-  escaleras y el mobiliario (los bloques 2D no se vuelven 3D), y la imagen fotorrealista hecha dentro del
-  programa
-- **Cantidades, lo que falta:** los pisos lado a lado, el campo del traslapo del dintel y el tejado automático de los proyectos antiguos
-- **Muro curvo**: dibujar la curva directo con la herramienta Muro (hoy nace del redondeo), Trim, Extend y
-  Dividir en él, redondeo entre un muro curvo y uno recto, y las medidas azules de la abertura en la curva
-
-### Estructura
-
-| Archivo | Qué es |
+| Información | ARKITETUS |
 |---|---|
-| `nucleo.mjs` | Motor geométrico. Sin dependencias, sin API de Node — corre en el navegador y en la terminal |
-| `app.mjs` | Interfaz: lienzo, herramientas, osnap, historial, persistencia |
-| `index.html` | Marcado y estilo |
-| `svg-canvas.mjs` | Escribe SVG con el mismo código de dibujo de la pantalla |
-| `pdf-canvas.mjs` | Escribe el PDF vectorial del plano, con el mismo código |
-| `dxf.mjs` | Lee el DXF de AutoCAD: dibujos, textos, bloques, cotas, sombreados (con el patrón) y las capas con color y estado |
-| `dxf-escrita.mjs` | Graba el DXF de AutoCAD 2004: tablas, capas, tipos de línea, estilos de cota, bloques, HATCH, DIMENSION, MTEXT |
-| `informacoes.mjs` | Información del Proyecto: los campos, el `#Campo` de los textos y el `.xml` de Archicad |
-| `dxf-canvas.mjs` | Escribe el DXF del plano, con el mismo código de dibujo (con la trama, la cota, el párrafo y el bloque de verdad) |
-| `i18n.mjs`, `i18n-en.mjs`, `i18n-es.mjs` | La traducción de la interfaz (inglés y español) y los diccionarios |
-| `manual.html` | Abre este manual (`README.md`, `README.en.md`, `README.es.md`) en el navegador |
-| `servidor.mjs` | Servidor local que abre el navegador |
-| `testes/` | Los archivos de prueba con ratón y teclado simulados (`rodar-todos.mjs`) y la verificación en un Edge de verdad (`verificar-navegador.mjs`) |
+| **Versión** | 1.1.1 |
+| **Creado el** | 11 de septiembre de 2026 |
+| **Creador** | Anisio Goulart, Ingeniero Civil |
+| **E-mail** | contato@arkitetus.com.br |
+| **Sitio** | https://www.arkitetus.com.br |
 
-`nucleo.mjs` se puede importar directo en Node para probar sin interfaz.
+**♥ Apoyar ARKITETUS:** ARKITETUS es gratuito. Si le ayuda en su trabajo, una donación mantiene el desarrollo: https://www.arkitetus.com.br/doar
+
+La misma información está en el programa, en **Ayuda ▸ Acerca de ARKITETUS**.
