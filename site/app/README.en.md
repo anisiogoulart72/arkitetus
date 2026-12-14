@@ -94,7 +94,13 @@ Set Path, the backup copy in the temporary folder and AI Render with your own ke
 
 **Linux (64-bit)**
 - **.deb** (Ubuntu, Mint, Debian; the easiest): download `arkitetus_…_amd64.deb`, double-click it and click **Install**
-  (or, in Terminal, `sudo apt install ./arkitetus_*_amd64.deb`). ARKITETUS appears in the applications menu.
+  (or, in Terminal, `sudo apt install ./arkitetus_*_amd64.deb`). 
+  1. Ubuntu shows a yellow box, **"Potentially unsafe: this package is provided by a third party"**. It is its normal notice for any
+     program that does not come from the store: downloaded from www.arkitetus.com.br, you can go on.
+  2. To open it: in the icon bar on the left, click the last one, at the bottom (**Show Apps**), type **arkitetus** and click the blue
+     icon with the A.
+  3. **Do not look for it in the App Center**: that is the store, and it does not list what was installed from outside. In Terminal,
+     the command `arkitetus` also opens the program.
 - **AppImage** (any distribution, no installation): download `ARKITETUS-….AppImage`, right click ▸ Properties, turn on
   **Allow executing as program** and double-click it (in Terminal: `chmod +x ARKITETUS-*.AppImage`). If it does not open on
   Ubuntu 22.04 or newer, FUSE is missing: `sudo apt install libfuse2t64` (24.04) or `sudo apt install libfuse2` (22.04, Mint 21).

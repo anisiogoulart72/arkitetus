@@ -94,7 +94,13 @@ la copia de seguridad en la carpeta temporal y el Render con IA con su propia cl
 
 **Linux (64 bits)**
 - **.deb** (Ubuntu, Mint, Debian; el más fácil): descargue `arkitetus_…_amd64.deb`, haga doble clic y luego **Instalar**
-  (o, en la Terminal, `sudo apt install ./arkitetus_*_amd64.deb`). ARKITETUS aparece en el menú de aplicaciones.
+  (o, en la Terminal, `sudo apt install ./arkitetus_*_amd64.deb`). 
+  1. Ubuntu muestra un cuadro amarillo, **"Potencialmente inseguro: este paquete es de terceros"**. Es su aviso normal para todo
+     programa que no viene de la tienda: descargado de www.arkitetus.com.br, puede continuar.
+  2. Para abrirlo: en la barra de iconos de la izquierda, haga clic en el último, abajo (**Mostrar aplicaciones**), escriba **arkitetus**
+     y haga clic en el icono azul con la A.
+  3. **No lo busque en el Centro de aplicaciones**: es la tienda y no muestra lo instalado por fuera. En la Terminal, el comando
+     `arkitetus` también abre el programa.
 - **AppImage** (cualquier distribución, sin instalar): descargue `ARKITETUS-….AppImage`, clic derecho ▸ Propiedades, active
   **Permitir ejecutar como programa** y haga doble clic (en la Terminal: `chmod +x ARKITETUS-*.AppImage`). Si no abre en
   Ubuntu 22.04 o más nuevo, falta FUSE: `sudo apt install libfuse2t64` (24.04) o `sudo apt install libfuse2` (22.04, Mint 21).

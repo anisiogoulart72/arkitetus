@@ -94,9 +94,14 @@
   <ol>
     <li>Baixe o arquivo <code>arkitetus_…_amd64.deb</code>.</li>
     <li>Abra a pasta <b>Downloads</b> e dê <b>dois cliques</b> no arquivo. Abre a <b>Central de Aplicativos</b> (Ubuntu) ou o <b>Instalador de Pacotes</b> (Mint).</li>
-    <li>Clique em <b>Instalar</b> e digite a sua senha.</li>
-    <li>Pronto: procure <b>ARKITETUS</b> no menu de aplicativos.</li>
+    <li>Aparece um quadro amarelo <b>"Potencialmente inseguro: esse pacote é fornecido por terceiros"</b>. <b>É o aviso normal</b> do Ubuntu para todo programa baixado de um site, fora da loja dele. Se você baixou o arquivo desta página, pode continuar.</li>
+    <li>Clique em <b>Instalar</b>, digite a sua senha e espere o botão mudar para <b>Instalado</b>. Feche a Central de Aplicativos.</li>
+    <li><b>Para abrir o ARKITETUS:</b> na barra de ícones da esquerda, clique no último ícone, lá embaixo (<b>Mostrar aplicativos</b>: o símbolo do Ubuntu ou um quadradinho de 9 pontos). No campo de busca, digite <b>arkitetus</b> e clique no ícone azul com o A.</li>
+    <li>Para deixar o ícone sempre à mão: com o ARKITETUS aberto, clique nele na barra lateral com o <b>botão direito ▸ Fixar no Dash</b>.</li>
   </ol>
+  <div class="alerta"><b>Instalou e não encontra o programa?</b> Não procure na <b>Central de Aplicativos</b>: ela é a loja do Ubuntu e só mostra o que vem de lá ("Nenhum resultado encontrado"). O ARKITETUS fica no <b>menu de aplicativos</b> do computador (o <b>Mostrar aplicativos</b>, do passo acima). Também dá para abrir pelo Terminal (Ctrl + Alt + T):
+    <span class="cmd">arkitetus</span></div>
+  <div class="dica">Para atualizar, baixe o .deb novo e instale por cima, do mesmo jeito. Para remover: <code>sudo apt remove arkitetus</code>. Os seus projetos continuam no computador.</div>
   <p>Se os dois cliques não abrirem o instalador, use o Terminal (Ctrl + Alt + T), dentro da pasta Downloads:</p>
   <span class="cmd">cd ~/Downloads
 sudo apt install ./arkitetus_*_amd64.deb</span>

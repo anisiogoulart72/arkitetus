@@ -92,7 +92,13 @@ de segurança na pasta temporária e o Render com IA com a sua chave.
 
 **Linux (64 bits)**
 - **.deb** (Ubuntu, Mint, Debian; o mais fácil): baixe o `arkitetus_…_amd64.deb`, dê dois cliques nele e clique em **Instalar**
-  (ou, no Terminal, `sudo apt install ./arkitetus_*_amd64.deb`). O ARKITETUS aparece no menu de aplicativos.
+  (ou, no Terminal, `sudo apt install ./arkitetus_*_amd64.deb`). 
+  1. O Ubuntu mostra um quadro amarelo, **"Potencialmente inseguro: esse pacote é fornecido por terceiros"**. É o aviso normal dele
+     para todo programa que não vem da loja: baixado de www.arkitetus.com.br, pode continuar.
+  2. Para abrir: na barra de ícones da esquerda, clique no último, lá embaixo (**Mostrar aplicativos**), digite **arkitetus** e clique
+     no ícone azul com o A.
+  3. **Não procure na Central de Aplicativos**: ela é a loja e não mostra o que foi instalado por fora. Pelo Terminal, o comando
+     `arkitetus` também abre o programa.
 - **AppImage** (qualquer distribuição, sem instalar): baixe o `ARKITETUS-….AppImage`, clique com o botão direito ▸ Propriedades,
   ligue **Permitir executar como programa** e dê dois cliques (no Terminal: `chmod +x ARKITETUS-*.AppImage`). Se não abrir no
   Ubuntu 22.04 ou mais novo, falta o FUSE: `sudo apt install libfuse2t64` (24.04) ou `sudo apt install libfuse2` (22.04, Mint 21).

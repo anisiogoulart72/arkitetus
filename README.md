@@ -11,7 +11,7 @@
   <a href="https://www.arkitetus.com.br"><b>www.arkitetus.com.br</b></a> ·
   <a href="https://www.arkitetus.com.br/app/">Abrir no navegador</a> ·
   <a href="#download">Download</a> ·
-  <a href="#novidades-da-versão-110">Novidades</a> ·
+  <a href="#novidades-da-versão-11">Novidades</a> ·
   <a href="#recursos">Recursos</a> ·
   <a href="https://www.arkitetus.com.br/app/manual.html">Manual</a> ·
   <a href="#perguntas-frequentes">Perguntas frequentes</a>
@@ -46,9 +46,11 @@ Quem vem do Archicad, do AutoCAD ou do Revit se sente em casa.
 
 <p align="center"><img src="imagens/3d.jpg" alt="A vista 3D" width="900"></p>
 
-## Novidades da versão 1.1.0
+## Novidades da versão 1.1
 
-*12 de dezembro de 2026*
+**1.1.1** (14 de dezembro de 2026): no programa instalado, as cotas e os textos voltam a acompanhar o zoom; a vista 3D abre também sem placa de vídeo. Quem instalou a 1.1.0 deve instalar a 1.1.1.
+
+**1.1.0** (12 de dezembro de 2026):
 
 - **Painel dos quantitativos**: números, gráficos e itens por etapa de obra; o clique na linha mostra os elementos na planta.
 - **Planilha orçamentária no formato do SINAPI** (você preenche os códigos e os preços), planilha do Excel formatada e relatório em PDF.
