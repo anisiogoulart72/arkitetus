@@ -127,6 +127,8 @@ Português (Brasil), inglês e espanhol, com o manual completo nas três.
 | Linux (64 bits) | `arkitetus_…_amd64.deb` (Ubuntu, Mint, Debian) ou `ARKITETUS-….AppImage` | [passo a passo](https://www.arkitetus.com.br/instalar.html#linux) |
 | Navegador (Edge ou Chrome) | [www.arkitetus.com.br/app](https://www.arkitetus.com.br/app/) | sem instalar |
 
+**Projeto de exemplo:** uma casa completa, com plantas, cortes, 3D e pranchas, em **Arquivo ▸ Abrir projeto de exemplo** ou [para baixar](https://www.arkitetus.com.br/app/exemplo/PROJETO_EXEMPLO.json).
+
 ## Requisitos
 
 - **Windows** 10 ou 11, 64 bits; **Mac** com macOS 11 ou mais novo (Apple ou Intel); ou **Linux** 64 bits (Ubuntu 22.04 ou mais novo, Debian 12, Mint 21).

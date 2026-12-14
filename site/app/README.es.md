@@ -139,107 +139,6 @@ del disco. En ellos, **Guardar descarga una copia** del proyecto en la carpeta D
 vez: `projeto.ark.json`, `projeto (1).ark.json`...) y el programa lo avisa en pantalla. Para guardar
 siempre en el mismo archivo, use **Chrome** o **Edge** — también existen para Mac.
 
-### Comprobar en un navegador nuevo (guion)
-
-Las pruebas automáticas corren en cuatro navegadores a cada cambio: **Edge**, **Chrome**, **Firefox** y
-**WebKit** — el motor del Safari, en la versión que corre en Windows. Lo que no ven es el **Mac de
-verdad**: el trackpad, el Ctrl+clic, las fuentes y el propio Safari. Por eso, en Safari (y, si quiere,
-en un Firefox de otra máquina), la comprobación final se hace a mano. Lleva unos 15 minutos; anote el
-número del ítem que falle y mande una captura de pantalla.
-
-1. **Abre.** El programa aparece con la barra de arriba en una sola línea y los paneles a los dos lados,
-   sin texto cortado en los botones.
-2. **Muro.** Tecla P, cuatro clics y el botón derecho (en Mac, Ctrl+clic): aparecen los cuatro muros
-   con las esquinas cerradas, y el último clic **no** creó un muro de más.
-3. **Largo escrito.** Tecla P, un clic, mueva el ratón a la derecha y escriba `450` Enter: el muro
-   tiene 4,50 m.
-4. **Zoom.** La rueda del ratón (o dos dedos en el trackpad) acerca y aleja suavemente, en el punto
-   del cursor; **Ajustar**, en la barra de abajo, pone el dibujo entero en la pantalla.
-5. **Deshacer.** Ctrl+Z (Cmd+Z) deshace el último muro; Ctrl+Shift+Z (Cmd+Shift+Z) lo rehace.
-6. **Grip.** Seleccione un muro, haga clic en el punto de su extremo, mantenga Ctrl (Cmd en Mac) y
-   lleve el ratón lejos: el pie dice "fijado en el muro". Clic: el muro se estiró en la misma dirección.
-7. **Paleta del borde.** Seleccione una losa y haga clic en el grip del medio de un borde: la paleta de
-   tres botones aparece junto al cursor; elija **curvar** y haga clic fuera — el borde se vuelve un arco.
-8. **Puerta y ventana.** Ponga una puerta y una ventana en un muro; el símbolo aparece en la planta.
-9. **Zona y trama.** Tecla Z y un clic dentro del ambiente: la zona se pinta con el área. Tecla H y un
-   clic: la trama rellena.
-10. **Corte.** Haga un corte que pase por la puerta y la ventana y ábralo: muro cortado relleno, losa,
-    puerta y ventana dibujadas con las hojas, **vidrio opaco**.
-11. **Seleccionar en el corte.** Haga clic en la ventana dentro del corte: el panel derecho muestra
-    ancho, alto y antepecho; cambie el antepecho y vea la ventana subir en el corte y en la planta.
-12. **Acabados.** Aplique un acabado en una cara de muro; aparece en la fachada.
-13. **Plano y PDF.** Cree un plano, ponga en él la planta y el corte, publíquelo por el **Conjunto Publicador**: el archivo
-    descarga y abre con líneas finas y textos con tilde.
-14. **DXF.** Abra un `.dxf` de AutoCAD con **Abrir**: el dibujo entra con las capas, los bloques, las
-    cotas, los sombreados y los textos con tilde correctos. Descargue el DXF de un plano y ábralo en AutoCAD.
-15. **Guardar y abrir.** Ctrl+S (Cmd+S): en Chrome y Edge escribe en el archivo; en Safari y Firefox
-    descarga una copia y lo avisa. Cierre la pestaña, ábrala de nuevo, **Abra** el archivo
-    descargado: todo vuelve.
-16. **Recuperar.** Dibuje algo y, sin guardar, cierre la pestaña: al abrir de nuevo, la tarjeta
-    **Proyecto no guardado encontrado** ofrece **Recuperar el proyecto**, y vuelve.
-
-Su dibujo se guarda automáticamente en el navegador. Para guardarlo en el disco:
-
-- **Guardar** (Ctrl+S) — la primera vez, pregunta dónde escribir el archivo `.ark.json`. Después,
-  **escribe sobre el mismo archivo**, sin preguntar.
-- **Guardar como** (Ctrl+Shift+S) — siempre pregunta; el archivo nuevo pasa a ser el del proyecto, y
-  el anterior queda como estaba.
-- **Abrir** — el archivo abierto pasa a ser el del proyecto: el próximo Guardar escribe en él. Abrir
-  también abre un **.dxf** o **.dwg** de AutoCAD/ZWCAD como proyecto nuevo (vea *Abrir un dibujo de AutoCAD*).
-- **Nuevo** empieza un proyecto sin archivo.
-
-**El archivo liviano** (01/12/2026) — el proyecto guarda dentro las imágenes que usted usa (figuras, texturas, tramas de
-imagen, el logotipo del rótulo). En el archivo va **solo la imagen que el proyecto usa**: la que salió del dibujo queda
-fuera (Ctrl+Z la sigue encontrando hasta cerrar el programa). Y la **foto JPEG grande** (las texturas bajadas de internet
-suelen venir casi sin compresión) se guarda con compresión de calidad 0,88, sin cambiar su tamaño en píxeles. Vale en el
-próximo **Guardar**.
-
-**La copia de seguridad (.arkbak)** — en cada **Guardar**, la versión que estaba en el disco va a un archivo con
-el mismo nombre y la extensión **.arkbak**, **en la misma carpeta del proyecto** (`CASA.json` → `CASA.arkbak`),
-como el .BPN de Archicad. Así, si un corte de luz al guardar daña el `.json`, la versión anterior está entera a su
-lado. El `.json` dañado nunca va a la copia: solo se cambia por un proyecto leído y verificado.
-
-1. **La primera vez** que guarda un proyecto en una carpeta, el programa avisa y abre la ventana de carpetas, ya en
-   la carpeta del archivo: haga clic en **Seleccionar carpeta** y permita (el navegador solo escribe un segundo
-   archivo con el permiso de la carpeta). Las próximas veces no pregunta (el navegador puede pedir el permiso de
-   nuevo, una vez por sesión). Si cancela, el proyecto se guarda igual, sin la copia.
-2. El aviso de Guardar dice el nombre de la copia: *Guardado en CASA.json (copia de seguridad: CASA.arkbak)*.
-3. **Recuperar:** al abrir un `.json` dañado, el programa ofrece abrir la copia de seguridad (con su fecha); si
-   acepta, el proyecto vuelve, ligado al `.json`: **Guardar** repara el archivo. También se puede abrir la copia
-   directamente: **Archivo ▸ Abrir…** y elija el `.arkbak` (el proyecto vuelve sin archivo; Guardar pregunta
-   dónde, con el nombre del proyecto).
-
-En Firefox y Safari (sin escritura directa en el disco), Guardar descarga una copia, y no hay `.arkbak`.
-
-**El programa siempre abre en un proyecto nuevo, en blanco, sin ninguna herramienta activa** (elija la
-herramienta a la izquierda). Recargar la página (F5) vuelve con el mismo dibujo.
-
-**Recuperación después de un cierre repentino** (corte de luz, bloqueo, o cerró sin guardar): el programa
-guarda el proyecto **en cada cambio** en el navegador y, de vez en cuando, **una copia de seguridad en la
-carpeta temporal de Windows** (`%TEMP%\ARKITETUS-recuperacao`). Al abrir de nuevo después de un cierre con
-cambios no guardados, aparece la tarjeta **Proyecto no guardado encontrado**:
-1. **Recuperar el proyecto** — el dibujo vuelve, ligado al archivo en el que estaba (el próximo Guardar
-   escribe en él; el navegador pide permiso una vez). Guarde pronto (Ctrl+S).
-2. **Descartar** — empieza en blanco y la copia se borra.
-Si el proyecto estaba guardado cuando el programa se cerró, no hay nada que recuperar y la tarjeta no aparece.
-
-**Salir del programa** — **Archivo ▸ Salir**, el último comando del menú:
-
-1. Si hay cambios sin guardar, el programa pregunta: **Guardar** graba y sale; **No Guardar** sale sin grabar; **Cancelar** vuelve al dibujo. Si cancela la ventana de elegir el archivo, el programa tampoco sale.
-2. ARKITETUS apaga el servidor local, y la ventana negra de `ABRIR-ARKITETUS` se cierra sola.
-3. El navegador cierra la ventana. Algunos navegadores no lo permiten (Firefox, por ejemplo, o una pestaña en la que ya navegó): aparece la pantalla *El programa se ha cerrado*, y basta con cerrar la pestaña.
-
-Para abrirlo de nuevo, use `ABRIR-ARKITETUS`. La versión y los créditos están en **Ayuda ▸ Acerca de ARKITETUS**.
-
-**Copia de seguridad** — en **Proyecto → Copia de seguridad**, elija cada cuánto se escribe en la carpeta
-temporal: **5, 10 (por defecto), 15, 20 o 30 minutos**, o apagada. Solo se escribe cuando hay cambios no
-guardados, y se borra cuando usted guarda en el archivo. (La copia del navegador sigue en cada cambio.)
-
-El nombre del archivo aparece arriba, junto al logo, con un **•** cuando hay cambios aún no guardados
-en él. **Al cerrar el navegador o la pestaña con cambios sin guardar, el navegador pregunta** si quiere
-salir igual — cancele y use Guardar. Esto funciona en **Chrome** y **Edge**; en los otros navegadores
-(Safari, Firefox), Guardar descarga una copia — vea *Guardar en Safari y Firefox*, arriba.
-
 ### Versión nueva del programa
 
 Cuando ARKITETUS se actualiza con su pestaña abierta, **se recarga solo** y pasa a usar la versión
@@ -281,6 +180,17 @@ hacer; los detalles de cada comando están en los capítulos siguientes.
 > Una sala de 4 × 5 m: [[P]], clic en la esquina, mouse a la derecha, `400` [[Enter]], mouse hacia arriba,
 > `500` [[Enter]], mouse a la izquierda, `400` [[Enter]] y clic en el primer punto. Después [[Z]] y un clic
 > adentro: **20,00 m²** menos los muros.
+
+### El proyecto de ejemplo
+
+Una casa completa para conocer el programa: plantas, cortes, fachadas, un detalle, 3D, perspectivas, cantidades y seis planos listos.
+
+1. **Archivo ▸ Abrir proyecto de ejemplo**. En el primer uso, la invitación en la pantalla hace lo mismo.
+2. En el **Navegador**, a la derecha, haga doble clic en los pisos, los cortes y los planos del *Libro de Diseños*.
+3. Haga clic en **3D** para ver la casa terminada y en **Documentación ▸ Cantidades…** para ver las cantidades.
+
+Se abre como una copia: cambie lo que quiera. **Guardar** pregunta dónde, y el ejemplo sigue igual. Los nombres y los números de registro
+de los planos son inventados. El archivo también se descarga en www.arkitetus.com.br, para abrirlo con **Archivo ▸ Abrir…**.
 
 ### La pantalla
 
@@ -747,6 +657,7 @@ Una franja arriba del área de dibujo siempre dice cuál es el próximo paso.
 | Ayuda | **Mi cuenta…** | (en el sitio y en la versión instalada) el nombre, el correo, la validez de la licencia y Cerrar sesión | *La cuenta (registro gratuito)* |
 | Ayuda | **Acerca de ARKITETUS** | la versión, la fecha de creación, los créditos, el contacto (contato@arkitetus.com.br) y el botón **Apoyar a ARKITETUS** (donación, en www.arkitetus.com.br/doar) | *Salir del programa* |
 | Punto caliente de la esquina | **arrastrar sobre la esquina vecina** | borra la esquina (losa, cubierta, malla, zona, trama, lote, polilínea), como en Archicad | *Borrar una esquina* |
+| Archivo | **Abrir proyecto de ejemplo** | abre una copia de la casa de ejemplo, con las plantas, los cortes, el 3D y los planos | *El proyecto de ejemplo* |
 | Archivo | **Guardar** (Ctrl+S) | guarda el proyecto y la **copia de seguridad .arkbak** en la misma carpeta; abrir el `.json` dañado ofrece la copia | *La copia de seguridad (.arkbak)* |
 | Ajustes de la losa | **Ubicación del Plano de Referencia** | Superior, Inferior, Superior e Inferior del Núcleo: el plano del desplazamiento; en 3D, la línea azul gruesa | *Losas* |
 | Opciones ▸ Acabados y Tramas de imagen… | **OK** / **Cancelar** | OK guarda lo hecho en la ventana; Cancelar sale sin guardar nada | *Una sola ventana: Acabados y tramas de imagen* |
@@ -5234,7 +5145,7 @@ El plano para la municipalidad, el PDF, la información del proyecto y el interc
 
 ![El plano A1 del ejecutivo: la cimentación, la planta y el detalle, cada uno en su escala.](manual/prancha-executivo.jpg?v=2ffd2e08)
 
-![El plano de las perspectivas: las vistas 3D guardadas, en la hoja.](manual/prancha-perspectivas.jpg?v=82a9f839)
+![El plano de las perspectivas: las vistas 3D guardadas, en la hoja.](manual/prancha-perspectivas.jpg?v=c34be5cf)
 
 El plano es la hoja que va al municipio. **Apunta** a las vistas del proyecto — no guarda copia de
 ningún dibujo. Cambió la planta, el plano ya viene correcto: nada de exportar y rearmar.

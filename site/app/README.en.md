@@ -139,107 +139,6 @@ them, **Save downloads a copy** of the project to the Downloads folder (a new on
 `projeto.ark.json`, `projeto (1).ark.json`...) and the program says so on screen. To always save to the
 same file, use **Chrome** or **Edge** — they also exist for the Mac.
 
-### Checking in a new browser (script)
-
-The automatic tests run in four browsers at every change: **Edge**, **Chrome**, **Firefox** and
-**WebKit** — the Safari engine, in the version that runs on Windows. What they do not see is the **real
-Mac**: the trackpad, Ctrl+click, the fonts and Safari itself. That is why, in Safari (and, if you want,
-in a Firefox on another machine), the final check is done by hand. It takes about 15 minutes; write down
-the number of the item that fails and send a screenshot.
-
-1. **Opens.** The program appears with the top bar on a single line and the panels on both sides, with
-   no cut-off text on the buttons.
-2. **Wall.** Key P, four clicks and the right button (on the Mac, Ctrl+click): the four walls appear
-   with closed corners, and the last click did **not** create an extra wall.
-3. **Typed length.** Key P, one click, move the mouse to the right and type `450` Enter: the wall is
-   4.50 m long.
-4. **Zoom.** The mouse wheel (or two fingers on the trackpad) zooms in and out smoothly, at the cursor
-   point; **Fit**, on the bottom bar, puts the whole drawing on screen.
-5. **Undo.** Ctrl+Z (Cmd+Z) undoes the last wall; Ctrl+Shift+Z (Cmd+Shift+Z) redoes it.
-6. **Grip.** Select a wall, click the dot at its end, hold Ctrl (Cmd on the Mac) and move the mouse far
-   away: the footer says "locked on the wall". Click: the wall stretched in the same direction.
-7. **Edge palette.** Select a slab and click the grip in the middle of an edge: the three-button palette
-   appears next to the cursor; choose **curve** and click outside — the edge becomes an arc.
-8. **Door and window.** Put a door and a window in a wall; the symbol appears on the plan.
-9. **Zone and hatch.** Key Z and a click inside the room: the zone paints with the area. Key H and a
-   click: the hatch fills.
-10. **Section.** Make a section crossing the door and the window and open it: cut wall filled, slab,
-    door and window drawn with the leaves, **opaque glass**.
-11. **Selecting in the section.** Click the window inside the section: the right panel shows width,
-    height and sill; change the sill and watch the window rise in the section and on the plan.
-12. **Finishes.** Apply a finish to a wall face; it appears on the elevation.
-13. **Sheet and PDF.** Create a sheet, put the plan and the section on it, publish it through the **Publisher Set**: the file
-    downloads and opens with thin lines and accented texts.
-14. **DXF.** Open an AutoCAD `.dxf` with **Open**: the drawing comes in with the layers, blocks,
-    dimensions, hatches and accented texts right. Download the DXF of a sheet and open it in AutoCAD.
-15. **Save and open.** Ctrl+S (Cmd+S): in Chrome and Edge it writes to the file; in Safari and Firefox
-    it downloads a copy and says so. Close the tab, open it again, **Open** the downloaded file:
-    everything comes back.
-16. **Recover.** Draw something and, without saving, close the tab: when you open it again, the
-    **Unsaved project found** card offers **Recover the project**, and it comes back.
-
-Your drawing is kept automatically in the browser. To save it to disk:
-
-- **Save** (Ctrl+S) — the first time, it asks where to write the `.ark.json` file. After that, it
-  **writes over the same file**, without asking.
-- **Save as** (Ctrl+Shift+S) — always asks; the new file becomes the project file, and the previous
-  one stays as it was.
-- **Open** — the opened file becomes the project file: the next Save writes to it. Open also opens an
-  AutoCAD/ZWCAD **.dxf** or **.dwg** as a new project (see *Opening an AutoCAD drawing*).
-- **New** starts a project without a file.
-
-**The light file** (1 Dec 2026) — the project keeps inside it the images you use (figures, textures, image fills, the
-title block logo). Only the **images the project uses** go into the file: one that left the drawing is left out (Ctrl+Z
-still finds it until you close the program). And a **large JPEG photo** (textures downloaded from the internet often come
-almost uncompressed) is kept with quality 0.88 compression, without changing its size in pixels. It applies on the next
-**Save**.
-
-**The backup copy (.arkbak)** — on every **Save**, the version that was on disk goes to a file with the same
-name and the **.arkbak** extension, **in the project's folder** (`HOUSE.json` → `HOUSE.arkbak`), like Archicad's
-.BPN. So, if a power cut while saving damages the `.json`, the previous version is intact next to it. A damaged
-`.json` never goes to the backup: it is only replaced by a project that was read and checked.
-
-1. **The first time** you save a project in a folder, the program warns you and opens the folder window, already
-   in the file's folder: click **Select folder** and allow it (the browser only writes a second file with the
-   folder's permission). After that it does not ask (the browser may ask for the permission again, once per
-   session). If you cancel, the project is saved anyway, without the backup.
-2. The Save notice names the backup: *Saved to HOUSE.json (backup: HOUSE.arkbak)*.
-3. **Recover:** when you open a damaged `.json`, the program offers to open the backup (with its date); if you
-   accept, the project comes back linked to the `.json`: **Save** repairs the file. You can also open the backup
-   directly: **File ▸ Open…** and pick the `.arkbak` (the project comes back without a file; Save asks where,
-   with the project's name).
-
-In Firefox and Safari (no direct writing to disk), Save downloads a copy, and there is no `.arkbak`.
-
-**The program always opens on a new, blank project, with no tool active** (choose the tool on the left).
-Reloading the page (F5) comes back with the same drawing.
-
-**Recovery after a sudden shutdown** (power outage, freeze, or closed without saving): the program keeps
-the project **on every change** in the browser and, from time to time, **a backup copy in the Windows temp
-folder** (`%TEMP%\ARKITETUS-recuperacao`). When you open it again after a shutdown with unsaved changes,
-the **Unsaved project found** card appears:
-1. **Recover the project** — the drawing comes back, linked to the file it was in (the next Save writes to
-   it; the browser asks for permission once). Save soon (Ctrl+S).
-2. **Discard** — starts blank and the copy is deleted.
-If the project was saved when the program closed, there is nothing to recover and the card does not appear.
-
-**Exiting the program** — **File ▸ Exit**, the last command on the menu:
-
-1. If there are unsaved changes, the program asks: **Save** stores them and exits; **Don't Save** exits without storing; **Cancel** goes back to the drawing. If you cancel the file-choosing window, the program does not exit either.
-2. ARKITETUS shuts down the local server, and the black `ABRIR-ARKITETUS` window closes by itself.
-3. The browser closes the window. Some browsers don't allow it (Firefox, for example, or a tab you have already browsed in): the *The program has been closed* screen appears, and you just close the tab.
-
-To open it again, use `ABRIR-ARKITETUS`. The version and credits are in **Help ▸ About ARKITETUS**.
-
-**Backup copy** — under **Project → Backup copy**, choose how often it is written to the temp folder:
-**5, 10 (default), 15, 20 or 30 minutes**, or off. It is only written when there are unsaved changes, and it
-is removed when you save to the file. (The browser copy keeps being updated on every change.)
-
-The file name appears at the top, next to the logo, with a **•** when there are changes not yet saved
-to it. **When closing the browser or the tab with unsaved changes, the browser asks** whether you want
-to leave anyway — cancel and use Save. This works in **Chrome** and **Edge**; in other browsers
-(Safari, Firefox), Save downloads a copy — see *Saving in Safari and Firefox*, above.
-
 ### New version of the program
 
 When ARKITETUS is updated while your tab is open, it **reloads by itself** and starts using the new
@@ -281,6 +180,17 @@ A walkthrough from start to finish — from the first wall to the PDF of the she
 > A 4 × 5 m room: [[P]], click the corner, mouse to the right, `400` [[Enter]], mouse up, `500` [[Enter]],
 > mouse to the left, `400` [[Enter]] and click the first point. Then [[Z]] and a click inside: **20.00 m²**
 > minus the walls.
+
+### The sample project
+
+A complete house to get to know the program: plans, sections, elevations, a detail, 3D, perspectives, quantities and six ready sheets.
+
+1. **File ▸ Open sample project**. On first use, the invitation on the screen does the same.
+2. In the **Navigator**, on the right, double-click the stories, the sections and the sheets of the *Layout Book*.
+3. Click **3D** to see the finished house and **Documentation ▸ Quantities…** to see the quantities.
+
+It opens as a copy: change whatever you like. **Save** asks where to keep it, and the sample stays the same. The names and registration
+numbers on the sheets are made up. The file can also be downloaded at www.arkitetus.com.br and opened with **File ▸ Open…**.
 
 ### The screen
 
@@ -732,6 +642,7 @@ A strip at the top of the drawing area always says what the next step is.
 | Help | **My account…** | (on the website and in the installed version) the name, the e-mail, the license validity and Sign out | *The account (free sign-up)* |
 | Help | **About ARKITETUS** | the version, creation date, credits, the contact (contato@arkitetus.com.br) and the **Support ARKITETUS** button (donation, on www.arkitetus.com.br/doar) | *Exiting the program* |
 | Corner hotspot | **drag onto the neighbouring corner** | deletes the corner (slab, roof, mesh, zone, hatch, lot, polyline), as in Archicad | *Deleting a corner* |
+| File | **Open sample project** | opens a copy of the sample house, with the plans, sections, 3D and sheets | *The sample project* |
 | File | **Save** (Ctrl+S) | saves the project and the **.arkbak backup** in the same folder; opening a damaged `.json` offers the backup | *The backup copy (.arkbak)* |
 | Slab settings | **Reference Plane Location** | Top, Bottom, Core Top and Core Bottom: the plane of the offset; in 3D, the thick blue line | *Slabs* |
 | Options ▸ Finishes and Image fills… | **OK** / **Cancel** | OK keeps what was done in the window; Cancel leaves without keeping anything | *One window: Finishes and image fills* |
@@ -5171,7 +5082,7 @@ The permit sheet, the PDF, the project information and the exchange with AutoCAD
 
 ![The A1 construction sheet: the foundation, the plan and the detail, each at its own scale.](manual/prancha-executivo.jpg?v=2ffd2e08)
 
-![The perspectives sheet: the saved 3D views on the sheet.](manual/prancha-perspectivas.jpg?v=82a9f839)
+![The perspectives sheet: the saved 3D views on the sheet.](manual/prancha-perspectivas.jpg?v=c34be5cf)
 
 The sheet is the page that goes to the city hall. It **points** to the project views — it keeps no copy
 of any drawing. Change the plan, and the sheet is already right: no exporting and reassembling.

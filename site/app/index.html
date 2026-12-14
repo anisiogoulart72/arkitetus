@@ -1154,11 +1154,12 @@ canvas.cur-aplicar,#cv.cur-aplicar{cursor:url("data:image/svg+xml,%3Csvg xmlns='
   .persp button { padding-left:6px; padding-right:6px; flex:0 0 auto; }
   .persp .persp-vista { display:inline-flex; align-items:center; justify-content:center; }
   .persp .persp-vista svg { width:15px; height:15px; fill:none; stroke:#2f7fd8; stroke-width:1.4; }
-  #cartaoRecuperar { position:absolute; left:50%; top:58px; transform:translateX(-50%); z-index:30; width:min(440px, calc(100% - 32px));
+  #cartaoRecuperar, #cartaoExemplo { position:absolute; left:50%; top:58px; transform:translateX(-50%); z-index:30; width:min(440px, calc(100% - 32px));
                      display:flex; flex-direction:column; gap:6px; padding:12px 14px; border-radius:8px; background:var(--painel);
                      border:1px solid var(--acento); box-shadow:0 4px 18px rgba(0,0,0,.18); font-size:13px; line-height:1.5; }
-  #cartaoRecuperar[hidden] { display:none; }
-  #cartaoRecuperar b { color:var(--tinta); font-size:14px; }
+  #cartaoRecuperar[hidden], #cartaoExemplo[hidden] { display:none; }
+  #cartaoExemplo small { color:var(--sutil); }
+  #cartaoRecuperar b, #cartaoExemplo b { color:var(--tinta); font-size:14px; }
   .barra-guias { position:absolute; right:12px; top:10px; display:flex; gap:2px; padding:2px; border-radius:6px;
                  background:var(--painel); border:1px solid var(--borda); box-shadow:0 1px 5px rgba(0,0,0,.08); }
   .barra-guias button { padding:2px 8px; font-size:12px; }
@@ -1454,6 +1455,12 @@ canvas.cur-aplicar,#cv.cur-aplicar{cursor:url("data:image/svg+xml,%3Csvg xmlns='
         <b>Projeto não salvo encontrado</b>
         <span id="cartaoRecuperarTxt">O ARKITETUS foi fechado com um projeto que não estava salvo (queda de energia, travamento ou fechado sem salvar). Quer recuperá-lo?</span>
         <div class="linha-bt"><button type="button" id="btRecuperarSim">Recuperar o projeto</button><button type="button" id="btRecuperarNao">Descartar</button></div>
+      </div>
+      <div id="cartaoExemplo" class="cartao-aviso" hidden>
+        <b>Quer conhecer o ARKITETUS?</b>
+        <span>Abra o projeto de exemplo: uma casa completa, com plantas, cortes, fachadas, 3D e as pranchas.</span>
+        <div class="linha-bt"><button type="button" id="conviteSim" class="destaque">Abrir o projeto de exemplo</button><button type="button" id="conviteNao">Agora não</button></div>
+        <small>Ele também fica em Arquivo ▸ Abrir projeto de exemplo.</small>
       </div>
       <div id="instrucao" hidden></div>
       <div id="barraGuias" class="barra-guias">

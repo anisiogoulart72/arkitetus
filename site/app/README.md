@@ -137,107 +137,6 @@ arquivo do disco. Neles, **Salvar baixa uma cópia** do projeto na pasta de Down
 nova: `projeto.ark.json`, `projeto (1).ark.json`...) e o programa avisa isso na tela. Para gravar sempre
 no mesmo arquivo, use o **Chrome** ou o **Edge** — também existem no Mac.
 
-### Conferir num navegador novo (roteiro)
-
-Os testes automáticos rodam em quatro navegadores a cada mudança: **Edge**, **Chrome**, **Firefox** e
-**WebKit** — o motor do Safari, na versão que roda no Windows. O que eles não enxergam é o **Mac de
-verdade**: o trackpad, o Ctrl+clique, as fontes e o Safari propriamente dito. Por isso, no Safari (e,
-se quiser, num Firefox de outra máquina), a conferência final é à mão. Leva uns 15 minutos; anote o
-número do item que falhar e mande um print.
-
-1. **Abre.** O programa aparece com a barra do topo numa linha só e os painéis dos dois lados, sem
-   texto cortado nos botões.
-2. **Parede.** Tecla P, quatro cliques e o botão direito (no Mac, Ctrl+clique): as quatro paredes
-   aparecem com os cantos fechados, e o último clique **não** criou uma parede a mais.
-3. **Medida digitada.** Tecla P, um clique, mova o mouse para a direita e digite `450` Enter: a parede
-   tem 4,50 m.
-4. **Zoom.** A roda do mouse (ou dois dedos no trackpad) aproxima e afasta com calma, no ponto do
-   cursor; **Ajustar**, na barra de baixo, põe o desenho inteiro na tela.
-5. **Desfazer.** Ctrl+Z (Cmd+Z) desfaz a última parede; Ctrl+Shift+Z (Cmd+Shift+Z) refaz.
-6. **Grip.** Selecione uma parede, clique na bolinha da ponta, segure Ctrl (Cmd no Mac) e mova o mouse
-   longe: o rodapé diz "travado na parede". Clique: a parede esticou na mesma direção.
-7. **Paleta da aresta.** Selecione uma laje e clique no grip do meio de uma aresta: a paleta de três botões aparece junto do
-   cursor; escolha **curvar** e clique fora — a aresta vira arco.
-8. **Porta e janela.** Ponha uma porta e uma janela numa parede; o símbolo aparece na planta.
-9. **Zona e trama.** Tecla Z e um clique dentro do cômodo: a zona pinta com a área. Tecla H e um clique:
-   a hachura preenche.
-10. **Corte.** Faça um corte atravessando a porta e a janela e abra-o: parede cortada cheia, laje,
-    porta e janela desenhadas com as folhas, **vidro opaco**.
-11. **Selecionar no corte.** Clique na janela dentro do corte: o painel da direita mostra largura,
-    altura e peitoril; mude o peitoril e veja a janela subir no corte e na planta.
-12. **Acabamentos.** Aplique um acabamento na face de uma parede; ele aparece na fachada.
-13. **Prancha e PDF.** Crie uma prancha, ponha a planta e o corte, **Exportar PDF**: o arquivo baixa e
-    abre com as linhas finas e os textos com acento.
-14. **DXF.** Abra um `.dxf` do AutoCAD pelo **Abrir**: o desenho entra com as layers, os blocos, as cotas,
-    as hachuras e os textos acentuados certos. Baixe o DXF de uma prancha e abra no AutoCAD.
-15. **Salvar e abrir.** Ctrl+S (Cmd+S): no Chrome e no Edge grava no arquivo; no Safari e no Firefox
-    baixa uma cópia e avisa. Feche a aba, abra de novo, **Abrir** o arquivo baixado: tudo volta.
-16. **Recuperar.** Desenhe algo e, sem salvar, feche a aba: ao abrir de novo, o cartão **Projeto não
-    salvo encontrado** oferece **Recuperar o projeto**, e ele volta.
-
-Seu desenho é salvo sozinho no navegador. Para guardar no disco:
-
-- **Salvar** (Ctrl+S) — da primeira vez, pergunta onde gravar o arquivo `.ark.json`. Das próximas,
-  **grava em cima do mesmo arquivo**, sem perguntar.
-- **Salvar como** (Ctrl+Shift+S) — sempre pergunta; o arquivo novo passa a ser o do projeto, e o
-  anterior fica como estava.
-- **Abrir** — o arquivo aberto passa a ser o do projeto: o Salvar seguinte grava nele. O Abrir também
-  abre um **.dxf** ou **.dwg** do AutoCAD/ZWCAD como projeto novo (veja *Abrir um desenho do AutoCAD*).
-- **Novo** começa um projeto sem arquivo.
-
-**O arquivo leve** (01/12/2026) — o projeto guarda dentro dele as imagens que você usa (figuras, texturas, tramas de
-imagem, o logotipo do selo). No arquivo vai **só a imagem que o projeto usa**: a que saiu do desenho fica de fora (o
-Ctrl+Z continua achando a imagem até fechar o programa). E a **foto JPEG grande** (a textura baixada da internet costuma
-vir quase sem compressão) é guardada com a compressão de qualidade 0,88, sem mudar o tamanho em pixels. Vale no próximo
-**Salvar**.
-
-**A cópia de segurança (.arkbak)** — a cada **Salvar**, a versão que estava no disco vai para um arquivo
-com o mesmo nome e a extensão **.arkbak**, **na mesma pasta do projeto** (`CASA.json` → `CASA.arkbak`), como
-o .BPN do Archicad. Assim, se uma queda de energia na hora de salvar estragar o `.json`, a versão anterior
-está inteira ao lado dele. O `.json` danificado nunca vai para a cópia: ela só é trocada por um projeto lido e
-conferido.
-
-1. **Da primeira vez** que você salva um projeto numa pasta, o programa avisa e abre a janela de pastas, já na
-   pasta do arquivo: clique em **Selecionar pasta** e permita (o navegador só deixa gravar o segundo arquivo
-   com a permissão da pasta). Das próximas vezes, não pergunta (o navegador pode pedir de novo a permissão,
-   uma vez por sessão). Se cancelar, o projeto é salvo do mesmo jeito, sem a cópia.
-2. O aviso do Salvar diz o nome da cópia: *Salvo em CASA.json (cópia de segurança: CASA.arkbak)*.
-3. **Recuperar:** ao abrir um `.json` danificado, o programa oferece abrir a cópia de segurança (com a data
-   dela); aceitando, o projeto volta, ligado ao `.json`: **Salvar** conserta o arquivo. Também dá para abrir a
-   cópia direto: **Arquivo ▸ Abrir…** e escolha o `.arkbak` (o projeto volta sem arquivo; o Salvar pergunta
-   onde gravar, com o nome do projeto).
-
-No Firefox e no Safari (sem a gravação direta no disco), o Salvar baixa uma cópia, e não há o `.arkbak`.
-
-**O programa abre sempre num projeto novo, em branco, sem nenhuma ferramenta ativa** (escolha a ferramenta
-à esquerda). Recarregar a página (F5) volta com o mesmo desenho.
-
-**Recuperação depois de um fechamento de repente** (queda de energia, travamento, ou fechou sem salvar):
-o programa guarda o projeto **a cada mudança** no navegador e, de tempos em tempos, **uma cópia de segurança
-na pasta temporária do Windows** (`%TEMP%\ARKITETUS-recuperacao`). Ao abrir de novo depois de um fechamento
-com mudanças não salvas, aparece o cartão **Projeto não salvo encontrado**:
-1. **Recuperar o projeto** — o desenho volta, ligado ao arquivo em que estava (o Salvar seguinte grava nele;
-   o navegador pede permissão uma vez). Salve logo (Ctrl+S).
-2. **Descartar** — começa em branco e a cópia é apagada.
-Se o projeto estava salvo quando o programa fechou, não há nada a recuperar e o cartão não aparece.
-
-**Sair do programa** — **Arquivo ▸ Sair**, o último comando do menu:
-
-1. Se houver mudanças não salvas, o programa pergunta: **Salvar** grava e sai; **Não Salvar** sai sem gravar; **Cancelar** volta ao desenho. Se você cancelar a janela de escolher o arquivo, o programa também não sai.
-2. O ARKITETUS desliga o servidor local, e a janela preta do `ABRIR-ARKITETUS` se fecha sozinha.
-3. O navegador fecha a janela. Alguns navegadores não deixam (o Firefox, por exemplo, ou uma aba em que você já navegou): aparece a tela *O programa foi encerrado*, e aí é só fechar a aba.
-
-Para abrir de novo, use o `ABRIR-ARKITETUS`. A versão e os créditos ficam em **Ajuda ▸ Sobre o ARKITETUS**.
-
-**Cópia de segurança** — em **Projeto → Cópia de segurança**, escolha de quanto em quanto tempo ela é
-gravada na pasta temporária: **5, 10 (padrão), 15, 20 ou 30 minutos**, ou desligada. Ela só é gravada quando
-há mudança não salva, e sai quando você salva no arquivo. (A cópia do navegador continua a cada mudança.)
-
-O nome do arquivo aparece no topo, ao lado da marca, com um **•** quando há mudanças que ainda não
-foram salvas nele. **Ao fechar o navegador ou a aba com mudanças não salvas, o navegador pergunta** se
-você quer sair mesmo assim — cancele e use Salvar. Isso funciona no **Chrome** e no **Edge**; em outros
-navegadores (Safari, Firefox), Salvar baixa uma cópia — veja *Salvar no Safari e no Firefox*, acima.
-
 ### Versão nova do programa
 
 Quando o ARKITETUS é atualizado enquanto a sua aba está aberta, ela **se recarrega sozinha** e passa a
@@ -279,6 +178,17 @@ fazer; os detalhes de cada comando estão nos capítulos seguintes.
 > Uma sala de 4 × 5 m: [[P]], clique no canto, mouse para a direita, `400` [[Enter]], mouse para cima,
 > `500` [[Enter]], mouse para a esquerda, `400` [[Enter]] e clique no primeiro ponto. Depois [[Z]] e um
 > clique dentro: **20,00 m²** menos as paredes.
+
+### O projeto de exemplo
+
+Uma casa completa para conhecer o programa: plantas, cortes, fachadas, detalhe, 3D, perspectivas, quantitativos e seis pranchas prontas.
+
+1. **Arquivo ▸ Abrir projeto de exemplo**. No primeiro uso, o convite na tela faz o mesmo.
+2. No **Navegador**, à direita, dê dois cliques nos pavimentos, nos cortes e nas pranchas do *Livro de Leiautes*.
+3. Clique em **3D** para ver a casa pronta e em **Documentação ▸ Quantitativos…** para ver as quantidades.
+
+Ele abre como uma cópia: mude o que quiser. O **Salvar** pergunta onde guardar, e o exemplo continua o mesmo. Os nomes, o CPF e o CREA
+das pranchas são inventados. O arquivo também se baixa em www.arkitetus.com.br, para abrir com **Arquivo ▸ Abrir…**.
 
 ### A tela
 
@@ -738,6 +648,7 @@ Uma faixa no alto da área de desenho diz sempre qual é o próximo passo.
 | Ajuda | **Minha conta…** | (no site e na versão instalada) o nome, o e-mail, a validade da licença e Sair da conta | *A conta (cadastro gratuito)* |
 | Ajuda | **Sobre o ARKITETUS** | a versão, a data de criação, os créditos, o contato (contato@arkitetus.com.br) e o botão **Apoiar o ARKITETUS** (doação, na página www.arkitetus.com.br/doar) | *Sair do programa* |
 | Ponto quente do canto | **arrastar sobre o canto vizinho** | apaga o canto (laje, cobertura, malha, zona, trama, lote, polilinha), como no Archicad | *Apagar um canto* |
+| Arquivo | **Abrir projeto de exemplo** | abre uma cópia da casa de exemplo, com as plantas, os cortes, o 3D e as pranchas | *O projeto de exemplo* |
 | Arquivo | **Salvar** (Ctrl+S) | grava o projeto e a **cópia de segurança .arkbak** na mesma pasta; abrir o `.json` danificado oferece a cópia | *A cópia de segurança (.arkbak)* |
 | Definições da laje | **Localização do Plano de Referência** | Topo, Base, Topo e Base do Núcleo: o plano do deslocamento; no 3D, a linha azul grossa | *Lajes* |
 | Opções ▸ Acabamentos e Tramas de imagem… | **OK** / **Cancelar** | OK guarda o que foi feito na janela; Cancelar sai sem guardar nada | *Uma janela só: Acabamentos e tramas de imagem* |
@@ -5180,7 +5091,7 @@ A prancha da prefeitura, o PDF, as informações do projeto e o intercâmbio com
 
 ![A prancha A1 do executivo: a fundação, a planta e o detalhe, cada um na escala dele.](manual/prancha-executivo.jpg?v=2ffd2e08)
 
-![A prancha das perspectivas: as vistas 3D salvas, na folha.](manual/prancha-perspectivas.jpg?v=82a9f839)
+![A prancha das perspectivas: as vistas 3D salvas, na folha.](manual/prancha-perspectivas.jpg?v=c34be5cf)
 
 A prancha é a folha que vai para a prefeitura. Ela **aponta** para as vistas do projeto — não guarda
 cópia de desenho nenhum. Mexeu na planta, a prancha já vem certa: nada de exportar e remontar.
