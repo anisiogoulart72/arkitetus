@@ -485,7 +485,7 @@ function montarCapa() {
   const nomeTecla = { pt: 0, en: 1, es: 2 }[lng];
   texto.innerHTML = `<div class="capa"><div class="sobre">${u.manual}</div><h1>ARKI<span>TETUS</span></h1><p>${u.sub}</p><div class="acoes">`
     + (rapido ? `<a class="prim" href="#${rapido.id}">▶ ${u.comecar}</a>` : '') + (atal ? `<a class="sec" href="#${atal.id}">⌨ ${u.atalhos}</a>` : '') + '</div></div>'
-    + `<div class="capa-img"><img src="manual/capa.jpg?v=f0215adc" alt="" data-legenda=""></div>`
+    + `<div class="capa-img"><img src="manual/capa.jpg?v=a0ac6a5d" alt="" data-legenda=""></div>`
     + `<div class="intro-geral">${intro}</div>`
     + `<div class="titulo-bloco">${u.capitulos}</div><div class="grade">`
     + caps.map((c, k) => `<a class="cartao" href="#${c.id}" style="--c:${c.meta.cor}"><div class="topo-c"><span class="selo">${c.meta.icone}</span><span class="num">${u.capitulo.toUpperCase()} ${k + 1}</span></div>`

@@ -194,9 +194,9 @@ numbers on the sheets are made up. The file can also be downloaded at www.arkite
 
 ### The screen
 
-![The ARKITETUS screen: the tools on the left, the views at the top, the drawing in the middle and the properties panel on the right.](manual/tela.jpg?v=8277c687)
+![The ARKITETUS screen: the tools on the left, the views at the top, the drawing in the middle and the properties panel on the right.](manual/tela.jpg?v=6da8abb4)
 
-![The plan in the Presentation style: floors by room, shadows and colored furniture.](manual/planta-apresentacao.jpg?v=28091d92)
+![The plan in the Presentation style: floors by room, shadows and colored furniture.](manual/planta-apresentacao.jpg?v=736e72d8)
 
 - **At the top, the menus** — as in Archicad: **File**, **Edit**, **View**, **Modeling**, **Documentation**,
   **Options**, **Windows** and **Help** (see *The menus*, just below). Right under them, the **top bar** (the icons
@@ -325,7 +325,7 @@ elevation, sheet, worksheet...): everything else opens from the Navigator, with 
 
 ### The View Map and the Publisher Sets (as in Archicad)
 
-![The View Map of the sample project: plans, sections, elevation, detail and the perspectives, each with its own scale and layers.](manual/mapa-de-vistas.jpg?v=24b52fe5)
+![The View Map of the sample project: plans, sections, elevation, detail and the perspectives, each with its own scale and layers.](manual/mapa-de-vistas.jpg?v=527ceaec)
 
 Besides the **Project Map** and the **Layout Book**, the Navigator has two more buttons in its title.
 
@@ -1050,7 +1050,7 @@ mouse to the right, Shift, mouse on the end of the other wall, click. The bottom
 while the lock is on.
 ### Grips
 
-![A selected wall: the blue grips on the drawing and its properties in the right panel.](manual/parede-selecionada.jpg?v=b95e1e6e)
+![A selected wall: the blue grips on the drawing and its properties in the right panel.](manual/parede-selecionada.jpg?v=590f8240)
 
 Select a wall and three small blue squares appear: the two **ends** and the **middle** — on its **reference line** (the axis, or the face it was drawn by; see *Wall by the face*). Hovering the
 mouse over one of them it turns pink; taking it, it turns red.
@@ -1972,7 +1972,7 @@ Details:
 
 ### Worksheets (the sketch as a reference)
 
-![Trace & Reference: the Foundation appears in orange under the ground floor plan. The worksheet appears the same way.](manual/folha-referencia.jpg?v=0978b23a)
+![Trace & Reference: the Foundation appears in orange under the ground floor plan. The worksheet appears the same way.](manual/folha-referencia.jpg?v=d160edc3)
 
 The **worksheet** is an **independent** drawing canvas, like Archicad's: it is not a story nor a view of the
 model. It holds the **sketch** — the survey plan in DWG/DXF, the scanned image, the 2D drawing — and it can
@@ -2351,7 +2351,7 @@ by the section area). In plan, a profiled wall shows with the profile's total wi
 
 ### Pile caps, bored piles and each opening's lintel
 
-![The foundation plan: the pile caps, the bored piles, the columns and the grade beams, with the grid.](manual/planta-fundacao.jpg?v=f044b807)
+![The foundation plan: the pile caps, the bored piles, the columns and the grade beams, with the grid.](manual/planta-fundacao.jpg?v=ed74c961)
 
 Pile caps and bored piles are created on the **Foundation** layer (columns and beams stay on Structure). An older project gets that layer
 when opened, and the caps and piles that were on Structure move to it, visible or hidden as they were in each combination.
@@ -2447,7 +2447,7 @@ The automatic strap beam and the setbacks and indexes (occupancy rate, floor are
 
 ### Stairs
 
-![A U-shaped stair and ramp on the plan, with their guardrails.](manual/escadas-planta.jpg?v=118e1e7e)
+![A U-shaped stair and ramp on the plan, with their guardrails.](manual/escadas-planta.jpg?v=d080da5b)
 
 The **Stair** tool (key **U**, under Construction) makes a **straight**, **L-shaped** or **U-shaped** stair,
 already calculated by **Blondel's formula** (63 cm ≤ 2r + t ≤ 64 cm, r = riser, t = tread). You do not type
@@ -2695,7 +2695,7 @@ most **8.33 %**); change the story height and the ramp rebuilds itself.
 
 ### Free guardrail and the thicknesses
 
-![In 3D: the ramp with a double handrail, the stair with classic and glass guardrails, and the free guardrail on the slab edge.](manual/escadas-3d.jpg?v=eef6dcf3)
+![In 3D: the ramp with a double handrail, the stair with classic and glass guardrails, and the free guardrail on the slab edge.](manual/escadas-3d.jpg?v=bc3699d3)
 
 **The FREE guardrail** — outside the stair: on a balcony, at the edge of a mezzanine, on any path. **Guardrail**
 tool (key **⇧H**, under **Construction**):
@@ -3051,7 +3051,7 @@ tied (on a copy, tied to the copied walls). Moved **alone**, it comes loose and 
 
 ### Radius and diameter dimension
 
-![The radius dimension on the curved wall: from the center to the arc, with the arrow on the arc and the radius text.](manual/cota-raio.jpg?v=884b1f07)
+![The radius dimension on the curved wall: from the center to the arc, with the arrow on the arc and the radius text.](manual/cota-raio.jpg?v=a9b5df89)
 
 For the curved wall, the circle and the arc: **R 2.50** (from the center to the arc) or **Ø 5.00** (side to
 side), with the arrow on the arc.
@@ -3402,7 +3402,7 @@ Zones are on the **Zones** layer — hide the layer to see the plan without colo
 
 ### Zone finish legend
 
-![The finish legend in the zone stamp and in the panel: ○ floor, △ wall, □ ceiling, ⬡ baseboard, ◇ threshold.](manual/legenda-acabamentos.jpg?v=1eb37600)
+![The finish legend in the zone stamp and in the panel: ○ floor, △ wall, □ ceiling, ⬡ baseboard, ◇ threshold.](manual/legenda-acabamentos.jpg?v=b7b430a7)
 
 As in Archicad: each room says what it has on the **floor**, the **wall**, the **ceiling**, the **baseboard**
 and the **threshold** — in the zone stamp, below the area, each one is a **symbol with the finish code** inside:
@@ -3440,9 +3440,9 @@ The views generated from the model: documenting the section and the elevation, a
 
 ### Sections
 
-![The section generated from the model — change the plan and the section redraws itself.](manual/corte.jpg?v=b292b8bf)
+![The section generated from the model — change the plan and the section redraws itself.](manual/corte.jpg?v=e9181844)
 
-![The cross section, with the roof, the gutters and the room names.](manual/corte-transversal.jpg?v=4e578ba8)
+![The cross section, with the roof, the gutters and the room names.](manual/corte-transversal.jpg?v=db126b66)
 
 After the two clicks of the line, the section asks where it looks:
 
@@ -3558,7 +3558,7 @@ line and the region follow the sections' layer.
 
 ### Documenting the section and the elevation
 
-![The elevation: the openings, the levels and any 2D drawing you add.](manual/fachada.jpg?v=2c561c95)
+![The elevation: the openings, the levels and any 2D drawing you add.](manual/fachada.jpg?v=de760275)
 
 The tab of a **section** or an **elevation** opens the view **on the same canvas as the plan** — it is
 no longer a locked drawing. The drawing generated from the model (cut walls with hatch, what is seen,
@@ -3636,7 +3636,7 @@ panel opens its properties, the same as on the plan.
 
 ### Details (the enlarged region that follows the project)
 
-![The tab of detail D-01 at 1:20: the background is the project drawing inside the region (dashed), and the panel with the scale and the origin.](manual/detalhe.jpg?v=d359371f)
+![The tab of detail D-01 at 1:20: the background is the project drawing inside the region (dashed), and the panel with the scale and the origin.](manual/detalhe.jpg?v=eafb64b6)
 
 The **detail** is a piece of a **plan**, **section** or **elevation** enlarged at its own scale (1:10, 1:5...)
 to dimension and document — like Archicad's Detail tool.
@@ -3757,15 +3757,15 @@ is being edited (before Finish), the fill stays, so you can see where it cuts.
 
 ### 3D view (orbiting, perspectives and the image for photorealism)
 
-![The realistic 3D view, with the sky and the finish textures.](manual/vista-3d.jpg?v=b3ce52d7)
+![The realistic 3D view, with the sky and the finish textures.](manual/vista-3d.jpg?v=2567362f)
 
-![The saved perspective of the living room and kitchen, with the furniture.](manual/3d-sala.jpg?v=7cabc693)
+![The saved perspective of the living room and kitchen, with the furniture.](manual/3d-sala.jpg?v=333db821)
 
-![The courtyard, with the openings and the grass.](manual/3d-patio.jpg?v=9f54fc8c)
+![The courtyard, with the openings and the grass.](manual/3d-patio.jpg?v=50ba746f)
 
-![The garage, with the glass folding door open to the living room.](manual/3d-garagem.jpg?v=7d7b0848)
+![The garage, with the glass folding door open to the living room.](manual/3d-garagem.jpg?v=dcd97960)
 
-![The ESTRUTURA layer combination: the walls in Wireframe, with the columns, beams and slabs showing.](manual/3d-estrutura.jpg?v=74f9fe1e)
+![The ESTRUTURA layer combination: the walls in Wireframe, with the columns, beams and slabs showing.](manual/3d-estrutura.jpg?v=239d4c09)
 
 The **3D** tab, right after the *Floor plan*, shows the whole project in three dimensions — the same
 walls, slabs, roofs, columns, beams, doors and windows of the section, with the **finishes** on the
@@ -4328,7 +4328,7 @@ In sections and elevations, the seen faces (those the line does not cut) with a 
 and in **elevations**: click it (it turns blue). The panel offers **Edit in SKETCH** (opens the SKETCH tab with it selected, to move,
 rotate, copy or change the material) and **Delete** (or the **Delete** key).
 
-![The SKETCH tab: the translucent house as a reference and the tool bar to model inside it.](manual/sketch.jpg?v=45c9b8ea)
+![The SKETCH tab: the translucent house as a reference and the tool bar to model inside it.](manual/sketch.jpg?v=4ff86b02)
 
 The **SKETCH** tab (next to **3D**) is the **free modeling** board, the SketchUp way: for the sink counter, the
 cabinet, the kitchen island. You draw lines in space; the **closed loop becomes a face**; **Push/Pull** pulls
@@ -5072,17 +5072,17 @@ The permit sheet, the PDF, the project information and the exchange with AutoCAD
 
 ### Sheets (the delivery)
 
-![The A2 permit sheet: the plan, the sections, the area table, the legend and the title block, ready for the PDF.](manual/prancha.jpg?v=73356b34)
+![The A2 permit sheet: the plan, the sections, the area table, the legend and the title block, ready for the PDF.](manual/prancha.jpg?v=c0e29e4f)
 
-![The A3 sheet with the plan only, on the portrait master.](manual/prancha-a3.jpg?v=8f875c43)
+![The A3 sheet with the plan only, on the portrait master.](manual/prancha-a3.jpg?v=73bb020f)
 
-![The A3 sheet with sections A and C.](manual/prancha-cortes.jpg?v=6ae187d1)
+![The A3 sheet with sections A and C.](manual/prancha-cortes.jpg?v=946ff93d)
 
-![The A3 sheet with sections B, D and E and the front elevation.](manual/prancha-cortes-fachada.jpg?v=a904a505)
+![The A3 sheet with sections B, D and E and the front elevation.](manual/prancha-cortes-fachada.jpg?v=8c4996e9)
 
-![The A1 construction sheet: the foundation, the plan and the detail, each at its own scale.](manual/prancha-executivo.jpg?v=2ffd2e08)
+![The A1 construction sheet: the foundation, the plan and the detail, each at its own scale.](manual/prancha-executivo.jpg?v=fc203ea1)
 
-![The perspectives sheet: the saved 3D views on the sheet.](manual/prancha-perspectivas.jpg?v=c34be5cf)
+![The perspectives sheet: the saved 3D views on the sheet.](manual/prancha-perspectivas.jpg?v=497dde6d)
 
 The sheet is the page that goes to the city hall. It **points** to the project views — it keeps no copy
 of any drawing. Change the plan, and the sheet is already right: no exporting and reassembling.
