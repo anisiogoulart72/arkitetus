@@ -5965,7 +5965,7 @@ Projeto arquitetônico: planta, cortes, elevações, 3D, quantitativos e as pran
 
 | Informação | ARKITETUS |
 |---|---|
-| **Versão** | 1.1.1 |
+| **Versão** | 1.1.2 |
 | **Criado em** | 11 de setembro de 2026 |
 | **Criador** | Anisio Goulart, Engenheiro Civil |
 | **E-mail** | contato@arkitetus.com.br |

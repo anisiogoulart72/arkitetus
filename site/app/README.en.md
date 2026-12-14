@@ -5909,7 +5909,7 @@ Architectural design: plan, sections, elevations, 3D, quantities and the sheets 
 
 | Information | ARKITETUS |
 |---|---|
-| **Version** | 1.1.1 |
+| **Version** | 1.1.2 |
 | **Created on** | September 11, 2026 |
 | **Created by** | Anisio Goulart, Civil Engineer |
 | **E-mail** | contato@arkitetus.com.br |

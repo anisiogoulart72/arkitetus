@@ -5996,7 +5996,7 @@ Proyecto arquitectónico: planta, cortes, alzados, 3D, cantidades y los planos p
 
 | Información | ARKITETUS |
 |---|---|
-| **Versión** | 1.1.1 |
+| **Versión** | 1.1.2 |
 | **Creado el** | 11 de septiembre de 2026 |
 | **Creador** | Anisio Goulart, Ingeniero Civil |
 | **E-mail** | contato@arkitetus.com.br |

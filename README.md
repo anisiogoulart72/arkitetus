@@ -48,6 +48,8 @@ Quem vem do Archicad, do AutoCAD ou do Revit se sente em casa.
 
 ## Novidades da versão 1.1
 
+**1.1.2** (14 de dezembro de 2026): o projeto de exemplo dentro do programa (Arquivo ▸ Abrir projeto de exemplo) e o manual revisto, com imagens novas.
+
 **1.1.1** (14 de dezembro de 2026): no programa instalado, as cotas e os textos voltam a acompanhar o zoom; a vista 3D abre também sem placa de vídeo. Quem instalou a 1.1.0 deve instalar a 1.1.1.
 
 **1.1.0** (12 de dezembro de 2026):
