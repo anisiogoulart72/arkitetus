@@ -45,9 +45,18 @@ no seu computador.
 4. Volte ao programa, digite a senha e clique em **Entrar**.
 
 **Entrar e a licença sem internet**
-- Depois de entrar, o programa guarda uma **licença de 14 dias**: nesse tempo ele abre direto, mesmo sem internet. Com
-  internet, a licença se renova sozinha.
-- Passou mais de 14 dias sem internet? A tela de entrada volta: ligue a internet e entre de novo.
+- Depois de entrar, o programa guarda uma **licença**: por alguns dias ele abre direto, mesmo sem internet (a data está
+  em **Ajuda ▸ Minha conta…**). Com internet, a licença se renova sozinha.
+- Passou o prazo sem internet? A tela de entrada volta: ligue a internet e entre de novo.
+
+**Uma conta, um lugar de cada vez**
+- A conta só pode estar em uso **num lugar de cada vez**: um computador com o programa instalado ou um navegador.
+- Entrando em outro lugar com a conta aberta, o programa avisa **"A sua conta está aberta em outro lugar"** e mostra onde.
+  Clique em **Usar aqui (encerra no outro lugar)** para continuar.
+- O lugar encerrado recebe o aviso **"A sua conta foi aberta em outro lugar"** em poucos minutos. Antes de entrar de novo,
+  clique em **Salvar o projeto antes de sair**: o desenho continua aberto até ser salvo.
+- Saindo por **Ajuda ▸ Minha conta… ▸ Sair da conta**, a conta fica livre na hora para o outro lugar.
+- A licença guardada num computador não vale se for copiada para outro.
 
 **Esqueci a senha:** digite o e-mail na tela de entrada e clique em **Esqueci a senha**. Chega um e-mail com o link para criar
 uma senha nova.
@@ -269,7 +278,7 @@ ou da tecla — e a tecla aparece ao lado do nome, para você ir decorando.
 
 | Menu | O que tem |
 |---|---|
-| **Arquivo** | Novo, Abrir, Salvar (Ctrl+S), Salvar como (Ctrl+Shift+S); **Importar…** (DXF, DWG, SketchUp, OBJ, STL, GLB: o arquivo pergunta o destino); **Bibliotecas e Objetos ▸** Gestor da Biblioteca, Mostrar no Gestor da Biblioteca, Salvar Seleção como ▸ Objeto, Porta, Janela, Importar Blocos a partir de DXF/DWG; **Exportar ▸** a vista em SVG e o modelo 3D em OBJ, STL ou GLB; Informações do Projeto, Unidades, Cópia de segurança ▸, **Sair** |
+| **Arquivo** | Novo, Abrir, Salvar (Ctrl+S), Salvar como (Ctrl+Shift+S); **Importar…** (DXF, DWG, PDF, SketchUp, OBJ, STL, GLB: o arquivo pergunta o destino); **Bibliotecas e Objetos ▸** Gestor da Biblioteca, Mostrar no Gestor da Biblioteca, Salvar Seleção como ▸ Objeto, Porta, Janela, Importar Blocos a partir de DXF/DWG; **Exportar ▸** a vista em SVG e o modelo 3D em OBJ, STL ou GLB; Informações do Projeto, Unidades, Cópia de segurança ▸, **Sair** |
 | **Edição** | Desfazer, Refazer, Copiar e Colar (Ctrl+C / Ctrl+V), Selecionar todos do tipo (Ctrl+A), Pesquisar & Selecionar (Ctrl+F) e as ferramentas de edição: Mover, Copiar, Rotacionar, Espelhar, Fillet, Trim, Extend, Dividir, Offset, Stretch |
 | **Visualização** | **Enquadrar** (põe o desenho inteiro na tela — na planta, no corte, na prancha, no 3D e no SKETCH; no 3D e no SKETCH também a tecla **F**); **Zoom ▸** Ampliar, Reduzir, Zoom por Janela, Ajustar na Janela, Zoom Anterior, Zoom Seguinte; Planta baixa, 3D, SKETCH; Linhas de grade, Marca da origem, Câmeras na planta; Ortogonal (F8), Polar (F10), Ângulo do polar ▸, Guias, Osnap ▸; Rastreamento e Referência, Sobreposição Gráfica |
 | **Modelagem** | Parede, Esquadria, Laje, Telhado, Pilar, Viga, Escada, Rampa, Guarda-corpo, Zona; Editor de Portas e Janelas; Conectar ▸ Cortar Elementos pela Cobertura; Pavimentos; o SKETCH |
@@ -654,7 +663,8 @@ Uma faixa no alto da área de desenho diz sempre qual é o próximo passo.
 | Opções ▸ Acabamentos e Tramas de imagem… | **OK** / **Cancelar** | OK guarda o que foi feito na janela; Cancelar sai sem guardar nada | *Uma janela só: Acabamentos e tramas de imagem* |
 | Edição | **Pesquisar & Selecionar…** (Ctrl+F, ou a lupa na barra de cima) | seleciona pelos critérios (tipo, layer, pavimento, espessura, altura, nome, ID, Retângulo de Seleção), com **e**/**ou**, Copiar Definições, Seleção **+** e **−** e os conjuntos guardados no projeto | *Pesquisar & Selecionar* |
 | Infobox da Seta | **Seleção Rápida** (ou **Edição ▸ Seleção Rápida**) | ligada: o clique em qualquer parte seleciona; desligada: só o contorno; **Espaço** + clique inverte | *Seleção Rápida* |
-| Arquivo | **Importar…** | DXF, DWG, OBJ, STL, GLB, glTF e SKP num lugar só | *Importar* |
+| Arquivo | **Importar…** | DXF, DWG, PDF, OBJ, STL, GLB, glTF e SKP num lugar só | *Importar* |
+| Arquivo | **Importar…** (um PDF) | a página do PDF vira desenho 2D editável (linhas, arcos, hachuras, textos e as layers), na escala escolhida | *Importar um PDF como desenho 2D* |
 | Arquivo | **Bibliotecas e Objetos ▸ Salvar Seleção como ▸ Objeto, Porta, Janela** | guarda a seleção na biblioteca | *Bibliotecas e Objetos* |
 | Infobox | **Superfície ▾** | o material de cada face do elemento | *Sobreposição de Superfícies* |
 | Vista 3D | **Renderizar com IA…** (também em Visualização) | imagem realista por IA, presa à geometria: hora do dia, **luzes acesas** por lugar, descrição automática, câmera e volumetria sempre presas (com o aviso quando a IA muda), **referência de qualidade** (a foto aprovada vale para toda imagem nova), variações, qualidade (1K, 2K, 4K), galeria; **Retocar** com marcas coloridas (uma cor e um pedido por elemento); **Ampliar (UpScale)** 2× ou 4K; **Modelo** (Nano Banana Pro ou 2.1); **Vídeo** de 5 a 15 s (Kling O3 Pro ou Seedance 2.0, movimento, imagem final, custo previsto) | *Renderizar com IA* |
@@ -5624,6 +5634,32 @@ O arquivo sai na versão do **AutoCAD 2018**, que o AutoCAD 2018 ou mais novo ab
 
 O conversor é feito com o **acadrust** (código aberto, licença MPL-2.0). As licenças estão em `app/vendor/LICENCAS.txt`.
 
+**A barra de carregamento.** Ao abrir, importar ou arrastar um DWG, um DXF ou um PDF, aparece no canto de baixo à esquerda uma barra com a porcentagem e o nome do arquivo, como no ZWCAD. O arquivo é lido em segundo plano, então a tela continua respondendo enquanto ele carrega. No fim, a barra some sozinha. Os arquivos grandes (até centenas de MB, inclusive sem PURGE) também abrem; quanto maior o arquivo, mais tempo a barra fica na tela.
+
+### Importar um PDF como desenho 2D (como o PDFIMPORT)
+
+Um PDF de desenho (uma prancha plotada pelo AutoCAD, pelo ZWCAD, pelo Archicad, pelo Revit) entra no ARKITETUS como **desenho 2D editável**: linhas, polilinhas, arcos, círculos, hachuras sólidas e textos de verdade, cada um na layer em que estava no programa de origem. É o **PDFIMPORT** do AutoCAD e do ZWCAD; no Archicad, é o **Explodir** de um Desenho cuja fonte é um PDF.
+
+1. **Arquivo ▸ Importar…** e escolha o arquivo **.pdf**.
+2. Na janela **Importar**, escolha o destino:
+   - **No desenho aberto (no meio da tela, selecionado)**: o desenho entra na planta (ou na vista) que está aberta, já selecionado, para você mover com **M**;
+   - **Na prancha aberta (o selo)**, se uma prancha estiver aberta;
+   - **Numa folha de trabalho nova**, **Como um projeto novo** ou **Blocos na biblioteca**, como no DWG.
+3. Em **Desenho do PDF**:
+   - **Página**: no PDF com várias páginas, escolha qual entra (o tamanho de cada uma aparece na lista);
+   - **Escala do desenho 1:**: o PDF é papel. Na **1:50**, 1 mm da folha vira 50 mm no desenho, e as medidas da planta ficam de verdade. Ela já vem com a escala da planta; na prancha, vem **1:1** (mm de papel);
+   - **Layers**: **Usar as layers do PDF** (o AutoCAD guarda as layers do desenho dentro do PDF: elas viram layers do projeto, com as desligadas ocultas), **Criar layers por tipo de objeto** (PDF_Geometria, PDF_Tramas e PDF_Textos) ou **Tudo numa layer só (PDF)**;
+   - **Textos (como texto editável)** e **Preenchimentos (como hachura sólida)**: desmarque para trazer só a geometria.
+4. Clique em **Importar**. A barra de carregamento mostra o andamento.
+
+**O que muda em relação ao PDF:**
+- Os arcos e os círculos voltam a ser **arco** e **círculo** (no PDF eles ficam como curvas), e as linhas encadeadas voltam a ser **polilinhas**.
+- Os textos são de verdade, com os acentos, mesmo nas fontes que o AutoCAD embute sem a tabela de letras (o programa lê a tabela da própria fonte).
+- As **imagens** de dentro do PDF (logotipos em foto, fundos rasterizados) **não entram**: o aviso no fim diz quantas ficaram de fora. O traço e o preenchimento branco do papel também ficam de fora.
+- O texto desenhado em linhas no PDF (as fontes SHX do AutoCAD plotadas como traços) entra como linhas, não como texto.
+
+Também dá para **arrastar** o PDF para a tela (entra na escala da planta, na página 1) ou usar **Arquivo ▸ Abrir** (o PDF vira um projeto novo).
+
 ### Tipos de portas, janelas e portões
 
 Os tipos seguem os **Tipos de Abertura** da Ajuda do Archicad. Cada um tem a planta, a elevação, o corte, o 3D e os quantitativos.
@@ -5965,7 +6001,7 @@ Projeto arquitetônico: planta, cortes, elevações, 3D, quantitativos e as pran
 
 | Informação | ARKITETUS |
 |---|---|
-| **Versão** | 1.1.2 |
+| **Versão** | 1.1.3 |
 | **Criado em** | 11 de setembro de 2026 |
 | **Criador** | Anisio Goulart, Engenheiro Civil |
 | **E-mail** | contato@arkitetus.com.br |

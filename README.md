@@ -106,7 +106,7 @@ O histórico completo: [www.arkitetus.com.br/novidades](https://www.arkitetus.co
 ### Formatos
 | Abrir e importar | Salvar e exportar |
 |---|---|
-| ARKITETUS (.json), **DWG** e **DXF** (sem programas extras), **SketchUp (.skp)**, OBJ, STL, GLB/glTF, **IFC** | ARKITETUS, **PDF**, **DWG**, **DXF**, SVG, **IFC4 e IFC2x3** (para o Archicad e o Revit), OBJ, STL, GLB, **.skp**, XLSX |
+| ARKITETUS (.json), **DWG** e **DXF** (sem programas extras), **PDF** (vira desenho 2D editável), **SketchUp (.skp)**, OBJ, STL, GLB/glTF, **IFC** | ARKITETUS, **PDF**, **DWG**, **DXF**, SVG, **IFC4 e IFC2x3** (para o Archicad e o Revit), OBJ, STL, GLB, **.skp**, XLSX |
 
 ### BIM aberto (IFC)
 - **Exportar** com os tradutores **IFC4 — Archicad e Revit** (paredes, lajes, pilares e vigas que viram elementos editáveis; portas e
@@ -144,7 +144,7 @@ Português (Brasil), inglês e espanhol, com o manual completo nas três.
 **É código aberto?** Não. O ARKITETUS é gratuito para usar, mas o código não é aberto; este repositório guarda a apresentação e os
 instaladores. Veja os [termos de uso](TERMOS.md).
 
-**Abre os meus arquivos do AutoCAD e do Archicad?** Abre DWG e DXF direto, e o IFC exportado pelo Archicad e pelo Revit.
+**Abre os meus arquivos do AutoCAD e do Archicad?** Abre DWG e DXF direto (também os grandes, sem PURGE), importa o PDF de uma prancha como desenho 2D editável e abre o IFC exportado pelo Archicad e pelo Revit.
 
 **Os meus projetos vão para a internet?** Não. Os projetos ficam no seu computador. Só o Render com IA envia a imagem da vista
 (e avisa antes).

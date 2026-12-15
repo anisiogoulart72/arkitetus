@@ -47,9 +47,18 @@ stay on your computer.
 4. Go back to the program, type the password and click **Sign in**.
 
 **Signing in and the license without internet**
-- After you sign in, the program keeps a **14-day license**: during that time it opens straight away, even without
-  internet. With internet, the license renews by itself.
-- More than 14 days without internet? The sign-in screen comes back: turn on the internet and sign in again.
+- After you sign in, the program keeps a **license**: for a few days it opens straight away, even without internet (the
+  date is in **Help ▸ My account…**). With internet, the license renews by itself.
+- The period passed without internet? The sign-in screen comes back: turn on the internet and sign in again.
+
+**One account, one place at a time**
+- The account can be in use in **only one place at a time**: one computer with the installed program or one browser.
+- Signing in somewhere else while the account is open, the program warns **"Your account is open somewhere else"** and
+  shows where. Click **Use here (ends it in the other place)** to continue.
+- The place that was ended gets the warning **"Your account was opened somewhere else"** within a few minutes. Before
+  signing in again, click **Save the project before leaving**: the drawing stays open until it is saved.
+- Signing out through **Help ▸ My account… ▸ Sign out**, the account is free for the other place at once.
+- The license kept on one computer does not work if it is copied to another one.
 
 **Forgot my password:** type the e-mail on the sign-in screen and click **Forgot my password**. An e-mail arrives with the link
 to create a new password.
@@ -267,7 +276,7 @@ button or the key — and the key is shown next to the name, so you learn it alo
 
 | Menu | What it has |
 |---|---|
-| **File** | New, Open, Save (Ctrl+S), Save as (Ctrl+Shift+S); **Import…** (DXF, DWG, SketchUp, OBJ, STL, GLB: the file asks for the destination); **Libraries and Objects ▸** Library Manager, Show in Library Manager, Save Selection as ▸ Object, Door, Window, Import Blocks from DXF/DWG; **Export ▸** the view as SVG and the 3D model as OBJ, STL or GLB; Project Info, Units, Backup copy ▸, **Exit** |
+| **File** | New, Open, Save (Ctrl+S), Save as (Ctrl+Shift+S); **Import…** (DXF, DWG, PDF, SketchUp, OBJ, STL, GLB: the file asks for the destination); **Libraries and Objects ▸** Library Manager, Show in Library Manager, Save Selection as ▸ Object, Door, Window, Import Blocks from DXF/DWG; **Export ▸** the view as SVG and the 3D model as OBJ, STL or GLB; Project Info, Units, Backup copy ▸, **Exit** |
 | **Edit** | Undo, Redo, Copy and Paste (Ctrl+C / Ctrl+V), Select all of the type (Ctrl+A), Find & Select (Ctrl+F) and the edit tools: Move, Copy, Rotate, Mirror, Fillet, Trim, Extend, Split, Offset, Stretch |
 | **View** | **Frame** (puts the whole drawing on screen — on the plan, section, sheet, 3D and SKETCH; in 3D and SKETCH also the **F** key); **Zoom ▸** Zoom In, Zoom Out, Zoom Window, Fit in Window, Previous Zoom, Next Zoom; Floor plan, 3D, SKETCH; Grid lines, Origin mark, Cameras on plan; Ortho (F8), Polar (F10), Polar angle ▸, Guides, Osnap ▸; Tracking and Reference, Graphic Overrides |
 | **Modeling** | Wall, Opening, Slab, Roof, Column, Beam, Stair, Ramp, Guardrail, Zone; Door and Window Editor; Connect ▸ Trim Elements to Roof; Stories; SKETCH |
@@ -648,7 +657,8 @@ A strip at the top of the drawing area always says what the next step is.
 | Options ▸ Finishes and Image fills… | **OK** / **Cancel** | OK keeps what was done in the window; Cancel leaves without keeping anything | *One window: Finishes and image fills* |
 | Edit | **Find & Select…** (Ctrl+F, or the magnifier on the top bar) | selects by criteria (type, layer, story, thickness, height, name, ID, Marquee), with **and**/**or**, Copy Settings, Selection **+** and **−** and the sets saved in the project | *Find & Select* |
 | Arrow Infobox | **Quick Selection** (or **Edit ▸ Quick Selection**) | on: a click on any part selects; off: only the outline; **Space** + click inverts it | *Quick Selection* |
-| File | **Import…** | DXF, DWG, OBJ, STL, GLB, glTF and SKP in one place | *Import* |
+| File | **Import…** | DXF, DWG, PDF, OBJ, STL, GLB, glTF and SKP in one place | *Import* |
+| File | **Import…** (a PDF) | the PDF page becomes an editable 2D drawing (lines, arcs, hatches, texts and layers), at the chosen scale | *Import a PDF as a 2D drawing* |
 | File | **Libraries and Objects ▸ Save Selection as ▸ Object, Door, Window** | saves the selection in the library | *Libraries and Objects* |
 | Infobox | **Surface ▾** | the material of each face of the element | *Surface Override* |
 | 3D view | **Render with AI…** (also in View) | realistic AI image tied to the geometry: time of day, **lights on** by place, automatic description, camera and volumes always kept (with a notice when the AI changes them), **quality reference** (the approved photo applies to every new image), variations, quality (1K, 2K, 4K), gallery; **Retouch** with colored marks (one color and one request per element); **Upscale** 2× or 4K; **Model** (Nano Banana Pro or 2.1); **Video** 5 to 15 s (Kling O3 Pro or Seedance 2.0, movement, final image, estimated cost) | *Render with AI* |
@@ -5570,6 +5580,32 @@ The file comes out in the **AutoCAD 2018** version, which AutoCAD 2018 or newer 
 
 The converter is built with **acadrust** (open source, MPL-2.0 license). The licenses are in `app/vendor/LICENCAS.txt`.
 
+**The loading bar.** When you open, import or drag a DWG, a DXF or a PDF, a bar with the percentage and the file name appears in the lower left corner, as in ZWCAD. The file is read in the background, so the screen keeps responding while it loads. At the end the bar disappears by itself. Large files (hundreds of MB, even without PURGE) also open; the larger the file, the longer the bar stays.
+
+### Import a PDF as a 2D drawing (like PDFIMPORT)
+
+A drawing PDF (a sheet plotted by AutoCAD, ZWCAD, Archicad, Revit) comes into ARKITETUS as an **editable 2D drawing**: real lines, polylines, arcs, circles, solid hatches and texts, each one on the layer it had in the source program. It is AutoCAD's and ZWCAD's **PDFIMPORT**; in Archicad, it is **Explode** on a Drawing whose source is a PDF.
+
+1. **File ▸ Import…** and choose the **.pdf** file.
+2. In the **Import** window, choose the destination:
+   - **In the open drawing (in the middle of the screen, selected)**: the drawing enters the open plan (or view), already selected, so you can move it with **M**;
+   - **In the open sheet (the title block)**, if a sheet is open;
+   - **In a new worksheet**, **As a new project** or **Blocks in the library**, as with DWG.
+3. In **PDF drawing**:
+   - **Page**: in a PDF with several pages, choose which one comes in (the size of each one is in the list);
+   - **Drawing scale 1:**: a PDF is paper. At **1:50**, 1 mm of the sheet becomes 50 mm in the drawing, and the plan measures come out true. It starts with the plan scale; on a sheet it starts at **1:1** (paper mm);
+   - **Layers**: **Use the PDF layers** (AutoCAD keeps the drawing layers inside the PDF: they become project layers, the ones turned off hidden), **Create layers by object type** (PDF_Geometria, PDF_Tramas and PDF_Textos) or **Everything on one layer (PDF)**;
+   - **Texts (as editable text)** and **Fills (as solid hatch)**: clear them to bring only the geometry.
+4. Click **Import**. The loading bar shows the progress.
+
+**What changes from the PDF:**
+- Arcs and circles become **arc** and **circle** again (in the PDF they are curves), and chained lines become **polylines** again.
+- Texts are real, with accents, even in the fonts AutoCAD embeds without the character table (the program reads the font's own table).
+- **Images** inside the PDF (photo logos, rasterized backgrounds) **do not come in**: the warning at the end says how many were left out. White paper strokes and fills are left out too.
+- Text drawn as lines in the PDF (AutoCAD SHX fonts plotted as strokes) comes in as lines, not as text.
+
+You can also **drag** the PDF onto the screen (it enters at the plan scale, page 1) or use **File ▸ Open** (the PDF becomes a new project).
+
 ### Door, window and gate types
 
 The types follow the **Opening Types** in Archicad's Help. Each one has the plan, the elevation, the section, the 3D and the quantities.
@@ -5909,7 +5945,7 @@ Architectural design: plan, sections, elevations, 3D, quantities and the sheets 
 
 | Information | ARKITETUS |
 |---|---|
-| **Version** | 1.1.2 |
+| **Version** | 1.1.3 |
 | **Created on** | September 11, 2026 |
 | **Created by** | Anisio Goulart, Civil Engineer |
 | **E-mail** | contato@arkitetus.com.br |
