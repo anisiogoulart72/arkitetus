@@ -8,30 +8,17 @@ Abrir o programa, conhecer a tela e fazer o primeiro projeto do começo ao fim.
 
 ### Abrir o programa
 
-**Clique duas vezes em `ABRIR-ARKITETUS.bat`** (na pasta acima desta). No **Mac**, em
-`ABRIR-ARKITETUS.command` (veja *No Mac*, logo abaixo).
+O ARKITETUS se usa de dois jeitos, com a mesma conta e os mesmos arquivos de projeto:
 
-Gera nada, instala nada: sobe um servidor local e abre o navegador. O aplicativo roda inteiro no
-navegador. O servidor existe só porque módulos ES não carregam em `file://`.
+- **No navegador, sem instalar nada:** abra **www.arkitetus.com.br/app** no Edge, no Chrome, no Firefox ou no Safari (veja *No site*).
+- **Instalado no computador** (Windows, Mac e Linux): baixe o instalador em **www.arkitetus.com.br**, instale e abra pelo ícone do
+  ARKITETUS (na Área de Trabalho, no menu Iniciar ou em Aplicativos). Veja *Instalar no computador*.
 
-**Em qual navegador.** A janela preta pergunta:
-
-```
-  Abrir o ARKITETUS em qual navegador?
-    1  navegador padrao do Windows
-    2  Google Chrome
-    3  Mozilla Firefox
-    4  Microsoft Edge
-```
-
-Aperte o número. **Sem resposta em 5 segundos, abre no navegador padrão** do Windows (o que o Windows
-usa para qualquer link — antes ele era o único caminho, e por isso abria sempre no Edge). Para pular a
-pergunta, crie um atalho do `.bat` e ponha o nome do navegador no fim do destino:
-`ABRIR-ARKITETUS.bat chrome` (vale `chrome`, `firefox`, `edge` e, no Mac, `safari`). Navegador escolhido
-que não está instalado: abre no padrão.
+Na primeira vez, o programa pede a sua conta (o cadastro é gratuito: veja *A conta*). Depois, o **duplo clique num projeto `.ark`**
+também abre o ARKITETUS com ele (veja *O arquivo do projeto (.ark) e o duplo clique*).
 
 > **O desenho guardado sozinho é de cada navegador.** O Chrome não enxerga o que ficou guardado no Edge,
-> e vice-versa. Trocou de navegador? Abra o seu **arquivo `.ark`** (Abrir) — ele é o mesmo para todos.
+> e vice-versa. Trocou de navegador? Abra o seu **arquivo `.ark`** (Abrir): ele é o mesmo para todos.
 
 ### A conta (cadastro gratuito)
 
@@ -137,15 +124,8 @@ No Firefox e no Safari não há o aplicativo: use **Arquivo ▸ Abrir** ou **arr
 
 ### No Mac
 
-1. Instale o **Node.js** (https://nodejs.org, o instalador do macOS).
-2. Copie a pasta ARKITETUS inteira para o Mac.
-3. Dê dois cliques em **`ABRIR-ARKITETUS.command`**. Ele pergunta o navegador como no Windows:
-   padrão, **Safari**, Chrome, Firefox ou Edge.
-   - Na primeira vez o macOS pode bloquear ("desenvolvedor não identificado"): clique no arquivo com o
-     **botão direito → Abrir → Abrir**.
-   - Se ele disser que não tem permissão (acontece quando a pasta veio do Windows), abra o **Terminal**,
-     arraste a pasta ARKITETUS para dentro dele depois de digitar `cd `, dê Enter, e rode uma vez:
-     `chmod +x ABRIR-ARKITETUS.command`
+No Mac, use o ARKITETUS **instalado** (o `.dmg`, veja *Instalar no computador*) ou **no navegador** (www.arkitetus.com.br/app, no
+Safari, no Chrome, no Edge ou no Firefox).
 
 **As teclas no Mac.** Todo atalho com **Ctrl** funciona também com **Cmd (⌘)**: Cmd+Z desfaz,
 Cmd+Shift+Z ou Cmd+Y refaz, Cmd+C e Cmd+V copiam entre vistas, Cmd+A seleciona tudo do tipo, Cmd+S
@@ -775,7 +755,7 @@ pranchas com o carimbo e as folhas de trabalho, prontos para cada projeto novo.
 2. **Salvar como** → na janela, em **Template**, dê o **nome** (por exemplo *Residencial padrão*).
 3. Marque **Levar o desenho junto** só se o template deve trazer paredes, lajes e cortes (por exemplo, um
    lote com o muro já desenhado). Desmarcado, vão só as configurações.
-4. **Salvar como template**: o arquivo vai para a pasta **TEMPLATES** (ao lado da pasta *app*). O projeto
+4. **Salvar como template**: o arquivo vai para a pasta **Documentos\ARKITETUS\TEMPLATES** (no programa instalado). O projeto
    aberto continua o mesmo.
 5. Ou **📁 Salvar o template em…**: a janela de salvar do Windows abre e você escolhe a **pasta** e o **nome**
    do arquivo (um pen drive, a pasta do escritório na rede, o OneDrive...). Para começar um projeto por ele:
@@ -3966,8 +3946,8 @@ muda só os materiais, a luz e o entorno vazio. (O antigo botão Salvar pacote p
 3. Ela fica guardada neste navegador, para todos os projetos. **Tirar a referência** (no cartão) ou clicar de novo em **Usar como
    referência** desliga.
 
-**Se aparecer um erro:** **O servidor do ARKITETUS parou** quer dizer que a janela preta do ARKITETUS foi fechada ou travou: abra o ARKITETUS
-de novo pelo atalho (o projeto e a galeria continuam guardados no navegador). **A ligação caiu no meio do pedido**: tente de novo. O servidor
+**Se aparecer um erro:** **O ARKITETUS parou de responder ao Render** quer dizer que o programa travou: feche e abra o ARKITETUS de novo
+(o projeto e a galeria continuam guardados). **A ligação caiu no meio do pedido**: tente de novo. O programa
 anota cada erro, com a hora, no arquivo `servidor.log` da pasta `.arkitetus` do seu usuário (no Windows, `C:\Users\<você>\.arkitetus`).
 
 **Vídeo** (um vídeo curto, de 5 a 15 segundos, a partir de uma imagem da galeria):
@@ -4061,8 +4041,8 @@ jardim, piscina e a sombra das paredes):
 **Tela cheia (desde 20/11/2026):** o botão **⛶** na barra da janela (ou o duplo clique na barra) faz a janela do Render ocupar o navegador
 inteiro; de novo, ela volta. Fora da tela cheia, o **canto de baixo à direita** redimensiona a janela, e a imagem acompanha.
 
-**Configurar serviço…** escolhe o fornecedor e guarda a **sua chave** do serviço. A chave fica só neste computador, no servidor local do
-programa: não vai para o projeto nem para a página, e **nunca deve ser colada em conversas ou e-mails**.
+**Configurar serviço…** escolhe o fornecedor e guarda a **sua chave** do serviço. A chave fica só neste computador, no programa
+instalado: não vai para o projeto nem para a página, e **nunca deve ser colada em conversas ou e-mails**.
 
 **Fornecedores:** **De teste** não usa a internet nem gasta crédito (devolve a própria imagem da vista), para conhecer a janela; **fal.ai**
 gera de verdade e cobra na sua conta do fal.ai; confira o gasto em fal.ai ▸ Usage. O render usa o **Nano Banana Pro** (o modelo de imagem
@@ -4585,7 +4565,7 @@ o furo de verdade, que se vê dos dois lados.
    Caminho fechado (a volta do tampo): o perfil dá a volta inteira.
 
 **Texturas (as tramas de imagem):** no painel, em **Textura**, escolha uma das **tramas de imagem** do projeto
-(madeira, mármore, porcelanato... e as suas, de *Projeto → Tramas de imagem…*) — o balde fica com ela; clique
+(madeira, mármore, porcelanato... e as suas, de *Opções ▸ Acabamentos e Tramas de imagem…*) — o balde fica com ela; clique
 na face (ou no grupo). A textura sai no **tamanho real** da trama e **acompanha a aresta mais comprida** da
 face; anda e gira junto com o grupo.
 
@@ -4744,7 +4724,7 @@ rotação delas continuam os de fábrica: para mudar isso, **Nova** faz uma cóp
 imagem do acabamento, painéis das paredes, lajes e coberturas).
 
 **As TRAMAS DE IMAGEM** — a imagem que se **repete** no preenchimento (madeira, tijolo, pedra, porcelanato...):
-1. **Projeto → Tramas de imagem…** abre a biblioteca. Já vêm 11 do programa (Madeira ripada, Tábua corrida,
+1. **Opções ▸ Acabamentos e Tramas de imagem…** abre a biblioteca. Já vêm 11 do programa (Madeira ripada, Tábua corrida,
    Deck, Tijolo aparente, Pedra, Seixo, Mármore, Concreto aparente, Porcelanato 60 × 60, Cerâmica 30 × 30, Grama).
 2. Cada trama tem a **imagem**, o **tamanho de uma repetição** (largura e altura, como os *2,000 × 5,316 m*
    das Superfícies do Archicad) e a **rotação**. A amostra mostra como fica.
@@ -4779,13 +4759,12 @@ imagem do acabamento, painéis das paredes, lajes e coberturas).
 4. **Usar também como trama em vista** põe a mesma imagem como trama do acabamento na planta e no corte.
 
 **A PASTA DE TEXTURAS — trazer texturas da internet:**
-1. Baixe a textura (JPG, PNG...) de um site de texturas e **salve na pasta `ARKITETUS\TEXTURAS`** (ela fica ao
-   lado da pasta `app`; o programa cria a pasta sozinho).
-2. Em **Projeto → Tramas de imagem…**, a seção **Pasta de texturas** mostra a galeria com tudo o que está lá.
+1. Baixe a textura (JPG, PNG...) de um site de texturas e **salve na pasta `Documentos\ARKITETUS\TEXTURAS`** (o programa
+   instalado cria a pasta sozinho).
+2. Em **Opções ▸ Acabamentos e Tramas de imagem…**, aba **Tramas de imagem**, a seção **Pasta de texturas** mostra a galeria com tudo o que está lá.
    **Abrir a pasta** abre no Explorador do Windows; **Atualizar** relê depois de salvar mais.
 3. Clique numa textura: numa trama sua, troca a imagem; numa do programa, cria uma trama nova com ela.
-4. A galeria precisa do programa aberto pelo **ABRIR-ARKITETUS** (o servidor local). Sem ele, **Nova com
-   imagem do computador…** abre qualquer pasta do mesmo jeito.
+4. A pasta de texturas é do **programa instalado**. No navegador, **Do computador…** abre qualquer pasta do mesmo jeito.
 
 ### Quantitativos (alvenaria, reboco, acabamentos, concreto, esquadrias, áreas)
 

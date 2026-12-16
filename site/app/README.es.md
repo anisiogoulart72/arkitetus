@@ -11,29 +11,17 @@ Abrir el programa, conocer la pantalla y hacer el primer proyecto de principio a
 
 ### Abrir el programa
 
-**Doble clic en `ABRIR-ARKITETUS.bat`** (en la carpeta de arriba de esta). En **Mac**, use
-`ABRIR-ARKITETUS.command` (vea *En Mac*, justo abajo).
+ARKITETUS se usa de dos maneras, con la misma cuenta y los mismos archivos de proyecto:
 
-No compila nada ni instala nada: inicia un servidor local y abre el navegador. La aplicación
-funciona entera en el navegador. El servidor existe solo porque los módulos ES no cargan desde `file://`.
+- **En el navegador, sin instalar nada:** abra **www.arkitetus.com.br/app** en Edge, Chrome, Firefox o Safari (vea *En el sitio*).
+- **Instalado en la computadora** (Windows, Mac y Linux): descargue el instalador en **www.arkitetus.com.br**, instálelo y ábralo
+  desde el ícono de ARKITETUS (en el Escritorio, en el menú Inicio o en Aplicaciones). Vea *Instalar en la computadora*.
 
-**Qué navegador.** La ventana negra pregunta:
+La primera vez, el programa pide su cuenta (el registro es gratuito: vea *La cuenta*). Después, el **doble clic en un proyecto `.ark`**
+también abre ARKITETUS con él (vea *El archivo del proyecto (.ark) y el doble clic*).
 
-```
-  Abrir o ARKITETUS em qual navegador?
-    1  navegador padrao do Windows
-    2  Google Chrome
-    3  Mozilla Firefox
-    4  Microsoft Edge
-```
-
-Pulse el número. **Sin respuesta en 5 segundos, abre en el navegador predeterminado de Windows** (el
-que Windows usa para cualquier enlace). Para saltar la pregunta, cree un acceso directo al `.bat` y
-ponga el nombre del navegador al final del destino: `ABRIR-ARKITETUS.bat chrome` (funcionan `chrome`,
-`firefox`, `edge` y, en Mac, `safari`). Si el navegador elegido no está instalado, abre en el predeterminado.
-
-> **El dibujo guardado automáticamente es de cada navegador.** Chrome no ve lo que quedó guardado en
-> Edge, y viceversa. ¿Cambió de navegador? Abra su **archivo `.ark`** (Abrir) — es el mismo para todos.
+> **El dibujo guardado solo es de cada navegador.** Chrome no ve lo que quedó guardado en Edge,
+> y viceversa. ¿Cambió de navegador? Abra su **archivo `.ark`** (Abrir): es el mismo para todos.
 
 ### La cuenta (registro gratuito)
 
@@ -139,15 +127,8 @@ En Firefox y Safari no hay aplicación: use **Archivo ▸ Abrir** o **arrastre e
 
 ### En Mac
 
-1. Instale **Node.js** (https://nodejs.org, el instalador de macOS).
-2. Copie la carpeta ARKITETUS entera al Mac.
-3. Doble clic en **`ABRIR-ARKITETUS.command`**. Pregunta el navegador igual que en Windows:
-   predeterminado, **Safari**, Chrome, Firefox o Edge.
-   - La primera vez macOS puede bloquearlo ("desarrollador no identificado"): **clic derecho** en el
-     archivo → **Abrir → Abrir**.
-   - Si dice que no hay permiso (pasa cuando la carpeta vino de Windows), abra el **Terminal**,
-     arrastre la carpeta ARKITETUS dentro de él después de escribir `cd `, pulse Enter y ejecute una
-     vez: `chmod +x ABRIR-ARKITETUS.command`
+En Mac, use ARKITETUS **instalado** (el `.dmg`, vea *Instalar en la computadora*) o **en el navegador**
+(www.arkitetus.com.br/app, en Safari, Chrome, Edge o Firefox).
 
 **Teclas en Mac.** Todo atajo con **Ctrl** también funciona con **Cmd (⌘)**: Cmd+Z deshace,
 Cmd+Shift+Z o Cmd+Y rehace, Cmd+C y Cmd+V copian entre vistas, Cmd+A selecciona todo del tipo,
@@ -784,7 +765,7 @@ los planos con la carátula y las hojas de trabajo, listos para cada proyecto nu
 2. **Guardar como** → en la ventana, en **Plantilla**, dele el **nombre** (por ejemplo *Vivienda estándar*).
 3. Marque **Llevar el dibujo junto** solo si la plantilla debe traer muros, losas y cortes (por ejemplo, un lote
    con el muro ya dibujado). Desmarcado, van solo las configuraciones.
-4. **Guardar como plantilla**: el archivo va a la carpeta **TEMPLATES** (al lado de la carpeta *app*). El
+4. **Guardar como plantilla**: el archivo va a la carpeta **Documentos\ARKITETUS\TEMPLATES** (en el programa instalado). El
    proyecto abierto sigue igual.
 5. O **📁 Guardar la plantilla en…**: se abre la ventana de guardar de Windows y usted elige la **carpeta** y el
    **nombre** del archivo (un pendrive, la carpeta de red de la oficina, OneDrive...). Para empezar un proyecto
@@ -4012,8 +3993,8 @@ camino entero.)
 3. Queda guardada en este navegador, para todos los proyectos. **Quitar la referencia** (en la tarjeta) o hacer clic de nuevo en **Usar
    como referencia** la desactiva.
 
-**Si aparece un error:** **El servidor de ARKITETUS se detuvo** quiere decir que la ventana negra de ARKITETUS se cerró o se trabó: abra
-ARKITETUS de nuevo desde el acceso directo (el proyecto y la galería siguen guardados en el navegador). **La conexión se cortó en medio del
+**Si aparece un error:** **ARKITETUS dejó de responder al Render** quiere decir que el programa se trabó: cierre y abra ARKITETUS de nuevo
+(el proyecto y la galería siguen guardados). **La conexión se cortó en medio del
 pedido**: intente de nuevo. El servidor anota cada error, con la hora, en el archivo `servidor.log` de la carpeta `.arkitetus` de su usuario
 (en Windows, `C:\Users\<usted>\.arkitetus`).
 
@@ -4111,8 +4092,8 @@ textura, jardín, piscina y la sombra de las paredes):
 Render ocupe todo el navegador; de nuevo, vuelve. Fuera de la pantalla completa, la **esquina de abajo a la derecha** cambia el tamaño de
 la ventana, y la imagen acompaña.
 
-**Configurar servicio…** elige el proveedor y guarda **su clave** del servicio. La clave queda solo en esta computadora, en el servidor
-local del programa: no va al proyecto ni a la página, y **nunca debe pegarse en chats ni correos**.
+**Configurar servicio…** elige el proveedor y guarda **su clave** del servicio. La clave queda solo en esta computadora, en el programa
+instalado: no va al proyecto ni a la página, y **nunca debe pegarse en chats ni correos**.
 
 **Proveedores:** **De prueba** no usa internet ni gasta crédito (devuelve la propia imagen de la vista), para conocer la ventana; **fal.ai**
 genera de verdad y cobra en su cuenta de fal.ai; revise el gasto en fal.ai ▸ Usage. El render usa **Nano Banana Pro** (el modelo de imagen
@@ -4631,7 +4612,7 @@ queda agujereada — el agujero de verdad, que se ve de los dos lados.
    cerrado (la vuelta de la encimera): el perfil da la vuelta entera.
 
 **Texturas (las tramas de imagen):** en el panel, en **Textura**, elija una de las **tramas de imagen** del proyecto
-(madera, mármol, porcelanato... y las suyas, de *Proyecto → Tramas de imagen…*) — el balde se queda con ella; haga
+(madera, mármol, porcelanato... y las suyas, de *Opciones ▸ Acabados y Tramas de imagen…*) — el balde se queda con ella; haga
 clic en la cara (o en el grupo). La textura sale en el **tamaño real** de la trama y **sigue la arista más larga** de
 la cara; se mueve y gira junto con el grupo.
 
@@ -4790,7 +4771,7 @@ escriba y **Enter**. Las del proyecto cambian el nombre; las del programa guarda
 al de fábrica), y su imagen, tamaño y rotación siguen de fábrica: para cambiarlos, **Nueva** hace una copia suya.
 
 **Las TRAMAS DE IMAGEN** — la imagen que se **repite** en el relleno (madera, ladrillo, piedra, porcelanato...):
-1. **Proyecto → Tramas de imagen…** abre la biblioteca. Ya vienen 11 del programa (Madera listones, Tablas,
+1. **Opciones ▸ Acabados y Tramas de imagen…** abre la biblioteca. Ya vienen 11 del programa (Madera listones, Tablas,
    Deck, Ladrillo visto, Piedra, Canto rodado, Mármol, Hormigón visto, Porcelanato 60 × 60, Cerámica 30 × 30,
    Césped).
 2. Cada trama tiene la **imagen**, el **tamaño de una repetición** (ancho y alto, como los *2,000 × 5,316 m* de
@@ -4826,15 +4807,14 @@ al de fábrica), y su imagen, tamaño y rotación siguen de fábrica: para cambi
 4. **Usar también como trama en vista** pone la misma imagen como trama del acabado en planta y en corte.
 
 **La CARPETA DE TEXTURAS — traer texturas de internet:**
-1. Descargue la textura (JPG, PNG...) de un sitio de texturas y **guárdela en la carpeta `ARKITETUS\TEXTURAS`**
-   (al lado de la carpeta `app`; el programa la crea solo).
-2. En **Proyecto → Tramas de imagen…**, la sección **Carpeta de texturas** muestra la galería con todo lo que
+1. Descargue la textura (JPG, PNG...) de un sitio de texturas y **guárdela en la carpeta `Documentos\ARKITETUS\TEXTURAS`**
+   (el programa instalado la crea solo).
+2. En **Opciones ▸ Acabados y Tramas de imagen…**, pestaña **Tramas de imagen**, la sección **Carpeta de texturas** muestra la galería con todo lo que
    hay allí. **Abrir la carpeta** la abre en el Explorador de Windows; **Actualizar** vuelve a leer después de
    guardar más.
 3. Haga clic en una textura: en una trama suya, cambia la imagen; en una del programa, crea una trama nueva
    con ella.
-4. La galería necesita el programa abierto por **ABRIR-ARKITETUS** (el servidor local). Sin él, **Nueva con
-   imagen de la computadora…** abre cualquier carpeta igual.
+4. La carpeta de texturas es del **programa instalado**. En el navegador, **De la computadora…** abre cualquier carpeta igual.
 
 ### Cantidades (mampostería, revoque, acabados, hormigón, aberturas, áreas)
 

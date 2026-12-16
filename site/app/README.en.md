@@ -11,29 +11,17 @@ Open the program, get to know the screen and make a first project from start to 
 
 ### Opening the program
 
-**Double-click `ABRIR-ARKITETUS.bat`** (in the folder above this one). On a **Mac**, use
-`ABRIR-ARKITETUS.command` (see *On the Mac*, just below).
+ARKITETUS can be used in two ways, with the same account and the same project files:
 
-It builds nothing and installs nothing: it starts a local server and opens the browser. The application
-runs entirely in the browser. The server exists only because ES modules do not load from `file://`.
+- **In the browser, with nothing to install:** open **www.arkitetus.com.br/app** in Edge, Chrome, Firefox or Safari (see *On the website*).
+- **Installed on the computer** (Windows, Mac and Linux): download the installer at **www.arkitetus.com.br**, install it and open it
+  from the ARKITETUS icon (on the Desktop, in the Start menu or in Applications). See *Installing on the computer*.
 
-**Which browser.** The black window asks:
+The first time, the program asks for your account (sign-up is free: see *The account*). After that, **double-clicking an `.ark`
+project** also opens ARKITETUS with it (see *The project file (.ark) and the double click*).
 
-```
-  Abrir o ARKITETUS em qual navegador?
-    1  navegador padrao do Windows
-    2  Google Chrome
-    3  Mozilla Firefox
-    4  Microsoft Edge
-```
-
-Press the number. **With no answer in 5 seconds, it opens in the Windows default browser** (the one
-Windows uses for any link). To skip the question, create a shortcut to the `.bat` and put the browser
-name at the end of the target: `ABRIR-ARKITETUS.bat chrome` (`chrome`, `firefox`, `edge` and, on the Mac,
-`safari` work). A chosen browser that is not installed: it opens in the default one.
-
-> **The automatically kept drawing belongs to each browser.** Chrome does not see what was kept in Edge,
-> and vice versa. Changed browsers? Open your **`.ark` file** (Open) — it is the same for all of them.
+> **The drawing kept by itself belongs to each browser.** Chrome does not see what was kept in Edge,
+> and vice versa. Changed browsers? Open your **`.ark` file** (Open): it is the same for all of them.
 
 ### The account (free sign-up)
 
@@ -139,15 +127,8 @@ Firefox and Safari have no app: use **File ▸ Open** or **drag the `.ark` onto 
 
 ### On the Mac
 
-1. Install **Node.js** (https://nodejs.org, the macOS installer).
-2. Copy the whole ARKITETUS folder to the Mac.
-3. Double-click **`ABRIR-ARKITETUS.command`**. It asks for the browser as on Windows:
-   default, **Safari**, Chrome, Firefox or Edge.
-   - The first time macOS may block it ("unidentified developer"): **right-click** the file → **Open →
-     Open**.
-   - If it says there is no permission (this happens when the folder came from Windows), open the
-     **Terminal**, drag the ARKITETUS folder into it after typing `cd `, press Enter, and run once:
-     `chmod +x ABRIR-ARKITETUS.command`
+On the Mac, use ARKITETUS **installed** (the `.dmg`, see *Installing on the computer*) or **in the browser**
+(www.arkitetus.com.br/app, in Safari, Chrome, Edge or Firefox).
 
 **Keys on the Mac.** Every shortcut with **Ctrl** also works with **Cmd (⌘)**: Cmd+Z undoes,
 Cmd+Shift+Z or Cmd+Y redoes, Cmd+C and Cmd+V copy between views, Cmd+A selects everything of the type,
@@ -769,7 +750,7 @@ worksheets, ready for each new project.
 2. **Save as** → in the window, under **Template**, give it a **name** (for example *Standard house*).
 3. Check **Take the drawing along** only if the template should bring walls, slabs and sections (for example, a
    lot with the boundary wall already drawn). Unchecked, only the settings go.
-4. **Save as template**: the file goes to the **TEMPLATES** folder (next to the *app* folder). The open project
+4. **Save as template**: the file goes to the **Documents\ARKITETUS\TEMPLATES** folder (in the installed program). The open project
    stays the same.
 5. Or **📁 Save the template in…**: the Windows save window opens and you choose the **folder** and the **file
    name** (a flash drive, the office network folder, OneDrive...). To start a project from it: **New** →
@@ -3955,8 +3936,8 @@ does the whole path.)
    framing or time of day (the building and the camera come from your project; the time, from the chosen Style). The price does not change.
 3. It is kept in this browser, for all projects. **Remove the reference** (in the card) or clicking **Use as reference** again turns it off.
 
-**If an error shows up:** **The ARKITETUS server stopped** means the black ARKITETUS window was closed or froze: open ARKITETUS again from its
-shortcut (the project and the gallery are still saved in the browser). **The connection dropped during the request**: try again. The server
+**If an error shows up:** **ARKITETUS stopped answering the Render** means the program froze: close and open ARKITETUS again
+(the project and the gallery are still saved). **The connection dropped during the request**: try again. The program
 writes each error, with the time, to the `servidor.log` file in the `.arkitetus` folder of your user (on Windows, `C:\Users\<you>\.arkitetus`).
 
 **Video** (a short video, 5 to 15 seconds, from an image in the gallery):
@@ -4050,8 +4031,8 @@ and wall shadows):
 **Full screen (since 11/20/2026):** the **⛶** button on the window's title bar (or a double-click on the bar) makes the Render window fill the
 whole browser; again, it goes back. Outside full screen, the **lower-right corner** resizes the window, and the image follows.
 
-**Set up service…** chooses the provider and saves **your service key**. The key stays only on this computer, in the program's local
-server: it does not go into the project or the page, and **must never be pasted into chats or e-mails**.
+**Set up service…** chooses the provider and saves **your service key**. The key stays only on this computer, in the installed
+program: it does not go into the project or the page, and **must never be pasted into chats or e-mails**.
 
 **Providers:** **Test** does not use the internet or spend credit (it returns the view image itself), to get to know the window; **fal.ai**
 really generates and charges your fal.ai account; check the spending in fal.ai ▸ Usage. Rendering uses **Nano Banana Pro** (Google's image
@@ -4732,7 +4713,7 @@ fills change their name; the program's ones keep the new name in the project (an
 size and rotation stay as shipped: to change those, **New** makes your own copy. The new name shows in every choice.
 
 **IMAGE FILLS** — the image that **repeats** inside a fill (wood, brick, stone, porcelain tile...):
-1. **Project → Image fills…** opens the library. It comes with 11 from the program (Wood slats, Floorboards,
+1. **Options ▸ Finishes and Image fills…** opens the library. It comes with 11 from the program (Wood slats, Floorboards,
    Deck, Exposed brick, Stone, Pebbles, Marble, Exposed concrete, Porcelain 60 × 60, Ceramic 30 × 30, Grass).
 2. Each fill has the **image**, the **size of one repetition** (width and height, like the *2.000 × 5.316 m*
    of Archicad's Surfaces) and the **rotation**. The preview shows how it looks.
@@ -4766,14 +4747,13 @@ size and rotation stay as shipped: to change those, **New** makes your own copy.
 4. **Also use as fill in views** puts the same image as the finish fill on plan and in section.
 
 **The TEXTURES FOLDER — bringing textures from the internet:**
-1. Download the texture (JPG, PNG...) from a texture website and **save it in the `ARKITETUS\TEXTURAS`
-   folder** (next to the `app` folder; the program creates it by itself).
-2. In **Project → Image fills…**, the **Textures folder** section shows a gallery of everything in it.
+1. Download the texture (JPG, PNG...) from a texture website and **save it in the `Documents\ARKITETUS\TEXTURAS`
+   folder** (the installed program creates it by itself).
+2. In **Options ▸ Finishes and Image fills…**, **Image fills** tab, the **Textures folder** section shows a gallery of everything in it.
    **Open folder** opens it in Windows Explorer; **Refresh** re-reads after you save more.
 3. Click a texture: on one of your fills, it replaces the image; on one of the program's, it creates a new
    fill with it.
-4. The gallery needs the program opened through **ABRIR-ARKITETUS** (the local server). Without it, **New with
-   an image from the computer…** opens any folder all the same.
+4. The textures folder belongs to the **installed program**. In the browser, **From the computer…** opens any folder all the same.
 
 ### Quantities (masonry, plaster, finishes, concrete, openings, areas)
 
