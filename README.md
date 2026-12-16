@@ -11,7 +11,7 @@
   <a href="https://www.arkitetus.com.br"><b>www.arkitetus.com.br</b></a> ·
   <a href="https://www.arkitetus.com.br/app/">Abrir no navegador</a> ·
   <a href="#download">Download</a> ·
-  <a href="#novidades-da-versão-11">Novidades</a> ·
+  <a href="#versão-10-16-de-dezembro-de-2026">Novidades</a> ·
   <a href="#recursos">Recursos</a> ·
   <a href="https://www.arkitetus.com.br/app/manual.html">Manual</a> ·
   <a href="#perguntas-frequentes">Perguntas frequentes</a>
@@ -46,23 +46,14 @@ Quem vem do Archicad, do AutoCAD ou do Revit se sente em casa.
 
 <p align="center"><img src="imagens/3d.jpg" alt="A vista 3D" width="900"></p>
 
-## Novidades da versão 1.1
+## Versão 1.0 (16 de dezembro de 2026)
 
-**1.1.2** (14 de dezembro de 2026): o projeto de exemplo dentro do programa (Arquivo ▸ Abrir projeto de exemplo) e o manual revisto, com imagens novas.
+A primeira versão do ARKITETUS: no navegador e instalada no Windows, no Mac e no Linux, com um cadastro gratuito.
+Destaques: modelagem BIM como no Archicad, cortes, fachadas e 3D gerados do modelo, Livro de Leiautes com o
+Conjunto Publicador, quantitativos para orçamento (com a planilha no formato do SINAPI), DWG e DXF sem programas
+extras, **importar PDF como desenho 2D**, IFC4 para o Archicad e o Revit, e o projeto de exemplo dentro do programa.
 
-**1.1.1** (14 de dezembro de 2026): no programa instalado, as cotas e os textos voltam a acompanhar o zoom; a vista 3D abre também sem placa de vídeo. Quem instalou a 1.1.0 deve instalar a 1.1.1.
-
-**1.1.0** (12 de dezembro de 2026):
-
-- **Painel dos quantitativos**: números, gráficos e itens por etapa de obra; o clique na linha mostra os elementos na planta.
-- **Planilha orçamentária no formato do SINAPI** (você preenche os códigos e os preços), planilha do Excel formatada e relatório em PDF.
-- **Perfis Complexos** em paredes, vigas e pilares, com um editor próprio; **sancas**, molduras de forro e **rodapés**.
-- **Perspectivas 3D na prancha**, em 300 dpi, e as Definições de Vista como no Archicad.
-- **Pesquisar e Selecionar**, Plano de Corte em Planta, Opções de Visualização do Modelo e Piso de Origem.
-- **Cópia de segurança** (.arkbak) a cada Salvar, osnap em tudo o que se vê e pranchas muito mais rápidas.
-- Vigas de respaldo, churrasqueira e guarda-roupas em L e em U, e a marca nova.
-
-O histórico completo: [www.arkitetus.com.br/novidades](https://www.arkitetus.com.br/novidades).
+As próximas versões: [www.arkitetus.com.br/novidades](https://www.arkitetus.com.br/novidades).
 
 ## Recursos
 
@@ -106,7 +97,7 @@ O histórico completo: [www.arkitetus.com.br/novidades](https://www.arkitetus.co
 ### Formatos
 | Abrir e importar | Salvar e exportar |
 |---|---|
-| ARKITETUS (.json), **DWG** e **DXF** (sem programas extras), **PDF** (vira desenho 2D editável), **SketchUp (.skp)**, OBJ, STL, GLB/glTF, **IFC** | ARKITETUS, **PDF**, **DWG**, **DXF**, SVG, **IFC4 e IFC2x3** (para o Archicad e o Revit), OBJ, STL, GLB, **.skp**, XLSX |
+| ARKITETUS (**.ark**), **DWG** e **DXF** (sem programas extras), **PDF** (vira desenho 2D editável), **SketchUp (.skp)**, OBJ, STL, GLB/glTF, **IFC** | ARKITETUS, **PDF**, **DWG**, **DXF**, SVG, **IFC4 e IFC2x3** (para o Archicad e o Revit), OBJ, STL, GLB, **.skp**, XLSX |
 
 ### BIM aberto (IFC)
 - **Exportar** com os tradutores **IFC4 — Archicad e Revit** (paredes, lajes, pilares e vigas que viram elementos editáveis; portas e
@@ -129,7 +120,7 @@ Português (Brasil), inglês e espanhol, com o manual completo nas três.
 | Linux (64 bits) | `arkitetus_…_amd64.deb` (Ubuntu, Mint, Debian) ou `ARKITETUS-….AppImage` | [passo a passo](https://www.arkitetus.com.br/instalar.html#linux) |
 | Navegador (Edge ou Chrome) | [www.arkitetus.com.br/app](https://www.arkitetus.com.br/app/) | sem instalar |
 
-**Projeto de exemplo:** uma casa completa, com plantas, cortes, 3D e pranchas, em **Arquivo ▸ Abrir projeto de exemplo** ou [para baixar](https://www.arkitetus.com.br/app/exemplo/PROJETO_EXEMPLO.json).
+**Projeto de exemplo:** uma casa completa, com plantas, cortes, 3D e pranchas, em **Arquivo ▸ Abrir projeto de exemplo** ou [para baixar](https://www.arkitetus.com.br/app/exemplo/PROJETO_EXEMPLO.ark).
 
 ## Requisitos
 

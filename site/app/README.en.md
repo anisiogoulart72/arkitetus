@@ -33,7 +33,7 @@ name at the end of the target: `ABRIR-ARKITETUS.bat chrome` (`chrome`, `firefox`
 `safari` work). A chosen browser that is not installed: it opens in the default one.
 
 > **The automatically kept drawing belongs to each browser.** Chrome does not see what was kept in Edge,
-> and vice versa. Changed browsers? Open your **`.ark.json` file** (Open) — it is the same for all of them.
+> and vice versa. Changed browsers? Open your **`.ark` file** (Open) — it is the same for all of them.
 
 ### The account (free sign-up)
 
@@ -47,7 +47,7 @@ stay on your computer.
 4. Go back to the program, type the password and click **Sign in**.
 
 **Signing in and the license without internet**
-- After you sign in, the program keeps a **license**: for a few days it opens straight away, even without internet (the
+- After you sign in, the program keeps a **license**: for up to 7 days it opens straight away, even without internet (the
   date is in **Help ▸ My account…**). With internet, the license renews by itself.
 - The period passed without internet? The sign-in screen comes back: turn on the internet and sign in again.
 
@@ -117,6 +117,26 @@ The step by step for each system is at **www.arkitetus.com.br/instalar.html**.
 
 The first time, sign in with your account (see *The account*). Closing the window with unsaved changes asks first.
 
+### The project file (.ark) and the double click
+
+The ARKITETUS project is an **`.ark`** file (the backup copy next to it is the `.arkbak`; the template, the `.arkt`). Old projects,
+in `.json`, still open: Save as already suggests the name with `.ark`.
+
+**With the installed program (Windows, Mac and Linux .deb):** **double-click the `.ark` file**. ARKITETUS opens with the project, and
+**Save** writes to the same file, with the `.arkbak` copy in the same folder. With the program already open, the project goes to the
+same window; if the open project has unsaved changes, the program asks first. If the double click still opens another program (an
+`.ark` from before the installation), right-click the file ▸ **Open with** ▸ **ARKITETUS** and tick **Always use**.
+
+**Only in the browser (Edge or Chrome):** a website cannot be called by double-clicking a file on the computer. For that, install
+ARKITETUS from the browser as an app (it is not the installer):
+1. Open www.arkitetus.com.br/app in **Edge** or **Chrome**.
+2. Click the **Install** icon in the address bar (the monitor with the arrow) and **Install**. ARKITETUS gets an icon and its own
+   window, with the same account.
+3. From then on, **double-clicking an `.ark`** opens the project in it (the first time, Windows may ask which program to open it
+   with: choose ARKITETUS). If the account is already signed in, the project opens straight away; otherwise the sign-in screen comes first.
+
+Firefox and Safari have no app: use **File ▸ Open** or **drag the `.ark` onto the window** (works in every browser).
+
 ### On the Mac
 
 1. Install **Node.js** (https://nodejs.org, the macOS installer).
@@ -145,7 +165,7 @@ held down.
 
 **Saving in Safari and Firefox.** These two browsers do not let a page write over a file on disk. In
 them, **Save downloads a copy** of the project to the Downloads folder (a new one each time:
-`projeto.ark.json`, `projeto (1).ark.json`...) and the program says so on screen. To always save to the
+`projeto.ark`, `projeto (1).ark`...) and the program says so on screen. To always save to the
 same file, use **Chrome** or **Edge** — they also exist for the Mac.
 
 ### New version of the program
@@ -183,7 +203,7 @@ A walkthrough from start to finish — from the first wall to the PDF of the she
 8. **See it in 3D** — **3D** tab. Drag to orbit, the wheel zooms.
 9. **Lay out the sheet** — **+ Sheet** tab. Choose the format, insert the views (plan, section,
    elevations) and the title block; then **PDF** in the sheet panel.
-10. **Save** — [[Ctrl+S]]. The project is an `.ark.json` file you keep wherever you want.
+10. **Save** — [[Ctrl+S]]. The project is an `.ark` file you keep wherever you want.
 
 > [!EXAMPLE]
 > A 4 × 5 m room: [[P]], click the corner, mouse to the right, `400` [[Enter]], mouse up, `500` [[Enter]],
@@ -199,7 +219,7 @@ A complete house to get to know the program: plans, sections, elevations, a deta
 3. Click **3D** to see the finished house and **Documentation ▸ Quantities…** to see the quantities.
 
 It opens as a copy: change whatever you like. **Save** asks where to keep it, and the sample stays the same. The names and registration
-numbers on the sheets are made up. The file can also be downloaded at www.arkitetus.com.br and opened with **File ▸ Open…**.
+numbers on the sheets are made up. The file (`PROJETO_EXEMPLO.ark`) can also be downloaded at www.arkitetus.com.br and opened with **File ▸ Open…** or with a double click.
 
 ### The screen
 
@@ -254,7 +274,7 @@ The two screen menus keep choices **of your computer** (they apply to any projec
 **The ▦ (Grid) menu:**
 - **Grid lines (1 m)**: turns the background grid on and off.
 - **Origin mark (0,0)**: the two short arrows at the project's 0,0, **X** in red and **Y** in green, to
-  find your way. It appears only on the plan screen; it does not go to the sheet, the SVG or the PDF.
+  find your way. It appears on the plan screen and on the **worksheet** (at the same point: the worksheet uses the plan coordinates); it does not go to the sheet, the SVG or the PDF.
 - **Cameras on plan** (**View** menu, since 04/12/2026): turns on and off the drawing of the saved perspectives on the plan (the purple
   fan, the line to the target and the name), which clutter the drawing. Click once to hide (the ✓ goes away) and again to show. The cameras
   stay in the project, the Navigator and 3D; the one being drawn with the Perspective tool always shows. It is kept on this computer, like
@@ -567,7 +587,7 @@ A strip at the top of the drawing area always says what the next step is.
 | Button | What it does | Where it is explained |
 |---|---|---|
 | **New** | starts a blank project or one from a **template** | *Opening*, *Templates* |
-| **Open** | opens a `.ark.json` file — or an AutoCAD/ZWCAD drawing (`.dxf`, `.dwg`) as a new project | *Opening*, *Opening an AutoCAD drawing* |
+| **Open** | opens an `.ark` file (or the old `.json`) — or an AutoCAD/ZWCAD drawing (`.dxf`, `.dwg`) as a new project | *Opening*, *Opening an AutoCAD drawing* |
 | **Save** (Ctrl+S) | writes to the project file | *Opening* |
 | **Save as** (Ctrl+Shift+S) | writes to a new file — or as a **template**, in the TEMPLATES folder or in a folder you choose (**Save the template in…**) | *Opening*, *Templates* |
 | **↶** and **↷** | undo and redo (Ctrl+Z and Ctrl+Shift+Z) | — |
@@ -652,7 +672,8 @@ A strip at the top of the drawing area always says what the next step is.
 | Help | **About ARKITETUS** | the version, creation date, credits, the contact (contato@arkitetus.com.br) and the **Support ARKITETUS** button (donation, on www.arkitetus.com.br/doar) | *Exiting the program* |
 | Corner hotspot | **drag onto the neighbouring corner** | deletes the corner (slab, roof, mesh, zone, hatch, lot, polyline), as in Archicad | *Deleting a corner* |
 | File | **Open sample project** | opens a copy of the sample house, with the plans, sections, 3D and sheets | *The sample project* |
-| File | **Save** (Ctrl+S) | saves the project and the **.arkbak backup** in the same folder; opening a damaged `.json` offers the backup | *The backup copy (.arkbak)* |
+| File | **Open by double click** | the `.ark` opens in the installed program (and in the Edge or Chrome app) with the project | *The project file (.ark) and the double click* |
+| File | **Save** (Ctrl+S) | saves the project and the **.arkbak backup** in the same folder; opening a damaged `.ark` offers the backup | *The backup copy (.arkbak)* |
 | Slab settings | **Reference Plane Location** | Top, Bottom, Core Top and Core Bottom: the plane of the offset; in 3D, the thick blue line | *Slabs* |
 | Options ▸ Finishes and Image fills… | **OK** / **Cancel** | OK keeps what was done in the window; Cancel leaves without keeping anything | *One window: Finishes and image fills* |
 | Edit | **Find & Select…** (Ctrl+F, or the magnifier on the top bar) | selects by criteria (type, layer, story, thickness, height, name, ID, Marquee), with **and**/**or**, Copy Settings, Selection **+** and **−** and the sets saved in the project | *Find & Select* |
@@ -761,7 +782,7 @@ worksheets, ready for each new project.
 3. The project has no file yet: **Save** asks where to write it.
 
 > [!TIP]
-> **Choose a template file…** opens a template kept in any folder (an `.ark-template.json` from a colleague, for
+> **Choose a template file…** opens a template kept in any folder (an `.arkt` from a colleague, for
 > example). **Open the TEMPLATES folder** shows the folder in Windows, to copy, rename or delete templates.
 
 ## Drawing with precision
@@ -5396,7 +5417,7 @@ is opened, so moving a wall, changing an opening, renaming a zone or changing th
 appears on the sheet — including sections and elevations, which are also generated from the model.
 What the sheet keeps of each view is only **which view, where on the sheet and at which scale**.
 
-Sheets live inside the project file (`.ark.json`): opening the file tomorrow brings the sheets set up,
+Sheets live inside the project file (`.ark`): opening the file tomorrow brings the sheets set up,
 redrawn from the model as it is. **Ctrl+Z** undoes what is done on the sheet, as everywhere else.
 
 ### Exporting the model to IFC (BIM): translators for Archicad and Revit
@@ -5468,7 +5489,7 @@ textures — and, stored inside it, the **whole ARKITETUS project** (in a 1-pixe
   overwritten — Save asks where to write.
 
 What is changed in SketchUp does not come back as walls: ARKITETUS does not turn geometry into walls and slabs. Use .skp
-to **exchange** with SketchUp users; the working format is still `.ark.json`. The file is written in the SketchUp
+to **exchange** with SketchUp users; the working format is still `.ark`. The file is written in the SketchUp
 2013–2020 format, which current versions open (and convert when saving). A "Purge unused" in SketchUp may take the
 project data away: then the .skp opens again as a 3D model.
 
@@ -5484,7 +5505,7 @@ office. It becomes a **new** ARKITETUS **project**, with the drawing on the Grou
    blocks, texts, hatches, dimensions and layers — and the unit, if the file was in meters or centimeters
    (the program converts to millimeters by itself).
 3. Check the **Layers** (at the top): they are all there, with the file's names.
-4. **Save as** writes the ARKITETUS project (`.ark.json`). The AutoCAD file is not touched.
+4. **Save as** writes the ARKITETUS project (`.ark`). The AutoCAD file is not touched.
 
 **What comes from the file, and how it ends up:**
 
@@ -5945,7 +5966,7 @@ Architectural design: plan, sections, elevations, 3D, quantities and the sheets 
 
 | Information | ARKITETUS |
 |---|---|
-| **Version** | 1.1.3 |
+| **Version** | 1.0.0 |
 | **Created on** | September 11, 2026 |
 | **Created by** | Anisio Goulart, Civil Engineer |
 | **E-mail** | contato@arkitetus.com.br |

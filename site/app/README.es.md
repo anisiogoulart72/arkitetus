@@ -33,7 +33,7 @@ ponga el nombre del navegador al final del destino: `ABRIR-ARKITETUS.bat chrome`
 `firefox`, `edge` y, en Mac, `safari`). Si el navegador elegido no está instalado, abre en el predeterminado.
 
 > **El dibujo guardado automáticamente es de cada navegador.** Chrome no ve lo que quedó guardado en
-> Edge, y viceversa. ¿Cambió de navegador? Abra su **archivo `.ark.json`** (Abrir) — es el mismo para todos.
+> Edge, y viceversa. ¿Cambió de navegador? Abra su **archivo `.ark`** (Abrir) — es el mismo para todos.
 
 ### La cuenta (registro gratuito)
 
@@ -47,7 +47,7 @@ siguen en su computadora.
 4. Vuelva al programa, escriba la contraseña y haga clic en **Entrar**.
 
 **Entrar y la licencia sin internet**
-- Después de entrar, el programa guarda una **licencia**: por algunos días abre directo, aun sin internet (la fecha está
+- Después de entrar, el programa guarda una **licencia**: por hasta 7 días abre directo, aun sin internet (la fecha está
   en **Ayuda ▸ Mi cuenta…**). Con internet, la licencia se renueva sola.
 - ¿Pasó el plazo sin internet? La pantalla de entrada vuelve: conecte internet y entre de nuevo.
 
@@ -117,6 +117,26 @@ El paso a paso de cada sistema está en **www.arkitetus.com.br/instalar.html**.
 
 La primera vez, entre con su cuenta (vea *La cuenta*). Cerrar la ventana con cambios sin guardar pregunta antes.
 
+### El archivo del proyecto (.ark) y el doble clic
+
+El proyecto de ARKITETUS es un archivo **`.ark`** (la copia de seguridad, a su lado, es el `.arkbak`; la plantilla, el `.arkt`).
+Los proyectos antiguos, en `.json`, siguen abriendo: Guardar como ya sugiere el nombre con `.ark`.
+
+**Con el programa instalado (Windows, Mac y Linux .deb):** **haga doble clic en el archivo `.ark`**. ARKITETUS abre con el proyecto,
+y **Guardar** graba en el mismo archivo, con la copia `.arkbak` en la misma carpeta. Con el programa ya abierto, el proyecto va a la
+misma ventana; si el proyecto abierto tiene cambios sin guardar, el programa pregunta antes. Si el doble clic todavía abre otro
+programa (un `.ark` de antes de la instalación), clic derecho en el archivo ▸ **Abrir con** ▸ **ARKITETUS** y marque **Usar siempre**.
+
+**Solo en el navegador (Edge o Chrome):** un sitio no puede ser llamado por el doble clic en un archivo de la computadora. Para eso,
+instale ARKITETUS desde el navegador como aplicación (no es el instalador):
+1. Abra www.arkitetus.com.br/app en **Edge** o **Chrome**.
+2. Haga clic en el ícono **Instalar** de la barra de direcciones (el monitor con la flecha) y en **Instalar**. ARKITETUS gana un ícono
+   y una ventana propia, con la misma cuenta.
+3. Desde entonces, el **doble clic en el `.ark`** abre el proyecto en ella (la 1ª vez, Windows puede preguntar con qué programa
+   abrir: elija ARKITETUS). Si la cuenta ya está iniciada, el proyecto abre directo; si no, aparece antes la pantalla de entrada.
+
+En Firefox y Safari no hay aplicación: use **Archivo ▸ Abrir** o **arrastre el `.ark` a la ventana** (vale en todos los navegadores).
+
 ### En Mac
 
 1. Instale **Node.js** (https://nodejs.org, el instalador de macOS).
@@ -145,7 +165,7 @@ del ratón; **pellizcar** también hace zoom. El desplazamiento se hace con el b
 
 **Guardar en Safari y Firefox.** Estos dos navegadores no dejan que una página escriba sobre un archivo
 del disco. En ellos, **Guardar descarga una copia** del proyecto en la carpeta Descargas (una nueva cada
-vez: `projeto.ark.json`, `projeto (1).ark.json`...) y el programa lo avisa en pantalla. Para guardar
+vez: `projeto.ark`, `projeto (1).ark`...) y el programa lo avisa en pantalla. Para guardar
 siempre en el mismo archivo, use **Chrome** o **Edge** — también existen para Mac.
 
 ### Versión nueva del programa
@@ -183,7 +203,7 @@ hacer; los detalles de cada comando están en los capítulos siguientes.
 8. **Véala en 3D** — pestaña **3D**. Arrastre para orbitar, la rueda acerca.
 9. **Arme el plano** — pestaña **+ Plano**. Elija el formato, inserte las vistas (planta, corte, fachadas)
    y la carátula; después **PDF** en el panel del plano.
-10. **Guarde** — [[Ctrl+S]]. El proyecto es un archivo `.ark.json` que usted guarda donde quiera.
+10. **Guarde** — [[Ctrl+S]]. El proyecto es un archivo `.ark` que usted guarda donde quiera.
 
 > [!EJEMPLO]
 > Una sala de 4 × 5 m: [[P]], clic en la esquina, mouse a la derecha, `400` [[Enter]], mouse hacia arriba,
@@ -199,7 +219,7 @@ Una casa completa para conocer el programa: plantas, cortes, fachadas, un detall
 3. Haga clic en **3D** para ver la casa terminada y en **Documentación ▸ Cantidades…** para ver las cantidades.
 
 Se abre como una copia: cambie lo que quiera. **Guardar** pregunta dónde, y el ejemplo sigue igual. Los nombres y los números de registro
-de los planos son inventados. El archivo también se descarga en www.arkitetus.com.br, para abrirlo con **Archivo ▸ Abrir…**.
+de los planos son inventados. El archivo (`PROJETO_EXEMPLO.ark`) también se descarga en www.arkitetus.com.br, para abrirlo con **Archivo ▸ Abrir…** o con el doble clic.
 
 ### La pantalla
 
@@ -262,7 +282,7 @@ Los dos menús de la pantalla guardan elecciones **de su computadora** (valen pa
 **El menú ▦ (Cuadrícula):**
 - **Líneas de cuadrícula (1 m)**: enciende y apaga la cuadrícula del fondo.
 - **Marca del origen (0,0)**: las dos flechas cortas en el 0,0 del proyecto, **X** en rojo e **Y** en
-  verde, para orientarse. Aparece solo en la pantalla de la planta; no va al plano, al SVG ni al PDF.
+  verde, para orientarse. Aparece en la pantalla de la planta y de la **hoja de trabajo** (en el mismo punto: la hoja usa las coordenadas de la planta); no va al plano, al SVG ni al PDF.
 - **Cámaras en la planta** (menú **Vista**, desde 04/12/2026): activa y desactiva el dibujo de las perspectivas guardadas en la planta (el
   abanico morado, la línea hasta el objetivo y el nombre), que ensucian el dibujo. Un clic para ocultar (se va el ✓) y otro para mostrar.
   Las cámaras siguen en el proyecto, el Navegador y el 3D; la que se está dibujando con la herramienta Perspectiva siempre aparece. Queda
@@ -582,7 +602,7 @@ Una franja arriba del área de dibujo siempre dice cuál es el próximo paso.
 | Botón | Qué hace | Dónde se explica |
 |---|---|---|
 | **Nuevo** | empieza un proyecto en blanco o a partir de una **plantilla** | *Abrir*, *Plantillas* |
-| **Abrir** | abre un archivo `.ark.json` — o un dibujo de AutoCAD/ZWCAD (`.dxf`, `.dwg`) como proyecto nuevo | *Abrir*, *Abrir un dibujo de AutoCAD* |
+| **Abrir** | abre un archivo `.ark` (o el `.json` de antes) — o un dibujo de AutoCAD/ZWCAD (`.dxf`, `.dwg`) como proyecto nuevo | *Abrir*, *Abrir un dibujo de AutoCAD* |
 | **Guardar** (Ctrl+S) | graba en el archivo del proyecto | *Abrir* |
 | **Guardar como** (Ctrl+Shift+S) | graba en un archivo nuevo — o como **plantilla**, en la carpeta TEMPLATES o en la carpeta que usted elija (**Guardar la plantilla en…**) | *Abrir*, *Plantillas* |
 | **↶** y **↷** | deshacer y rehacer (Ctrl+Z y Ctrl+Shift+Z) | — |
@@ -667,7 +687,8 @@ Una franja arriba del área de dibujo siempre dice cuál es el próximo paso.
 | Ayuda | **Acerca de ARKITETUS** | la versión, la fecha de creación, los créditos, el contacto (contato@arkitetus.com.br) y el botón **Apoyar a ARKITETUS** (donación, en www.arkitetus.com.br/doar) | *Salir del programa* |
 | Punto caliente de la esquina | **arrastrar sobre la esquina vecina** | borra la esquina (losa, cubierta, malla, zona, trama, lote, polilínea), como en Archicad | *Borrar una esquina* |
 | Archivo | **Abrir proyecto de ejemplo** | abre una copia de la casa de ejemplo, con las plantas, los cortes, el 3D y los planos | *El proyecto de ejemplo* |
-| Archivo | **Guardar** (Ctrl+S) | guarda el proyecto y la **copia de seguridad .arkbak** en la misma carpeta; abrir el `.json` dañado ofrece la copia | *La copia de seguridad (.arkbak)* |
+| Archivo | **Abrir con doble clic** | el `.ark` abre en el programa instalado (y en la aplicación de Edge o Chrome) con el proyecto | *El archivo del proyecto (.ark) y el doble clic* |
+| Archivo | **Guardar** (Ctrl+S) | guarda el proyecto y la **copia de seguridad .arkbak** en la misma carpeta; abrir el `.ark` dañado ofrece la copia | *La copia de seguridad (.arkbak)* |
 | Ajustes de la losa | **Ubicación del Plano de Referencia** | Superior, Inferior, Superior e Inferior del Núcleo: el plano del desplazamiento; en 3D, la línea azul gruesa | *Losas* |
 | Opciones ▸ Acabados y Tramas de imagen… | **OK** / **Cancelar** | OK guarda lo hecho en la ventana; Cancelar sale sin guardar nada | *Una sola ventana: Acabados y tramas de imagen* |
 | Edición | **Buscar y Seleccionar…** (Ctrl+F, o la lupa en la barra de arriba) | selecciona por criterios (tipo, capa, nivel, espesor, altura, nombre, ID, Rectángulo de Selección), con **y**/**o**, Copiar Ajustes, Selección **+** y **−** y los conjuntos guardados en el proyecto | *Buscar y Seleccionar* |
@@ -776,7 +797,7 @@ los planos con la carátula y las hojas de trabajo, listos para cada proyecto nu
 3. El proyecto aún no tiene archivo: **Guardar** pregunta dónde grabarlo.
 
 > [!CONSEJO]
-> **Elegir un archivo de plantilla…** abre una plantilla guardada en cualquier carpeta (un `.ark-template.json`
+> **Elegir un archivo de plantilla…** abre una plantilla guardada en cualquier carpeta (un `.arkt`
 > de un colega, por ejemplo). **Abrir la carpeta TEMPLATES** muestra la carpeta en Windows, para copiar,
 > renombrar o borrar plantillas.
 
@@ -5464,7 +5485,7 @@ mover un muro, cambiar una abertura, renombrar una zona o cambiar la pendiente d
 la hoja — incluso en los cortes y fachadas, que también se generan del modelo. Lo que el plano guarda de
 cada vista es solo **qué vista, dónde en la hoja y en qué escala**.
 
-Los planos quedan dentro del archivo del proyecto (`.ark.json`): abrir el archivo mañana trae las hojas
+Los planos quedan dentro del archivo del proyecto (`.ark`): abrir el archivo mañana trae las hojas
 armadas, redibujadas del modelo como esté. **Ctrl+Z** deshace lo que se hace en el plano, como en todo
 lo demás.
 
@@ -5544,7 +5565,7 @@ de 1 píxel, material de una cara escondida en la etiqueta *ARKITETUS (dados)*; 
   sobrescribe — Guardar pregunta dónde grabar.
 
 Lo que se cambia en SketchUp no vuelve como muro: ARKITETUS no transforma geometría en muros y losas. Use el .skp para
-**intercambiar** con quien usa SketchUp; el formato de trabajo sigue siendo el `.ark.json`. El archivo sale en el formato de
+**intercambiar** con quien usa SketchUp; el formato de trabajo sigue siendo el `.ark`. El archivo sale en el formato de
 SketchUp 2013–2020, que las versiones actuales abren (y convierten al guardar). Un "Purgar no usados" en SketchUp puede
 llevarse los datos del proyecto: entonces el .skp vuelve a abrir como modelo 3D.
 
@@ -5561,7 +5582,7 @@ la Planta baja.
    bloques, textos, sombreados, cotas y capas — y la unidad, si el archivo estaba en metros o centímetros
    (el programa convierte a milímetros solo).
 3. Revise las **Capas** (arriba): están todas, con los nombres del archivo.
-4. **Guardar como** graba el proyecto de ARKITETUS (`.ark.json`). El archivo de AutoCAD no se toca.
+4. **Guardar como** graba el proyecto de ARKITETUS (`.ark`). El archivo de AutoCAD no se toca.
 
 **Lo que viene del archivo, y cómo queda:**
 
@@ -6032,7 +6053,7 @@ Proyecto arquitectónico: planta, cortes, alzados, 3D, cantidades y los planos p
 
 | Información | ARKITETUS |
 |---|---|
-| **Versión** | 1.1.3 |
+| **Versión** | 1.0.0 |
 | **Creado el** | 11 de septiembre de 2026 |
 | **Creador** | Anisio Goulart, Ingeniero Civil |
 | **E-mail** | contato@arkitetus.com.br |
