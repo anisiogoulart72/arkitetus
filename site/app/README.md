@@ -97,6 +97,12 @@ de segurança na pasta temporária e o Render com IA com a sua chave.
 - **AppImage** (qualquer distribuição, sem instalar): baixe o `ARKITETUS-….AppImage`, clique com o botão direito ▸ Propriedades,
   ligue **Permitir executar como programa** e dê dois cliques (no Terminal: `chmod +x ARKITETUS-*.AppImage`). Se não abrir no
   Ubuntu 22.04 ou mais novo, falta o FUSE: `sudo apt install libfuse2t64` (24.04) ou `sudo apt install libfuse2` (22.04, Mint 21).
+- **Qual arquivo usar:** o `.deb` no Ubuntu, no Debian e no Linux Mint; o **AppImage** no Fedora, no openSUSE, no Arch e nas
+  outras distribuições (elas não instalam o `.deb`).
+- **Se o ícone aparecer na barra e a janela não abrir:** o ARKITETUS usa o modo de tela X11. Nos sistemas com o Wayland (o Ubuntu,
+  o Debian e o Fedora mais novos), quem roda o X11 é o **XWayland**, que já vem instalado nesses sistemas. Numa instalação enxuta,
+  montada à mão, ele pode faltar: instale o pacote `xwayland` (`sudo apt install xwayland` no Ubuntu e no Debian,
+  `sudo dnf install xorg-x11-server-Xwayland` no Fedora), saia da conta do computador e entre de novo.
 
 O passo a passo com imagens de cada sistema fica em **www.arkitetus.com.br/instalar.html**.
 
@@ -949,7 +955,7 @@ sozinhas. Funcionam na **planta** e nas **pranchas**.
 - Ou, como no Archicad, **arraste das abas laranja nas bordas do desenho**: a da esquerda traz uma guia
   vertical, a de cima uma horizontal. Soltando perto de uma face ou lado, ela se alinha a ele; soltando fora
   do desenho, desiste.
-- Na **planta**, a guia também trava nos **eixos da origem** (as setas X e Y do 0,0): perto do eixo X ela
+- Na **planta** e na **folha de trabalho**, a guia também trava nos **eixos da origem** (as setas X e Y do 0,0): perto do eixo X ela
   nasce horizontal exatamente em y = 0; perto do eixo Y, vertical em x = 0 — clicando com a ferramenta ou
   arrastando da aba. O ponto **0,0** também atrai o cursor, como uma ponta.
 - **Na prancha**, a guia se alinha às **quatro bordas do papel**, à **moldura** (quando
@@ -4393,10 +4399,17 @@ segure **Shift** quando a linha estiver no eixo.
 4. Para o **tampo** com 2 cm de beiral: **R** de novo sobre a face de cima da caixa e **P** para cima.
 5. Puxe o **topo** de uma caixa e ela **estica** (fica mais alta). Com **Ctrl** no primeiro clique do
    Push/Pull, ele cria um volume **novo** em cima e mantém a face de divisa.
+6. **Até outra face, com precisão:** depois do clique na face, leve o mouse até uma face **paralela** (o tampo
+   de outra peça): a medida encaixa no plano dela e aparece **Até a face**. Clique e a face para ali.
+7. A face que **não pode passar** de um ponto (o fundo da caixa; o fundo de um rebaixo que está em parte num
+   degrau) **para no limite** e aparece **No limite**. No limite exato, o que ficou com altura zero **se fecha**:
+   o rebaixo some e a face se junta à vizinha.
+8. **Duplo clique** numa face com o Push/Pull: ela anda a **mesma distância** da última vez.
 
 > [!DICA]
 > Um retângulo desenhado **sobre** uma face e puxado **para fora** vira um **ressalto**; empurrado **para
-> dentro**, um **rebaixo** (o nicho, o puxador cavado). Encostado na borda, a lateral dele continua a da caixa.
+> dentro**, um **rebaixo** (o nicho, o puxador cavado). Encostado na borda, a lateral dele continua a da caixa
+> e, empurrado para dentro, **entalha** a face do lado (sem deixar uma face colada nela).
 
 **As ferramentas** ficam na barra da esquerda, com a tecla de cada uma ao lado do nome. A **setinha ‹** no alto
 da barra **recolhe** ela para a esquerda: ficam só os **ícones** (passe o mouse para ver o nome e a tecla); a
@@ -4410,8 +4423,8 @@ ferramenta da vez e as teclas que não estão na barra (Shift, Ctrl, Delete, G, 
 | **Linha** | L | clique ponto a ponto (ou digite o comprimento e Enter); termina quando fecha uma face, ou no **Esc** |
 | **Retângulo** | R | dois cantos; no chão, ou **sobre a face** em que o primeiro clique caiu (inclusive em pé) |
 | **Círculo** | C | o centro e o raio (ou digite o raio) |
-| **Push/Pull** | P | clique na face e na distância (ou digite) |
-| **Borracha** | E | clique nas arestas: elas saem com as faces delas (o círculo sai inteiro); a linha entre duas faces do mesmo plano, ao sair, junta as duas |
+| **Push/Pull** | P | clique na face e na distância (ou digite); o mouse numa face paralela leva **até a face**; para no limite (o fundo); o **duplo clique** repete a última distância |
+| **Borracha** | E | clique nas arestas: elas saem com as faces delas (o círculo sai inteiro); a linha entre duas faces do mesmo plano, ao sair, junta as duas; **arrastando**, as arestas por onde o mouse passa ficam vermelhas e saem juntas ao soltar |
 | **Mover** | M | o ponto base e o destino; um toque no **Ctrl** copia (o **+** no cursor) — também antes do ponto base |
 | **Rotacionar** | Q | o centro, a partida e a chegada (ou os graus) |
 | **Balde** | B | clique na face ou no grupo, com a cor do painel; no que está **selecionado**, pinta a seleção inteira de uma vez |
@@ -6001,7 +6014,7 @@ Projeto arquitetônico: planta, cortes, elevações, 3D, quantitativos e as pran
 
 | Informação | ARKITETUS |
 |---|---|
-| **Versão** | 1.0.0 |
+| **Versão** | 1.0.1 |
 | **Criado em** | 11 de setembro de 2026 |
 | **Criador** | Anisio Goulart, Engenheiro Civil |
 | **E-mail** | contato@arkitetus.com.br |

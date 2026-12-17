@@ -100,6 +100,12 @@ la copia de seguridad en la carpeta temporal y el Render con IA con su propia cl
 - **AppImage** (cualquier distribución, sin instalar): descargue `ARKITETUS-….AppImage`, clic derecho ▸ Propiedades, active
   **Permitir ejecutar como programa** y haga doble clic (en la Terminal: `chmod +x ARKITETUS-*.AppImage`). Si no abre en
   Ubuntu 22.04 o más nuevo, falta FUSE: `sudo apt install libfuse2t64` (24.04) o `sudo apt install libfuse2` (22.04, Mint 21).
+- **Qué archivo usar:** el `.deb` en Ubuntu, Debian y Linux Mint; el **AppImage** en Fedora, openSUSE, Arch y las demás
+  distribuciones (no instalan el `.deb`).
+- **Si el icono aparece en la barra y la ventana no abre:** ARKITETUS usa el modo de pantalla X11. En los sistemas con Wayland
+  (Ubuntu, Debian y Fedora más nuevos), los programas X11 corren por **XWayland**, que ya viene instalado en esos sistemas. En una
+  instalación mínima, armada a mano, puede faltar: instale el paquete `xwayland` (`sudo apt install xwayland` en Ubuntu y Debian,
+  `sudo dnf install xorg-x11-server-Xwayland` en Fedora), cierre la sesión del equipo y entre de nuevo.
 
 El paso a paso de cada sistema está en **www.arkitetus.com.br/instalar.html**.
 
@@ -959,7 +965,7 @@ que aparecen y desaparecen solas. Funcionan en la **planta** y en los **planos**
 - O, como en Archicad, **arrastre desde las pestañas naranjas en los bordes del dibujo**: la de la
   izquierda trae una guía vertical, la de arriba una horizontal. Soltando cerca de una cara o lado, se
   alinea a él; soltando fuera del dibujo, desiste.
-- En la **planta**, la guía también se fija en los **ejes del origen** (las flechas X e Y del 0,0): cerca del
+- En la **planta** y en la **hoja de trabajo**, la guía también se fija en los **ejes del origen** (las flechas X e Y del 0,0): cerca del
   eje X nace horizontal exactamente en y = 0; cerca del eje Y, vertical en x = 0 — haciendo clic con la
   herramienta o arrastrando desde la pestaña. El punto **0,0** también atrae el cursor, como un extremo.
 - **En el plano**, la guía se alinea a los **cuatro bordes del papel**, al **marco** (cuando está
@@ -4440,10 +4446,17 @@ Para **trabar el eje**: **→** (rojo), **←** (verde), **↑** (azul) — de n
 4. Para la **tapa** con 2 cm de vuelo: **R** de nuevo sobre la cara de arriba de la caja y **P** hacia arriba.
 5. Tire del **tope** de una caja y se **estira** (queda más alta). Con **Ctrl** en el primer clic del
    Push/Pull, crea un volumen **nuevo** encima y mantiene la cara divisoria.
+6. **Hasta otra cara, con precisión:** después del clic en la cara, lleve el mouse a una cara **paralela** (el
+   tope de otra pieza): la medida se ajusta a su plano y aparece **Hasta la cara**. Haga clic y la cara se detiene ahí.
+7. La cara que **no puede pasar** de un punto (el fondo de la caja; el fondo de un rebaje que está en parte en un
+   escalón) **se detiene en el límite** y aparece **En el límite**. En el límite exacto, lo que quedó con altura cero
+   **se cierra**: el rebaje desaparece y la cara se une a la vecina.
+8. **Doble clic** en una cara con el Push/Pull: se mueve la **misma distancia** de la última vez.
 
 > [!CONSEJO]
 > Un rectángulo dibujado **sobre** una cara y tirado **hacia afuera** se vuelve un **resalto**; empujado
-> **hacia adentro**, un **rebaje** (el nicho, el tirador ahuecado). Tocando el borde, su lateral continúa el de la caja.
+> **hacia adentro**, un **rebaje** (el nicho, el tirador ahuecado). Tocando el borde, su lateral continúa el de la caja
+> y, empujado hacia adentro, **entalla** la cara del lado (sin dejar una cara pegada a ella).
 
 **Las herramientas** están en la barra de la izquierda, con la tecla de cada una junto al nombre. La **flechita ‹**
 arriba de la barra la **recoge** hacia la izquierda: quedan solo los **iconos** (pase el mouse para ver el nombre y la
@@ -4457,8 +4470,8 @@ el paso de la herramienta activa y las teclas que no están en la barra (Shift, 
 | **Línea** | L | clic punto a punto (o escriba el largo y Enter); termina cuando cierra una cara, o con **Esc** |
 | **Rectángulo** | R | dos esquinas; en el piso, o **sobre la cara** en la que cayó el primer clic (incluso de pie) |
 | **Círculo** | C | el centro y el radio (o escriba el radio) |
-| **Push/Pull** | P | clic en la cara y en la distancia (o escríbala) |
-| **Goma** | E | clic en las aristas: salen con sus caras (el círculo sale entero); la línea entre dos caras del mismo plano, al salir, las une |
+| **Push/Pull** | P | clic en la cara y en la distancia (o escríbala); el mouse en una cara paralela lleva **hasta la cara**; se detiene en el límite (el fondo); el **doble clic** repite la última distancia |
+| **Goma** | E | clic en las aristas: salen con sus caras (el círculo sale entero); la línea entre dos caras del mismo plano, al salir, las une; **arrastrando**, las aristas por donde pasa el mouse quedan rojas y salen juntas al soltar |
 | **Mover** | M | el punto base y el destino; un toque en **Ctrl** copia (el **+** en el cursor) — también antes del punto base |
 | **Rotar** | Q | el centro, la partida y la llegada (o los grados) |
 | **Balde** | B | clic en la cara o en el grupo, con el color del panel; en lo **seleccionado**, pinta toda la selección de una vez |
@@ -6033,7 +6046,7 @@ Proyecto arquitectónico: planta, cortes, alzados, 3D, cantidades y los planos p
 
 | Información | ARKITETUS |
 |---|---|
-| **Versión** | 1.0.0 |
+| **Versión** | 1.0.1 |
 | **Creado el** | 11 de septiembre de 2026 |
 | **Creador** | Anisio Goulart, Ingeniero Civil |
 | **E-mail** | contato@arkitetus.com.br |

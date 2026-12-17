@@ -100,6 +100,12 @@ Set Path, the backup copy in the temporary folder and AI Render with your own ke
 - **AppImage** (any distribution, no installation): download `ARKITETUS-….AppImage`, right click ▸ Properties, turn on
   **Allow executing as program** and double-click it (in Terminal: `chmod +x ARKITETUS-*.AppImage`). If it does not open on
   Ubuntu 22.04 or newer, FUSE is missing: `sudo apt install libfuse2t64` (24.04) or `sudo apt install libfuse2` (22.04, Mint 21).
+- **Which file to use:** the `.deb` on Ubuntu, Debian and Linux Mint; the **AppImage** on Fedora, openSUSE, Arch and the other
+  distributions (they do not install the `.deb`).
+- **If the icon shows on the bar and the window does not open:** ARKITETUS uses the X11 display mode. On systems with Wayland (the
+  newer Ubuntu, Debian and Fedora), X11 programs run through **XWayland**, which comes installed on those systems. On a minimal,
+  hand-built installation it may be missing: install the `xwayland` package (`sudo apt install xwayland` on Ubuntu and Debian,
+  `sudo dnf install xorg-x11-server-Xwayland` on Fedora), log out of the computer and log in again.
 
 The step by step for each system is at **www.arkitetus.com.br/instalar.html**.
 
@@ -940,7 +946,7 @@ above (G key), which appear and disappear by themselves. They work on the **plan
 - Or, as in Archicad, **drag from the orange tabs on the edges of the drawing**: the left one brings a
   vertical guide, the top one a horizontal one. Dropping near a face or side, it aligns to it; dropping
   outside the drawing, it gives up.
-- On the **plan**, the guide also locks onto the **origin axes** (the X and Y arrows of 0,0): near the X axis it
+- On the **plan** and on the **worksheet**, the guide also locks onto the **origin axes** (the X and Y arrows of 0,0): near the X axis it
   is born horizontal exactly at y = 0; near the Y axis, vertical at x = 0 — clicking with the tool or dragging
   from the tab. The **0,0** point also attracts the cursor, like an end.
 - **On the sheet**, the guide aligns to the **four paper edges**, the **frame** (when on), to the sheet drawings, the **view frames** and the **wall faces inside the views**
@@ -4383,10 +4389,17 @@ when the line is on the axis.
 4. For the **top** with a 2 cm overhang: **R** again on the box top face and **P** up.
 5. Pull the **top** of a box and it **stretches** (gets taller). With **Ctrl** on the first Push/Pull click,
    it creates a **new** volume on top and keeps the dividing face.
+6. **Up to another face, precisely:** after clicking the face, move the mouse over a **parallel** face (the top
+   of another piece): the distance snaps to its plane and **At the face** appears. Click and the face stops there.
+7. A face that **cannot go past** a point (the bottom of the box; the bottom of a recess that is partly in a
+   step) **stops at the limit** and **At the limit** appears. At the exact limit, what was left with zero height
+   **closes**: the recess disappears and the face joins its neighbour.
+8. **Double-click** a face with Push/Pull: it moves the **same distance** as the last time.
 
 > [!TIP]
 > A rectangle drawn **on** a face and pulled **out** becomes a **boss**; pushed **in**, a **recess** (the niche,
-> the carved handle). Touching the border, its side continues the box side.
+> the carved handle). Touching the border, its side continues the box side and, pushed in, it **notches** the side
+> face (without leaving a face stuck to it).
 
 **The tools** are in the left bar, with each one's key next to the name. The **little arrow ‹** at the top of
 the bar **collapses** it to the left: only the **icons** remain (hover to see the name and the key); the
@@ -4400,8 +4413,8 @@ of the current tool and the keys that are not on the bar (Shift, Ctrl, Delete, G
 | **Line** | L | click point by point (or type the length and Enter); it ends when it closes a face, or on **Esc** |
 | **Rectangle** | R | two corners; on the ground, or **on the face** the first click landed on (even standing) |
 | **Circle** | C | the center and the radius (or type the radius) |
-| **Push/Pull** | P | click the face and the distance (or type it) |
-| **Eraser** | E | click the edges: they go with their faces (the circle goes whole); the line between two faces of the same plane, when erased, joins them |
+| **Push/Pull** | P | click the face and the distance (or type it); the mouse on a parallel face goes **up to the face**; stops at the limit (the bottom); **double-click** repeats the last distance |
+| **Eraser** | E | click the edges: they go with their faces (the circle goes whole); the line between two faces of the same plane, when erased, joins them; **dragging**, the edges the mouse passes over turn red and go together on release |
 | **Move** | M | the base point and the destination; a tap on **Ctrl** copies (the **+** at the cursor) — also before the base point |
 | **Rotate** | Q | the center, the start and the end (or the degrees) |
 | **Paint Bucket** | B | click the face or the group, with the color of the panel; on what is **selected**, it paints the whole selection at once |
@@ -5946,7 +5959,7 @@ Architectural design: plan, sections, elevations, 3D, quantities and the sheets 
 
 | Information | ARKITETUS |
 |---|---|
-| **Version** | 1.0.0 |
+| **Version** | 1.0.1 |
 | **Created on** | September 11, 2026 |
 | **Created by** | Anisio Goulart, Civil Engineer |
 | **E-mail** | contato@arkitetus.com.br |

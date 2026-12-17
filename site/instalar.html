@@ -123,6 +123,10 @@ chmod +x ARKITETUS-*.AppImage
     <span class="cmd">sudo apt install libfuse2t64     # Ubuntu 24.04 ou mais novo
 sudo apt install libfuse2        # Ubuntu 22.04, Mint 21</span>
     Ou use o <b>.deb</b> (opção 1), que não precisa disso.</div>
+  <p><b>Qual arquivo usar:</b> o <b>.deb</b> no Ubuntu, no Debian e no Linux Mint; o <b>AppImage</b> no Fedora, no openSUSE, no Arch e nas outras distribuições (elas não instalam o .deb).</p>
+  <div class="alerta"><b>O ícone aparece na barra e a janela não abre?</b> O ARKITETUS usa o modo de tela X11. Nos sistemas com o Wayland (o Ubuntu, o Debian e o Fedora mais novos), quem roda o X11 é o <b>XWayland</b>, que já vem instalado nesses sistemas. Numa instalação enxuta, montada à mão, ele pode faltar: instale e depois saia da conta do computador e entre de novo:
+    <span class="cmd">sudo apt install xwayland                    # Ubuntu, Debian, Mint
+sudo dnf install xorg-x11-server-Xwayland    # Fedora</span></div>
 </section>
 
 <section>
