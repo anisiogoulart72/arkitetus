@@ -60,6 +60,7 @@ As próximas versões: [www.arkitetus.com.br/novidades](https://www.arkitetus.co
 ### Modelagem (BIM)
 - **Paredes** retas e curvas, simples ou **compostas** (camadas com prioridade, como no Archicad), topo ligado aos pavimentos.
 - **Portas, janelas e portões**: mais de 20 tipos de fábrica e o **Editor de Portas e Janelas** (folhas, montantes, materiais, madeiras).
+- **Janela de Canto**, **brises e painéis** verticais e horizontais.
 - **Lajes** maciças, pré-moldadas ou contrapiso, com furos e nichos; **coberturas** com caimento, platibanda e rufo.
 - **Pilares, vigas, vigas baldrame, blocos sobre estacas e brocas**, com a armadura para o orçamento e a **divisa pelo lote**.
 - **Escadas** retas, em L, em U e **helicoidais**; **rampas** e **guarda-corpos**.
@@ -82,8 +83,8 @@ As próximas versões: [www.arkitetus.com.br/novidades](https://www.arkitetus.co
 ### 3D e apresentação
 - Vista **3D** com órbita, cortes 3D, Retângulo de Seleção, sombras e estilos (Realista, Padrão, Branco, Arame).
 - **Mobiliário paramétrico** (quarto, sala, jantar, banheiro, cozinha e área gourmet) que se estica pela planta, e **paisagismo** 2D.
-- **Render com IA**: a foto realista da vista 3D, a **planta humanizada**, o retoque por áreas e o vídeo (no programa instalado, com a sua
-  própria chave do fal.ai; no navegador, em breve).
+- **Render com IA**: a foto realista da vista 3D, a **planta humanizada**, o retoque por áreas e o vídeo (no navegador e no instalado, com a sua
+  própria conta do fal.ai, um serviço pago de outra empresa).
 
 <p align="center"><img src="imagens/3d-sala.jpg" alt="A perspectiva da sala e da cozinha" width="900"></p>
 
@@ -98,6 +99,9 @@ As próximas versões: [www.arkitetus.com.br/novidades](https://www.arkitetus.co
 | Abrir e importar | Salvar e exportar |
 |---|---|
 | ARKITETUS (**.ark**), **DWG** e **DXF** (sem programas extras), **PDF** (vira desenho 2D editável), **SketchUp (.skp)**, OBJ, STL, GLB/glTF, **IFC** | ARKITETUS, **PDF**, **DWG**, **DXF**, SVG, **IFC4 e IFC2x3** (para o Archicad e o Revit), OBJ, STL, GLB, **.skp**, XLSX |
+
+**Do AutoCAD para o ARKITETUS:** continue os seus desenhos 2D em DWG, com zoom fluido nos arquivos grandes e a verificação automática ao abrir,
+ou importe um **croqui** com as layers combinadas e receba a **planta pronta**: paredes, portas, janelas, pisos, zonas e lote.
 
 ### BIM aberto (IFC)
 - **Exportar** com os tradutores **IFC4 — Archicad e Revit** (paredes, lajes, pilares e vigas que viram elementos editáveis; portas e

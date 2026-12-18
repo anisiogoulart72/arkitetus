@@ -62,7 +62,7 @@ porque no site não há o programa rodando no seu computador por trás da págin
    Tramas de imagem…); para um template, **Novo ▸ Escolher um arquivo de template…** (o **Salvar como ▸ Template** baixa o arquivo).
 2. **Conjunto Publicador:** os arquivos vão sempre para a **pasta de downloads** do navegador (o Percurso vale na versão instalada).
 3. **Cópia de segurança na pasta temporária:** não existe; continua a cópia guardada no navegador, que oferece recuperar o projeto.
-4. **Render com IA:** chega em breve no site; por enquanto, use a versão instalada.
+4. **Render com IA:** funciona, com a sua conta do fal.ai. A chave fica guardada só no seu navegador (ver *Render com IA: a sua conta no fal.ai*).
 
 O DWG, o DXF, o PDF, o IFC e todo o resto funcionam igual.
 
@@ -634,6 +634,7 @@ Uma faixa no alto da área de desenho diz sempre qual é o próximo passo.
 | Definições da parede | **Topo da parede** (Original + 1, + 2..., Não ligado) e **Afastamento do topo** | a parede sobe pelos pavimentos de cima e aparece cortada na planta deles | *Altura e base da parede* |
 | Definições e Infobox da parede, laje, cobertura, pilar e viga | **Piso de Origem** | mostra o pavimento do elemento; trocado, leva o elemento para outro pavimento | *Altura e base da parede* |
 | Definições e Infobox do pilar | **Topo** (Original + 1, + 2..., Não ligado) | o pilar sobe pelos pavimentos de cima e aparece cortado na planta deles | *Pilares e vigas* |
+| Definições da parede | **Acabamento nas pontas** (Nenhuma, No começo, No fim, Nas duas pontas) | o reboco (a camada de fora da composta) dá a volta na ponta solta da parede: planta e quantitativos | *Altura e base da parede* |
 | Definições da parede | **Rodapé** (Tipo, Altura, Espessura, Embutido, Lado, Material) | o rodapé na face, parando nas portas: 3D, corte, fachada e quantitativos (metros) | *Altura e base da parede* |
 | Definições da parede | **Rufo no topo (muro, platibanda)** | a chapa de 1 cm com 1 cm de pingadeira de cada lado: 3D, corte, fachada e quantitativos (metros) | *Altura e base da parede* |
 | Definições da parede | **Tijolo ou bloco**, **Assentamento** (em pé, deitado), **Argamassa de assentamento** (1,5 ou 2 cm) | a tabela Tijolos e blocos nos quantitativos, pela área de alvenaria sem vãos, estrutura e vergas | *Altura e base da parede* |
@@ -672,6 +673,7 @@ Uma faixa no alto da área de desenho diz sempre qual é o próximo passo.
 | Infobox da Seta | **Seleção Rápida** (ou **Edição ▸ Seleção Rápida**) | ligada: o clique em qualquer parte seleciona; desligada: só o contorno; **Espaço** + clique inverte | *Seleção Rápida* |
 | Arquivo | **Importar…** | DXF, DWG, PDF, OBJ, STL, GLB, glTF e SKP num lugar só | *Importar* |
 | Arquivo | **Importar…** (um PDF) | a página do PDF vira desenho 2D editável (linhas, arcos, hachuras, textos e as layers), na escala escolhida | *Importar um PDF como desenho 2D* |
+| Arquivo | **Importar…** (o croqui, destino Croqui → planta) | o croqui do AutoCAD/ZWCAD vira a planta: paredes, portas, janelas, pisos, zonas com os nomes e o lote | *O croqui do AutoCAD vira a planta* |
 | Arquivo | **Bibliotecas e Objetos ▸ Salvar Seleção como ▸ Objeto, Porta, Janela** | guarda a seleção na biblioteca | *Bibliotecas e Objetos* |
 | Infobox | **Superfície ▾** | o material de cada face do elemento | *Sobreposição de Superfícies* |
 | Vista 3D | **Renderizar com IA…** (também em Visualização) | imagem realista por IA, presa à geometria: hora do dia, **luzes acesas** por lugar, descrição automática, câmera e volumetria sempre presas (com o aviso quando a IA muda), **referência de qualidade** (a foto aprovada vale para toda imagem nova), variações, qualidade (1K, 2K, 4K), galeria; **Retocar** com marcas coloridas (uma cor e um pedido por elemento); **Ampliar (UpScale)** 2× ou 4K; **Modelo** (Nano Banana Pro ou 2.1); **Vídeo** de 5 a 15 s (Kling O3 Pro ou Seedance 2.0, movimento, imagem final, custo previsto) | *Renderizar com IA* |
@@ -691,6 +693,8 @@ Uma faixa no alto da área de desenho diz sempre qual é o próximo passo.
 | Modelagem | **Editor de Portas e Janelas…** | tipo de porta ou janela pelas medidas; clique na folha para dividir | *Editor de Portas e Janelas* |
 | Modelagem | **Esquadria ▸ Tipo** (Portas, Portões, Janelas) | pivotante, camarão, vai e vem, embutida, com bandeira; portões basculante, seccional, de enrolar, de correr, de abrir e pivotante; janelas guilhotina, de abrir, oscilobatente, projetante, veneziana | *Tipos de portas, janelas e portões* |
 | Opções | **Perfis Complexos ▸ Gestor de Perfil…** / **Capturar Perfil da Seleção** | a seção (as tramas) para a parede, a viga, o pilar e a sanca: a lista, Usar com e o **Editar…**, que abre o **Editor de Perfil** na tela do desenho, com todas as ferramentas 2D; o Capturar também do desenho 2D | *Perfis complexos e sancas* |
+| Modelagem | **Brises e painéis** | ripados, brises de lâminas em pé ou deitadas e painéis, pela linha de dois cliques; modelos prontos, a lâmina por um perfil complexo; em metros nos quantitativos | *Brises e painéis* |
+| Modelagem | **Janela de Canto** | a mesma janela nas duas paredes de um canto, cada uma até a ponta, com o canto aberto | *Janela de Canto* |
 | Modelagem | **Sanca e moldura do forro** | a sanca pelo ambiente (o clique dentro) ou livre (os cantos), na altura do forro, em metros nos quantitativos | *Perfis complexos e sancas* |
 | Modelagem | **Vigas de Respaldo…** | as vigas no topo das paredes do pavimento aberto (a largura da parede menos o reboco, 30 cm de altura), iguais às da ferramenta Viga | *Vigas de respaldo* |
 | Modelagem | **Vigas Baldrame…** | as vigas baldrame no pavimento Fundação, sob as paredes ou uma a uma, com a armadura | *Armadura e vigas baldrame* |
@@ -1130,6 +1134,9 @@ Como no Archicad, não há botão de apagar canto: **arraste o canto para cima d
 O lado que fica guarda as definições dele (na cobertura: o beiral e o oitão). Um contorno com **3 cantos**
 não perde canto (ficaria sem área), e a polilinha aberta fica com 2 pontos no mínimo. Solto em qualquer outro
 lugar, o canto só muda de lugar, como antes. **Ctrl+Z** traz o canto de volta.
+
+**O menor contorno** (17/12/2026): a laje, a trama, a zona, a cobertura e os outros contornos aceitam até **0,01 m²** (10 × 10 cm) ao puxar
+os cantos ou ao fechar o desenho; abaixo disso aparece *O contorno ficaria sem área.* (antes o limite era 0,1 m²).
 
 ### A paleta da aresta (criar vértice, curvar) — como no Archicad
 
@@ -1679,6 +1686,13 @@ Selecione a parede: o painel da direita traz, além da espessura,
   4. Nos **quantitativos**, ele entra em metros, por largura de chapa: *Rufo no topo de muro e platibanda (chapa de 17,0 cm,
      desenvolvimento 19,0 cm)*.
   - A parede que fica debaixo de uma água (o oitão) não recebe rufo: o topo dela não é reto. Desmarque a caixa para tirar.
+- **Acabamento nas pontas** (17/12/2026) — na parede **composta** com a ponta solta (sem outra parede encostada), o reboco de fora dá a
+  volta e fecha a ponta, como na obra. Passo a passo:
+  1. Selecione a parede (ou várias) e abra **Definições…**; na seção **Parede**, em **Acabamento nas pontas**, escolha **No começo**,
+     **No fim** ou **Nas duas pontas** (o começo e o fim são os do desenho da parede). Clique em **OK**.
+  2. Na planta, as camadas de dentro (o tijolo) param antes da ponta e a camada de fora a fecha, com a espessura dela.
+  - A ponta que encosta em outra parede não ganha o acabamento (ali não há o que rebocar). Na parede simples, a ponta leva 2 cm de reboco.
+  - Nos **quantitativos**, a área das pontas entra em **Chapisco e reboco** (*Pontas das paredes*), com o volume do reboco.
 - **Rodapé** (12/12/2026) — a faixa do rodapé colada na face da parede, do piso até a altura dele. Passo a passo:
   1. Selecione a parede (ou várias) e abra **Definições…**; na seção **Parede**, marque **Rodapé**.
   2. **Tipo do rodapé**: Poliestireno (branco), MDF branco, Madeira maciça, Cerâmico (do piso), Porcelanato ou Granito ou mármore. Cada
@@ -2369,6 +2383,41 @@ seção). Na planta, a parede com perfil aparece com a largura total do perfil.
 3. A altura: o **forro** é o fundo da laje que cobre o ambiente (sem laje, o teto do pavimento), mais o Subir ou descer.
 4. Cada trecho é uma viga com o perfil: mude o perfil, a altura e o material nas **Definições** dela; os cantos saem em meia-esquadria. Nos
    **quantitativos**, em metros, por perfil (*Sancas e molduras do forro*); não entram no concreto.
+
+### Brises e painéis
+
+O ripado de madeira, o brise de alumínio e o painel de ripas metálicas, como a Parede Cortina do Archicad faz com as lâminas; aqui é um
+elemento só, posto pela linha. Passo a passo:
+1. **Modelagem ▸ Brises e painéis**. No painel da ferramenta, o **Modelo** (Ripado vertical de madeira 5 × 2,5 cm, Ripado vertical largo,
+   Brise vertical de alumínio a 45°, Aletas verticais, Brise horizontal de alumínio, Brise horizontal de madeira, Painel de ripas metálicas
+   pretas) ou **Personalizado**.
+2. **Lâminas**: **Em pé (vertical)** ou **Deitadas (horizontal)**. A **Seção da lâmina**: **Retangular** (a **Largura** e a **Espessura**) ou
+   um **perfil complexo** do projeto (Opções ▸ Perfis Complexos: um T, um tubo, uma aleta curva); com o perfil, as medidas vêm dele.
+3. O **Espaçamento, eixo a eixo**, o **Ângulo da lâmina** (0° = a face no plano do painel; 90° = as aletas de frente), a **Altura** (das lâminas
+   em pé, ou do painel deitado), a **Base acima do piso**, o **Material (3D)** e a **Cor na planta e no corte**.
+4. Clique o **começo** e o **fim** da linha do painel: as lâminas ficam centradas nela; a primeira e a última nas pontas, e o espaçamento se
+   ajusta para caber. A prévia mostra as lâminas antes do segundo clique. O **Ortogonal**, o **Polar** (0°, 15°, 30°, 45°... como na parede), as
+   **linhas-guia** e o osnap valem do primeiro clique; digite um número para o **comprimento** exato (Enter).
+5. Selecionado, os **pontos quentes** são os da polilinha: o das pontas e dos cantos **anda** (estica ou encurta); o do **meio de cada trecho** abre a
+   paletinha: **mover o trecho**, **ponto novo** (o brise vira uma polilinha, em L ou em V) ou **curvar** (o trecho em arco). As lâminas seguem o
+   caminho: em pé, uma a uma, giradas pela curva; deitadas, as réguas correm pelo caminho, com as emendas em meia-esquadria.
+- Selecionado, o painel mostra nas **Definições** o editor do brise (o Modelo, as medidas, o espaçamento, o comprimento); mudar refaz as
+  lâminas. Os pontos quentes, o **Mover**, o **Rotacionar** e o **Ctrl+Z** são os de sempre.
+- Aparece na **planta**, no **3D**, no **corte** e na **fachada**. Nos **quantitativos**, sai da estrutura e entra em **Esquadrias**, em metros de
+  lâmina: *Brises e painéis: Ripado vertical de madeira (lâmina de 5,0 × 2,5 cm)*.
+
+### Janela de Canto
+
+Como a ferramenta Janela de Canto do Archicad: a mesma janela nas duas paredes de um canto, sem a parede no canto. Passo a passo:
+1. **Modelagem ▸ Janela de Canto**. No painel, a **Janela** (as janelas da lista), a **Largura em cada parede**, a **Altura** e o **Peitoril**.
+2. Clique numa parede reta, **perto do canto**: o programa acha o canto mais perto e põe a janela nas duas paredes, cada uma chegando à ponta.
+   A prévia mostra os dois vãos.
+3. O canto fica aberto no **3D**, no **corte** e na **planta**; na planta, o desenho das duas se encontra na meia-esquadria.
+- Uma Janela de Canto por canto, só no canto de **duas** paredes retas (não em linha, não curvas, sem perfil complexo).
+- Cada uma estica sozinha pelo ponto quente da ponta de fora. Levada para longe do canto, vira uma janela comum (o par volta a ser de
+  canto se ela voltar à ponta).
+- A **Largura** digitada (na Infobox ou nas Definições) cresce sempre para o lado da parede: a ponta do canto fica no canto, seja qual for o
+  sentido em que a parede foi desenhada.
 
 **Vigas de respaldo** (a viga no topo das paredes, feita sozinha; o Archicad não tem o comando):
 1. Abra o pavimento das paredes (por exemplo o **0. Pav. Térreo**) e escolha **Modelagem ▸ Vigas de Respaldo…**
@@ -3901,6 +3950,66 @@ perspectiva leva a câmera nova também à vista. Apagada a perspectiva, a vista
 imagem (PNG)**: sai o enquadramento da tela, em alta resolução, pronto para levar a uma ferramenta de
 renderização fotorrealista.
 
+### Render com IA: a sua conta no fal.ai
+
+O **Renderizar com IA** e a **Planta humanizada com IA** usam o **fal.ai**, um serviço **pago, de outra empresa**. Cada usuário tem a
+**própria** conta, a própria chave e os próprios créditos. Vale igual no programa instalado (Windows, Mac e Linux) e no navegador.
+
+> **De quem é a responsabilidade:** a conta, a chave, os créditos e os gastos no fal.ai são **seus**. O ARKITETUS não vende, não cobra, não
+> administra e não devolve créditos; dúvidas de cobrança se resolvem com o fal.ai. Todo o resto do ARKITETUS funciona sem essa conta.
+
+**1. Criar a conta**
+
+1. Abra https://fal.ai/login. O site é em inglês; o navegador pode traduzir a página.
+2. Entre com a sua conta do **Google** ou do **GitHub**. Quem não tem GitHub usa o Google.
+3. Use sempre a mesma forma de entrar. Pronto: abre o painel (**Dashboard**).
+
+**2. Comprar créditos**
+
+1. Abra https://fal.ai/dashboard/billing.
+2. Adicione créditos (**Add credits** ou **Top up**). O pagamento é em **dólar**: a página mostra os valores e as formas de pagamento aceitas.
+3. Comece com pouco. Com US$ 10 saem cerca de 66 imagens em 2K. Os créditos comprados **valem 365 dias**.
+4. Se a página oferecer recarga automática, deixe-a **desligada**: assim você nunca gasta mais do que comprou.
+
+**3. Criar a chave**
+
+1. Abra https://fal.ai/dashboard/keys e clique em **Create Key** (ou **Add key**).
+2. Dê um nome, por exemplo **ARKITETUS**, e escolha a permissão **API** (é a que basta).
+3. **Copie a chave na hora**: ela aparece **uma vez só**. Se perder, crie outra e apague a antiga.
+
+**4. Pôr a chave no ARKITETUS**
+
+1. No 3D, clique em **Renderizar com IA…** (ou **Visualização ▸ Planta humanizada com IA…**).
+2. Clique na engrenagem, **Configurar serviço…**.
+3. Cole em **Sua chave do serviço** e clique em **Guardar**. Aparece **fal.ai** com o ponto verde.
+4. No navegador, deixe marcado **Lembrar a chave neste navegador** só no seu computador. Desmarcado, ela some ao fechar a aba.
+
+**5. Gerar e acompanhar os gastos**
+
+1. Antes de gerar, a janela mostra o custo previsto, embaixo do botão **Gerar**.
+2. O gasto real e o saldo ficam no painel do fal.ai (**Usage & Billing**).
+
+| O que | Preço aproximado no fal.ai (dezembro de 2026) |
+|---|---|
+| 1 imagem em 1K ou 2K (Nano Banana Pro) | US$ 0,15 |
+| 1 imagem em 4K (Nano Banana Pro) | US$ 0,30 |
+| 1 vídeo de 5 segundos (Kling) | US$ 0,56 |
+
+Os preços são do fal.ai e podem mudar: confira no site deles.
+
+**Cuide da chave:** quem tem a sua chave gasta os seus créditos. Não a mande por e-mail ou mensagem, nem a deixe num computador que não é seu.
+Se desconfiar, apague-a em https://fal.ai/dashboard/keys e crie outra. Para tirá-la do programa: **Configurar serviço… ▸
+Apagar a chave**.
+
+**Se aparecer um erro:**
+
+| Mensagem | O que fazer |
+|---|---|
+| **O fal.ai recusou a chave** | a chave foi copiada pela metade, apagada ou venceu: cole de novo ou crie outra |
+| **Sem crédito na sua conta do fal.ai** | compre créditos em fal.ai/dashboard/billing |
+| **O fal.ai não deixou esta chave usar o modelo** | crie uma chave com a permissão **API**, sem limitar os modelos |
+| **Sem conexão com o fal.ai** | confira a internet e se a rede da empresa não bloqueia o fal.ai |
+
 ### Renderizar com IA
 
 Uma imagem realista da vista 3D, feita por IA, presa à geometria do projeto: a câmera e tudo o que está modelado ficam como estão; a IA
@@ -4047,19 +4156,17 @@ jardim, piscina e a sombra das paredes):
 **Tela cheia (desde 20/11/2026):** o botão **⛶** na barra da janela (ou o duplo clique na barra) faz a janela do Render ocupar o navegador
 inteiro; de novo, ela volta. Fora da tela cheia, o **canto de baixo à direita** redimensiona a janela, e a imagem acompanha.
 
-**Configurar serviço…** escolhe o fornecedor e guarda a **sua chave** do serviço. A chave fica só neste computador, no programa
-instalado: não vai para o projeto nem para a página, e **nunca deve ser colada em conversas ou e-mails**.
+**Configurar serviço…** guarda a **sua chave** do fal.ai (o passo a passo está em *Render com IA: a sua conta no fal.ai*). No programa instalado, ela
+fica só no computador; no navegador, só naquele navegador. Não vai para o projeto, e **nunca deve ser colada em conversas ou e-mails**.
 
-**Fornecedores:** **De teste** não usa a internet nem gasta crédito (devolve a própria imagem da vista), para conhecer a janela; **fal.ai**
+**Fornecedores:** **De teste** (só no programa instalado) não usa a internet nem gasta crédito (devolve a própria imagem da vista), para conhecer a janela; **fal.ai**
 gera de verdade e cobra na sua conta do fal.ai; confira o gasto em fal.ai ▸ Usage. O render usa o **Nano Banana Pro** (o modelo de imagem
 do Google, Gemini 3 Pro Image): transforma a vista do 3D em foto mantendo a arquitetura, e foi o que saiu melhor no teste com um projeto
 real (11/11/2026), comparado com o FLUX Kontext Pro (o de antes), o FLUX.2 Pro e o Seedream 4.5. Ele põe nas imagens uma marca d'água
 invisível (SynthID), que não aparece na imagem. O **Ampliar** usa o **SeedVR2**, que só aumenta a imagem. A vista vai para a IA sem as
 linhas pretas das arestas (a IA copiava o risco como se fosse parte da obra).
 
-**A chave do fal.ai:** em fal.ai, entre na conta, **Settings ▸ API Keys ▸ Add key** (dê um nome, por exemplo ARKITETUS), copie a chave (ela
-só aparece uma vez). No programa: **Renderizar com IA… ▸ Configurar serviço…**, Fornecedor **fal.ai**, cole em **Sua chave do serviço** e
-**Guardar**. Para gerar, é preciso ter crédito no fal.ai (Billing).
+**A conta, os créditos e a chave:** veja *Render com IA: a sua conta no fal.ai*. São de responsabilidade de cada usuário.
 
 **A borda da laje no 3D.** A face da espessura da laje segue, sozinha, o acabamento da parede externa logo
 abaixo — a pintura ou a textura da fachada continua nela, sem aquela faixa de concreto em volta da casa.
@@ -5647,6 +5754,16 @@ O arquivo sai na versão do **AutoCAD 2018**, que o AutoCAD 2018 ou mais novo ab
 
 O conversor é feito com o **acadrust** (código aberto, licença MPL-2.0). As licenças estão em `app/vendor/LICENCAS.txt`.
 
+**A verificação do arquivo.** Todo DWG ou DXF, de qualquer programa, é conferido ao abrir, ao importar e ao arrastar, parecido com o AUDIT do
+AutoCAD. O programa acerta sozinho:
+
+1. **Hachuras deformadas:** o contorno com arcos que se fechava pelo lado errado e virava um círculo gigante por cima do desenho.
+2. **Objetos sem desenho:** linhas sem comprimento, círculos sem raio e hachuras sem área saem.
+3. **Coordenadas inválidas:** o objeto perdido que esticava o desenho inteiro sai.
+
+Se algo foi corrigido, o aviso ao abrir diz quanto, por exemplo *arquivo verificado: 138 hachura(s) corrigida(s)*. O arquivo original no seu
+computador não muda.
+
 **A barra de carregamento.** Ao abrir, importar ou arrastar um DWG, um DXF ou um PDF, aparece no canto de baixo à esquerda uma barra com a porcentagem e o nome do arquivo, como no ZWCAD. O arquivo é lido em segundo plano, então a tela continua respondendo enquanto ele carrega. No fim, a barra some sozinha. Os arquivos grandes (até centenas de MB, inclusive sem PURGE) também abrem; quanto maior o arquivo, mais tempo a barra fica na tela.
 
 ### Importar um PDF como desenho 2D (como o PDFIMPORT)
@@ -5921,6 +6038,29 @@ As peças nascem na layer **Paisagismo**. Diferença do Archicad: lá a vegetaç
 3D; aqui elas são só desenho (pedido do usuário: o 3D fica limpo e o arquivo leve), e a fachada é desenhada pelo programa, não a projeção
 de um modelo.
 
+### O croqui do AutoCAD vira a planta
+
+Desenhe o croqui no AutoCAD (ou no ZWCAD) com as layers abaixo, salve em DWG ou DXF, e o ARKITETUS desenha a planta sozinho no pavimento
+aberto. O desenho pode estar em metros, centímetros ou milímetros: a unidade sai da distância entre as faces das paredes.
+
+| Layer | O que desenhar | O que vira |
+|---|---|---|
+| **PAREDE15**, **PAREDE20** | as **duas faces** de cada parede (linhas ou polilinhas paralelas), a 15 ou 20 cm uma da outra | paredes **Básicas** (uma trama) de 15 e 20 cm. A parede desenhada com outra espessura entra com a medida do desenho, e o aviso diz qual |
+| **PORTA** | depois de abrir o vão com o **TRIM** nas duas faces, uma linha no vão, com a **largura da porta** | 80 e 90 cm: a porta de madeira; 100 cm: a de correr de 1 folha com 1,00 m; maior: a de correr de vidro de 2 folhas. A porta abre para o ambiente com menos portas (o quarto, o banho), com a dobradiça do lado do canto |
+| **JANELA** | as **duas linhas que atravessam a parede** (as pontas da janela) e **uma linha no eixo** ligando as duas; as faces da parede continuam inteiras | a janela de correr (de 4 folhas a partir de 2,00 m) com 1,20 × peitoril de 1,10; no banheiro, a maxim-ar (0,60 de altura, peitoril 1,50) |
+| **TXT_AMBIENTE** | o **nome** de cada ambiente, dentro dele | uma **Zona** com o nome e um **piso** (laje) por ambiente. Dois nomes no mesmo ambiente (a sala com a cozinha) dividem a zona; o piso fica um só |
+| **LINHA_PISO** | as **linhas que fecham o lado aberto** de um ambiente sem parede (a garagem, a varanda, a área de serviço) | o lado que falta do contorno; a linha não fica no desenho |
+| **PISO** (ou LINHA_PISO) | uma **polilinha fechada** contornando o piso inteiro do ambiente aberto | o **contorno exato** do piso e da zona (ganha das paredes) |
+| **TERRENO** | o contorno do terreno (polilinha fechada ou linhas que fecham) | o **Lote (Limite do Terreno)** |
+
+Passo a passo:
+1. Abra o pavimento em que a planta vai entrar (por exemplo o **0. Pav. Térreo**).
+2. **Arquivo ▸ Importar…**, escolha o arquivo e marque **Croqui → planta**. Clique em **Importar**.
+3. A planta aparece enquadrada na tela; o aviso conta as paredes, as portas, as janelas, as zonas, os pisos e o lote, e diz o que não
+   entendeu (uma linha de porta fora de uma parede, um nome fora de um ambiente fechado).
+4. Tudo entra como **um passo só**: o **Ctrl+Z** desfaz a importação inteira. Depois, cada elemento se edita como qualquer outro (o tipo de
+   porta ou janela, as alturas, o nome da zona).
+
 ### Importar: um só lugar para todos os arquivos
 
 **Arquivo ▸ Importar…** aceita **DXF, DWG, OBJ, STL, GLB, glTF e SKP**. Escolha o arquivo e o programa pergunta o destino, conforme o tipo:
@@ -5932,6 +6072,10 @@ de um modelo.
 | **SKP** | **No SKETCH** |
 
 Depois de importar para a biblioteca, a ferramenta Objeto já fica pronta: é só clicar na planta. O **Abrir** continua abrindo projetos e desenhos do AutoCAD como sempre.
+
+**O projeto sempre o menor possível** (17/12/2026, como o PURGE do AutoCAD, sozinho): o DWG traz as definições de todos os blocos dele, mesmo
+os que o desenho não usa. Ao **Salvar**, o arquivo `.ark` leva só os blocos que ainda estão no desenho (os apagados e os que nunca foram
+usados ficam de fora; os da biblioteca, as portas e janelas e o mobiliário ficam sempre). Um projeto antigo diminui ao abrir e salvar de novo.
 
 ### Bloco: a sua biblioteca do AutoCAD dentro do projeto
 
@@ -6014,7 +6158,7 @@ Projeto arquitetônico: planta, cortes, elevações, 3D, quantitativos e as pran
 
 | Informação | ARKITETUS |
 |---|---|
-| **Versão** | 1.0.1 |
+| **Versão** | 1.1.0 |
 | **Criado em** | 11 de setembro de 2026 |
 | **Criador** | Anisio Goulart, Engenheiro Civil |
 | **E-mail** | contato@arkitetus.com.br |

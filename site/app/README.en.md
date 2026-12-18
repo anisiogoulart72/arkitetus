@@ -65,7 +65,7 @@ these differences, because on the website there is no program running on your co
    and Image Fills…); for a template, **New ▸ Choose a template file…** (**Save as ▸ Template** downloads the file).
 2. **Publisher Set:** the files always go to the browser's **downloads folder** (the Path works in the installed version).
 3. **Backup copy in the temporary folder:** it does not exist; the copy kept in the browser remains and offers to recover the project.
-4. **AI Render:** coming soon on the website; for now, use the installed version.
+4. **AI Render:** it works, with your fal.ai account. The key is kept only in your browser (see *AI Render: your fal.ai account*).
 
 DWG, DXF, PDF, IFC and everything else work the same.
 
@@ -629,6 +629,7 @@ A strip at the top of the drawing area always says what the next step is.
 | Wall settings | **Top of the wall** (Home + 1, + 2..., Not linked) and **Top offset** | the wall rises through the upper stories and appears cut in their plans | *Wall height and base* |
 | Settings and Infobox of wall, slab, roof, column and beam | **Home Story** | shows the element's story; changed, it moves the element to another story | *Wall height and base* |
 | Column settings and Infobox | **Top** (Home + 1, + 2..., Not linked) | the column rises through the upper stories and appears cut in their plans | *Columns and beams* |
+| Wall settings | **Finish at the ends** (None, At the start, At the end, At both ends) | the plaster (the outer layer of the composite) wraps the free end of the wall: plan and quantities | *Wall height and base* |
 | Wall settings | **Baseboard** (Type, Height, Thickness, Embedded, Side, Material) | the baseboard on the face, stopping at doors: 3D, section, elevation and quantities (meters) | *Wall height and base* |
 | Wall settings | **Flashing on top (wall, parapet)** | the 1 cm sheet with a 1 cm drip edge on each side: 3D, section, elevation and quantities (meters) | *Wall height and base* |
 | Wall settings | **Brick or block**, **Laying** (standing, lying), **Laying mortar** (1.5 or 2 cm) | the Bricks and blocks table in the quantities, from the masonry area without openings, structure and lintels | *Wall height and base* |
@@ -667,6 +668,7 @@ A strip at the top of the drawing area always says what the next step is.
 | Arrow Infobox | **Quick Selection** (or **Edit ▸ Quick Selection**) | on: a click on any part selects; off: only the outline; **Space** + click inverts it | *Quick Selection* |
 | File | **Import…** | DXF, DWG, PDF, OBJ, STL, GLB, glTF and SKP in one place | *Import* |
 | File | **Import…** (a PDF) | the PDF page becomes an editable 2D drawing (lines, arcs, hatches, texts and layers), at the chosen scale | *Import a PDF as a 2D drawing* |
+| File | **Import…** (the sketch, destination Sketch → plan) | the AutoCAD/ZWCAD sketch becomes the plan: walls, doors, windows, floors, named zones and the lot | *The AutoCAD sketch becomes the plan* |
 | File | **Libraries and Objects ▸ Save Selection as ▸ Object, Door, Window** | saves the selection in the library | *Libraries and Objects* |
 | Infobox | **Surface ▾** | the material of each face of the element | *Surface Override* |
 | 3D view | **Render with AI…** (also in View) | realistic AI image tied to the geometry: time of day, **lights on** by place, automatic description, camera and volumes always kept (with a notice when the AI changes them), **quality reference** (the approved photo applies to every new image), variations, quality (1K, 2K, 4K), gallery; **Retouch** with colored marks (one color and one request per element); **Upscale** 2× or 4K; **Model** (Nano Banana Pro or 2.1); **Video** 5 to 15 s (Kling O3 Pro or Seedance 2.0, movement, final image, estimated cost) | *Render with AI* |
@@ -686,6 +688,8 @@ A strip at the top of the drawing area always says what the next step is.
 | Modeling | **Door and Window Editor…** | door or window type from its sizes; click the leaf to divide | *Door and Window Editor* |
 | Modeling | **Opening ▸ Type** (Doors, Gates, Windows) | pivot, folding, double-acting, pocket, with transom; up-and-over, sectional, roller, sliding, swing and pivot gates; sash, casement, tilt-and-turn, top-hung, louvered windows | *Door, window and gate types* |
 | Options | **Complex Profiles ▸ Profile Manager…** / **Capture Profile from Selection** | the drawn section (hatches) for wall, beam, column and cove: New, draw, drag corners, Use with | *Complex profiles and coves* |
+| Modeling | **Brise-soleils and panels** | slatted screens, vertical or horizontal louvers and panels, along a two-click line; ready-made models, the slat from a complex profile; in meters in the quantities | *Brise-soleils and panels* |
+| Modeling | **Corner Window** | the same window on both walls of a corner, each reaching the end, with the corner open | *Corner Window* |
 | Modeling | **Cove and ceiling molding** | the cove by room (click inside) or free (the corners), at the ceiling height, in meters in the quantities | *Complex profiles and coves* |
 | Modeling | **Bond Beams…** | the beams on top of the walls of the open story (the wall width minus the plaster, 30 cm high), the same as the Beam tool's | *Bond beams* |
 | Modeling | **Grade Beams…** | grade beams on the Foundation story, under the walls or one by one, with the reinforcement | *Reinforcement and grade beams* |
@@ -1120,6 +1124,9 @@ As in Archicad, there is no delete-corner button: **drag the corner onto the nei
 The remaining edge keeps its settings (on the roof: the eave and the gable). An outline with **3 corners**
 does not lose a corner (it would have no area), and an open polyline keeps at least 2 points. Dropped
 anywhere else, the corner just moves, as before. **Ctrl+Z** brings the corner back.
+
+**The smallest outline** (17 Dec 2026): slabs, fills, zones, roofs and the other outlines accept down to **0.01 m²** (10 × 10 cm) when dragging
+the corners or closing the drawing; below that the message *The outline would have no area.* appears (the limit used to be 0.1 m²).
 
 ### The edge palette (create vertex, curve) — as in Archicad
 
@@ -1673,6 +1680,13 @@ Select the wall: the right panel brings, besides the thickness,
      the whole length, also on curved walls. On a parapet it sits on its top, above the roof.
   4. In the **quantities** it goes in meters, by sheet width: *Flashing on top of wall and parapet (17.0 cm sheet, 19.0 cm developed)*.
   - A wall under a roof pitch (the gable) gets no flashing: its top is not flat. Uncheck the box to remove it.
+- **Finish at the ends** (17 Dec 2026) — on a **composite** wall with a free end (no other wall touching it), the outer plaster wraps around
+  and closes the end, as on site. Step by step:
+  1. Select the wall (or several) and open **Settings…**; in the **Wall** section, under **Finish at the ends**, choose **At the start**,
+     **At the end** or **At both ends** (start and end follow the direction the wall was drawn). Click **OK**.
+  2. In the plan, the inner layers (the brick) stop before the end and the outer layer closes it, with its own thickness.
+  - An end touching another wall gets no finish (there is nothing to plaster there). On a basic wall, the end gets 2 cm of plaster.
+  - In the **quantities**, the area of the ends goes into **Scratch coat and plaster** (*Wall ends*), with the plaster volume.
 - **Baseboard** (12 Dec 2026) — the baseboard strip on the wall face, from the floor up to its height. Step by step:
   1. Select the wall (or several) and open **Settings…**; in the **Wall** section, check **Baseboard**.
   2. **Baseboard type**: Polystyrene (white), White MDF, Solid wood, Ceramic (from the floor), Porcelain tile or Granite or marble. Each
@@ -2349,6 +2363,40 @@ by the section area). In plan, a profiled wall shows with the profile's total wi
 3. Height: the **ceiling** is the bottom of the slab over the room (no slab: the story ceiling), plus the Raise or lower.
 4. Each run is a beam with the profile: change the profile, height and material in its **Settings**; corners are mitered. In the
    **quantities**, in meters, by profile (*Coves and ceiling moldings*); they do not count as concrete.
+
+### Brise-soleils and panels
+
+Wooden slats, aluminium louvers and metal slat panels, as Archicad's Curtain Wall does with its fins; here it is a single element, placed
+along a line. Step by step:
+1. **Modeling ▸ Brise-soleils and panels**. In the tool panel, the **Model** (vertical wooden slats 5 × 2.5 cm, wide vertical slats, vertical
+   aluminium louver at 45°, vertical fins, horizontal aluminium louver, horizontal wooden louver, black metal slat panel) or **Custom**.
+2. **Slats**: **Upright (vertical)** or **Lying (horizontal)**. The **Slat section**: **Rectangular** (the **Width** and **Thickness**) or a
+   project **complex profile** (Options ▸ Complex Profiles: a T, a tube, a curved fin); with a profile, the sizes come from it.
+3. The **Spacing, axis to axis**, the **Slat angle** (0° = the face in the panel plane; 90° = fins facing out), the **Height** (of upright slats,
+   or of the lying panel), the **Base above the floor**, the **Material (3D)** and the **Color in plan and section**.
+4. Click the **start** and the **end** of the panel line: the slats are centered on it; the first and last at the ends, and the spacing adjusts
+   to fit. The preview shows the slats before the second click. **Ortho**, **Polar** (0°, 15°, 30°, 45°... as for walls), the **guide lines**
+   and the osnap work from the first click; type a number for the exact **length** (Enter).
+5. When selected, the **hotspots** are those of a polyline: the ones at the ends and corners **move** (stretch or shorten); the one in the **middle
+   of each segment** opens the pet palette: **move the segment**, **new point** (the brise becomes a polyline, L- or V-shaped) or **curve** (the
+   segment as an arc). The slats follow the path: upright ones one by one, turned along the curve; lying ones run along the path, mitered.
+- When selected, the panel's **Settings** show the brise editor (Model, sizes, spacing, length); changing them rebuilds the slats. Hotspots,
+  **Move**, **Rotate** and **Ctrl+Z** work as usual.
+- It appears in **plan**, **3D**, **section** and **elevation**. In the **quantities**, it leaves the structure and goes to **Doors and windows**,
+  in meters of slat: *Brises e painéis: Ripado vertical de madeira (lâmina de 5,0 × 2,5 cm)*.
+
+### Corner Window
+
+Like Archicad's Corner Window tool: the same window on both walls of a corner, with no wall at the corner. Step by step:
+1. **Modeling ▸ Corner Window**. In the panel, the **Window** (the windows in the list), the **Width on each wall**, the **Height** and the **Sill**.
+2. Click a straight wall **near the corner**: the program finds the nearest corner and places the window on both walls, each reaching the end.
+   The preview shows both openings.
+3. The corner is open in **3D**, **section** and **plan**; in the plan, the two drawings meet at the miter.
+- One Corner Window per corner, only at the corner of **two** straight walls (not in line, not curved, no complex profile).
+- Each one stretches by itself from the hotspot of its outer end. Moved away from the corner, it becomes an ordinary window (the pair
+  becomes a corner window again if it goes back to the end).
+- A **Width** typed in (Info Box or Settings) always grows toward the wall: the corner end stays at the corner, whatever direction the wall
+  was drawn in.
 
 **Bond beams** (the beam on top of the walls, made by itself; Archicad has no such command):
 1. Open the story of the walls (for example **0. Ground floor**) and choose **Modeling ▸ Bond Beams…**
@@ -3891,6 +3939,66 @@ stays, with the camera and the last name.
 **Save image (PNG)**: the screen framing comes out, in high resolution, ready to take to a photorealistic
 rendering tool.
 
+### AI Render: your fal.ai account
+
+**Render with AI** and **Humanized Plan with AI** use **fal.ai**, a **paid service from another company**. Each user has their **own**
+account, their own key and their own credits. It works the same in the installed program (Windows, Mac and Linux) and in the browser.
+
+> **Who is responsible:** the account, the key, the credits and the spending on fal.ai are **yours**. ARKITETUS does not sell, charge for,
+> manage or refund credits; billing questions are settled with fal.ai. Everything else in ARKITETUS works without that account.
+
+**1. Create the account**
+
+1. Open https://fal.ai/login.
+2. Sign in with your **Google** or **GitHub** account.
+3. Always use the same way to sign in. Done: the **Dashboard** opens.
+
+**2. Buy credits**
+
+1. Open https://fal.ai/dashboard/billing.
+2. Add credits (**Add credits** or **Top up**). Payment is in **US dollars**: the page shows the amounts and the payment methods accepted.
+3. Start small. US$ 10 gives about 66 images in 2K. Purchased credits are **valid for 365 days**.
+4. If the page offers automatic top-up, leave it **off**: that way you never spend more than you bought.
+
+**3. Create the key**
+
+1. Open https://fal.ai/dashboard/keys and click **Create Key** (or **Add key**).
+2. Give it a name, for example **ARKITETUS**, and choose the **API** permission (it is enough).
+3. **Copy the key right away**: it is shown **only once**. If you lose it, create another and delete the old one.
+
+**4. Put the key in ARKITETUS**
+
+1. In 3D, click **Render with AI…** (or **View ▸ Humanized Plan with AI…**).
+2. Click the gear, **Set up service…**.
+3. Paste it in **Your service key** and click **Save**. **fal.ai** appears with the green dot.
+4. In the browser, keep **Remember the key in this browser** checked only on your own computer. Unchecked, it is gone when you close the tab.
+
+**5. Generate and follow the spending**
+
+1. Before generating, the window shows the expected cost, below the **Generate** button.
+2. The actual spending and the balance are in the fal.ai dashboard (**Usage & Billing**).
+
+| What | Approximate price on fal.ai (December 2026) |
+|---|---|
+| 1 image in 1K or 2K (Nano Banana Pro) | US$ 0.15 |
+| 1 image in 4K (Nano Banana Pro) | US$ 0.30 |
+| 1 video of 5 seconds (Kling) | US$ 0.56 |
+
+The prices are set by fal.ai and may change: check their website.
+
+**Take care of the key:** whoever has your key spends your credits. Do not send it by e-mail or message, or leave it on a computer that is not
+yours. If in doubt, delete it at https://fal.ai/dashboard/keys and create another. To remove it from the program:
+**Set up service… ▸ Delete the key**.
+
+**If an error appears:**
+
+| Message | What to do |
+|---|---|
+| **fal.ai refused the key** | the key was copied incompletely, deleted or expired: paste it again or create another |
+| **No credit in your fal.ai account** | buy credits at fal.ai/dashboard/billing |
+| **fal.ai did not let this key use the model** | create a key with the **API** permission, without limiting the models |
+| **No connection to fal.ai** | check the internet and whether the company network blocks fal.ai |
+
 ### Render with AI
 
 A realistic image of the 3D view, made by AI, tied to the project geometry: the camera and everything modeled stay as they are; the AI
@@ -4037,19 +4145,17 @@ and wall shadows):
 **Full screen (since 11/20/2026):** the **⛶** button on the window's title bar (or a double-click on the bar) makes the Render window fill the
 whole browser; again, it goes back. Outside full screen, the **lower-right corner** resizes the window, and the image follows.
 
-**Set up service…** chooses the provider and saves **your service key**. The key stays only on this computer, in the installed
-program: it does not go into the project or the page, and **must never be pasted into chats or e-mails**.
+**Set up service…** saves **your fal.ai key** (the step by step is in *AI Render: your fal.ai account*). In the installed program, it stays only on
+the computer; in the browser, only in that browser. It does not go into the project, and **must never be pasted into chats or e-mails**.
 
-**Providers:** **Test** does not use the internet or spend credit (it returns the view image itself), to get to know the window; **fal.ai**
+**Providers:** **Test** (installed program only) does not use the internet or spend credit (it returns the view image itself), to get to know the window; **fal.ai**
 really generates and charges your fal.ai account; check the spending in fal.ai ▸ Usage. Rendering uses **Nano Banana Pro** (Google's image
 model, Gemini 3 Pro Image): it turns the 3D view into a photo keeping the architecture, and it came out best in the test with a real project
 (11/11/2026), compared with FLUX Kontext Pro (the previous one), FLUX.2 Pro and Seedream 4.5. It adds an invisible watermark (SynthID) that
 does not show in the image. **Upscale** uses **SeedVR2**, which only enlarges the image. The view goes to the AI without the black edge
 lines (the AI copied the stroke as if it were part of the building).
 
-**The fal.ai key:** on fal.ai, sign in, **Settings ▸ API Keys ▸ Add key** (give it a name, e.g. ARKITETUS), copy the key (it is shown only
-once). In the program: **Render with AI… ▸ Set up service…**, Provider **fal.ai**, paste it in **Your service key** and **Save**. Generating
-needs credit on fal.ai (Billing).
+**The account, the credits and the key:** see *AI Render: your fal.ai account*. They are the responsibility of each user.
 
 **The slab edge in 3D.** The face of the slab thickness follows, by itself, the finish of the outer wall
 just below — the paint or texture of the facade continues on it, without that concrete strip around the
@@ -5594,6 +5700,16 @@ The file comes out in the **AutoCAD 2018** version, which AutoCAD 2018 or newer 
 
 The converter is built with **acadrust** (open source, MPL-2.0 license). The licenses are in `app/vendor/LICENCAS.txt`.
 
+**The file check.** Every DWG or DXF, from any program, is checked when you open, import or drag it, similar to AutoCAD's AUDIT. The program fixes
+by itself:
+
+1. **Deformed hatches:** the outline with arcs that closed on the wrong side and became a giant circle over the drawing.
+2. **Objects with nothing to draw:** lines with no length, circles with no radius and hatches with no area are removed.
+3. **Invalid coordinates:** the lost object that stretched the whole drawing is removed.
+
+If something was fixed, the notice on opening says how much, for example *file checked: 138 hatch(es) corrected*. The original file on your
+computer does not change.
+
 **The loading bar.** When you open, import or drag a DWG, a DXF or a PDF, a bar with the percentage and the file name appears in the lower left corner, as in ZWCAD. The file is read in the background, so the screen keeps responding while it loads. At the end the bar disappears by itself. Large files (hundreds of MB, even without PURGE) also open; the larger the file, the longer the bar stays.
 
 ### Import a PDF as a 2D drawing (like PDFIMPORT)
@@ -5867,6 +5983,28 @@ The pieces are placed on the **Landscaping** layer. Difference from Archicad: th
 and a 3D model; here they are drawing only (the user's request: a clean 3D and a light file), and the elevation is drawn by the program, not
 projected from a model.
 
+### The AutoCAD sketch becomes the plan
+
+Draw the sketch in AutoCAD (or ZWCAD) with the layers below, save it as DWG or DXF, and ARKITETUS draws the plan by itself on the open story.
+The drawing can be in meters, centimeters or millimeters: the unit comes from the distance between the wall faces.
+
+| Layer | What to draw | What it becomes |
+|---|---|---|
+| **PAREDE15**, **PAREDE20** | the **two faces** of each wall (parallel lines or polylines), 15 or 20 cm apart | **Basic** walls (one fill) of 15 and 20 cm. A wall drawn with another thickness comes in with the drawn size, and a warning says which |
+| **PORTA** | after opening the gap with **TRIM** on both faces, a line in the gap, with the **door width** | 80 and 90 cm: the wooden door; 100 cm: the single sliding door at 1.00 m; wider: the 2-leaf glass sliding door. The door opens into the room with fewer doors (the bedroom, the bathroom), hinged on the corner side |
+| **JANELA** | the **two lines crossing the wall** (the window ends) and **one line on the axis** joining them; the wall faces stay whole | the sliding window (4 leaves from 2.00 m) 1.20 high with a 1.10 sill; in the bathroom, the awning window (0.60 high, 1.50 sill) |
+| **TXT_AMBIENTE** | the **name** of each room, inside it | a **Zone** with the name and a **floor** (slab) per room. Two names in the same room (living and kitchen) split the zone; the floor stays one |
+| **LINHA_PISO** | the **lines closing the open side** of a room without a wall (garage, porch, laundry) | the missing side of the outline; the line does not stay in the drawing |
+| **PISO** (or LINHA_PISO) | a **closed polyline** around the whole floor of the open room | the **exact outline** of the floor and the zone (it wins over the walls) |
+| **TERRENO** | the lot outline (closed polyline or lines that close) | the **Lot (Site Boundary)** |
+
+Step by step:
+1. Open the story where the plan goes (for example **0. Ground Floor**).
+2. **File ▸ Import…**, choose the file and mark **Sketch → plan**. Click **Import**.
+3. The plan appears framed on screen; the message counts the walls, doors, windows, zones, floors and the lot, and says what it did not
+   understand (a door line outside a wall, a name outside a closed room).
+4. Everything comes in as **one step**: **Ctrl+Z** undoes the whole import. Afterwards each element is edited like any other.
+
 ### Import: one place for all files
 
 **File ▸ Import…** accepts **DXF, DWG, OBJ, STL, GLB, glTF and SKP**. Choose the file and the program asks for the destination, according to the type:
@@ -5879,6 +6017,10 @@ projected from a model.
 
 After importing to the library, the Object tool is ready: just click on the plan. **Open** still opens projects and AutoCAD drawings as always.
 
+
+**The project always as small as possible** (17 Dec 2026, like AutoCAD's PURGE, by itself): a DWG brings the definitions of all its blocks, even
+the ones the drawing does not use. On **Save**, the `.ark` file carries only the blocks still in the drawing (deleted and never-used ones are left
+out; library items, doors and windows and furniture always stay). An old project shrinks when opened and saved again.
 ### Block: your AutoCAD library inside the project
 
 The **Object** tool (**⇧B**, in the *Modeling* group) inserts on the plan the furniture blocks you
@@ -5959,7 +6101,7 @@ Architectural design: plan, sections, elevations, 3D, quantities and the sheets 
 
 | Information | ARKITETUS |
 |---|---|
-| **Version** | 1.0.1 |
+| **Version** | 1.1.0 |
 | **Created on** | September 11, 2026 |
 | **Created by** | Anisio Goulart, Civil Engineer |
 | **E-mail** | contato@arkitetus.com.br |
