@@ -71,6 +71,8 @@ As próximas versões: [www.arkitetus.com.br/novidades](https://www.arkitetus.co
 ### Documentação
 - **Cortes e fachadas** gerados do modelo, com os pontos quentes e os limites do Archicad.
 - **Cotas**, cotas de nível, **textos**, **rótulos**, **tramas** e **tipos de linha** como os do Archicad.
+- **Editor de tramas vetoriais** (desenhe a unidade ou cole um desenho) e a **Ordem de Visualização** (Passar para a Frente / para Trás), como no Archicad.
+- **Fonte dos textos**: qualquer fonte instalada no computador; e o **marcador da cota** (tique, bolinha ou seta) com o tamanho.
 - **Livro de Leiautes** com mestres A4, A3 e A2 (NBR), selo, carimbo e o **Conjunto Publicador** (PDF, DWG e DXF em pastas).
 - **Sobreposição Gráfica**, **layers** com combinações e o **estilo Apresentação** (pisos, sombras e móveis coloridos, vetorial).
 
@@ -92,6 +94,7 @@ As próximas versões: [www.arkitetus.com.br/novidades](https://www.arkitetus.co
 - Concreto, **aço (barras e estribos)**, alvenaria com **tijolos por tipo**, reboco, contrapiso, revestimentos e pintura,
   camada por camada.
 - **Painel** com gráficos e itens por etapa de obra, planilha do **Excel** formatada, **planilha orçamentária no formato do SINAPI** e relatório em **PDF**.
+- **Insumos e preços**: o custo da obra pelos traços (argamassas e concreto por fck), cimento, cal, areia, brita, aço e tijolos, com as perdas; o que falta preço aparece em amarelo.
 
 <p align="center"><img src="imagens/quantitativos.jpg" alt="O painel dos quantitativos" width="900"></p>
 

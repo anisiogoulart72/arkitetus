@@ -146,6 +146,37 @@
   .q-cartao span { display:block; font-size:11.5px; color:var(--sutil); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .q-cartao b { display:block; font-size:21px; line-height:1.3; font-weight:650; white-space:nowrap; }
   .q-cartao small { font-size:12px; font-weight:400; color:var(--sutil); }
+  .q-cartao.q-custo { border-color:color-mix(in srgb, var(--acento) 55%, var(--borda)); background:color-mix(in srgb, var(--acento) 9%, var(--bg)); grid-column:span 2; }
+  .q-cartao.q-custo b { font-size:24px; color:var(--tinta); }
+  .q-cartao small.q-falta { display:block; color:#b45309; font-size:11.5px; }
+  .q-aviso { display:flex; align-items:center; gap:10px; border:1px solid #f0c36d; background:color-mix(in srgb, #f0c36d 18%, var(--bg)); border-radius:8px; padding:8px 12px; margin:-6px 0 16px; font-size:12.5px; }
+  .q-aviso span { flex:1; min-width:0; }
+  .q-aviso button { flex:0 0 auto; }
+  table.q-itens.q-com-preco td:last-child, table.q-itens.q-com-preco td:nth-last-child(2) { width:104px; color:var(--tinta); }
+  table.q-itens.q-com-preco td:nth-child(4) { width:52px; color:var(--sutil); }
+  table.q-itens td.q-sem { color:var(--sutil); }
+  table.q-itens tr.q-total td { border-top:2px solid var(--borda); }
+  #janelaInsumos { width:min(1160px, 96vw); left:calc(50% - min(580px, 48vw)); top:5vh; max-height:90vh; display:flex; flex-direction:column; resize:both; overflow:hidden; }
+  #janelaInsumos .flut-corpo { flex:1 1 auto; min-height:0; overflow:auto; }
+  #janelaInsumos .ins-abas { padding:0 12px; margin-top:8px; }
+  table.ins-tab input.ins-num { width:84px; text-align:right; }
+  table.ins-traco input.ins-num { width:46px; }
+  table.ins-traco td, table.ins-traco th { padding-left:4px; padding-right:4px; }
+  table.ins-tab td.ins-latas { font-size:11.5px; color:var(--sutil); min-width:150px; }
+  table.ins-tab input.erro { outline:2px solid #dc2626; }
+  /* (22/12) o que falta preço: amarelo âmbar, em todo lugar igual (a janela Insumos e Preços, as Definições, o painel) */
+  tr.ins-falta td { background:color-mix(in srgb, #f59e0b 16%, var(--bg)); }
+  tr.ins-falta td:first-child { box-shadow:inset 3px 0 0 #d97706; font-weight:600; }
+  tr.ins-falta input.ins-num, input.ins-campo-falta { border-color:#d97706 !important; background:color-mix(in srgb, #f59e0b 10%, var(--bg)); }
+  .ins-abas button .ins-selo { display:inline-block; min-width:16px; padding:0 5px; border-radius:9px; background:#d97706; color:#fff; font-size:11px; line-height:16px; text-align:center; margin-left:4px; }
+  .ins-aviso { border:1px solid #f0c36d; background:color-mix(in srgb, #f0c36d 18%, var(--bg)); border-radius:6px; padding:6px 10px; margin:0 0 10px; font-size:12.5px; }
+  small.ins-onde { color:#b45309; font-weight:400; }
+  .def-cab.def-cab-falta { background:color-mix(in srgb, #f59e0b 22%, var(--bg)) !important; box-shadow:inset 3px 0 0 #d97706; }
+  .def-cab .def-selo-falta { margin-left:auto; padding:0 7px; border-radius:9px; background:#d97706; color:#fff; font-size:10.5px; font-weight:600; line-height:17px; text-transform:none; letter-spacing:0; }
+  h5.falta-preco { color:#b45309; }
+  table.orc-tab td:nth-child(2) { width:54px; color:var(--sutil); }
+  table.quant td.q-preco-falta { background:color-mix(in srgb, #f59e0b 16%, transparent); }
+  .ins-perdas { display:grid; grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)); gap:8px 14px; }
   .q-grafs { display:grid; grid-template-columns:repeat(auto-fit, minmax(400px, 1fr)); gap:16px 32px; margin-bottom:8px; }
   .q-graf h6 { margin:0 0 6px; font-size:13px; font-weight:600; color:var(--tinta); text-transform:none; letter-spacing:0; display:flex; justify-content:space-between; border-bottom:1px solid var(--borda); padding-bottom:4px; }
   .q-graf h6 small { color:var(--sutil); font-weight:400; font-size:11.5px; }
@@ -636,6 +667,30 @@
   .ln-nova label { display:block; }
   .ln-nova input[type=text] { width:100%; }
   .ln-pe { display:flex; justify-content:flex-end; gap:8px; padding:10px 14px; border-top:1px solid var(--borda); }
+  #janelaTramasVet[hidden] { display:none; }
+  #janelaFonte[hidden] { display:none; }
+  .janela-fonte { width:460px; left:calc(50% - 230px); top:120px; }
+  .fonte-campo { display:flex; gap:4px; }
+  .fonte-campo input { flex:1 1 auto; min-width:0; }
+  .bt-fontes-pc { flex:none; width:28px; padding:0; }
+  .fn-amostra { font-size:20px; margin:12px 0; padding:8px; border:1px solid var(--borda); border-radius:6px; background:#fff; color:#111; }
+  .janela-tramasvet { width:1060px; left:calc(50% - 530px); }
+  .tv-cab, #tvLista .ln-item { grid-template-columns:76px 1fr 118px; }
+  #tvLista .ln-item .amostra { display:block; border:1px solid var(--borda); }
+  .tv-paineis { display:flex; gap:12px; flex-wrap:wrap; }
+  .tv-painel { flex:1 1 280px; min-width:0; font-size:12px; }
+  #tvSvg, .tv-previa { width:100%; max-width:300px; aspect-ratio:1; display:block; border:1px solid var(--borda); background:#fff; margin-top:4px; }
+  #tvSvg { cursor:crosshair; touch-action:none; }
+  .tv-previa svg { width:100%; height:100%; display:block; }
+  #tvSvg .tv-grade { stroke:#d6dde3; stroke-width:.6; }
+  #tvSvg .tv-unidade { fill:none; stroke:#1f6fd1; stroke-width:1; stroke-dasharray:4 3; }
+  #tvSvg .tv-viz { stroke:#b8bfc6; stroke-width:1; fill:none; }
+  #tvSvg .tv-traco { stroke:#111; stroke-width:1.8; fill:none; stroke-linecap:round; }
+  #tvSvg .tv-traco.on { stroke:#d62b2b; stroke-width:2.6; }
+  #tvSvg .tv-pega { fill:#fff; stroke:#d62b2b; stroke-width:1.4; cursor:move; }
+  #tvSvg .tv-elastico { stroke:#1f6fd1; stroke-width:1.4; stroke-dasharray:5 3; }
+  #tvSvg .tv-ponto { fill:#1f6fd1; }
+  .tv-campos { grid-template-columns:auto 110px auto 1fr; }
   /* a janela COMPOSTOS (09/11, etapa 5) */
   /* (02/11) o Gestor da Biblioteca e o Salvar Seleção como */
   .janela-bib { width:1080px; left:calc(50% - 540px); top:56px; }
@@ -1885,6 +1940,66 @@ canvas.cur-aplicar,#cv.cur-aplicar{cursor:url("data:image/svg+xml,%3Csvg xmlns='
   </div>
   <div class="ln-pe"><button type="button" id="lnCancelar">Cancelar</button><button type="button" id="lnOk" class="on">OK</button></div>
 </div>
+<datalist id="listaFontes"></datalist>
+<div id="janelaFonte" class="flutuante janela-fonte" role="dialog" hidden>
+  <div id="fnTopo" class="flut-topo"><b>Fonte dos textos</b><button id="fnFechar" type="button" title="Fechar">✕</button></div>
+  <div class="flut-corpo">
+    <div id="fnCampo"></div>
+    <p id="fnAmostra" class="fn-amostra">PLANTA BAIXA · Sala de estar 18,40 m² · 1,25</p>
+    <p class="dica">A fonte de todos os textos do desenho: os textos, as cotas, os selos das zonas e das esquadrias, os rótulos, os títulos e o selo da prancha. O texto, a zona, o rótulo e o estilo de cota com a fonte própria ficam com a deles. Vazio: a fonte do programa. As fontes são as do seu sistema (Windows, Mac ou Linux): o primeiro clique no campo traz a lista; o <b>⌕</b> lê de novo. No PDF sai a família padrão mais parecida (Helvetica, Times ou Courier).</p>
+  </div>
+  <div class="ln-pe"><button type="button" id="fnCancelar">Cancelar</button><button type="button" id="fnOk" class="on">OK</button></div>
+</div>
+<div id="janelaTramasVet" class="flutuante janela-linhas janela-tramasvet" role="dialog" hidden>
+  <div id="tvTopo" class="flut-topo"><b>Tramas</b><button id="tvFechar" type="button" title="Fechar">✕</button></div>
+  <div class="ln-corpo">
+    <div class="ln-esq">
+      <input type="search" id="tvBusca" placeholder="Procurar Tramas">
+      <div class="ln-cab tv-cab"><span></span><span>Nome</span><span>Tipo</span></div>
+      <div id="tvLista" class="ln-lista"></div>
+      <div class="ln-bts"><button type="button" id="tvNovo" title="uma trama vetorial nova, desenhada na unidade">Novo…</button>
+        <button type="button" id="tvDuplicar" title="uma cópia da trama escolhida, para editar">Duplicar</button>
+        <button type="button" id="tvRenomear" title="escreva o nome novo no campo Nome">Renomear</button>
+        <button type="button" id="tvApagar" title="os elementos com esta trama passam às Linhas a 45°">Apagar</button></div>
+      <div id="tvNovaCaixa" class="ln-nova" hidden>
+        <b>Nova Trama</b>
+        <label>Nome<input type="text" id="tvNovoNome"></label>
+        <p class="dica">A trama vetorial: linhas numa unidade que se repete. Desenhe na unidade ou cole um desenho (Colar no Padrão).</p>
+        <div class="linha-bt"><button type="button" id="tvNovoCancelar">Cancelar</button><button type="button" id="tvNovoOk" class="on">OK</button></div>
+      </div>
+    </div>
+    <div class="ln-dir">
+      <label>Nome:<input type="text" id="tvNome"></label>
+      <h5>Aparência</h5>
+      <p id="tvNaoEdita" class="dica" hidden></p>
+      <div id="tvEdicao">
+        <div class="tv-paineis">
+          <div class="tv-painel"><b>Editar o Padrão (a unidade)</b>
+            <svg id="tvSvg" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid meet"></svg>
+            <div class="ln-linha"><label>Grade<select id="tvGrade"></select></label>
+              <button type="button" id="tvApagarTraco" title="apaga o traço escolhido (ou a tecla Delete)">Apagar traço</button>
+              <button type="button" id="tvLimpar" title="tira todos os traços da unidade">Limpar</button></div>
+          </div>
+          <div class="tv-painel"><b>Pré-visualização</b>
+            <div id="tvPrevia" class="tv-previa"></div>
+            <div class="ln-linha"><label class="chk"><input type="checkbox" id="tvMostrarUnidade" checked> Mostrar Unidade Padrão</label>
+              <button type="button" id="tvZoomMenos" title="mais longe">−</button><button type="button" id="tvZoomMais" title="mais perto">+</button></div>
+          </div>
+        </div>
+        <p class="dica">Clique e clique na grade para desenhar um traço (dois cliques no mesmo ponto: um ponto). Clique num traço para escolhê-lo e arraste as pontas dele. Esc desiste do traço.</p>
+        <div class="ln-campos tv-campos"><span>Tamanho da Unidade Padrão:</span><span></span><span></span><span></span>
+          <span>Largura:</span><input type="text" id="tvLargura" inputmode="decimal"><span>mm</span><span></span>
+          <span>Altura:</span><input type="text" id="tvAltura" inputmode="decimal"><span>mm</span><span></span>
+          <span>Rotação:</span><input type="text" id="tvRotacao" inputmode="decimal"><span>°</span><span></span></div>
+        <div class="ln-linha"><button type="button" id="tvCopiar" title="leva o padrão para colar (Ctrl+V) na planta e editar com as ferramentas de sempre">Copiar do Padrão</button>
+          <button type="button" id="tvColar" title="o que foi copiado (Ctrl+C) do desenho vira o padrão">Colar no Padrão</button>
+          <button type="button" id="tvRepor" title="volta a trama de fábrica ao desenho original">Repor de Fábrica</button></div>
+        <p class="dica">Copie linhas, polilinhas, arcos e círculos do desenho e cole no padrão: a unidade é a caixa de tudo (um retângulo em volta marca a unidade). As medidas são do papel (mm na folha impressa).</p>
+      </div>
+    </div>
+  </div>
+  <div class="ln-pe"><button type="button" id="tvCancelar">Cancelar</button><button type="button" id="tvOk" class="on">OK</button></div>
+</div>
 <div id="janelaBiblioteca" class="flutuante janela-bib" role="dialog" hidden>
   <div id="bibTopo" class="flut-topo"><b>Gestor da Biblioteca</b><button id="bibFechar" type="button" title="Fechar (Esc)">✕</button></div>
   <!-- (18/11, pedido dele: "mais profissional") uma barra de ferramentas só: adicionar à esquerda, o item escolhido à direita -->
@@ -1915,7 +2030,7 @@ canvas.cur-aplicar,#cv.cur-aplicar{cursor:url("data:image/svg+xml,%3Csvg xmlns='
 <div id="fundoAvisoTopo" class="fundo-aviso" hidden></div>
 <div id="janelaSobre" class="janela-aviso janela-sobre" role="dialog" aria-modal="true" aria-labelledby="sobreNome" hidden>
   <img class="logo-a" src="icone.svg?v=ecb39fe1" alt="" width="64" height="64">
-  <h2 id="sobreNome">ARKI<span>TETUS</span> 1.1.0</h2>
+  <h2 id="sobreNome">ARKI<span>TETUS</span> 1.2.0</h2>
   <p class="sobre-oque">Projeto arquitetônico: planta, cortes, elevações, 3D, quantitativos e as pranchas para a prefeitura.</p>
   <dl class="sobre-dados">
     <dt>Criado em</dt><dd>11 de setembro de 2026</dd>
@@ -1978,6 +2093,13 @@ canvas.cur-aplicar,#cv.cur-aplicar{cursor:url("data:image/svg+xml,%3Csvg xmlns='
   <div id="respaldoTopo" class="flut-topo"><b>Vigas de Respaldo</b><button id="respaldoFechar" type="button" title="Cancelar (Esc)">✕</button></div>
   <div class="flut-corpo" id="respaldoCorpo"></div>
   <div class="info-botoes" style="justify-content:flex-end"><button type="button" id="respaldoCancelar">Cancelar</button><button type="button" id="respaldoUma">Desenhar uma a uma</button><button type="button" id="respaldoTodas" class="on">Criar sobre as paredes</button></div>
+</div>
+<div id="fundoInsumos" class="fundo-modal fundo-acima" hidden></div>
+<div id="janelaInsumos" class="flutuante janela-salvar janela-acima janela-insumos" role="dialog" aria-modal="true" hidden>
+  <div id="insumosTopo" class="flut-topo"><b>Insumos e Preços</b><button id="insumosFechar" type="button" title="Cancelar (Esc)">✕</button></div>
+  <div id="insumosAbas" class="q-abas ins-abas" role="tablist"></div>
+  <div class="flut-corpo" id="insumosCorpo"></div>
+  <div class="info-botoes"><button type="button" id="insumosPadrao" title="guarda estes preços e traços neste computador: os projetos que ainda não têm os seus passam a usá-los">Usar como padrão neste computador</button><button type="button" id="insumosFabrica" title="os traços, o concreto, as perdas e os sacos de fábrica (os preços ficam)">Traços de fábrica</button><span style="flex:1"></span><button type="button" id="insumosCancelar">Cancelar</button><button type="button" id="insumosOk" class="on">OK</button></div>
 </div>
 <div id="fundoPisoSketch" class="fundo-modal fundo-acima" hidden></div>
 <div id="janelaPisoSketch" class="flutuante janela-salvar janela-acima" role="dialog" aria-modal="true" hidden>

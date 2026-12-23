@@ -257,7 +257,10 @@ Os dois menus da tela guardam escolhas **do seu computador** (valem para qualque
 - **Fundo da área de desenho** — a cor da **planta, dos cortes e das vistas**, separada do tema: os
   quadradinhos (branco, cinza claro, grafite, azul-escuro como o do AutoCAD, preto) ou **qualquer cor** no
   último, o seletor de cor. O traço, a grade e a cruz do cursor se ajustam sozinhos: claros sobre o fundo
-  escuro, escuros sobre o claro. A prancha continua papel branco, e o PDF e o DXF não mudam.
+  escuro, escuros sobre o claro. No fundo escuro, **toda cor escura dos elementos** (o preto, os cinzas escuros, as
+  tramas, as linhas dos cortes e das fachadas, as cores bem fechadas) sai **clara**, com o mesmo tom, como a cor 7 do
+  AutoCAD; as cores claras e as fortes (o vermelho das cotas), as imagens e as texturas ficam como são. A prancha
+  continua papel branco, e o PDF, o SVG e o DXF não mudam.
 
 **O menu ▦ (Grade):**
 - **Linhas de grade (1 m)**: liga e desliga a grade quadriculada do fundo.
@@ -597,6 +600,7 @@ Uma faixa no alto da área de desenho diz sempre qual é o próximo passo.
 | **Elementos não Cortados** (Definições do corte ou da elevação ▸ Aparência do Modelo) | Trama da Textura (apresentação, com as imagens), Cor (sem as imagens) ou Nada (técnico); e o Primeiro Plano da Trama em Vista | *Elementos não Cortados* |
 | **Livro de Leiautes** (Navegador, ou Documentação ▸ Livro de Leiautes) | ＋ Prancha, ＋ Mestre, ＋ Pasta, Definições… e ✕; a pasta Mestres; arrastar organiza e atribui o mestre | *Livro de Leiautes* |
 | **Tipo de Giro** (clique no patamar da escada selecionada) | o patamar plano ou com degraus; de que lance saem os degraus | *Escada: Tipo de Giro e helicoidal* |
+| **Escada de três lances** (Forma ▸ Três lances) | três lances e duas voltas de 90° ou 180°, cada uma com o lado e o giro dela | *Escada: Tipo de Giro e helicoidal* |
 | **Escada helicoidal** (Forma ▸ Helicoidal) | os degraus em volta de um centro, com a Volta e o Raio interno | *Escada: Tipo de Giro e helicoidal* |
 | **Nicho** (Furos ▸ Nicho, na parede, laje e cobertura) | o furo com profundidade, de cima ou de baixo | *Nicho: o furo com profundidade* |
 | **Editar o nicho** (Furos ▸ a lista, com o elemento selecionado) | Vazado ou Nicho, profundidade e face de cada furo; o ✕ tira só aquele | *Nicho: o furo com profundidade* |
@@ -613,10 +617,19 @@ Uma faixa no alto da área de desenho diz sempre qual é o próximo passo.
 | **Altura do Navegador** | arraste a linha logo abaixo da lista (acima dos botões e da Propriedades), em qualquer aba; a altura fica guardada | *O Navegador* |
 | **Tipos de Linha** (Opções ▸ Atributos do Elemento ▸ Linhas…) | contínua, tracejada ou símbolo; a lista com amostras na Infobox; criar, duplicar, editar pelas bandeiras, Colar no Padrão; Tamanho Modelo ou Papel; ficam no projeto | *Tipos de Linha* |
 | **Hachuras .pat** (Opções ▸ Hachuras do AutoCAD) | importa os padrões de hachura do AutoCAD (mm ou polegadas) para as tramas; ficam no projeto | *Hachuras do AutoCAD (.pat)* |
+| **Tramas vetoriais** (Opções ▸ Atributos do Elemento ▸ Tramas…) | criar e editar as tramas: a unidade desenhada na grade, o tamanho, a rotação, Colar no Padrão do desenho, Repor de Fábrica; ficam no projeto | *Tramas vetoriais: criar e editar* |
+| **Ordem de Visualização** (Edição ▸ Ordem de Visualização) | Passar para a Frente, Passar um para a Frente, Passar um para Trás, Passar para Trás, Ordem por Padrão: o que fica na frente entre linhas, objetos, tramas, zonas, imagens, cotas e textos | *Ordem de Visualização* |
+| **Marcador da cota** (Definições da cota ▸ Marcador) | tique, bolinha cheia ou vazada, seta cheia ou aberta, com o tamanho de cada um; no PDF e no DXF também | *Marcador da cota* |
+| **Fonte dos textos** (Opções ▸ Fonte dos textos…; Fonte nas Definições do texto, zona, rótulo e estilo de cota) | qualquer fonte instalada no computador (o ⌕ traz a lista); a do projeto e a de cada elemento | *Fonte dos textos* |
 | **Painel** (Quantitativos) | os números grandes, as barras e os itens por etapa de obra; o clique na linha seleciona os elementos na planta | *O painel dos quantitativos* |
 | **Planilha Excel** (Quantitativos) | a planilha formatada: a capa, o resumo, os gráficos e uma aba por tabela, com filtro e totais | *A planilha do Excel, a planilha orçamentária e o relatório em PDF* |
 | **Planilha orçamentária** (Quantitativos) | outra planilha, com as colunas das que usam o SINAPI; você preenche o código, o valor e o BDI | *A planilha do Excel, a planilha orçamentária e o relatório em PDF* |
-| **Relatório PDF** (Quantitativos) | o painel e as tabelas em folhas A4 | *A planilha do Excel, a planilha orçamentária e o relatório em PDF* |
+| **Relatório PDF** (Quantitativos) | o painel e as tabelas em folhas A4; com os preços dados, sai com o custo dos insumos | *A planilha do Excel, a planilha orçamentária e o relatório em PDF* |
+| **Insumos e Preços…** (Opções, ou o botão no painel dos Quantitativos) | os preços do cimento, da cal, das areias, da brita, do aço por bitola, dos tijolos, da telha, das calhas e rufos...; os traços, o concreto por fck e as perdas; dá o custo dos insumos no painel, nas planilhas e no PDF | *Insumos e preços: o custo da obra* |
+| **fck** (Definições da viga, pilar, baldrame, bloco, broca, laje e verga) | a resistência do concreto (15 a 40 MPa; de fábrica, 20 MPa): muda o traço e o custo | *Insumos e preços: o custo da obra* |
+| **Valor unitário** (Definições da porta, janela e portão) | o preço de uma unidade, já com o que ela leva para montar; Todas deste tipo | *Insumos e preços: o custo da obra* |
+| **Peitoril** e **Soleira** (Definições ▸ Orçamento da janela e da porta) | desmarcados, a peça sai dos quantitativos e do orçamento | *Insumos e preços: o custo da obra* |
+| **Preço por m²** (janela Acabamentos) | o preço do acabamento, para o custo dos quantitativos | *Insumos e preços: o custo da obra* |
 | **Logotipo…** (Quantitativos) | a imagem da capa da planilha e do relatório | *A planilha do Excel, a planilha orçamentária e o relatório em PDF* |
 | **IFC** (Arquivo ▸ IFC (BIM) ▸ Salvar como IFC…) | o modelo BIM no tradutor escolhido: IFC4 para o Archicad e o Revit (paredes, lajes, pilares e vigas editáveis, portas e janelas nas aberturas), IFC2x3 ou Reference View; Mapeamento de Tipo por Classificação | *Exportar o modelo em IFC (BIM)* |
 | **Importar Modelo IFC…** (Arquivo ▸ IFC (BIM)) | o modelo de fora (estrutura, hidráulica, elétrica) como referência, com o filtro por disciplina, classe e pavimento; cores das disciplinas no 3D e na planta | *Importar modelos IFC de fora* |
@@ -644,9 +657,9 @@ Uma faixa no alto da área de desenho diz sempre qual é o próximo passo.
 | Definições da laje | **Sistema** (Maciça de concreto, Pré-moldada H8 a H25 com cerâmica ou EPS; no térreo, Contrapiso) | a tabela Lajes: concreto ou capa, regularização de 2 cm, área a revestir, reboco de 2 cm e pintura por baixo | *Lajes* |
 | Modelagem | **Telhado** (K) | perímetro, beirais, águas, calhas | *Telhados* |
 | Modelagem | **Pilar** (⇧I) e **Viga** (⇧V) | a estrutura de concreto | *Pilares e vigas* |
-| Modelagem | **Escada** (U) | escada reta, em L ou em U, pela fórmula de Blondel | *Escadas* |
+| Modelagem | **Escada** (U) | escada reta, em L, em U, de três lances ou helicoidal, pela fórmula de Blondel | *Escadas* |
 | Modelagem | **Guarda-corpo** (no painel da escada) | guarda-corpo / corrimão num lado da escada, 6 modelos; acompanha a escada | *Escadas* |
-| Modelagem | **Rampa** (⇧U) | rampa reta, em L ou em U, pela inclinação (NBR 9050: até 8,33 %); curva, desvio, patamares e guarda-corpo como a escada | *Rampas* |
+| Modelagem | **Rampa** (⇧U) | rampa reta, em L, em U ou de três lances, pela inclinação (NBR 9050: até 8,33 %); curva, desvio, patamares e guarda-corpo como a escada | *Rampas* |
 | Modelagem | **Guarda-corpo** (⇧H) | guarda-corpo livre: desenhado ponto a ponto (curvar, criar vértice) ou no contorno da laje; espessuras das peças; deslocamento do eixo para a esquerda ou a direita | *Guarda-corpo livre e as espessuras* |
 | Barra de edição | **Mover** (M) | leva a seleção de um ponto a outro | *Mover* |
 | Barra de edição | **Mover pelo grip** (paletinha; Ctrl copia) | move ou copia o elemento pegando qualquer grip dele | *Mover e copiar por qualquer grip* |
@@ -1682,7 +1695,9 @@ Selecione a parede: o painel da direita traz, além da espessura,
   1. Selecione o muro ou a platibanda (pode ser mais de um) e abra **Definições…**.
   2. Na seção **Parede**, marque **Rufo no topo (muro, platibanda)** e clique em **OK**.
   3. O rufo aparece no **3D**, no **corte** (com a trama de chapa, a mesma da calha) e na **fachada**, por todo o comprimento, também
-     na parede curva. Na platibanda, ele vai no topo dela, acima do telhado.
+     na parede curva. Na platibanda, ele vai no topo dela, acima do telhado. A **porta**, o **portão** ou a **janela** que chega ao topo
+     da parede, ou passa dele (o portão de 2,40 m no muro de 1,80 m), **interrompe o rufo**: ali não há alvenaria em cima, e a chapa para
+     na beira do vão, no 3D e nos quantitativos.
   4. Nos **quantitativos**, ele entra em metros, por largura de chapa: *Rufo no topo de muro e platibanda (chapa de 17,0 cm,
      desenvolvimento 19,0 cm)*.
   - A parede que fica debaixo de uma água (o oitão) não recebe rufo: o topo dela não é reto. Desmarque a caixa para tirar.
@@ -2497,7 +2512,7 @@ A viga alavanca automática e os recuos e índices (taxa de ocupação, aproveit
 1. Marque **Verga** e **Contraverga** (só nas janelas), ou desmarque a que não vai existir.
 2. **Tipo:**
    - **Concreto armado.**
-   - **Junta armada (tijolinho pó de mico):** no lugar da peça de concreto, uma barra só na parede inteira, na altura da verga e na da contraverga. Escolha a bitola da barra; ela entra no aço.
+   - **Junta armada (tijolinho pó de mico):** no lugar da peça de concreto, uma barra só na parede inteira, na altura da verga e na da contraverga. Escolha a bitola da barra; ela entra no aço. A barra **não passa** pelos vãos que ela cruzaria (a porta que atravessa a linha da contraverga) nem por dentro de uma **verga de concreto** na mesma altura: com a junta na janela e a verga de concreto ligada na porta ao lado, o trecho da verga da porta sai da barra, no 3D, no painel e nos quantitativos.
 3. **Até:**
    - **Transpasse de cada lado.** O padrão é 30 cm; digite outro, se quiser.
    - **Até o pilar mais próximo, naquela parede.** O campo do transpasse fica apagado: a peça vai até o pilar. Se de um lado ainda não houver pilar, esse lado fica com o transpasse e o resumo diz isso. Quando o pilar entrar, a verga vai até ele sozinha.
@@ -2566,7 +2581,7 @@ Exemplo: pé-direito de 2,80 m → **16 espelhos de 17,5 cm** e **piso de 28,5 c
 
 | Opção | O que faz |
 |---|---|
-| **Forma** | Reta, Em L ou Em U. |
+| **Forma** | Reta, Em L, Em U, Três lances ou Helicoidal. |
 | **Sentido** | Sobe para o pavimento de cima ou desce para o de baixo. |
 | **Volta** (L e U) | O lado para onde ela vira. |
 | **Degraus no patamar** | L: 1 (plano) ou 2 (leque na diagonal). U: 1, 2 ou 3 (leque a partir do meio do patamar). |
@@ -3248,6 +3263,66 @@ Diferenças do Archicad: a lista não tem pastas, e o tipo de linha vale só par
 resto continuam com o traço deles). Os tracejados de antes (*Tracejada* e *Traço e Ponto*, em Tamanho Modelo) continuam
 na lista com o mesmo desenho. Os nomes de fábrica são os da Ajuda do Archicad; os desenhos são do ARKITETUS.
 
+### Tramas vetoriais: criar e editar (Opções ▸ Atributos do Elemento ▸ Tramas…)
+
+Como no Archicad (*Editar Trama Vetorial* e *Trama do Símbolo*), a trama vetorial é uma **unidade** com linhas dentro, que se
+repete em linhas e colunas. As de fábrica (Linhas a 45°, Tijolo, Concreto, Grama...) podem ser mudadas no projeto, e você pode
+criar as suas. Elas entram na lista de padrões de toda trama (paredes, lajes, compostos, tramas 2D, zonas) e saem iguais na tela,
+na prancha, no PDF, no SVG e no DXF (o HATCH do AutoCAD).
+
+**Criar uma trama:**
+1. **Opções ▸ Atributos do Elemento ▸ Tramas…**.
+2. Clique em **Novo…**, escreva o nome e **OK**. A trama nova nasce com uma linha na unidade de 3 × 3 mm.
+3. Em **Editar o Padrão (a unidade)**, desenhe: **clique e clique** na grade para cada traço (dois cliques no mesmo ponto fazem
+   um ponto). As pontas vão sempre à grade. As linhas cinzas em volta são as unidades vizinhas: mostram se o desenho emenda.
+4. Clique num traço para escolhê-lo (fica vermelho): arraste os quadradinhos das pontas para mudar, ou **Apagar traço** (ou a
+   tecla **Delete**). **Limpar** tira todos. **Esc** desiste do traço que está sendo desenhado.
+5. **Grade**: de 2 × 2 a 24 × 24 divisões da unidade.
+6. **Tamanho da Unidade Padrão**: **Largura** e **Altura** em mm de papel (o desenho acompanha). **Rotação**: gira o padrão.
+7. A **Pré-visualização** mostra a trama repetida; **Mostrar Unidade Padrão** realça uma unidade; **−** e **+** afastam e aproximam.
+8. **OK** grava no projeto; **Cancelar** desfaz tudo o que mudou na janela; **Ctrl+Z** desfaz o OK.
+
+**Desenhar a trama na planta (Colar no Padrão):**
+1. Desenhe o motivo na planta com linhas, polilinhas, arcos e círculos. Para marcar o tamanho da unidade, desenhe um
+   **retângulo em volta de tudo** (ele não vira linha da trama).
+2. Selecione tudo e aperte **Ctrl+C**.
+3. Em **Tramas…**, escolha a trama (ou **Novo…**) e clique em **Colar no Padrão**. As medidas passam ao papel pela escala da
+   planta, e as pontas vão à grade de 24 divisões.
+4. **Copiar do Padrão** faz o contrário: leva a unidade (com o retângulo) para colar (**Ctrl+V**) na planta, mexer e colar de volta.
+
+**Mudar uma trama de fábrica:** escolha-a na lista e edite como acima. **Repor de Fábrica** volta o desenho e o nome originais.
+**Duplicar** faz uma cópia para editar; **Renomear** (ou o campo **Nome**) troca o nome; **Apagar** só vale para as do projeto
+e para as do .pat: os elementos com a trama apagada passam às **Linhas a 45°**.
+
+Diferenças do Archicad: as tramas sólidas não se editam; as do .pat (famílias de retas do AutoCAD) só se renomeiam ou se apagam;
+o motivo colado é convertido em linhas (o arco e o círculo viram trechos retos na grade), para a trama sair igual no HATCH do DXF;
+não há as categorias Desenho, Corte e Em Vista (toda trama aparece em todas as listas).
+
+### Ordem de Visualização (o que fica na frente)
+
+Como no Archicad (**Edição ▸ Ordem de Visualização**), os elementos que se sobrepõem são desenhados numa ordem: por padrão,
+as anotações (textos e cotas) na frente, depois as linhas 2D, os objetos da biblioteca, as estruturas (paredes, lajes, pilares),
+as tramas e as zonas, e as imagens atrás. São 14 **níveis**: o 1 fica na frente de todos e o 14 atrás de todos; cada tipo nasce no
+nível dele (anotação 5, linhas 6, objetos 7, estruturas 8, tramas e zonas 9, imagens 10). No mesmo nível, o tipo decide; no mesmo
+tipo, a ordem em que foram desenhados.
+
+1. Selecione os elementos (linhas, polilinhas, círculos, arcos, retângulos, objetos, tramas, zonas, imagens, cotas, textos).
+2. **Edição ▸ Ordem de Visualização** e escolha:
+   - **Passar para a Frente**: por cima de todos os outros (um nível acima do mais da frente);
+   - **Passar um para a Frente**: um nível para a frente;
+   - **Passar um para Trás**: um nível para trás;
+   - **Passar para Trás**: atrás de todos os outros;
+   - **Ordem por Padrão**: volta ao nível do tipo.
+3. **Ctrl+Z** desfaz.
+
+Vale na planta, nas vistas (a documentação dos cortes e das fachadas), nas folhas de trabalho e na prancha, e sai igual no PDF, no
+SVG e no DXF. Exemplo: uma trama de piso que deve ficar por cima de uma linha de eixo, ou uma imagem que deve passar por cima de
+uma trama.
+
+Diferença do Archicad: só os elementos 2D mudam de nível. As paredes, as lajes, os pilares, as vigas e os telhados ficam juntos no
+nível 8 (assim as junções continuam limpas); para pôr algo atrás deles, mande o algo para trás (o nível 9 ou mais). Na prancha, as
+vistas (os desenhos) ficam sempre no fundo; na vista de corte ou de fachada, o desenho gerado fica no fundo.
+
 ### Hachuras do AutoCAD (.pat)
 
 Os padrões de hachura do AutoCAD (o arquivo **.pat** — o *acadiso.pat* que vem com ele, ou o de um fabricante de
@@ -3272,6 +3347,39 @@ mudou numa parede, o corte que a atravessa já sai com a trama nova. Selecione a
 **Trama — planta e corte**, no painel; para as **paredes novas**, a trama é escolhida no painel da
 ferramenta Parede. Sem escolha, a parede é cinza sólido, como sempre foi. Trocando de Sólido para um
 padrão de linhas, as linhas passam a preto (o cinza-claro sumiria no papel branco).
+
+### Marcador da cota: tique, bolinha ou seta
+
+Como no Archicad (o *Marcador* da cota), a ponta da linha de cota, em cada ponto medido, pode ser:
+**Tique (traço a 45°)** (o de sempre), **Bolinha cheia**, **Bolinha vazada**, **Seta cheia** ou **Seta aberta**.
+
+1. Selecione uma cota e abra as **Definições** (o botão na Infobox).
+2. No estilo da cota, escolha o **Marcador**.
+3. Ajuste o tamanho no campo ao lado (**Tique**, **Bolinha** ou **Seta**, em mm impressos): o tique e a seta pelo
+   comprimento, a bolinha pelo diâmetro. Ao trocar o marcador, o tamanho de fábrica de cada um vem junto (1,2 mm na
+   bolinha, 2,5 mm na seta), e você muda como quiser.
+4. Como todo o estilo, vale para todas as cotas que o usam. Na seta, cada trecho da cadeia tem as setas dele (no ponto do
+   meio, duas). Sai igual na tela, na prancha, no PDF, no SVG e no DXF.
+
+### Fonte dos textos (e as fontes do computador)
+
+Os textos do desenho podem usar qualquer fonte instalada no computador, e cada sistema usa as dele: no Windows, as do
+Windows; no Mac, as do Mac; no Linux, as do Linux. O primeiro clique num campo **Fonte** já traz a lista das fontes
+instaladas (no Edge, no Chrome e no programa instalado; o navegador pede a permissão uma vez); no navegador que não dá a lista
+(Firefox, Safari), aparecem as fontes comuns do sistema, e qualquer outra instalada se digita pelo nome.
+
+- **A fonte do projeto:** **Opções ▸ Fonte dos textos…**. Digite o nome da fonte ou escolha na lista; o botão **⌕** traz as
+  **fontes instaladas neste computador** (no Edge, no Chrome e no programa instalado; o navegador pede a permissão uma vez).
+  A amostra mostra a letra. **OK** aplica em todos os textos do desenho: os textos, as cotas, os selos das zonas e das
+  esquadrias, os rótulos, os títulos e o selo da prancha. Vazio: a fonte do programa (a de sempre).
+- **A fonte de um elemento:** nas Definições do **texto**, da **zona** (o selo), do **rótulo** e do **estilo de cota**, o
+  campo **Fonte** (com o mesmo ⌕). Vazio: a do projeto.
+- **Ctrl+Z** desfaz.
+
+Onde sai: na tela, na prancha, na impressão e no SVG, a fonte escolhida; no **DXF/DWG**, o estilo de texto com o arquivo da
+fonte (por exemplo *times.ttf*), que o AutoCAD e o ZWCAD acham no Windows; no **PDF**, que usa as fontes padrão do PDF (sem
+embutir a fonte), a família mais parecida: **Helvetica** para as sem serifa, **Times** para as com serifa e **Courier** para as
+de largura fixa. O projeto aberto num computador sem a fonte mostra a parecida dele.
 
 ### Textos
 
@@ -3943,8 +4051,9 @@ perspectiva leva a câmera nova também à vista. Apagada a perspectiva, a vista
    **Estilo 3D** dela, e o título com o nome (sem escala: a perspectiva não tem escala).
 3. Selecionada, os **quadradinhos azuis** da moldura mudam o tamanho (a imagem é refeita na proporção nova); ou
    digite a **Largura** e a **Altura da moldura** no painel. A combinação de layers se troca na lista da folha.
-4. Mudou o projeto, a câmera (o **Gravar** da perspectiva) ou o estilo: a imagem se refaz sozinha. Ela sai no
-   **PDF** e no **SVG** (como imagem, a 300 dpi); no **DXF/DWG** sai só a moldura.
+4. Mudou o projeto, a câmera (o **Gravar** da perspectiva) ou o estilo: a imagem se refaz sozinha, **em segundo plano**
+   (a prancha abre na hora com a imagem de antes; na 1ª vez, com *Calculando…*, e a nova entra sozinha). Na tela ela sai a
+   150 dpi; no **PDF** e no **SVG** (como imagem), a 300 dpi; no **DXF/DWG** sai só a moldura.
 
 **A imagem.** Escolha a **resolução** (Full HD, 2K, 4K, A4 a 300 dpi, ou o tamanho da tela) e **Salvar
 imagem (PNG)**: sai o enquadramento da tela, em alta resolução, pronto para levar a uma ferramenta de
@@ -4186,12 +4295,27 @@ pedra) e o tamanho da peça, da escala da trama (3 = 30 cm).
 1. Selecione a escada (clique nela com a Seta).
 2. Clique de novo, agora **no patamar**. Abre a paletinha **Tipo de Giro**, com os desenhos:
    - em L: **Patamar plano** ou **2 degraus: na diagonal** (do canto de dentro ao canto de fora);
-   - em U: **Patamar plano**, **2 degraus: no meio**, **3 degraus: o meio e o canto do 1º lance**, **3 degraus: os dois cantos**, **3 degraus: o meio e o canto do 2º lance** ou **4 degraus: os dois cantos e o meio**.
+   - em U: **Patamar plano**, **2 degraus: no meio**, **3 degraus: o meio e o canto do 1º lance**, **3 degraus: os dois cantos**, **3 degraus: o meio e o canto do 2º lance**, **4 degraus: os dois cantos e o meio** ou **3 degraus: em esquadro**.
 3. Clique no desenho que quer. A escada muda na hora, e a paletinha fica aberta para comparar.
 4. Em **Os degraus a mais saem**, escolha **do 1º lance**, **do 2º lance** ou **dos dois lances**. O total de espelhos não muda: os degraus que o patamar ganha saem do lance escolhido.
 5. **Esc** fecha a paletinha.
 
 O mesmo está nas Definições da escada: **Tipo de Giro** e **Degraus a mais saem**.
+
+**Escada de três lances.** Três lances e duas voltas: a escada que dá a volta no poço, a em Z, a em ziguezague ou a que volta e ainda vira de lado.
+
+1. Escolha a ferramenta **Escada** (tecla **U**) e abra as **Definições…**.
+2. Em **Forma**, escolha **Três lances**.
+3. Em **1ª volta** e **2ª volta**, escolha o ângulo de cada uma: **90° (em L)**, em que o lance seguinte sai para o lado, ou **180° (em U)**, em que ele volta ao lado do anterior. Na de 180°, aparece o **Vão** entre os lances.
+4. Em **Lado da 1ª volta** e **Lado da 2ª volta**, escolha **à esquerda** ou **à direita** (de quem anda).
+5. Em **Tipo de Giro** de cada volta, deixe o patamar plano ou reparta em degraus. Uma volta pode ser plana e a outra não.
+6. Em **Pisos no 1º lance** e **Pisos no 2º lance**, digite quantos degraus vão em cada um; o que sobra fica no 3º. Vazios, os lances ficam iguais. O total de espelhos sai do desnível, como nas outras.
+7. **OK**, clique no meio do primeiro degrau e depois no rumo do primeiro lance.
+8. Para mudar o giro de um patamar depois: selecione a escada e clique **naquele patamar**; a paletinha abre com os desenhos dele.
+
+Tudo o que vale na escada em L e em U vale nela: as quatro estruturas, os guarda-corpos dos dois lados, os lances que curvam e desviam, o patamar no meio do lance e os pontos quentes. Puxando a entrada ou a saída de um patamar com **redistribuir**, os degraus passam só entre os dois lances vizinhos dele. Se um lance passar por cima do outro com menos de 2,10 m livres, as Definições avisam. A **Rampa** também tem a forma Três lances.
+
+**3 degraus: em esquadro** (volta de 180°): um degrau quadrado em cada canto e, no meio, um da largura do **Vão**, com os cortes retos em vez do leque. Com o vão menor que 25 cm, ele passa para a largura do piso.
 
 **Escada helicoidal.** Em **Forma**, escolha **Helicoidal**. Os degraus giram em volta de um centro, todos iguais, com o piso de Blondel medido na linha de piso (no meio da largura).
 
@@ -4269,7 +4393,7 @@ As arestas têm 1 pixel, suavizado. O que está dentro de outro sólido (o pilar
 
 No estilo **Arame**, o traço que se vê de frente sai escuro, e o que está atrás de alguma peça sai bem claro: dá para ler a forma e continuar vendo através.
 
-O elemento de uma **layer em Arame** se pega pela **aresta**, como no Archicad. Longe das arestas, o clique atravessa e pega o que está atrás.
+O elemento de uma **layer em Arame** se pega pela **aresta**, como no Archicad. Longe das arestas, o clique atravessa e pega o que está atrás. A **porta**, a **janela** e o **portão** da parede em Arame se pegam pelo traço deles e, com a **Seleção Rápida** ligada, também pelo miolo (o vidro, a folha): clique dentro da esquadria e ela fica selecionada, com as Definições e os pontos quentes dela. A parede continua se pegando pelas arestas dela.
 
 ### Captar e Aplicar Parâmetros (o conta-gotas e a seringa)
 
@@ -4951,7 +5075,8 @@ decimal com vírgula, acentos certos).
 **Documentação ▸ Quantitativos…** abre no **Painel**, que se refaz sozinho a cada mudança do projeto:
 
 1. No alto, **Somar**: o projeto inteiro ou um pavimento.
-2. Os **números grandes**: área dos ambientes, concreto, aço, alvenaria, reboco das paredes, telhado e esquadrias.
+2. Os **números grandes**: área dos ambientes, concreto, aço, alvenaria, reboco das paredes, telhado e esquadrias; com os preços dados,
+   na frente, o **Custo dos insumos** (ver *Insumos e preços: o custo da obra*).
 3. As **barras**: o concreto e o aço por elemento, o aço por bitola e o concreto por pavimento. Com o mouse em cima, o valor e a porcentagem.
 4. **Itens por etapa de obra**: escolha a etapa (Fundação, Estrutura, Alvenaria, Cobertura, Esquadrias, Revestimentos, Pisos,
    Complementos) e veja os serviços, com o código, a quantidade e a unidade.
@@ -4970,13 +5095,91 @@ decimal com vírgula, acentos certos).
 3. **Planilha orçamentária** baixa **outra** planilha, com as colunas das que usam o **SINAPI**: Item, Código, Banco, Descrição,
    Unidade, Quantidade, Valor unitário, Valor unitário com BDI, Total e Peso. As quantidades vêm do desenho. Preencha as
    **células amarelas** (o **BDI** em cima, o **código**, o **banco** e o **valor unitário** de cada item): o total de cada etapa, o total geral
-   e o peso se calculam sozinhos. O programa não traz códigos nem preços do SINAPI: eles mudam todo mês e por estado. O
+   e o peso se calculam sozinhos. Com os preços dados em **Insumos e Preços…**, o valor unitário dos itens já vem do custo dos insumos
+   (ver *Insumos e preços: o custo da obra*). O programa não traz códigos nem preços do SINAPI: eles mudam todo mês e por estado. O
    tijolo não aparece nela porque já faz parte da composição da alvenaria.
 4. **Relatório PDF** baixa o mesmo painel em folhas A4: a capa com os números e as barras, o resumo por etapa e as tabelas.
 5. **CSV** continua como antes.
 
 Os três valem para o que está em **Somar**. Os totais do Excel somam as linhas já arredondadas: podem diferir da janela em uma unidade na
 última casa.
+
+#### Insumos e preços: o custo da obra
+
+O programa calcula **quanto de cimento, cal, areia e brita** cada serviço gasta, pelos **traços**, e o **custo dos insumos** (só o
+material, com as perdas; sem a mão de obra e sem o BDI) pelos preços que você dá. Os preços ficam **no projeto**.
+
+**Os preços dos materiais:**
+
+1. Abra **Opções ▸ Insumos e Preços…** (ou o botão **Insumos e Preços…** no alto do painel dos Quantitativos).
+2. Na aba **Materiais**, digite o preço de compra de cada um, na unidade em que se compra: o **saco** de cimento e de cal, o **m³** de
+   areia fina, média e grossa e de brita, a **barra de 12 m** de cada bitola de aço, o **milheiro** de cada tijolo ou bloco usado nas
+   paredes e o **m³** do concreto usinado. Ao lado aparecem a quantidade do projeto (já com a perda) e o total.
+3. Na aba **Itens por unidade**, o que se compra pronto: a **telha por m²** de telhado, a **calha** e o **rufo por metro** (o mercado
+   cobra por metro, pelo corte da chapa: cada largura de rufo é uma linha), a cumeeira, a laje pré-moldada por m², os acabamentos
+   por m², o rodapé e o revestimento de piso.
+4. **OK** grava no projeto. **Cancelar** desiste. **Usar como padrão neste computador** guarda os preços e os traços no navegador:
+   os projetos que ainda não têm os seus passam a usá-los.
+
+**Os traços** (aba **Traços**): em volume de material seco, como na obra. De fábrica:
+
+| Serviço | Traço | Por saco de cimento |
+|---|---|---|
+| Chapisco (5 mm) | 1 : 3 (cimento : areia grossa) | 6 latas de areia grossa |
+| Argamassa de assentamento | 1 : 2 : 8 (cimento : cal : areia média) | 4 latas de cal, 16 de areia média |
+| Reboco (massa única) | 1 : 2 : 8 (cimento : cal : areia fina) | 4 latas de cal, 16 de areia fina |
+| Contrapiso sobre o solo | 1 : 4,5 : 4 (cimento : areia grossa : brita) | 9 latas de areia grossa, 8 de brita |
+| Regularização do piso | 1 : 3,5 (cimento : areia grossa) | 7 latas de areia grossa |
+
+O **fator** (1,25 nas argamassas, 1,30 nos concretos) é o volume de material seco que dá 1 m³ pronto. Mude qualquer número: a coluna
+**Por saco de cimento** (as latas de 18 L) e o **cimento por m³** se refazem. **Traços de fábrica** volta a estes (os preços ficam).
+
+**O concreto por fck** (aba **Concreto (fck)**): de 15 a 40 MPa. De fábrica, o de 20 MPa é 1 saco : 4 latas de areia grossa : 5 latas
+de brita. De 30 MPa para cima vem marcado **Usinado** (comprado pronto, pelo preço do m³); desmarque para fazer na obra pelo traço.
+A NBR 6118 aceita 20 MPa no concreto armado só em ambiente rural ou seco; na cidade, pede 25 MPa.
+
+**O fck de cada peça:** nas **Definições** da viga, do pilar, da viga baldrame, do bloco, da broca, da laje e da verga da esquadria,
+**Resistência do concreto (fck)**. De fábrica, **20 MPa**. A peça de outro fck sai com o traço dele.
+
+**As perdas** (aba **Perdas e sacos**): cimento e cal 10%, areias 15%, brita 10%, aço 10%, tijolos 5%, usinado 5%; e o peso do saco
+de cimento (50 kg) e de cal (20 kg).
+
+**A esquadria:** nas **Definições** da porta, janela ou portão, **Valor unitário (R$)**: o preço de uma unidade, já com tudo o que ela
+leva para montar (vidro, ferragens, batente). **Todas deste tipo** põe o mesmo valor nas outras do mesmo tipo e medida.
+Logo abaixo, **Peitoril** (na janela) e **Soleira** (na porta e no portão), marcados de fábrica: desmarcado, a peça sai dos
+quantitativos, do orçamento e da legenda de acabamentos do ambiente (a janela que já leva o peitoril pronto, a porta sem soleira).
+Com várias selecionadas, vale para todas.
+
+**O acabamento:** na janela **Acabamentos e Tramas de imagem**, **Preço por m² (R$)** (o mesmo da aba Itens por unidade).
+
+**O que aparece:**
+
+- **No painel**: o cartão **Custo dos insumos**, as barras do custo por etapa, o preço unitário e o total de cada item, e o aviso
+  **Faltam preços**, com o botão **Informar os preços…**. O item sem algum preço fica com **—** (ou com * se só parte dele tem preço).
+- **Nas Tabelas**, a etapa **09 Insumos e custos**: os **materiais da obra** (a quantidade, a perda, a quantidade com perda, as latas,
+  o preço e o total), o **consumo por serviço** (o volume de cada traço e o cimento, a cal, as areias e a brita dele) e o **custo por item**.
+- **Na Planilha Excel**: a aba **Insumos**, logo depois do Resumo, com a perda e o preço de cada material nas **células amarelas**; o
+  Resumo ganha o preço unitário e o total, **por fórmula**: mude um preço no Excel e o Resumo e o total se refazem.
+- **Na Planilha orçamentária**: a mesma aba **Insumos**, e o **valor unitário** de cada item já vem dela (só o material). Digite por cima
+  o valor da composição inteira (com a mão de obra) se quiser.
+- **No Relatório PDF**: o cartão do custo e o resumo com o preço unitário e o total. Sem nenhum preço dado, o relatório sai só com as
+  quantidades, e o aviso diz isso.
+
+A parede sem o **tijolo ou bloco** escolhido (Definições da parede) não tem como contar os tijolos nem a argamassa de assentamento: a
+janela avisa.
+
+**Onde falta preço, em amarelo:**
+
+- Na janela **Insumos e Preços…**, cada aba mostra quantos preços faltam (o número laranja ao lado do nome) e as linhas que têm
+  quantidade no projeto e ainda não têm preço ficam em amarelo. Digitado o preço, a linha sai do amarelo e o número cai. A esquadria sem
+  valor aparece em amarelo na aba Itens por unidade, com o lembrete de que o valor fica nas Definições dela.
+- Nas **Definições** de cada elemento (parede, porta, janela, laje, cobertura, pilar, viga, viga baldrame, bloco, broca, escada), a seção
+  **Orçamento** lista os preços que entram no custo dele: o cimento, a cal, as areias e a brita dos traços, o aço das bitolas, o tijolo,
+  a telha, a calha, o rufo, o rodapé, a soleira, o peitoril, a laje pré-moldada, os acabamentos. Faltando algum, o título da seção fica em
+  amarelo com o selo **falta preço** e a seção já abre aberta. Os preços digitados ali valem para o projeto inteiro (são os mesmos da janela
+  Insumos e Preços); o botão **Insumos e Preços…** abre a janela.
+- No **painel**, o cartão do custo diz quantos preços faltam e as células dos itens sem preço ficam em amarelo; **Informar os preços…**
+  abre a janela direto na aba onde está o primeiro que falta.
 
 **Na prancha:** abra a prancha e, no **Mapa de vistas**, escolha **Quantitativo — Acabamentos** (ou outra)
 e **Inserir na folha**. A tabela entra como uma vista: arraste para posicionar, **Del** tira. No painel,
@@ -6158,7 +6361,7 @@ Projeto arquitetônico: planta, cortes, elevações, 3D, quantitativos e as pran
 
 | Informação | ARKITETUS |
 |---|---|
-| **Versão** | 1.1.0 |
+| **Versão** | 1.2.0 |
 | **Criado em** | 11 de setembro de 2026 |
 | **Criador** | Anisio Goulart, Engenheiro Civil |
 | **E-mail** | contato@arkitetus.com.br |

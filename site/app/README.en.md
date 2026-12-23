@@ -256,7 +256,10 @@ The two screen menus keep choices **of your computer** (they apply to any projec
 - **Drawing area background** — the color of the **plan, sections and views**, separate from the theme: the
   little squares (white, light gray, graphite, dark blue like AutoCAD's, black) or **any color** in the last
   one, the color picker. Lines, grid and the cursor cross adjust by themselves: light on a dark background,
-  dark on a light one. The sheet stays white paper, and PDF and DXF do not change.
+  dark on a light one. On a dark background, **every dark color of the elements** (black, dark grays, the hatches,
+  the lines of sections and elevations, very deep colors) comes out **light**, with the same hue, like AutoCAD's color
+  7; light and strong colors (the red of dimensions), images and textures stay as they are. The sheet stays white
+  paper, and PDF, SVG and DXF do not change.
 
 **The ▦ (Grid) menu:**
 - **Grid lines (1 m)**: turns the background grid on and off.
@@ -594,6 +597,7 @@ A strip at the top of the drawing area always says what the next step is.
 | **Uncut Elements** (section or elevation Settings ▸ Model Appearance) | Texture Fill (presentation, with the images), Color (without the images) or None (technical); and the Fill Foreground in View | *Uncut Elements* |
 | **Layout Book** (Navigator, or Documentation ▸ Layout Book) | ＋ Sheet, ＋ Master, ＋ Folder, Settings… and ✕; the Masters folder; dragging organizes and assigns the master | *Layout Book* |
 | **Turn Type** (click the landing of the selected stair) | the landing flat or with steps; which flight the steps come from | *Stair: Turn Type and spiral* |
+| **Stair with three flights** (Shape ▸ Three flights) | three flights and two turns of 90° or 180°, each with its own side and turn | *Stair: Turn Type and spiral* |
 | **Spiral stair** (Shape ▸ Spiral) | the steps around a center, with the Turn and the Inner radius | *Stair: Turn Type and spiral* |
 | **Niche** (Holes ▸ Niche, on walls, slabs and roofs) | the hole with a depth, from the top or the bottom | *Niche: the hole with a depth* |
 | **Edit the niche** (Holes ▸ the list, with the element selected) | Through or Niche, depth and face of each hole; the ✕ removes only that one | *Niche: the hole with a depth* |
@@ -607,11 +611,20 @@ A strip at the top of the drawing area always says what the next step is.
 | **Navigator width** | drag the Navigator's left edge | *The Navigator* |
 | **Navigator height** | drag the line right below the list (above the buttons and Properties), in any tab; the height is kept | *The Navigator* |
 | **Line Types** (Options ▸ Element Attributes ▸ Line Types…) | solid, dashed or symbol; the list with samples on the Infobox; create, duplicate, edit with the flags, Paste to Pattern; Model or Paper size; saved in the project | *Line Types* |
+| **Vectorial fills** (Options ▸ Element Attributes ▸ Fills…) | create and edit fills: the unit drawn on the grid, the size, the rotation, Paste to Pattern from the drawing, Restore Factory; saved in the project | *Vectorial fills: create and edit* |
+| **Display Order** (Edit ▸ Display Order) | Bring to Front, Bring Forward, Send Backward, Send to Back, Reset Display Order: what stays in front among lines, objects, fills, zones, images, dimensions and texts | *Display Order* |
+| **Dimension marker** (dimension Settings ▸ Marker) | tick, filled or hollow dot, filled or open arrow, each with its size; also in PDF and DXF | *Dimension marker* |
+| **Text font** (Options ▸ Text font…; Font in the text, zone, label and dimension style Settings) | any font installed on the computer (⌕ brings the list); the project's and each element's | *Text font* |
 | **.pat hatches** (Options ▸ AutoCAD hatches) | imports AutoCAD hatch patterns (mm or inches) into the hatches; saved in the project | *AutoCAD hatches (.pat)* |
 | **Dashboard** (Quantities) | the big numbers, the bars and the items by construction stage; clicking a row selects the elements on the plan | *The quantities dashboard* |
 | **Excel workbook** (Quantities) | the formatted workbook: cover, summary, charts and one sheet per table, with filter and totals | *The Excel workbook, the budget worksheet and the PDF report* |
 | **Budget worksheet** (Quantities) | another workbook, with the columns used with SINAPI; you fill in the code, the price and the BDI | *The Excel workbook, the budget worksheet and the PDF report* |
 | **PDF report** (Quantities) | the dashboard and the tables on A4 sheets | *The Excel workbook, the budget worksheet and the PDF report* |
+| **Materials and Prices…** (Options, or the button on the Quantities dashboard) | the prices of cement, lime, sands, gravel, steel by bar size, bricks, roof tile, gutters and flashings...; the mixes, the concrete by fck and the waste; gives the materials cost on the dashboard, the workbooks and the PDF | *Materials and prices: the building cost* |
+| **fck** (Settings of the beam, column, grade beam, pile cap, bored pile, slab and lintel) | the concrete strength (15 to 40 MPa; factory default 20 MPa): changes the mix and the cost | *Materials and prices: the building cost* |
+| **Unit value** (Settings of the door, window and gate) | the price of one unit, already with what it takes to install; All of this type | *Materials and prices: the building cost* |
+| **Sill** and **Threshold** (Settings ▸ Estimate of the window and door) | unchecked, the piece leaves the quantities and the estimate | *Materials and prices: the building cost* |
+| **Price per m²** (Finishes window) | the price of the finish, for the cost in the quantities | *Materials and prices: the building cost* |
 | **Logo…** (Quantities) | the image on the cover of the workbook and of the report | *The Excel workbook, the budget worksheet and the PDF report* |
 | **IFC** (File ▸ IFC (BIM) ▸ Save as IFC…) | the BIM model with the chosen translator: IFC4 for Archicad and Revit (editable walls, slabs, columns and beams, doors and windows in openings), IFC2x3 or Reference View | *Exporting the model to IFC (BIM)* |
 | **Import IFC Model…** (File ▸ IFC (BIM)) | an external model (structure, plumbing, electrical) as a reference, filtered by discipline, class and story; discipline colors in 3D and plan | *Importing external IFC models* |
@@ -1677,7 +1690,9 @@ Select the wall: the right panel brings, besides the thickness,
   1. Select the wall or the parapet (more than one is fine) and open **Settings…**.
   2. In the **Wall** section, check **Flashing on top (wall, parapet)** and click **OK**.
   3. The flashing shows in **3D**, in the **section** (with the sheet hatch, the same as the gutter) and in the **elevation**, along
-     the whole length, also on curved walls. On a parapet it sits on its top, above the roof.
+     the whole length, also on curved walls. On a parapet it sits on its top, above the roof. A **door**, **gate** or **window** that reaches
+     the top of the wall, or goes above it (the 2.40 m gate in a 1.80 m wall), **interrupts the flashing**: there is no masonry over it, and the
+     sheet stops at the edge of the opening, in 3D and in the quantities.
   4. In the **quantities** it goes in meters, by sheet width: *Flashing on top of wall and parapet (17.0 cm sheet, 19.0 cm developed)*.
   - A wall under a roof pitch (the gable) gets no flashing: its top is not flat. Uncheck the box to remove it.
 - **Finish at the ends** (17 Dec 2026) — on a **composite** wall with a free end (no other wall touching it), the outer plaster wraps around
@@ -2475,7 +2490,7 @@ The automatic strap beam and the setbacks and indexes (occupancy rate, floor are
 1. Check **Lintel** and **Sill beam** (windows only), or uncheck the one that won't exist.
 2. **Type:**
    - **Reinforced concrete.**
-   - **Reinforced joint (brick course):** instead of the concrete piece, a single bar along the whole wall, at the lintel height and at the sill beam height. Choose the bar gauge; it goes into the steel.
+   - **Reinforced joint (brick course):** instead of the concrete piece, a single bar along the whole wall, at the lintel height and at the sill beam height. Choose the bar gauge; it goes into the steel. The bar **does not pass** through the openings it would cross (the door crossing the sill beam line) nor inside a **concrete lintel** at the same height: with the joint on the window and the concrete lintel turned on for the door next to it, the stretch of the door lintel leaves the bar, in 3D, in the panel and in the quantities.
 3. **Up to:**
    - **Overlap on each side.** The default is 30 cm; type another if you wish.
    - **Up to the nearest column, on that wall.** The overlap field is greyed out: the piece goes to the column. If one side has no column yet, that side keeps the overlap and the summary says so. When the column goes in, the lintel reaches it by itself.
@@ -2543,7 +2558,7 @@ Example: 2.80 m floor to floor → **16 risers of 17.5 cm** and a **tread of 28.
 
 | Option | What it does |
 |---|---|
-| **Shape** | Straight, L-shaped or U-shaped. |
+| **Shape** | Straight, L-shaped, U-shaped, Three flights or Spiral. |
 | **Direction** | Up to the story above or down to the one below. |
 | **Turn** (L and U) | The side it turns to. |
 | **Steps on the landing** | L: 1 (flat) or 2 (diagonal winders). U: 1, 2 or 3 (winders from the middle of the landing). |
@@ -3232,6 +3247,66 @@ Differences from Archicad: the list has no folders, and the line type applies on
 the rest keep their own lines). The old dashes (*Tracejada* and *Traço e Ponto*, in Model size) stay on the list with the
 same look. Factory names follow the Archicad Help; the drawings are ARKITETUS's own.
 
+### Vectorial fills: create and edit (Options ▸ Element Attributes ▸ Fills…)
+
+As in Archicad (*Edit Vectorial Fill* and *Symbol Fill*), a vectorial fill is a **unit** with lines inside that repeats in rows
+and columns. The factory ones (Lines at 45°, Brick, Concrete, Grass...) can be changed in the project, and you can create your own.
+They go into the pattern list of every fill (walls, slabs, composites, 2D fills, zones) and come out the same on screen, on the
+sheet, in PDF, SVG and DXF (the AutoCAD HATCH).
+
+**Create a fill:**
+1. **Options ▸ Element Attributes ▸ Fills…**.
+2. Click **New…**, type the name and **OK**. The new fill starts with one line in a 3 × 3 mm unit.
+3. In **Edit Pattern (the unit)**, draw: **click and click** on the grid for each stroke (two clicks on the same point make a dot).
+   The ends always go to the grid. The gray lines around are the neighbor units: they show whether the drawing joins.
+4. Click a stroke to pick it (it turns red): drag the end squares to change it, or **Delete stroke** (or the **Delete** key).
+   **Clear** removes all. **Esc** gives up the stroke being drawn.
+5. **Grid**: from 2 × 2 to 24 × 24 divisions of the unit.
+6. **Pattern Unit Size**: **Width** and **Height** in paper mm (the drawing follows). **Rotation**: turns the pattern.
+7. The **Preview** shows the repeated fill; **Show Pattern Unit** highlights one unit; **−** and **+** zoom out and in.
+8. **OK** saves in the project; **Cancel** undoes everything changed in the window; **Ctrl+Z** undoes the OK.
+
+**Draw the fill on the plan (Paste to Pattern):**
+1. Draw the motif on the plan with lines, polylines, arcs and circles. To mark the unit size, draw a **rectangle around
+   everything** (it does not become a fill line).
+2. Select everything and press **Ctrl+C**.
+3. In **Fills…**, pick the fill (or **New…**) and click **Paste to Pattern**. The sizes go to paper by the plan scale, and the
+   ends go to the 24-division grid.
+4. **Copy from Pattern** does the opposite: it takes the unit (with the rectangle) to paste (**Ctrl+V**) on the plan, edit and
+   paste back.
+
+**Change a factory fill:** pick it in the list and edit as above. **Restore Factory** brings back the original drawing and name.
+**Duplicate** makes a copy to edit; **Rename** (or the **Name** field) changes the name; **Delete** only works for project and
+.pat fills: elements with the deleted fill change to **Lines at 45°**.
+
+Differences from Archicad: solid fills cannot be edited; .pat fills (AutoCAD line families) can only be renamed or deleted; the
+pasted motif is converted to lines (arcs and circles become straight pieces on the grid), so the fill comes out the same in the
+DXF HATCH; there are no Drafting, Cut and Cover categories (every fill shows in every list).
+
+### Display Order (what stays in front)
+
+As in Archicad (**Edit ▸ Display Order**), overlapping elements are drawn in an order: by default, annotations (texts and
+dimensions) in front, then 2D lines, library objects, structures (walls, slabs, columns), fills and zones, and images at the back.
+There are 14 **levels**: level 1 is in front of all and 14 behind all; each type starts at its own level (annotation 5, lines 6,
+objects 7, structures 8, fills and zones 9, images 10). At the same level, the type decides; for the same type, the order in which
+they were drawn.
+
+1. Select the elements (lines, polylines, circles, arcs, rectangles, objects, fills, zones, images, dimensions, texts).
+2. **Edit ▸ Display Order** and choose:
+   - **Bring to Front**: on top of all others (one level above the frontmost);
+   - **Bring Forward**: one level forward;
+   - **Send Backward**: one level back;
+   - **Send to Back**: behind all others;
+   - **Reset Display Order**: back to the type's level.
+3. **Ctrl+Z** undoes.
+
+It works on the plan, on the views (the documentation of sections and elevations), on worksheets and on the sheet, and comes out
+the same in PDF, SVG and DXF. Example: a floor fill that must stay above an axis line, or an image that must go over a fill.
+
+Difference from Archicad: only 2D elements change level. Walls, slabs, columns, beams and roofs stay together at level 8 (so the
+junctions stay clean); to put something behind them, send that something back (level 9 or more). On the sheet, the views
+(drawings) always stay at the back; on a section or elevation view, the generated drawing stays at the back.
+
 ### AutoCAD hatches (.pat)
 
 AutoCAD hatch patterns (the **.pat** file — the *acadiso.pat* that comes with it, or a manufacturer's) come into
@@ -3256,6 +3331,38 @@ in the section**: change it on a wall, and the section crossing it already comes
 hatch. Select the wall and change it in **Hatch — plan and section**, on the panel; for **new walls**,
 the hatch is chosen on the Wall tool panel. With no choice, the wall is solid gray, as it always was.
 Switching from Solid to a line pattern, the lines become black (light gray would vanish on white paper).
+
+### Dimension marker: tick, dot or arrow
+
+As in Archicad (the dimension *Marker*), the end of the dimension line, at each measured point, can be:
+**Tick (45° stroke)** (the usual), **Filled dot**, **Hollow dot**, **Filled arrow** or **Open arrow**.
+
+1. Select a dimension and open the **Settings** (the button on the Infobox).
+2. In the dimension style, choose the **Marker**.
+3. Set the size in the field next to it (**Tick**, **Dot** or **Arrow**, in printed mm): tick and arrow by the length, dot by
+   the diameter. When you change the marker, the factory size of each comes along (1.2 mm for the dot, 2.5 mm for the arrow).
+4. Like the whole style, it applies to every dimension that uses it. With arrows, each piece of the chain has its own (two at a
+   middle point). It comes out the same on screen, on the sheet, in PDF, SVG and DXF.
+
+### Text font (and the computer's fonts)
+
+The drawing texts can use any font installed on the computer, and each system uses its own: on Windows, the Windows fonts;
+on the Mac, the Mac fonts; on Linux, the Linux fonts. The first click on a **Font** field already brings the list of the
+installed fonts (in Edge, Chrome and the installed program; the browser asks for permission once); in a browser that does not
+give the list (Firefox, Safari), the common fonts of the system show, and any other installed one is typed by name.
+
+- **The project font:** **Options ▸ Text font…**. Type the font name or pick from the list; the **⌕** button brings the
+  **fonts installed on this computer** (in Edge, Chrome and the installed program; the browser asks for permission once).
+  The sample shows the lettering. **OK** applies it to every drawing text: texts, dimensions, zone and opening stamps, labels,
+  titles and the sheet title block. Empty: the program font (the usual).
+- **The font of an element:** in the Settings of the **text**, the **zone** (the stamp), the **label** and the **dimension
+  style**, the **Font** field (with the same ⌕). Empty: the project's.
+- **Ctrl+Z** undoes.
+
+Where it comes out: on screen, on the sheet, in printing and in SVG, the chosen font; in **DXF/DWG**, the text style with the
+font file (for example *times.ttf*), which AutoCAD and ZWCAD find on Windows; in **PDF**, which uses the PDF standard fonts
+(without embedding the font), the closest family: **Helvetica** for sans serif, **Times** for serif and **Courier** for
+fixed width. A project opened on a computer without the font shows its closest one.
 
 ### Texts
 
@@ -3933,7 +4040,9 @@ stays, with the camera and the last name.
 3. Selected, the frame's **blue squares** change the size (the image is redone in the new proportion); or type
    the frame **Width** and **Height** in the panel. The layer combination is changed in the sheet list.
 4. If the project, the camera (the perspective's **Record**) or the style changes, the image is redone by
-   itself. It goes to the **PDF** and the **SVG** (as an image, at 300 dpi); in **DXF/DWG** only the frame.
+   itself, **in the background** (the sheet opens right away with the previous image; the first time, with *Calculating…*,
+   and the new one comes in by itself). On screen it is 150 dpi; in the **PDF** and the **SVG** (as an image), 300 dpi; in
+   **DXF/DWG** only the frame.
 
 **The image.** Choose the **resolution** (Full HD, 2K, 4K, A4 at 300 dpi, or the screen size) and
 **Save image (PNG)**: the screen framing comes out, in high resolution, ready to take to a photorealistic
@@ -4175,12 +4284,27 @@ texture, cladding, floor, stone) and the piece size from the hatch scale (3 = 30
 1. Select the stair (click it with the Arrow).
 2. Click again, now **on the landing**. The **Turn Type** palette opens, with the drawings:
    - L: **Flat landing** or **2 steps: diagonal** (from the inner corner to the outer corner);
-   - U: **Flat landing**, **2 steps: in the middle**, **3 steps: the middle and the corner of the 1st flight**, **3 steps: both corners**, **3 steps: the middle and the corner of the 2nd flight** or **4 steps: both corners and the middle**.
+   - U: **Flat landing**, **2 steps: in the middle**, **3 steps: the middle and the corner of the 1st flight**, **3 steps: both corners**, **3 steps: the middle and the corner of the 2nd flight**, **4 steps: both corners and the middle** or **3 steps: square**.
 3. Click the drawing you want. The stair changes at once, and the palette stays open to compare.
 4. In **The extra steps come from**, choose **the 1st flight**, **the 2nd flight** or **both flights**. The total number of risers does not change: the steps the landing gains come out of the chosen flight.
 5. **Esc** closes the palette.
 
 The same is in the stair Settings: **Turn Type** and **Extra steps come from**.
+
+**Stair with three flights.** Three flights and two turns: the stair around a well, the Z-shaped one, the zigzag, or the one that comes back and still turns to the side.
+
+1. Choose the **Stair** tool (key **U**) and open the **Settings…**.
+2. In **Shape**, choose **Three flights**.
+3. In **1st turn** and **2nd turn**, choose the angle of each: **90° (L-shaped)**, where the next flight goes off to the side, or **180° (U-shaped)**, where it comes back beside the previous one. With 180°, the **Gap** between the flights appears.
+4. In **Side of the 1st turn** and **Side of the 2nd turn**, choose left or right (as you walk).
+5. In the **Turn Type** of each turn, keep the landing flat or divide it into steps. One turn can be flat and the other not.
+6. In **Treads in the 1st flight** and **Treads in the 2nd flight**, type how many steps go in each; the rest stays in the 3rd. Empty, the flights are even. The total of risers comes from the height difference, as with the others.
+7. **OK**, click the middle of the first step and then the direction of the first flight.
+8. To change a landing's turn later: select the stair and click **that landing**; the palette opens with its drawings.
+
+Everything that works on the L- and U-shaped stairs works here: the four structures, the guardrails on both sides, flights that curve and offset, the landing in the middle of a flight and the hotspots. Dragging the entrance or the exit of a landing with **redistribute**, the steps move only between its two neighboring flights. If one flight passes over another with less than 2.10 m clear, the Settings warn you. The **Ramp** also has the Three flights shape.
+
+**3 steps: square** (180° turn): a square step at each corner and, in the middle, one as wide as the **Gap**, with straight cuts instead of the fan. With a gap under 25 cm, it becomes the tread width.
 
 **Spiral stair.** In **Shape**, choose **Spiral**. The steps turn around a center, all equal, with Blondel's tread measured on the walking line (in the middle of the width).
 
@@ -4258,7 +4382,7 @@ Edges are 1 pixel wide and smoothed. What is inside another solid (a column insi
 
 In the **Wireframe** style, the lines seen from the front are dark, and those behind an element are very light: you can read the shape and still see through it.
 
-An element on a **Wireframe layer** is picked by its **edge**, as in Archicad. Away from the edges, the click passes through and picks what is behind.
+An element on a **Wireframe layer** is picked by its **edge**, as in Archicad. Away from the edges, the click passes through and picks what is behind. The **door**, **window** and **gate** of a wall in Wireframe are picked by their own lines and, with **Quick Selection** on, also by their inside (the glass, the leaf): click inside the opening and it is selected, with its Settings and hotspots. The wall is still picked by its edges.
 
 ### Pick Up and Inject Parameters (the eyedropper and the syringe)
 
@@ -4965,6 +5089,82 @@ separated by semicolons, decimal comma, correct accents).
 5. **CSV** stays as before.
 
 All three follow **Add up**. The Excel totals add the already rounded rows: they may differ from the window by one unit in the last decimal.
+
+#### Materials and prices: the building cost
+
+The program works out **how much cement, lime, sand and gravel** each service uses, from the **mixes**, and the **materials cost** (only
+the material, with the waste; without labour and without overhead) from the prices you give. The prices stay **in the project**.
+
+**The material prices:**
+
+1. Open **Options ▸ Materials and Prices…** (or the **Materials and Prices…** button at the top of the Quantities dashboard).
+2. On the **Materials** tab, type the purchase price of each one, in the unit it is bought in: the **bag** of cement and lime, the **m³** of
+   fine, medium and coarse sand and of gravel, the **12 m bar** of each steel size, the **thousand** of each brick or block used in the walls
+   and the **m³** of ready-mix concrete. Next to it you see the project quantity (already with the waste) and the total.
+3. On the **Items per unit** tab, what is bought ready: the **roof tile per m²** of roof, the **gutter** and the **flashing per metre** (the
+   market charges by metre, by the sheet cut: each flashing width is a row), the ridge, the precast slab per m², the finishes per m², the
+   skirting and the floor covering.
+4. **OK** saves into the project. **Cancel** gives up. **Use as default on this computer** keeps the prices and the mixes in the browser:
+   the projects that do not have their own yet use them.
+
+**The mixes** (**Mixes** tab): by volume of dry material, as on site. Factory defaults:
+
+| Service | Mix | Per bag of cement |
+|---|---|---|
+| Scratch coat (5 mm) | 1 : 3 (cement : coarse sand) | 6 buckets of coarse sand |
+| Laying mortar | 1 : 2 : 8 (cement : lime : medium sand) | 4 buckets of lime, 16 of medium sand |
+| Plaster (single coat) | 1 : 2 : 8 (cement : lime : fine sand) | 4 buckets of lime, 16 of fine sand |
+| Ground slab | 1 : 4.5 : 4 (cement : coarse sand : gravel) | 9 buckets of coarse sand, 8 of gravel |
+| Floor screed | 1 : 3.5 (cement : coarse sand) | 7 buckets of coarse sand |
+
+The **factor** (1.25 in mortars, 1.30 in concretes) is the dry volume that gives 1 m³ ready. Change any number: the **Per bag of cement**
+column (the 18 L buckets) and the **cement per m³** are remade. **Factory mixes** goes back to these (the prices stay).
+
+**The concrete by fck** (**Concrete (fck)** tab): from 15 to 40 MPa. By default, 20 MPa is 1 bag : 4 buckets of coarse sand : 5 buckets of
+gravel. From 30 MPa up it comes ticked **Ready-mix** (bought ready, by the price per m³); untick it to mix on site by the mix. NBR 6118
+accepts 20 MPa in reinforced concrete only in rural or dry environments; in the city it asks for 25 MPa.
+
+**The fck of each element:** in the **Settings** of the beam, column, grade beam, pile cap, bored pile, slab and the lintel of the door or
+window, **Concrete strength (fck)**. Factory default **20 MPa**.
+
+**The waste** (**Waste and bags** tab): cement and lime 10%, sands 15%, gravel 10%, steel 10%, bricks 5%, ready-mix 5%; and the weight of the
+cement bag (50 kg) and the lime bag (20 kg).
+
+**The door or window:** in its **Settings**, **Unit value (R$)**: the price of one unit, already with everything it takes to install (glass,
+hardware, frame). **All of this type** puts the same value on the others of the same type and size.
+Right below, **Sill** (on the window) and **Threshold** (on the door and gate), checked by default: unchecked, the piece leaves
+the quantities, the estimate and the room finishes legend (the window that already comes with its sill, the door without a
+threshold). With several selected, it applies to all of them.
+
+**The finish:** in the **Finishes and Image fills** window, **Price per m² (R$)** (the same as on the Items per unit tab).
+
+**What shows:**
+
+- **On the dashboard**: the **Materials cost** card, the cost bars by stage, the unit price and the total of each item, and the **Prices
+  missing** notice, with the **Enter the prices…** button. An item without some price shows **—** (or * if only part of it has a price).
+- **In the Tables**, the stage **09 Materials and costs**: the **building materials** (quantity, waste, quantity with waste, buckets, price
+  and total), the **consumption by service** (the volume of each mix and its cement, lime, sands and gravel) and the **cost by item**.
+- **In the Excel workbook**: the **Insumos** tab, right after the Summary, with the waste and the price of each material in the **yellow
+  cells**; the Summary gets the unit price and the total **by formula**: change a price in Excel and the Summary and the total are remade.
+- **In the budget worksheet**: the same **Insumos** tab, and the **unit value** of each item already comes from it (material only). Type over
+  it the value of the whole composition (with labour) if you want.
+- **In the PDF report**: the cost card and the summary with the unit price and the total. With no price given, the report comes out with
+  the quantities only, and the notice says so.
+
+A wall without the **brick or block** chosen (wall Settings) cannot count the bricks nor the laying mortar: the window warns.
+
+**Where a price is missing, in yellow:**
+
+- In the **Materials and Prices…** window, each tab shows how many prices are missing (the orange number next to the name), and the rows
+  that have a quantity in the project and no price yet are yellow. Once the price is typed, the row leaves the yellow and the number drops. A
+  door or window without a value shows in yellow on the Items per unit tab, with the reminder that the value is in its Settings.
+- In the **Settings** of each element (wall, door, window, slab, roof, column, beam, grade beam, pile cap, bored pile, stair), the **Budget**
+  section lists the prices that go into its cost: the cement, lime, sands and gravel of the mixes, the steel bar sizes, the brick, the roof
+  tile, the gutter, the flashing, the skirting, the threshold, the sill, the precast slab, the finishes. When one is missing, the section
+  title turns yellow with the **price missing** badge and the section opens already expanded. The prices typed there apply to the whole
+  project (the same as in the Materials and Prices window); the **Materials and Prices…** button opens the window.
+- On the **dashboard**, the cost card says how many prices are missing and the cells of the items without a price are yellow; **Enter the
+  prices…** opens the window right on the tab of the first missing one.
 
 **On the sheet:** open the sheet and, in the **View map**, choose **Quantities — Finishes** (or another)
 and **Insert on the sheet**. The table comes in as a view: drag to position it, **Del** removes it. On
@@ -6101,7 +6301,7 @@ Architectural design: plan, sections, elevations, 3D, quantities and the sheets 
 
 | Information | ARKITETUS |
 |---|---|
-| **Version** | 1.1.0 |
+| **Version** | 1.2.0 |
 | **Created on** | September 11, 2026 |
 | **Created by** | Anisio Goulart, Civil Engineer |
 | **E-mail** | contato@arkitetus.com.br |
