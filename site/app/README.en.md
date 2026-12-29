@@ -614,7 +614,7 @@ A strip at the top of the drawing area always says what the next step is.
 | **Vectorial fills** (Options ▸ Element Attributes ▸ Fills…) | create and edit fills: the unit drawn on the grid, the size, the rotation, Paste to Pattern from the drawing, Restore Factory; saved in the project | *Vectorial fills: create and edit* |
 | **Display Order** (Edit ▸ Display Order) | Bring to Front, Bring Forward, Send Backward, Send to Back, Reset Display Order: what stays in front among lines, objects, fills, zones, images, dimensions and texts | *Display Order* |
 | **Dimension marker** (dimension Settings ▸ Marker) | tick, filled or hollow dot, filled or open arrow, each with its size; also in PDF and DXF | *Dimension marker* |
-| **Text font** (Options ▸ Text font…; Font in the text, zone, label and dimension style Settings) | any font installed on the computer (⌕ brings the list); the project's and each element's | *Text font* |
+| **Text font** (Options ▸ Text font…; Font in the text, zone, label and dimension style Settings; Name font and Scale font in the view Title on the sheet) | any font installed on the computer (⌕ brings the list); the project's and each element's | *Text font* |
 | **.pat hatches** (Options ▸ AutoCAD hatches) | imports AutoCAD hatch patterns (mm or inches) into the hatches; saved in the project | *AutoCAD hatches (.pat)* |
 | **Dashboard** (Quantities) | the big numbers, the bars and the items by construction stage; clicking a row selects the elements on the plan | *The quantities dashboard* |
 | **Excel workbook** (Quantities) | the formatted workbook: cover, summary, charts and one sheet per table, with filter and totals | *The Excel workbook, the budget worksheet and the PDF report* |
@@ -3930,7 +3930,7 @@ is being edited (before Finish), the fill stays, so you can see where it cuts.
 
 ### 3D view (orbiting, perspectives and the image for photorealism)
 
-![The realistic 3D view, with the sky and the finish textures.](manual/vista-3d.jpg?v=2567362f)
+![The realistic 3D view, with the sky and the finish textures.](manual/vista-3d.jpg?v=afdc7827)
 
 ![The saved perspective of the living room and kitchen, with the furniture.](manual/3d-sala.jpg?v=333db821)
 
@@ -5572,7 +5572,7 @@ The crop also applies to the **PDF**.
 **View title (name and scale):**
 
 - **drag the title** with the mouse wherever you want — only it moves, the view stays;
-- on the panel: **Name height** and **Scale height** (printed mm), **X** and **Y** of the title from
+- on the panel: **Name height** and **Scale height** (printed mm), **Name font** and **Scale font** (each with its own font; the first click on the field brings your system's fonts, **⌕** reads them again; empty = the project font, *Options ▸ Text font…*; the name and the scale always stay left-aligned), **X** and **Y** of the title from
   the lower corner of the frame, **Show the title**, **Show the scale below** and **Name in capitals**;
 - **Title in the default place** brings the title back below the frame, keeping the sizes.
 
@@ -6301,7 +6301,7 @@ Architectural design: plan, sections, elevations, 3D, quantities and the sheets 
 
 | Information | ARKITETUS |
 |---|---|
-| **Version** | 1.2.0 |
+| **Version** | 1.2 |
 | **Created on** | September 11, 2026 |
 | **Created by** | Anisio Goulart, Civil Engineer |
 | **E-mail** | contato@arkitetus.com.br |

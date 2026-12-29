@@ -620,7 +620,7 @@ Uma faixa no alto da área de desenho diz sempre qual é o próximo passo.
 | **Tramas vetoriais** (Opções ▸ Atributos do Elemento ▸ Tramas…) | criar e editar as tramas: a unidade desenhada na grade, o tamanho, a rotação, Colar no Padrão do desenho, Repor de Fábrica; ficam no projeto | *Tramas vetoriais: criar e editar* |
 | **Ordem de Visualização** (Edição ▸ Ordem de Visualização) | Passar para a Frente, Passar um para a Frente, Passar um para Trás, Passar para Trás, Ordem por Padrão: o que fica na frente entre linhas, objetos, tramas, zonas, imagens, cotas e textos | *Ordem de Visualização* |
 | **Marcador da cota** (Definições da cota ▸ Marcador) | tique, bolinha cheia ou vazada, seta cheia ou aberta, com o tamanho de cada um; no PDF e no DXF também | *Marcador da cota* |
-| **Fonte dos textos** (Opções ▸ Fonte dos textos…; Fonte nas Definições do texto, zona, rótulo e estilo de cota) | qualquer fonte instalada no computador (o ⌕ traz a lista); a do projeto e a de cada elemento | *Fonte dos textos* |
+| **Fonte dos textos** (Opções ▸ Fonte dos textos…; Fonte nas Definições do texto, zona, rótulo e estilo de cota; Fonte do nome e da escala no Título da vista da prancha) | qualquer fonte instalada no computador (o ⌕ traz a lista); a do projeto e a de cada elemento | *Fonte dos textos* |
 | **Painel** (Quantitativos) | os números grandes, as barras e os itens por etapa de obra; o clique na linha seleciona os elementos na planta | *O painel dos quantitativos* |
 | **Planilha Excel** (Quantitativos) | a planilha formatada: a capa, o resumo, os gráficos e uma aba por tabela, com filtro e totais | *A planilha do Excel, a planilha orçamentária e o relatório em PDF* |
 | **Planilha orçamentária** (Quantitativos) | outra planilha, com as colunas das que usam o SINAPI; você preenche o código, o valor e o BDI | *A planilha do Excel, a planilha orçamentária e o relatório em PDF* |
@@ -3944,7 +3944,7 @@ Enquanto o plano está em edição (antes de Finalizar), o pano continua, para s
 
 ### Vista 3D (orbitar, perspectivas e a imagem para o fotorrealismo)
 
-![A vista 3D realista, com o céu e as texturas dos acabamentos.](manual/vista-3d.jpg?v=2567362f)
+![A vista 3D realista, com o céu e as texturas dos acabamentos.](manual/vista-3d.jpg?v=afdc7827)
 
 ![A perspectiva salva da sala e da cozinha, com o mobiliário.](manual/3d-sala.jpg?v=333db821)
 
@@ -5583,6 +5583,7 @@ O recorte vale também no **PDF**.
 - **arraste o título** com o mouse para onde quiser — só ele se move, a vista fica;
 - no painel: **Altura do nome** e **Altura da escala** (mm impressos), **X** e **Y** do título a partir do
   canto de baixo da moldura, **Mostrar o título**, **Mostrar a escala embaixo** e **Nome em maiúsculas**;
+- **Fonte do nome** e **Fonte da escala**: cada uma com a sua fonte (o primeiro clique no campo traz as fontes do seu sistema; o **⌕** lê de novo); vazio, vale a fonte do projeto (*Opções ▸ Fonte dos textos…*). O nome e a escala ficam sempre alinhados pela esquerda;
 - **Título no lugar padrão** traz o título de volta para baixo da moldura, mantendo os tamanhos.
 
 **Desenhar na borda da folha:** as **bordas do papel** (e a moldura padrão, quando ligada)
@@ -6361,7 +6362,7 @@ Projeto arquitetônico: planta, cortes, elevações, 3D, quantitativos e as pran
 
 | Informação | ARKITETUS |
 |---|---|
-| **Versão** | 1.2.0 |
+| **Versão** | 1.2 |
 | **Criado em** | 11 de setembro de 2026 |
 | **Criador** | Anisio Goulart, Engenheiro Civil |
 | **E-mail** | contato@arkitetus.com.br |

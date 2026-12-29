@@ -630,7 +630,7 @@ Una franja arriba del área de dibujo siempre dice cuál es el próximo paso.
 | **Tramas vectoriales** (Opciones ▸ Atributos de Elemento ▸ Tramas…) | crear y editar las tramas: la unidad dibujada en la cuadrícula, el tamaño, la rotación, Pegar en el Patrón desde el dibujo, Restaurar de Fábrica; quedan en el proyecto | *Tramas vectoriales: crear y editar* |
 | **Orden de Visualización** (Edición ▸ Orden de Visualización) | Traer al Frente, Traer Adelante, Enviar Atrás, Enviar al Fondo, Orden por Defecto: lo que queda adelante entre líneas, objetos, tramas, zonas, imágenes, cotas y textos | *Orden de Visualización* |
 | **Marcador de la cota** (Definiciones de la cota ▸ Marcador) | trazo, punto lleno o hueco, flecha llena o abierta, con el tamaño de cada uno; también en PDF y DXF | *Marcador de la cota* |
-| **Fuente de los textos** (Opciones ▸ Fuente de los textos…; Fuente en las Definiciones del texto, zona, rótulo y estilo de cota) | cualquier fuente instalada en la computadora (el ⌕ trae la lista); la del proyecto y la de cada elemento | *Fuente de los textos* |
+| **Fuente de los textos** (Opciones ▸ Fuente de los textos…; Fuente en las Definiciones del texto, zona, rótulo y estilo de cota; Fuente del nombre y de la escala en el Título de la vista en la lámina) | cualquier fuente instalada en la computadora (el ⌕ trae la lista); la del proyecto y la de cada elemento | *Fuente de los textos* |
 | **Sombreados .pat** (Opciones ▸ Sombreados de AutoCAD) | importa los patrones de sombreado de AutoCAD (mm o pulgadas) a las tramas; quedan en el proyecto | *Sombreados de AutoCAD (.pat)* |
 | **Panel** (Cantidades) | los números grandes, las barras y los ítems por etapa de obra; el clic en la línea selecciona los elementos en la planta | *El panel de las cantidades* |
 | **Planilla Excel** (Cantidades) | la planilla con formato: portada, resumen, gráficos y una hoja por tabla, con filtro y totales | *La planilla de Excel, la planilla de presupuesto y el informe en PDF* |
@@ -3986,7 +3986,7 @@ enciende en azul. Mientras el plano está en edición (antes de Finalizar), el p
 
 ### Vista 3D (orbitar, perspectivas y la imagen para el fotorrealismo)
 
-![La vista 3D realista, con el cielo y las texturas de los acabados.](manual/vista-3d.jpg?v=2567362f)
+![La vista 3D realista, con el cielo y las texturas de los acabados.](manual/vista-3d.jpg?v=afdc7827)
 
 ![La perspectiva guardada de la sala y la cocina, con el mobiliario.](manual/3d-sala.jpg?v=333db821)
 
@@ -5641,7 +5641,7 @@ El recorte vale también en el **PDF**.
 **Título de la vista (nombre y escala):**
 
 - **arrastre el título** con el ratón adonde quiera — solo él se mueve, la vista queda;
-- en el panel: **Altura del nombre** y **Altura de la escala** (mm impresos), **X** e **Y** del título a
+- en el panel: **Altura del nombre** y **Altura de la escala** (mm impresos), **Fuente del nombre** y **Fuente de la escala** (cada una con su fuente; el primer clic en el campo trae las fuentes de su sistema, **⌕** las lee de nuevo; vacío = la fuente del proyecto, *Opciones ▸ Fuente de los textos…*; el nombre y la escala siempre alineados a la izquierda), **X** e **Y** del título a
   partir de la esquina inferior del marco, **Mostrar el título**, **Mostrar la escala debajo** y
   **Nombre en mayúsculas**;
 - **Título en el lugar estándar** trae el título de vuelta debajo del marco, manteniendo los tamaños.
@@ -6389,7 +6389,7 @@ Proyecto arquitectónico: planta, cortes, alzados, 3D, cantidades y los planos p
 
 | Información | ARKITETUS |
 |---|---|
-| **Versión** | 1.2.0 |
+| **Versión** | 1.2 |
 | **Creado el** | 11 de septiembre de 2026 |
 | **Creador** | Anisio Goulart, Ingeniero Civil |
 | **E-mail** | contato@arkitetus.com.br |

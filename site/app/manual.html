@@ -105,7 +105,7 @@
   .capa .acoes a.prim { background:#fff; color:#123a57; } .capa .acoes a.sec { background:rgba(255,255,255,.14); color:#fff; border:1px solid rgba(255,255,255,.35); }
   .capa .acoes a:hover { transform:translateY(-1px); }
   .capa-img { margin:18px 0 0; border-radius:16px; overflow:hidden; box-shadow:var(--sombra); border:1px solid var(--borda); background:var(--papel); }
-  .capa-img img { display:block; width:100%; height:300px; object-fit:cover; object-position:center 60%; cursor:zoom-in; }
+  .capa-img img { display:block; width:100%; height:auto; cursor:zoom-in; }   /* (29/12, pedido dele) a imagem inteira, sem recorte */
   .intro-geral { margin:26px 0 8px; color:var(--sutil); }
   .grade { display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:14px; margin:18px 0 10px; }
   .cartao { display:flex; flex-direction:column; gap:6px; padding:16px 16px 14px; border-radius:14px; background:var(--papel); border:1px solid var(--borda);
@@ -485,7 +485,7 @@ function montarCapa() {
   const nomeTecla = { pt: 0, en: 1, es: 2 }[lng];
   texto.innerHTML = `<div class="capa"><div class="sobre">${u.manual}</div><h1>ARKI<span>TETUS</span></h1><p>${u.sub}</p><div class="acoes">`
     + (rapido ? `<a class="prim" href="#${rapido.id}">▶ ${u.comecar}</a>` : '') + (atal ? `<a class="sec" href="#${atal.id}">⌨ ${u.atalhos}</a>` : '') + '</div></div>'
-    + `<div class="capa-img"><img src="manual/capa.jpg?v=a0ac6a5d" alt="" data-legenda=""></div>`
+    + `<div class="capa-img"><img src="manual/capa.jpg?v=e87ac899" alt="" data-legenda=""></div>`
     + `<div class="intro-geral">${intro}</div>`
     + `<div class="titulo-bloco">${u.capitulos}</div><div class="grade">`
     + caps.map((c, k) => `<a class="cartao" href="#${c.id}" style="--c:${c.meta.cor}"><div class="topo-c"><span class="selo">${c.meta.icone}</span><span class="num">${u.capitulo.toUpperCase()} ${k + 1}</span></div>`
