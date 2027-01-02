@@ -101,7 +101,7 @@ As próximas versões: [www.arkitetus.com.br/novidades](https://www.arkitetus.co
 ### Formatos
 | Abrir e importar | Salvar e exportar |
 |---|---|
-| ARKITETUS (**.ark**), **DWG** e **DXF** (sem programas extras), **PDF** (vira desenho 2D editável), **SketchUp (.skp)**, OBJ, STL, GLB/glTF, **IFC** | ARKITETUS, **PDF**, **DWG**, **DXF**, SVG, **IFC4 e IFC2x3** (para o Archicad e o Revit), OBJ, STL, GLB, **.skp**, XLSX |
+| ARKITETUS (**.ark**), **DWG** e **DXF** (sem programas extras), **PDF** (vira desenho 2D editável), **SketchUp (.skp)**, OBJ, STL, GLB/glTF, **IFC** | ARKITETUS, **PDF**, **DWG**, **DXF**, SVG, **IFC4 e IFC2x3** (para o Archicad e o Revit), **.vigaweb** (VigaWeb Pro), OBJ, STL, GLB, **.skp**, XLSX |
 
 **Do AutoCAD para o ARKITETUS:** continue os seus desenhos 2D em DWG, com zoom fluido nos arquivos grandes e a verificação automática ao abrir,
 ou importe um **croqui** com as layers combinadas e receba a **planta pronta**: paredes, portas, janelas, pisos, zonas e lote.
@@ -112,6 +112,7 @@ ou importe um **croqui** com as layers combinadas e receba a **planta pronta**: 
 - **Importar** os modelos de fora (estrutura, hidráulica, elétrica, climatização, incêndio) com o **filtro por disciplina**, vê-los
   **em cores dentro do seu projeto** e gerenciar: opacidade, posição, classes, pavimentos e o cartão com as propriedades.
 - **Classificação** dos elementos (o Gestor de Classificação) com o mapeamento para os tipos do IFC.
+- **Função Estrutural** (Elemento Estrutural / Não-Estrutural, como no Archicad), conferida pela cor na planta e no 3D, e o envio para o cálculo estrutural: **Para VigaWeb Pro** e o IFC **Só a estrutura e as cargas**.
 
 ### Línguas
 Português (Brasil), inglês e espanhol, com o manual completo nas três.

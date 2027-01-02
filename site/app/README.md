@@ -620,6 +620,9 @@ Uma faixa no alto da área de desenho diz sempre qual é o próximo passo.
 | **Tramas vetoriais** (Opções ▸ Atributos do Elemento ▸ Tramas…) | criar e editar as tramas: a unidade desenhada na grade, o tamanho, a rotação, Colar no Padrão do desenho, Repor de Fábrica; ficam no projeto | *Tramas vetoriais: criar e editar* |
 | **Ordem de Visualização** (Edição ▸ Ordem de Visualização) | Passar para a Frente, Passar um para a Frente, Passar um para Trás, Passar para Trás, Ordem por Padrão: o que fica na frente entre linhas, objetos, tramas, zonas, imagens, cotas e textos | *Ordem de Visualização* |
 | **Marcador da cota** (Definições da cota ▸ Marcador) | tique, bolinha cheia ou vazada, seta cheia ou aberta, com o tamanho de cada um; no PDF e no DXF também | *Marcador da cota* |
+| **Função Estrutural** (Definições ▸ Classificação e Propriedades) | Automática, Elemento Estrutural ou Elemento Não-Estrutural; na parede e no telhado, Contar o peso no cálculo estrutural; no telhado, Peso da cobertura (kN/m²) | *O que é a Função Estrutural* |
+| **Para VigaWeb Pro** (Arquivo ▸ Exportar ▸ Para VigaWeb Pro…) | o arquivo .vigaweb do cálculo estrutural, com a conferência antes de salvar | *Exportar para o VigaWeb Pro* |
+| **Só a estrutura e as cargas** (Arquivo ▸ Exportar ▸ O modelo em IFC…, Elementos) | o IFC para o cálculo: o mesmo que o Para VigaWeb Pro leva | *Exportar em IFC para o cálculo* |
 | **Fonte dos textos** (Opções ▸ Fonte dos textos…; Fonte nas Definições do texto, zona, rótulo e estilo de cota; Fonte do nome e da escala no Título da vista da prancha) | qualquer fonte instalada no computador (o ⌕ traz a lista); a do projeto e a de cada elemento | *Fonte dos textos* |
 | **Painel** (Quantitativos) | os números grandes, as barras e os itens por etapa de obra; o clique na linha seleciona os elementos na planta | *O painel dos quantitativos* |
 | **Planilha Excel** (Quantitativos) | a planilha formatada: a capa, o resumo, os gráficos e uma aba por tabela, com filtro e totais | *A planilha do Excel, a planilha orçamentária e o relatório em PDF* |
@@ -6352,6 +6355,106 @@ isso ele não vai junto quando você leva o arquivo do projeto para outra máqui
 
 **Apagar** (no Gestor) tira só o bloco escolhido na lista, também dos dois lugares.
 
+## Preparar o projeto para o cálculo estrutural
+
+O projeto vai ao cálculo estrutural (o VigaWeb Pro, ou outro programa pelo IFC) com o que **sustenta** e com o que **só pesa**. Aqui está como dizer isso a cada elemento, conferir pela cor e exportar.
+
+### O que é a Função Estrutural
+
+Todo pilar, viga, laje, fundação, escada e parede tem a **Função Estrutural**, como no Archicad:
+
+- **Elemento Estrutural**: sustenta e vai ao cálculo como estrutura. Exemplos: o pilar, a viga, a viga baldrame, o bloco, a broca, a laje de piso dos pavimentos de cima e a laje de forro.
+- **Elemento Não-Estrutural**: não sustenta. Exemplos: a parede de vedação, a sanca de gesso, o brise e o contrapiso (a laje de piso no chão).
+
+O que não sustenta pode **pesar**: a parede de vedação e o telhado não são estrutura, mas o peso deles vai às vigas e às lajes. Já o contrapiso e a sanca ficam fora do cálculo.
+
+**Para mudar:**
+
+1. Selecione o elemento (ou vários).
+2. Abra as **Definições** e a seção **Classificação e Propriedades**.
+3. Em **Função Estrutural**, escolha **Automática**, **Elemento Estrutural** ou **Elemento Não-Estrutural**.
+4. Na parede e no telhado, a caixa **Contar o peso no cálculo estrutural** diz se o peso deles vai ao cálculo.
+5. **OK**. O **Ctrl+Z** volta.
+
+> [!IMPORTANTE]
+> Elemento marcado errado leva carga errada ao cálculo, tanto no IFC quanto no arquivo do VigaWeb Pro. Confira pela cor antes de exportar.
+
+### O que a Automática decide sozinha
+
+Com **Automática** (o padrão), o programa decide pelo tipo do elemento. Ao lado, ele mostra o resultado, por exemplo *Automática: Elemento Não-Estrutural (contrapiso)*.
+
+| Elemento | A Automática |
+|---|---|
+| Pilar, viga, viga baldrame, bloco, broca, escada | Elemento Estrutural |
+| Viga ou pilar com perfil de sanca, moldura ou brise | Elemento Não-Estrutural (fora do cálculo) |
+| Laje de piso no pavimento térreo (o mais baixo, sem contar a Fundação) | Elemento Não-Estrutural: contrapiso (fora do cálculo) |
+| Laje de piso dos outros pavimentos e laje de forro | Elemento Estrutural |
+| Parede | Não-Estrutural, mas o peso conta; classificada como *EST.PAR Parede estrutural*, Elemento Estrutural |
+| Telhado | Não é estrutura, mas o peso conta |
+| Pilar, viga ou laje classificados fora dos *Elementos estruturais* | Elemento Não-Estrutural |
+
+**Quando mudar à mão:** a viga só decorativa (Não-Estrutural), o pilar só de enfeite (Não-Estrutural) e, no terreno em desnível, a laje de um pavimento de cima que também está apoiada no chão (Não-Estrutural: é contrapiso). A escolha feita à mão sempre vence a Automática.
+
+### Conferir pela cor
+
+1. Na barra de baixo, em **Sobreposição**, escolha **Função Estrutural (conferir pela cor)**.
+2. Na planta, o que sustenta fica **vermelho**, o que só pesa fica **azul** e o que fica fora do cálculo fica **cinza**.
+3. Abra o **3D**: ele sai pintado nas mesmas cores, e dá para ver de uma vez o pilar, a viga ou a laje marcados errado.
+4. Para voltar ao desenho de sempre, escolha **Sem sobreposição**.
+
+> [!DICA]
+> O critério **Função Estrutural** também está no editor de regras da Sobreposição Gráfica (*Opções ▸ Sobreposição Gráfica…*), para criar as suas próprias cores.
+
+### O tijolo, o reboco e o peso da cobertura
+
+O peso de cada parede depende do **bloco** e do **reboco** (NBR 6120). Nas **Definições** da parede, escolha o **Tijolo** (o tipo, em pé ou deitado). O que sobra da espessura da parede é o reboco, metade de cada lado. Na parede composta, o bloco é a camada de alvenaria. Sem tijolo escolhido, o peso vai em branco, para ser informado no VigaWeb Pro, e o programa não chuta um valor.
+
+O peso do telhado fica nas **Definições** dele, em **Peso da cobertura (kN/m²)**, por metro quadrado em planta e com a estrutura do telhado. Vazio, vale o da telha pela NBR 6120 (Tabela 6):
+
+| Telha | Peso (kN/m²) |
+|---|---|
+| Cerâmica | 0,85 (a germânica e a colonial; as demais, 0,70) |
+| Fibrocimento | 0,40 |
+| Metálica | 0,30 |
+| Concreto, shingle, vidro | a norma não traz: informe o peso |
+
+A carga variável do telhado (0,25 a 0,50 kN/m²) não entra aqui: o VigaWeb Pro a soma.
+
+### Exportar para o VigaWeb Pro
+
+1. **Arquivo ▸ Exportar ▸ Para VigaWeb Pro…**
+2. A janela mostra **o que vai**, com as quantidades: pilares, vigas baldrame, vigas, lajes, paredes e coberturas (o peso), fundações e escadas.
+3. Mostra também **o que fica de fora** e por quê. Por exemplo: "11 × Laje: contrapiso".
+4. Em **Para conferir** estão os problemas encontrados, cada um com o botão **Selecionar**, que mostra o elemento na planta. Os problemas são:
+   - viga ou parede com menos de 10 cm (um resto de desenho: fica de fora);
+   - ponta de viga que não chega a um pilar nem a outra viga;
+   - parede sem viga embaixo;
+   - laje com menos de dois lados sobre viga;
+   - pilar sem fundação nem outro pilar embaixo;
+   - fundação sem pilar;
+   - parede com espessura que não combina com o bloco;
+   - telhado sem o peso da telha;
+   - dois elementos iguais no mesmo lugar.
+5. As caixas **Levar as fundações**, **Levar o peso das paredes** e **Levar o peso da cobertura** já vêm marcadas. Com as fundações, o VigaWeb Pro pode conferir se o bloco e as estacas desenhados aguentam a carga, ou dimensionar tudo de novo.
+6. **Salvar .vigaweb**. Os avisos não impedem a exportação.
+
+> [!NOTA]
+> O que não está no desenho se lança no VigaWeb Pro: a carga do **reservatório**, as cargas de uso, o vento e as demais cargas.
+
+Os nomes das peças são os mesmos dos quantitativos (P1, V1, VB1, L1, B1, BR1), para achar a mesma viga nos dois programas.
+
+### Exportar em IFC para o cálculo
+
+Para outro programa de cálculo, use o IFC:
+
+1. **Arquivo ▸ Exportar ▸ O modelo em IFC (IFC4 / IFC2x3)…**
+2. Em **Elementos**, escolha **Só a estrutura e as cargas (para o cálculo)**. Vai o mesmo que o Para VigaWeb Pro leva; as portas e as janelas ficam só como o vão na parede.
+3. **Salvar**.
+
+Em qualquer das opções, cada elemento sai com o **LoadBearing** pela Função Estrutural. O contrapiso sai como laje de base (*BASESLAB*) e a sanca como revestimento (*IfcCovering*). O nome da peça é o mesmo dos quantitativos, e o sistema da laje fica no tipo dela (por exemplo, "Treliçada H12 (EPS)"). Tudo isso vai num conjunto de propriedades próprio, o **ARKITETUS_Calculo** (a função, o peso, o bloco e o reboco, o sistema da laje).
+
+**Qual usar:** o **Para VigaWeb Pro** para o VigaWeb Pro; o **IFC** para qualquer outro programa.
+
 ## Sobre o programa
 
 Quem faz o ARKITETUS, a versão e o contato.
@@ -6362,7 +6465,7 @@ Projeto arquitetônico: planta, cortes, elevações, 3D, quantitativos e as pran
 
 | Informação | ARKITETUS |
 |---|---|
-| **Versão** | 1.2 |
+| **Versão** | 1.3 |
 | **Criado em** | 11 de setembro de 2026 |
 | **Criador** | Anisio Goulart, Engenheiro Civil |
 | **E-mail** | contato@arkitetus.com.br |

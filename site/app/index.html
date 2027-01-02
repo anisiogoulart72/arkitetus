@@ -882,7 +882,12 @@
   .janela-ifc { width:620px; left:calc(50% - 310px); top:70px; z-index:46; max-height:calc(100vh - 100px); display:flex; flex-direction:column; }
   .janela-ifc .flut-corpo { overflow:auto; flex:1 1 auto; min-height:0; }
   .janela-ifc-mod { width:640px; left:auto; right:16px; top:96px; }
-  #janelaIfcExp, #janelaClas { z-index:48; }
+  #janelaIfcExp, #janelaClas, #janelaVigaweb { z-index:48; }
+  .janela-vigaweb { width:min(560px, 94vw); }
+  .janela-vigaweb .flut-corpo { max-height:min(70vh, 640px); overflow:auto; }
+  .vw-tab { border-collapse:collapse; margin:2px 0 8px; } .vw-tab td { padding:2px 14px 2px 0; }
+  .vw-lista { margin:2px 0 8px 18px; padding:0; } .vw-prob { display:flex; gap:8px; align-items:center; justify-content:space-between; padding:3px 0; border-bottom:1px solid var(--borda, #ddd); }
+  .vw-prob button { flex:0 0 auto; }
   .ifc-tab td { text-align:left; vertical-align:middle; } .ifc-tab td:first-child { width:22px; } .ifc-tab td:nth-child(3) { text-align:right; width:36px; }
   .janela-ifc-el { width:380px; right:24px; left:auto; top:90px; z-index:44; max-height:calc(100vh - 140px); display:flex; flex-direction:column; }
   .janela-ifc-el .flut-corpo { overflow:auto; flex:1 1 auto; min-height:0; }
@@ -2030,7 +2035,7 @@ canvas.cur-aplicar,#cv.cur-aplicar{cursor:url("data:image/svg+xml,%3Csvg xmlns='
 <div id="fundoAvisoTopo" class="fundo-aviso" hidden></div>
 <div id="janelaSobre" class="janela-aviso janela-sobre" role="dialog" aria-modal="true" aria-labelledby="sobreNome" hidden>
   <img class="logo-a" src="icone.svg?v=ecb39fe1" alt="" width="64" height="64">
-  <h2 id="sobreNome">ARKI<span>TETUS</span> 1.2</h2>
+  <h2 id="sobreNome">ARKI<span>TETUS</span> 1.3</h2>
   <p class="sobre-oque">Projeto arquitetônico: planta, cortes, elevações, 3D, quantitativos e as pranchas para a prefeitura.</p>
   <dl class="sobre-dados">
     <dt>Criado em</dt><dd>11 de setembro de 2026</dd>
@@ -2248,6 +2253,11 @@ canvas.cur-aplicar,#cv.cur-aplicar{cursor:url("data:image/svg+xml,%3Csvg xmlns='
   <div id="impTopo" class="flut-topo"><b>Importar</b><button id="impFechar" type="button" title="Cancelar (Esc)">✕</button></div>
   <div class="flut-corpo"><p id="impArquivo" class="dica"></p><div id="impOpcoes"></div></div>
   <div class="info-botoes" style="justify-content:flex-end"><button type="button" id="impCancelar">Cancelar</button><button type="button" id="impOk" class="on">Importar</button></div>
+</div>
+<div id="janelaVigaweb" class="flutuante janela-salvar janela-vigaweb" role="dialog" hidden>
+  <div id="vwTopo" class="flut-topo"><b>Para VigaWeb Pro</b><button id="vwFechar" type="button" title="Cancelar (Esc)">✕</button></div>
+  <div id="vwCorpo" class="flut-corpo"></div>
+  <div class="info-botoes" style="justify-content:flex-end"><button type="button" id="vwCancelar">Cancelar</button><button type="button" id="vwOk" class="on">Salvar .vigaweb</button></div>
 </div>
 <div id="janelaIfcExp" class="flutuante janela-salvar" role="dialog" hidden>
   <div id="ifcExpTopo" class="flut-topo"><b>Salvar como IFC</b><button id="ifcExpFechar" type="button" title="Cancelar (Esc)">✕</button></div>

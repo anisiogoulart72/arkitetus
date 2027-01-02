@@ -614,6 +614,9 @@ A strip at the top of the drawing area always says what the next step is.
 | **Vectorial fills** (Options ▸ Element Attributes ▸ Fills…) | create and edit fills: the unit drawn on the grid, the size, the rotation, Paste to Pattern from the drawing, Restore Factory; saved in the project | *Vectorial fills: create and edit* |
 | **Display Order** (Edit ▸ Display Order) | Bring to Front, Bring Forward, Send Backward, Send to Back, Reset Display Order: what stays in front among lines, objects, fills, zones, images, dimensions and texts | *Display Order* |
 | **Dimension marker** (dimension Settings ▸ Marker) | tick, filled or hollow dot, filled or open arrow, each with its size; also in PDF and DXF | *Dimension marker* |
+| **Structural Function** (Settings ▸ Classification and Properties) | Automatic, Structural Element or Non-Structural Element; on walls and roofs, Count the weight in the structural calculation; on roofs, Roof weight (kN/m²) | *What the Structural Function is* |
+| **To VigaWeb Pro** (File ▸ Export ▸ To VigaWeb Pro…) | the .vigaweb file for the structural calculation, with the check before saving | *Exporting to VigaWeb Pro* |
+| **Only the structure and the loads** (File ▸ Export ▸ The model in IFC…, Elements) | the IFC for the calculation: the same as To VigaWeb Pro takes | *Exporting IFC for the calculation* |
 | **Text font** (Options ▸ Text font…; Font in the text, zone, label and dimension style Settings; Name font and Scale font in the view Title on the sheet) | any font installed on the computer (⌕ brings the list); the project's and each element's | *Text font* |
 | **.pat hatches** (Options ▸ AutoCAD hatches) | imports AutoCAD hatch patterns (mm or inches) into the hatches; saved in the project | *AutoCAD hatches (.pat)* |
 | **Dashboard** (Quantities) | the big numbers, the bars and the items by construction stage; clicking a row selects the elements on the plan | *The quantities dashboard* |
@@ -6291,6 +6294,106 @@ library…**).
 
 **Delete** (in the Library Manager) removes only the block chosen on the list, also from both places.
 
+## Preparing the project for the structural calculation
+
+The project goes to the structural calculation (VigaWeb Pro, or another program through IFC) with what **bears load** and what **only weighs**. Here is how to tell each element, check it by color and export.
+
+### What the Structural Function is
+
+Every column, beam, slab, foundation, stair and wall has a **Structural Function**, as in Archicad:
+
+- **Structural Element**: bears load and goes to the calculation as structure. Examples: the column, the beam, the grade beam, the pile cap, the bored pile, the floor slab of the upper stories and the ceiling slab.
+- **Non-Structural Element**: does not bear load. Examples: the partition wall, the plaster cornice, the sunshade and the ground slab (the floor slab on the ground).
+
+What does not bear load can still **weigh**: the partition wall and the roof are not structure, but their weight goes to the beams and slabs. The ground slab and the cornice stay out of the calculation.
+
+**To change it:**
+
+1. Select the element (or several).
+2. Open the **Settings** and the **Classification and Properties** section.
+3. In **Structural Function**, choose **Automatic**, **Structural Element** or **Non-Structural Element**.
+4. On walls and roofs, the **Count the weight in the structural calculation** box says whether their weight goes to the calculation.
+5. **OK**. **Ctrl+Z** undoes it.
+
+> [!IMPORTANT]
+> An element marked wrong takes the wrong load to the calculation, both in IFC and in the VigaWeb Pro file. Check it by color before exporting.
+
+### What Automatic decides on its own
+
+With **Automatic** (the default), the program decides by the element type. Next to it, it shows the result, for example *Automatic: Non-Structural Element (ground slab)*.
+
+| Element | Automatic |
+|---|---|
+| Column, beam, grade beam, pile cap, bored pile, stair | Structural Element |
+| Beam or column with a cornice, molding or sunshade profile | Non-Structural Element (out of the calculation) |
+| Floor slab on the ground floor (the lowest, not counting the Foundation) | Non-Structural Element: ground slab (out of the calculation) |
+| Floor slab of the other stories and ceiling slab | Structural Element |
+| Wall | Non-Structural, but the weight counts; classified as *EST.PAR Structural wall*, Structural Element |
+| Roof | Not structure, but the weight counts |
+| Column, beam or slab classified outside the *Structural elements* | Non-Structural Element |
+
+**When to change it by hand:** a beam that is only decorative (Non-Structural), a column that is only ornamental (Non-Structural) and, on sloping land, a slab of an upper story that also rests on the ground (Non-Structural: it is a ground slab). The choice made by hand always beats Automatic.
+
+### Checking by color
+
+1. On the bottom bar, in **Override**, choose **Função Estrutural (conferir pela cor)**.
+2. In the plan, what bears load turns **red**, what only weighs turns **blue** and what stays out of the calculation turns **gray**.
+3. Open the **3D**: it comes painted in the same colors, so a column, beam or slab marked wrong shows at once.
+4. To go back to the usual drawing, choose **No override**.
+
+> [!TIP]
+> The **Structural Function** criterion is also in the Graphic Override rule editor (*Options ▸ Graphic Override…*), to create your own colors.
+
+### The brick, the plaster and the roof weight
+
+Each wall's weight depends on the **block** and the **plaster** (NBR 6120). In the wall **Settings**, choose the **Brick** (the type, standing or lying). What remains of the wall thickness is the plaster, half on each side. In a composite wall, the block is the masonry layer. With no brick chosen, the weight goes blank, to be entered in VigaWeb Pro; the program never guesses a value.
+
+The roof weight is in its **Settings**, in **Roof weight (kN/m²)**, per square meter in plan and with the roof structure. Empty, the tile value from NBR 6120 (Table 6) applies:
+
+| Tile | Weight (kN/m²) |
+|---|---|
+| Ceramic | 0.85 (German and colonial; others, 0.70) |
+| Fiber cement | 0.40 |
+| Metal | 0.30 |
+| Concrete, shingle, glass | the standard has no value: enter the weight |
+
+The roof live load (0.25 to 0.50 kN/m²) is not entered here: VigaWeb Pro adds it.
+
+### Exporting to VigaWeb Pro
+
+1. **File ▸ Export ▸ To VigaWeb Pro…**
+2. The window shows **what goes**, with the quantities: columns, grade beams, beams, slabs, walls and roofs (the weight), foundations and stairs.
+3. It also shows **what is left out** and why. For example: "11 × Slab: ground slab".
+4. **To check** lists the problems found, each with a **Select** button that shows the element in the plan. The problems are:
+   - a beam or wall shorter than 10 cm (a drawing leftover: it is left out);
+   - a beam end that reaches neither a column nor another beam;
+   - a wall with no beam under it;
+   - a slab with fewer than two sides on beams;
+   - a column with no foundation or other column under it;
+   - a foundation with no column;
+   - a wall whose thickness does not match the block;
+   - a roof with no tile weight;
+   - two identical elements in the same place.
+5. The **Take the foundations**, **Take the wall weight** and **Take the roof weight** boxes come checked. With the foundations, VigaWeb Pro can check whether the pile caps and piles drawn carry the load, or size everything again.
+6. **Save .vigaweb**. The warnings do not prevent the export.
+
+> [!NOTE]
+> What is not in the drawing is entered in VigaWeb Pro: the **water tank** load, the live loads, wind and the other loads.
+
+The piece names are the same as in the quantity takeoff (P1, V1, VB1, L1, B1, BR1), so the same beam can be found in both programs.
+
+### Exporting IFC for the calculation
+
+For another calculation program, use IFC:
+
+1. **File ▸ Export ▸ The model in IFC (IFC4 / IFC2x3)…**
+2. In **Elements**, choose **Only the structure and the loads (for the calculation)**. The same as To VigaWeb Pro takes goes; doors and windows stay only as the opening in the wall.
+3. **Save**.
+
+In any option, each element goes with its **LoadBearing** by the Structural Function. The ground slab goes as a base slab (*BASESLAB*) and the cornice as a covering (*IfcCovering*). The piece name is the same as in the quantity takeoff, and the slab system is in its type (for example, "Treliçada H12 (EPS)"). All of it goes in a property set of its own, **ARKITETUS_Calculo** (the function, the weight, the block and plaster, the slab system).
+
+**Which one to use:** **To VigaWeb Pro** for VigaWeb Pro; **IFC** for any other program.
+
 ## About the program
 
 Who makes ARKITETUS, the version and the contact.
@@ -6301,7 +6404,7 @@ Architectural design: plan, sections, elevations, 3D, quantities and the sheets 
 
 | Information | ARKITETUS |
 |---|---|
-| **Version** | 1.2 |
+| **Version** | 1.3 |
 | **Created on** | September 11, 2026 |
 | **Created by** | Anisio Goulart, Civil Engineer |
 | **E-mail** | contato@arkitetus.com.br |
